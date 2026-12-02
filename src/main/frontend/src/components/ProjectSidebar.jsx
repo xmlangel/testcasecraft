@@ -9,7 +9,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Divider,
   IconButton,
   Tooltip,
   Drawer,
@@ -256,14 +255,13 @@ function ProjectSidebar({
         transition: "width 0.15s ease",
       }}
     >
-      {renderItems(sidebarCollapsed, onSelect)}
-
-      <Divider />
+      {/* ICT-515: 접기 버튼을 하단에서 테스트케이스 목록 칸과 같은 오른쪽 위로 옮겼다 */}
       <Box
         sx={{
           display: "flex",
           justifyContent: sidebarCollapsed ? "center" : "flex-end",
-          p: 0.5,
+          px: 0.5,
+          pt: 0.5,
         }}
       >
         <Tooltip
@@ -286,6 +284,7 @@ function ProjectSidebar({
           </IconButton>
         </Tooltip>
       </Box>
+      {renderItems(sidebarCollapsed, onSelect)}
     </Box>
   );
 }
