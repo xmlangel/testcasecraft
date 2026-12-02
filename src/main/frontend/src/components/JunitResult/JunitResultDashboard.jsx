@@ -30,7 +30,6 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Fab,
   Badge,
   Tab,
   Tabs,
@@ -47,13 +46,11 @@ import {
   CheckCircle,
   Warning,
   Schedule,
-  Refresh,
   Delete,
   Visibility,
   TrendingUp,
   BarChart,
   PieChart,
-  Add,
   ChevronRight as ChevronRightIcon,
   ExpandMore as ExpandMoreIcon,
   NoteAlt as NoteAltIcon,
@@ -83,7 +80,8 @@ import useAgentConnection from "../../hooks/useAgentConnection.js";
 import agentConnectionService from "../../services/agentConnectionService.js";
 import { canRecordTestResult } from "../TestCaseTree/utils/permissionUtils.js";
 import JunitProcessingProgress from "../JUnit/JunitProcessingProgress";
-import PageTitle from "../common/PageTitle";
+import PageHeader from "../common/PageHeader.jsx";
+import RefreshIconButton from "../common/RefreshIconButton.jsx";
 import EmptyState from "../common/EmptyState.jsx";
 import apiService from "../../services/apiService.js";
 
@@ -524,81 +522,81 @@ export default function JunitResultDashboard() {
 
   return (
     <Box sx={PAGE_CONTAINER_SX.tabContent}>
-      {/* 헤더 */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          mb: 3,
-        }}
-      >
-        <Box>
-          <PageTitle
-            icon={SmartToyIcon}
-            title={t("junit.dashboard.title")}
-            sx={{ mb: 0.5 }}
-          />
-          <Typography variant="subtitle2" color="text.secondary">
-            {t("junit.dashboard.subtitle", { projectName: activeProject.name })}
-          </Typography>
-        </Box>
-        <Box sx={{ display: "flex", gap: 1 }}>
-          <Button
-            size="small"
-            variant="outlined"
-            startIcon={<Refresh />}
-            onClick={() => loadData()}
-            disabled={loading}
-            data-testid="automation-refresh-button"
-          >
-            {t("junit.dashboard.refresh")}
-          </Button>
-          {canRecordResults && (
-            <Button
-              size="small"
-              variant="contained"
-              startIcon={<CloudUpload />}
-              onClick={() => setUploadDialogOpen(true)}
+      {/* ICT-516: 공통 머리줄. 제목은 왼쪽 메뉴 이름과 같게 하고, 프로젝트 이름 부제는
+          경로 표시와 겹쳐 뺐다. 에이전트 서버에 못 붙을 때는 누를 수 없는 버튼 대신
+          상태 표시로 보여 준다. */}
+      <PageHeader
+        icon={SmartToyIcon}
+        title={t("projectHeader.tabs.automation", "자동화 테스트")}
+        actions={
+          <>
+            {agentEnabled && !agentRunnable && (
+              <Box
+                data-testid="automation-agent-status"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  color: "text.secondary",
+                  typography: "caption",
+                  mr: 1,
+                }}
+              >
+                <Box
+                  component="span"
+                  aria-hidden="true"
+                  sx={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    bgcolor: "text.disabled",
+                  }}
+                />
+                {t(
+                  "agentConnection.run.disabled",
+                  "에이전트 서버에 연결할 수 없습니다",
+                )}
+              </Box>
+            )}
+            <RefreshIconButton
+              onClick={() => loadData()}
               disabled={loading}
-              data-testid="automation-upload-button"
-            >
-              {t("junit.dashboard.uploadResult")}
-            </Button>
-          )}
-          {agentEnabled && (
-            <Button
-              size="small"
-              variant="outlined"
-              startIcon={<SmartToyIcon />}
-              disabled={!agentRunnable}
-              title={
-                agentRunnable
-                  ? t(
-                      "agentConnection.run.newTab",
-                      "에이전트 앱이 새 창에서 열립니다. 결과는 테스트실행으로 들어옵니다.",
-                    )
-                  : t(
-                      "agentConnection.run.disabled",
-                      "에이전트 서버에 연결할 수 없습니다",
-                    )
-              }
-              onClick={openAgentApp}
-              data-testid="automation-agent-run-button"
-            >
-              {agentRunnable
-                ? t("agentConnection.run.button", "{name} 실행").replace(
-                    "{name}",
-                    agentName || t("agentConnection.title", "외부 QA 에이전트"),
-                  )
-                : t(
-                    "agentConnection.run.disabled",
-                    "에이전트 서버에 연결할 수 없습니다",
-                  )}
-            </Button>
-          )}
-        </Box>
-      </Box>
+              label={t("junit.dashboard.refresh")}
+              data-testid="automation-refresh-button"
+            />
+            {canRecordResults && (
+              <Button
+                size="small"
+                variant="contained"
+                startIcon={<CloudUpload />}
+                onClick={() => setUploadDialogOpen(true)}
+                disabled={loading}
+                data-testid="automation-upload-button"
+              >
+                {t("junit.dashboard.uploadResult")}
+              </Button>
+            )}
+            {agentEnabled && agentRunnable && (
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<SmartToyIcon />}
+                title={t(
+                  "agentConnection.run.newTab",
+                  "에이전트 앱이 새 창에서 열립니다. 결과는 테스트실행으로 들어옵니다.",
+                )}
+                onClick={openAgentApp}
+                data-testid="automation-agent-run-button"
+              >
+                {t("agentConnection.run.button", "{name} 실행").replace(
+                  "{name}",
+                  agentName || t("agentConnection.title", "외부 QA 에이전트"),
+                )}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* 로딩 상태 */}
       {loading && <LinearProgress sx={{ mb: 2 }} />}
@@ -1481,15 +1479,6 @@ export default function JunitResultDashboard() {
           </AccordionDetails>
         </Accordion>
       </TabPanel>
-
-      {/* 업로드 FAB */}
-      <Fab
-        color="primary"
-        sx={{ position: "fixed", bottom: 16, right: 16 }}
-        onClick={() => setUploadDialogOpen(true)}
-      >
-        <Add />
-      </Fab>
 
       {/* 파일 업로드 다이얼로그 */}
       <JunitUploadDialog

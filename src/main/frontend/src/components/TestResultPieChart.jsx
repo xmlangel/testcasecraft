@@ -1,5 +1,7 @@
 // src/components/TestResultPieChart.jsx
 
+import EmptyState from "./common/EmptyState.jsx";
+import PieChartOutlineIcon from "@mui/icons-material/PieChartOutline";
 import React from "react";
 import { useTranslation } from "../context/I18nContext";
 import {
@@ -65,11 +67,12 @@ function TestResultPieChart({ statistics, loading = false }) {
           <Typography variant="h6" component="h2" gutterBottom>
             {t("testResult.pieChart.title")}
           </Typography>
-          <Box sx={{ textAlign: "center", py: 4 }}>
-            <Typography variant="body2" color="text.secondary">
-              {t("testResult.pieChart.noData")}
-            </Typography>
-          </Box>
+          {/* ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 */}
+          <EmptyState
+            dense
+            icon={PieChartOutlineIcon}
+            title={t("testResult.pieChart.noData")}
+          />
         </CardContent>
       </Card>
     );

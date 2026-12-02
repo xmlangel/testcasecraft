@@ -90,10 +90,17 @@ function RequirementListView({
           </Typography>
           {canEdit && (
             <Tooltip title={t("requirement.spec.add", "요구사항 문서 추가")}>
+              {/* ICT-516: 목록 칸의 만들기 버튼은 플랜·실행 목록과 같은 원형 주색 버튼으로 */}
               <IconButton
                 size="small"
                 onClick={() => onAddSpec(selectedSpecId)}
+                aria-label={t("requirement.spec.add", "요구사항 문서 추가")}
                 data-testid="spec-add"
+                sx={{
+                  bgcolor: "primary.main",
+                  color: "primary.contrastText",
+                  "&:hover": { bgcolor: "primary.dark" },
+                }}
               >
                 <AddIcon fontSize="small" />
               </IconButton>

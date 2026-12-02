@@ -5,6 +5,7 @@ import { mockViewportWidth } from "../test/utils/mockMatchMedia.js";
 
 const LABELS = {
   "header.nav.dashboard": "대시보드",
+  "header.nav.globalDashboard": "전체 대시보드",
   "header.nav.projectSelection": "프로젝트 선택",
   "header.nav.organizationManagement": "조직 관리",
   "header.nav.userManagement": "사용자 관리",
@@ -79,7 +80,7 @@ describe("AppHeaderNav", () => {
     fireEvent.click(screen.getByTestId("header-nav-hamburger"));
     const menu = screen.getByRole("menu");
     for (const label of [
-      "대시보드",
+      "전체 대시보드",
       "관리 메뉴",
       "조직 관리",
       "사용자 관리",

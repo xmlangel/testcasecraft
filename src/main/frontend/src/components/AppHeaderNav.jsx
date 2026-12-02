@@ -89,7 +89,7 @@ function AppHeaderNav({ isAdmin, onNavigate }) {
               data-testid="header-nav-dashboard"
             >
               <Typography variant="body2" noWrap>
-                {t("header.nav.dashboard")}
+                {t("header.nav.globalDashboard", "전체 대시보드")}
               </Typography>
             </MenuItem>
           )}
@@ -133,7 +133,7 @@ function AppHeaderNav({ isAdmin, onNavigate }) {
           data-testid="header-nav-dashboard"
           sx={NOWRAP_BUTTON_SX}
         >
-          {t("header.nav.dashboard")}
+          {t("header.nav.globalDashboard", "전체 대시보드")}
         </Button>
       )}
       {isAdmin && (

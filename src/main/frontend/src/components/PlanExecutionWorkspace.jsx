@@ -1005,9 +1005,10 @@ function PlanExecutionWorkspace({
         "testPlan.workspace.detailHintExecution",
         "실행을 고르면 상세가 여기에 열립니다.",
       )
-    : t(
-        "testPlan.workspace.detailHint",
-        "플랜을 고르면 내용이 여기에 열립니다. 실행을 고르면 실행 상세로 바뀝니다.",
+    : // ICT-516: 실행 화면과 같은 한 문장으로 줄였다
+      t(
+        "testPlan.workspace.detailHintPlan",
+        "플랜을 고르면 상세가 여기에 열립니다.",
       );
   const emptyListText = isExecutionsMode
     ? t("testPlan.workspace.emptyExecutions", "실행이 없습니다.")

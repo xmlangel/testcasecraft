@@ -219,6 +219,10 @@ public class I18nGapKeysInitializer {
     createTranslationKeyIfNotExists(
         "common.redirecting.processing", "common", "i18n gap 보강 (2026-06-06)", "연관 데이터 조회 중...");
     createTranslationKeyIfNotExists("common.refresh", "common", "i18n gap 보강 (2026-06-06)", "새로고침");
+    // ICT-516: 상단 대시보드가 프로젝트 대시보드와 이름이 같아 헷갈렸다
+    createTranslationKeyIfNotExists("header.nav.globalDashboard", "header", "ICT-516 상단 전체 대시보드", "전체 대시보드");
+    // ICT-516: 플랜 빈 상태 문구를 실행 화면과 같은 한 문장으로
+    createTranslationKeyIfNotExists("testPlan.workspace.detailHintPlan", "testPlan", "ICT-516 플랜 빈 상태", "플랜을 고르면 상세가 여기에 열립니다.");
     createTranslationKeyIfNotExists("common.reset", "common", "i18n gap 보강 (2026-06-06)", "기본값");
     createTranslationKeyIfNotExists(
         "common.saveError", "common", "i18n gap 보강 (2026-06-06)", "저장 중 오류가 발생했습니다.");
