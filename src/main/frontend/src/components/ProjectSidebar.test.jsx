@@ -112,7 +112,7 @@ describe("ProjectSidebar", () => {
     );
     // 마우스를 올렸을 때 이름을 알 수 있어야 한다
     expect(screen.getByTestId("tab-testcases")).toHaveAttribute(
-      "title",
+      "aria-label",
       "테스트케이스",
     );
   });

@@ -9,7 +9,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Divider,
   IconButton,
   Tooltip,
   Drawer,
@@ -25,8 +24,7 @@ import {
   Description as DescriptionIcon,
   TravelExplore as TravelExploreIcon,
   Rule as RuleIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
+  ViewSidebarOutlined as ViewSidebarIcon,
   Menu as MenuIcon,
 } from "@mui/icons-material";
 import { useI18n } from "../context/I18nContext.jsx";
@@ -44,6 +42,11 @@ const EXPANDED_WIDTH = 184;
 const COLLAPSED_WIDTH = 56;
 // ICT-510: 1024px 미만 서랍 폭. 펼친 사이드바보다 조금 넓혀 라벨·배지가 한 줄에 든다.
 const DRAWER_WIDTH = 240;
+// ICT-515: 아이콘 칸의 왼쪽 위치. 접힌 폭(56px)에서 20px 아이콘이 가운데 오도록 정했고,
+// 펼친 상태도 같은 값을 써서 접고 펼칠 때 아이콘과 접기 버튼이 좌우로 움직이지 않게 한다.
+const ICON_INSET = 18;
+// 머리줄 위 여백. 옆 칸(테스트케이스 트리·실행 목록)의 접기 버튼과 같은 높이에 맞춘다.
+const HEADER_TOP_GAP = 9;
 
 const ICONS = {
   dashboard: DashboardIcon,
@@ -130,55 +133,69 @@ function ProjectSidebar({
           ? effectiveCounts[item.countKey]
           : undefined;
 
+        // ICT-515: 접힌 상태에서는 라벨 대신 오른쪽 툴팁으로 이름을 보여 준다.
+        // 브라우저 기본 title 은 1초가량 늦게 뜨고 모양도 달라 MUI 툴팁으로 바꿨다.
         return (
-          <ListItemButton
+          <Tooltip
             key={item.key}
-            selected={selected}
-            onClick={() => onItemSelect(itemIndex)}
-            data-testid={item.testId}
-            title={collapsed ? label : undefined}
-            sx={{
-              ...CHROME_ICON_SX,
-              minHeight: 40,
-              px: 1.25,
-              borderLeft: 3,
-              borderColor: selected ? "primary.main" : "transparent",
-              justifyContent: collapsed ? "center" : "flex-start",
-            }}
+            title={label}
+            placement="right"
+            disableHoverListener={!collapsed}
+            disableFocusListener={!collapsed}
+            disableTouchListener={!collapsed}
           >
-            <ListItemIcon
+            <ListItemButton
+              selected={selected}
+              onClick={() => onItemSelect(itemIndex)}
+              data-testid={item.testId}
+              aria-label={collapsed ? label : undefined}
               sx={{
-                minWidth: 0,
-                mr: collapsed ? 0 : 1.25,
-                color: selected ? "primary.main" : "inherit",
+                ...CHROME_ICON_SX,
+                minHeight: 40,
+                // 왼쪽 테두리 3px 를 빼고 아이콘이 ICON_INSET 에서 시작하게 한다
+                pl: `${ICON_INSET - 3}px`,
+                pr: 1.25,
+                borderLeft: 3,
+                borderColor: selected ? "primary.main" : "transparent",
+                justifyContent: "flex-start",
               }}
             >
-              <Icon fontSize="small" />
-            </ListItemIcon>
-            {!collapsed && (
-              <ListItemText
-                primary={
-                  <Box
-                    component="span"
-                    sx={{ display: "flex", alignItems: "center" }}
-                  >
+              <ListItemIcon
+                sx={{
+                  minWidth: 0,
+                  mr: collapsed ? 0 : 1.25,
+                  color: selected ? "primary.main" : "inherit",
+                }}
+              >
+                <Icon fontSize="small" />
+              </ListItemIcon>
+              {!collapsed && (
+                <ListItemText
+                  primary={
                     <Box
                       component="span"
-                      sx={
-                        selected
-                          ? CHROME_TYPOGRAPHY.navItemSelected
-                          : CHROME_TYPOGRAPHY.navItem
-                      }
+                      sx={{ display: "flex", alignItems: "center" }}
                     >
-                      {label}
+                      <Box
+                        component="span"
+                        sx={
+                          selected
+                            ? CHROME_TYPOGRAPHY.navItemSelected
+                            : CHROME_TYPOGRAPHY.navItem
+                        }
+                      >
+                        {label}
+                      </Box>
+                      {typeof count === "number" && (
+                        <CountBadge count={count} />
+                      )}
                     </Box>
-                    {typeof count === "number" && <CountBadge count={count} />}
-                  </Box>
-                }
-                sx={{ my: 0 }}
-              />
-            )}
-          </ListItemButton>
+                  }
+                  sx={{ my: 0 }}
+                />
+              )}
+            </ListItemButton>
+          </Tooltip>
         );
       })}
     </List>
@@ -256,17 +273,20 @@ function ProjectSidebar({
         transition: "width 0.15s ease",
       }}
     >
-      {renderItems(sidebarCollapsed, onSelect)}
-
-      <Divider />
+      {/* ICT-515: 접기 버튼을 메뉴 맨 위 왼쪽 칸에 고정한다(ONTOVIA 사이드바와 같은 배치).
+          버튼 안 아이콘(20px)이 메뉴 아이콘과 같은 세로줄에 오도록 버튼 여백(5px)만큼 당긴다. */}
       <Box
+        data-testid="project-sidebar-header"
         sx={{
           display: "flex",
-          justifyContent: sidebarCollapsed ? "center" : "flex-end",
-          p: 0.5,
+          justifyContent: "flex-start",
+          pl: `${ICON_INSET - 5}px`,
+          pt: `${HEADER_TOP_GAP}px`,
+          pb: 0.5,
         }}
       >
         <Tooltip
+          placement="right"
           title={
             sidebarCollapsed
               ? t("projectNav.sidebar.expand", "사이드바 펼치기")
@@ -276,16 +296,19 @@ function ProjectSidebar({
           <IconButton
             size="small"
             onClick={toggleSidebarCollapsed}
+            aria-label={
+              sidebarCollapsed
+                ? t("projectNav.sidebar.expand", "사이드바 펼치기")
+                : t("projectNav.sidebar.collapse", "사이드바 접기")
+            }
+            aria-expanded={!sidebarCollapsed}
             data-testid="project-sidebar-collapse-toggle"
           >
-            {sidebarCollapsed ? (
-              <ChevronRightIcon fontSize="small" />
-            ) : (
-              <ChevronLeftIcon fontSize="small" />
-            )}
+            <ViewSidebarIcon fontSize="small" />
           </IconButton>
         </Tooltip>
       </Box>
+      {renderItems(sidebarCollapsed, onSelect)}
     </Box>
   );
 }
