@@ -1,4 +1,6 @@
 // src/components/RAG/RAGDocumentManager.jsx
+import PageHeader from "../common/PageHeader.jsx";
+import DescriptionIcon from "@mui/icons-material/Description";
 import React, { useCallback, useState } from "react";
 import PropTypes from "prop-types";
 import {
@@ -146,6 +148,11 @@ function RAGDocumentManagerContent({ projectId, onAddTestCase }) {
 
   return (
     <Box sx={PAGE_CONTAINER_SX.main}>
+      {/* ICT-516: 다른 화면과 같은 머리줄. 제목은 왼쪽 메뉴 이름과 같다 */}
+      <PageHeader
+        icon={DescriptionIcon}
+        title={t("projectHeader.tabs.ragDocuments", "RAG 문서")}
+      />
       <Grid {...GRID_SETTINGS.mainContent}>
         {/* 설정으로 막힌 상태면 무엇이 되고 무엇이 안 되는지 먼저 알린다.
             전부 되는 상태에서는 아무것도 그리지 않는다. */}

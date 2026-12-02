@@ -201,6 +201,8 @@ public class EnglishI18nGapTranslations {
     createTranslationIfNotExists(
         "common.redirecting.processing", languageCode, "Looking up related data...", createdBy);
     createTranslationIfNotExists("common.refresh", languageCode, "Refresh", createdBy);
+    createTranslationIfNotExists("header.nav.globalDashboard", languageCode, "All Projects Dashboard", createdBy);
+    createTranslationIfNotExists("testPlan.workspace.detailHintPlan", languageCode, "Select a plan to open its details here.", createdBy);
     createTranslationIfNotExists("common.reset", languageCode, "Default", createdBy);
     createTranslationIfNotExists(
         "common.saveError", languageCode, "An error occurred while saving.", createdBy);

@@ -658,7 +658,7 @@ describe("PlanExecutionWorkspace", () => {
       expect(empty).toBeInTheDocument();
       expect(
         screen.getByTestId("workspace-detail-empty-title"),
-      ).toHaveTextContent("플랜을 고르면 내용이 여기에 열립니다.");
+      ).toHaveTextContent("플랜을 고르면 상세가 여기에 열립니다.");
       expect(screen.getByTestId("workspace-detail-empty-icon")).toBeTruthy();
 
       fireEvent.click(screen.getByTestId("workspace-detail-empty-action"));

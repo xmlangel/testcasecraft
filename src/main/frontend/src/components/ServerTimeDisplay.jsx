@@ -68,9 +68,11 @@ const ServerTimeDisplay = () => {
   // 접힘 상태: 좌측 하단에 작은 시계 아이콘만 (클릭 시 펼침)
   if (!expanded) {
     return (
-      <Tooltip title="서버 시간·버전 보기">
+      // ICT-516: 툴팁이 아래 화면 밖으로 잘리지 않게 오른쪽에 띄우고, 화면 낭독기용 이름을 준다
+      <Tooltip title="서버 시간·버전 보기" placement="right">
         <IconButton
           size="small"
+          aria-label="서버 시간·버전 보기"
           onClick={() => setExpanded(true)}
           sx={{
             position: "fixed",

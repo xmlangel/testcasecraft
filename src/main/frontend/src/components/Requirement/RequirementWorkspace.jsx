@@ -13,6 +13,8 @@ import React, {
   useState,
 } from "react";
 import PropTypes from "prop-types";
+import RuleIcon from "@mui/icons-material/Rule";
+import PageHeader from "../common/PageHeader.jsx";
 import { Alert, Box, CircularProgress, Paper, Tab, Tabs } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 import { useI18n } from "../../context/I18nContext.jsx";
@@ -215,6 +217,12 @@ function RequirementWorkspace({ projectId }) {
       sx={{ p: 2, minHeight: "calc(100vh - 180px)" }}
       data-testid="requirement-workspace"
     >
+      {/* ICT-516: 다른 화면과 같은 머리줄 */}
+      <PageHeader
+        icon={RuleIcon}
+        title={t("projectHeader.tabs.requirements", "요구사항")}
+        sx={{ mb: 1 }}
+      />
       <Tabs value={view} onChange={(_, v) => setView(v)} sx={{ mb: 2 }}>
         <Tab
           label={t("requirement.view.list", "요구사항")}

@@ -159,6 +159,8 @@ public class KoreanI18nGapTranslations {
     createTranslationIfNotExists(
         "common.redirecting.processing", languageCode, "연관 데이터 조회 중...", createdBy);
     createTranslationIfNotExists("common.refresh", languageCode, "새로고침", createdBy);
+    createTranslationIfNotExists("header.nav.globalDashboard", languageCode, "전체 대시보드", createdBy);
+    createTranslationIfNotExists("testPlan.workspace.detailHintPlan", languageCode, "플랜을 고르면 상세가 여기에 열립니다.", createdBy);
     createTranslationIfNotExists("common.reset", languageCode, "기본값", createdBy);
     createTranslationIfNotExists("common.saveError", languageCode, "저장 중 오류가 발생했습니다.", createdBy);
     createTranslationIfNotExists("common.saveSuccess", languageCode, "저장되었습니다.", createdBy);

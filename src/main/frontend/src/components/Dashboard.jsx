@@ -22,7 +22,10 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import { alpha } from "@mui/material/styles";
 import StyledPaper from "./common/StyledPaper";
-import PageTitle from "./common/PageTitle";
+import PageHeader from "./common/PageHeader.jsx";
+import EmptyState from "./common/EmptyState.jsx";
+import InsertChartOutlinedIcon from "@mui/icons-material/InsertChartOutlined";
+import RefreshIconButton from "./common/RefreshIconButton.jsx";
 import {
   PieChart,
   Pie,
@@ -340,26 +343,28 @@ function Dashboard({ embedded = false }) {
 
   return (
     <Box sx={embedded ? PAGE_CONTAINER_SX.tabContent : PAGE_CONTAINER_SX.main}>
-      <PageTitle icon={DashboardIcon} title={t("dashboard.title")}>
-        <Chip
-          label={t("dashboard.lastUpdated", { date: lastUpdated })}
-          color={dashboardLoading ? "default" : "primary"}
-          size="small"
-          sx={{ ml: 1 }}
-        />
-        {/* ICT-135: 새로고침 버튼 추가 */}
-        {activeProject && (
-          <Tooltip title={t("dashboard.refresh.tooltip")}>
-            <Chip
-              label={t("dashboard.refresh.button")}
-              color="secondary"
-              size="small"
+      {/* ICT-516: 공통 머리줄. 새로고침은 칩 대신 오른쪽 아이콘 버튼으로 둔다 */}
+      <PageHeader
+        icon={DashboardIcon}
+        title={t("dashboard.title")}
+        meta={
+          <Chip
+            label={t("dashboard.lastUpdated", { date: lastUpdated })}
+            size="small"
+            variant="outlined"
+            sx={{ ml: 1 }}
+          />
+        }
+        actions={
+          activeProject && (
+            <RefreshIconButton
               onClick={refreshDashboardData}
-              sx={{ cursor: "pointer" }}
+              label={t("dashboard.refresh.tooltip")}
+              data-testid="dashboard-refresh-button"
             />
-          </Tooltip>
-        )}
-      </PageTitle>
+          )
+        }
+      />
 
       {/* ICT-135: 로딩 상태 표시 */}
       {dashboardLoading && (
@@ -699,24 +704,18 @@ function Dashboard({ embedded = false }) {
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.chart")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.chart",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>
@@ -768,24 +767,18 @@ function Dashboard({ embedded = false }) {
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.noActiveTestRuns")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.noActiveTestRuns",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>
@@ -853,24 +846,18 @@ function Dashboard({ embedded = false }) {
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.noActiveTestRuns")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.noActiveTestRuns",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>

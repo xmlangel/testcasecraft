@@ -1,5 +1,6 @@
 // src/components/StatisticsFilterPanel.jsx
 
+import RefreshIconButton from "./common/RefreshIconButton.jsx";
 import React from "react";
 import { useTranslation } from "../context/I18nContext";
 import {
@@ -17,7 +18,7 @@ import {
   Tooltip,
   Divider,
 } from "@mui/material";
-import { Refresh, FilterList, Clear } from "@mui/icons-material";
+import { FilterList, Clear } from "@mui/icons-material";
 
 /**
  * ICT-187: 통계 필터링 패널 컴포넌트
@@ -119,20 +120,13 @@ function StatisticsFilterPanel({
           </Box>
 
           <Stack direction="row" spacing={1}>
+            {/* ICT-516: 새로고침은 화면 공통 아이콘 버튼으로 */}
             {onRefresh && (
-              <Tooltip title={t("testResult.filter.refreshTooltip")} arrow>
-                <span>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    startIcon={<Refresh />}
-                    onClick={onRefresh}
-                    disabled={loading}
-                  >
-                    {t("testResult.filter.refresh")}
-                  </Button>
-                </span>
-              </Tooltip>
+              <RefreshIconButton
+                onClick={onRefresh}
+                disabled={loading}
+                label={t("testResult.filter.refreshTooltip")}
+              />
             )}
 
             <Tooltip title={t("testResult.filter.clearTooltip")} arrow>
