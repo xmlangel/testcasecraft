@@ -133,57 +133,69 @@ function ProjectSidebar({
           ? effectiveCounts[item.countKey]
           : undefined;
 
+        // ICT-515: 접힌 상태에서는 라벨 대신 오른쪽 툴팁으로 이름을 보여 준다.
+        // 브라우저 기본 title 은 1초가량 늦게 뜨고 모양도 달라 MUI 툴팁으로 바꿨다.
         return (
-          <ListItemButton
+          <Tooltip
             key={item.key}
-            selected={selected}
-            onClick={() => onItemSelect(itemIndex)}
-            data-testid={item.testId}
-            title={collapsed ? label : undefined}
-            sx={{
-              ...CHROME_ICON_SX,
-              minHeight: 40,
-              // 왼쪽 테두리 3px 를 빼고 아이콘이 ICON_INSET 에서 시작하게 한다
-              pl: `${ICON_INSET - 3}px`,
-              pr: 1.25,
-              borderLeft: 3,
-              borderColor: selected ? "primary.main" : "transparent",
-              justifyContent: "flex-start",
-            }}
+            title={label}
+            placement="right"
+            disableHoverListener={!collapsed}
+            disableFocusListener={!collapsed}
+            disableTouchListener={!collapsed}
           >
-            <ListItemIcon
+            <ListItemButton
+              selected={selected}
+              onClick={() => onItemSelect(itemIndex)}
+              data-testid={item.testId}
+              aria-label={collapsed ? label : undefined}
               sx={{
-                minWidth: 0,
-                mr: collapsed ? 0 : 1.25,
-                color: selected ? "primary.main" : "inherit",
+                ...CHROME_ICON_SX,
+                minHeight: 40,
+                // 왼쪽 테두리 3px 를 빼고 아이콘이 ICON_INSET 에서 시작하게 한다
+                pl: `${ICON_INSET - 3}px`,
+                pr: 1.25,
+                borderLeft: 3,
+                borderColor: selected ? "primary.main" : "transparent",
+                justifyContent: "flex-start",
               }}
             >
-              <Icon fontSize="small" />
-            </ListItemIcon>
-            {!collapsed && (
-              <ListItemText
-                primary={
-                  <Box
-                    component="span"
-                    sx={{ display: "flex", alignItems: "center" }}
-                  >
+              <ListItemIcon
+                sx={{
+                  minWidth: 0,
+                  mr: collapsed ? 0 : 1.25,
+                  color: selected ? "primary.main" : "inherit",
+                }}
+              >
+                <Icon fontSize="small" />
+              </ListItemIcon>
+              {!collapsed && (
+                <ListItemText
+                  primary={
                     <Box
                       component="span"
-                      sx={
-                        selected
-                          ? CHROME_TYPOGRAPHY.navItemSelected
-                          : CHROME_TYPOGRAPHY.navItem
-                      }
+                      sx={{ display: "flex", alignItems: "center" }}
                     >
-                      {label}
+                      <Box
+                        component="span"
+                        sx={
+                          selected
+                            ? CHROME_TYPOGRAPHY.navItemSelected
+                            : CHROME_TYPOGRAPHY.navItem
+                        }
+                      >
+                        {label}
+                      </Box>
+                      {typeof count === "number" && (
+                        <CountBadge count={count} />
+                      )}
                     </Box>
-                    {typeof count === "number" && <CountBadge count={count} />}
-                  </Box>
-                }
-                sx={{ my: 0 }}
-              />
-            )}
-          </ListItemButton>
+                  }
+                  sx={{ my: 0 }}
+                />
+              )}
+            </ListItemButton>
+          </Tooltip>
         );
       })}
     </List>
