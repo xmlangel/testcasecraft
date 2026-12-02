@@ -22,7 +22,10 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import { alpha } from "@mui/material/styles";
 import StyledPaper from "./common/StyledPaper";
-import PageTitle from "./common/PageTitle";
+import PageHeader from "./common/PageHeader.jsx";
+import EmptyState from "./common/EmptyState.jsx";
+import InsertChartOutlinedIcon from "@mui/icons-material/InsertChartOutlined";
+import RefreshIconButton from "./common/RefreshIconButton.jsx";
 import {
   PieChart,
   Pie,
@@ -41,6 +44,7 @@ import {
 import CountUp from "react-countup";
 import { useAppContext } from "../context/AppContext";
 import { useI18n } from "../context/I18nContext";
+import { useDateFormatter } from "../hooks/useDateFormatter";
 import TestPlanSelector from "./TestPlanSelector";
 import RecentTestResults from "./RecentTestResults";
 // ICT-135: 실제 대시보드 API 서비스 import
@@ -50,6 +54,8 @@ import dashboardService, {
 import { RESULT_COLORS } from "../constants/statusColors";
 // ICT-272: 표준 레이아웃 패턴 import
 import { PAGE_CONTAINER_SX, GRID_SETTINGS } from "../styles/layoutConstants";
+import { RATE_TEXT_COLOR } from "../utils/percentFormat.js";
+import { legendTextFormatter } from "./common/chartLegend.jsx";
 
 // RESULT_LABELS는 이제 t() 함수로 번역됨
 
@@ -61,6 +67,7 @@ import { PAGE_CONTAINER_SX, GRID_SETTINGS } from "../styles/layoutConstants";
  */
 function Dashboard({ embedded = false }) {
   const { t } = useI18n();
+  const { formatDateOnly } = useDateFormatter();
   const theme = useTheme();
 
   // AppContext에서 필요한 데이터와 함수들
@@ -316,14 +323,16 @@ function Dashboard({ embedded = false }) {
   }));
 
   // 최근 업데이트 시간 - API 데이터 또는 현재 시간 사용
-  const lastUpdated =
+  // ICT-511: 미국식(11/25/2026) 대신 공통 표기 YYYY-MM-DD 로 보인다.
+  const lastUpdatedRaw =
     dashboardData?.summary?.lastUpdated ||
     dashboardData?.trend?.endDate ||
-    new Date().toLocaleDateString("ko-KR", {
-      month: "numeric",
-      day: "numeric",
-      year: "numeric",
-    });
+    new Date();
+  const lastUpdatedFormatted = formatDateOnly(lastUpdatedRaw);
+  const lastUpdated =
+    lastUpdatedFormatted === "-"
+      ? String(lastUpdatedRaw)
+      : lastUpdatedFormatted;
 
   // ICT-135: 에러 재시도 핸들러
   const handleRetry = () => {
@@ -334,26 +343,28 @@ function Dashboard({ embedded = false }) {
 
   return (
     <Box sx={embedded ? PAGE_CONTAINER_SX.tabContent : PAGE_CONTAINER_SX.main}>
-      <PageTitle icon={DashboardIcon} title={t("dashboard.title")}>
-        <Chip
-          label={t("dashboard.lastUpdated", { date: lastUpdated })}
-          color={dashboardLoading ? "default" : "primary"}
-          size="small"
-          sx={{ ml: 1 }}
-        />
-        {/* ICT-135: 새로고침 버튼 추가 */}
-        {activeProject && (
-          <Tooltip title={t("dashboard.refresh.tooltip")}>
-            <Chip
-              label={t("dashboard.refresh.button")}
-              color="secondary"
-              size="small"
+      {/* ICT-516: 공통 머리줄. 새로고침은 칩 대신 오른쪽 아이콘 버튼으로 둔다 */}
+      <PageHeader
+        icon={DashboardIcon}
+        title={t("dashboard.title")}
+        meta={
+          <Chip
+            label={t("dashboard.lastUpdated", { date: lastUpdated })}
+            size="small"
+            variant="outlined"
+            sx={{ ml: 1 }}
+          />
+        }
+        actions={
+          activeProject && (
+            <RefreshIconButton
               onClick={refreshDashboardData}
-              sx={{ cursor: "pointer" }}
+              label={t("dashboard.refresh.tooltip")}
+              data-testid="dashboard-refresh-button"
             />
-          </Tooltip>
-        )}
-      </PageTitle>
+          )
+        }
+      />
 
       {/* ICT-135: 로딩 상태 표시 */}
       {dashboardLoading && (
@@ -571,7 +582,7 @@ function Dashboard({ embedded = false }) {
                       <Typography
                         variant="h4"
                         fontWeight="bold"
-                        color="success.main"
+                        color={RATE_TEXT_COLOR}
                       >
                         <CountUp end={completeRate} duration={1} />%
                       </Typography>
@@ -653,7 +664,7 @@ function Dashboard({ embedded = false }) {
                       <XAxis dataKey="date" />
                       <YAxis />
                       <ReTooltip />
-                      <Legend />
+                      <Legend formatter={legendTextFormatter} />
                       <Line
                         type="monotone"
                         dataKey="PASS"
@@ -693,24 +704,18 @@ function Dashboard({ embedded = false }) {
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.chart")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.chart",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>
@@ -730,7 +735,7 @@ function Dashboard({ embedded = false }) {
                       <XAxis type="number" allowDecimals={false} />
                       <YAxis type="category" dataKey="assignee" />
                       <ReTooltip />
-                      <Legend />
+                      <Legend formatter={legendTextFormatter} />
                       <Bar
                         dataKey="PASS"
                         stackId="a"
@@ -762,24 +767,18 @@ function Dashboard({ embedded = false }) {
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.noActiveTestRuns")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.noActiveTestRuns",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>
@@ -815,7 +814,7 @@ function Dashboard({ embedded = false }) {
                       <XAxis type="number" allowDecimals={false} />
                       <YAxis type="category" dataKey="assignee" />
                       <ReTooltip />
-                      <Legend />
+                      <Legend formatter={legendTextFormatter} />
                       <Bar
                         dataKey="PASS"
                         stackId="a"
@@ -847,24 +846,18 @@ function Dashboard({ embedded = false }) {
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      height: 180,
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textAlign: "center", wordBreak: "keep-all" }}
-                    >
-                      {dashboardLoading
-                        ? t("dashboard.loading.chart")
-                        : t("dashboard.noData.noActiveTestRuns")}
-                    </Typography>
-                  </Box>
+                  // ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 보여 준다
+                  <EmptyState
+                    dense
+                    icon={InsertChartOutlinedIcon}
+                    title={t(
+                      dashboardLoading
+                        ? "dashboard.loading.chart"
+                        : "dashboard.noData.noActiveTestRuns",
+                    )}
+                    sx={{ height: 180, py: 0 }}
+                    data-testid="dashboard-chart-empty"
+                  />
                 )}
               </StyledPaper>
             </Grid>

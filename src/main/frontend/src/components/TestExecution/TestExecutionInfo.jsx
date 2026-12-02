@@ -144,9 +144,12 @@ const TestExecutionInfo = ({
         size="small"
         variant="outlined"
         multiline
-        rows={1}
+        rows={4}
         disabled={!canEditBasicInfo}
+        sx={{ "& textarea": { resize: "vertical" } }}
         slotProps={{
+          // 자동 높이(TextareaAutosize)는 사용자가 끌어 바꾼 높이를 되돌리므로 일반 textarea 로 둔다
+          input: { inputComponent: "textarea" },
           htmlInput: {
             "aria-label": t("testExecution.form.description"),
             "data-testid": "execution-description-input",

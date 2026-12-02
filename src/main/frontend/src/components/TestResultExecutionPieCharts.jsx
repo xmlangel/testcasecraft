@@ -1,6 +1,8 @@
 // src/components/TestResultExecutionPieCharts.jsx
 // 실행별(by-execution) 뷰에서 각 실행의 결과를 파이차트로 나란히 비교
 
+import EmptyState from "./common/EmptyState.jsx";
+import PieChartOutlineIcon from "@mui/icons-material/PieChartOutline";
 import React from "react";
 import { useTranslation } from "../context/I18nContext";
 import {
@@ -165,11 +167,12 @@ function TestResultExecutionPieCharts({ data = [], loading = false, title }) {
                 "실행별 결과 비교",
               )}
           </Typography>
-          <Box sx={{ textAlign: "center", py: 4 }}>
-            <Typography variant="body2" color="text.secondary">
-              {t("testResult.pieChart.noData", "데이터가 없습니다.")}
-            </Typography>
-          </Box>
+          {/* ICT-516: 빈 차트는 공통 빈 상태(아이콘 + 한 줄)로 */}
+          <EmptyState
+            dense
+            icon={PieChartOutlineIcon}
+            title={t("testResult.pieChart.noData", "데이터가 없습니다.")}
+          />
         </CardContent>
       </Card>
     );

@@ -30,7 +30,6 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Fab,
   Badge,
   Tab,
   Tabs,
@@ -47,13 +46,11 @@ import {
   CheckCircle,
   Warning,
   Schedule,
-  Refresh,
   Delete,
   Visibility,
   TrendingUp,
   BarChart,
   PieChart,
-  Add,
   ChevronRight as ChevronRightIcon,
   ExpandMore as ExpandMoreIcon,
   NoteAlt as NoteAltIcon,
@@ -83,7 +80,9 @@ import useAgentConnection from "../../hooks/useAgentConnection.js";
 import agentConnectionService from "../../services/agentConnectionService.js";
 import { canRecordTestResult } from "../TestCaseTree/utils/permissionUtils.js";
 import JunitProcessingProgress from "../JUnit/JunitProcessingProgress";
-import PageTitle from "../common/PageTitle";
+import PageHeader from "../common/PageHeader.jsx";
+import RefreshIconButton from "../common/RefreshIconButton.jsx";
+import EmptyState from "../common/EmptyState.jsx";
 import apiService from "../../services/apiService.js";
 
 // 색상 팔레트 (Allure 스타일)
@@ -93,6 +92,8 @@ import {
   CHART_COLORS,
 } from "../../constants/statusColors";
 import { PAGE_CONTAINER_SX } from "../../styles/layoutConstants";
+import { formatPercent } from "../../utils/percentFormat.js";
+import { legendTextFormatter } from "../common/chartLegend.jsx";
 
 // 안전한 날짜 포맷팅 함수
 const formatSafeDate = (dateValue, t) => {
@@ -521,81 +522,81 @@ export default function JunitResultDashboard() {
 
   return (
     <Box sx={PAGE_CONTAINER_SX.tabContent}>
-      {/* 헤더 */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          mb: 3,
-        }}
-      >
-        <Box>
-          <PageTitle
-            icon={SmartToyIcon}
-            title={t("junit.dashboard.title")}
-            sx={{ mb: 0.5 }}
-          />
-          <Typography variant="subtitle2" color="text.secondary">
-            {t("junit.dashboard.subtitle", { projectName: activeProject.name })}
-          </Typography>
-        </Box>
-        <Box sx={{ display: "flex", gap: 1 }}>
-          <Button
-            size="small"
-            variant="outlined"
-            startIcon={<Refresh />}
-            onClick={() => loadData()}
-            disabled={loading}
-            data-testid="automation-refresh-button"
-          >
-            {t("junit.dashboard.refresh")}
-          </Button>
-          {canRecordResults && (
-            <Button
-              size="small"
-              variant="contained"
-              startIcon={<CloudUpload />}
-              onClick={() => setUploadDialogOpen(true)}
+      {/* ICT-516: 공통 머리줄. 제목은 왼쪽 메뉴 이름과 같게 하고, 프로젝트 이름 부제는
+          경로 표시와 겹쳐 뺐다. 에이전트 서버에 못 붙을 때는 누를 수 없는 버튼 대신
+          상태 표시로 보여 준다. */}
+      <PageHeader
+        icon={SmartToyIcon}
+        title={t("projectHeader.tabs.automation", "자동화 테스트")}
+        actions={
+          <>
+            {agentEnabled && !agentRunnable && (
+              <Box
+                data-testid="automation-agent-status"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  color: "text.secondary",
+                  typography: "caption",
+                  mr: 1,
+                }}
+              >
+                <Box
+                  component="span"
+                  aria-hidden="true"
+                  sx={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    bgcolor: "text.disabled",
+                  }}
+                />
+                {t(
+                  "agentConnection.run.disabled",
+                  "에이전트 서버에 연결할 수 없습니다",
+                )}
+              </Box>
+            )}
+            <RefreshIconButton
+              onClick={() => loadData()}
               disabled={loading}
-              data-testid="automation-upload-button"
-            >
-              {t("junit.dashboard.uploadResult")}
-            </Button>
-          )}
-          {agentEnabled && (
-            <Button
-              size="small"
-              variant="outlined"
-              startIcon={<SmartToyIcon />}
-              disabled={!agentRunnable}
-              title={
-                agentRunnable
-                  ? t(
-                      "agentConnection.run.newTab",
-                      "에이전트 앱이 새 창에서 열립니다. 결과는 테스트실행으로 들어옵니다.",
-                    )
-                  : t(
-                      "agentConnection.run.disabled",
-                      "에이전트 서버에 연결할 수 없습니다",
-                    )
-              }
-              onClick={openAgentApp}
-              data-testid="automation-agent-run-button"
-            >
-              {agentRunnable
-                ? t("agentConnection.run.button", "{name} 실행").replace(
-                    "{name}",
-                    agentName || t("agentConnection.title", "외부 QA 에이전트"),
-                  )
-                : t(
-                    "agentConnection.run.disabled",
-                    "에이전트 서버에 연결할 수 없습니다",
-                  )}
-            </Button>
-          )}
-        </Box>
-      </Box>
+              label={t("junit.dashboard.refresh")}
+              data-testid="automation-refresh-button"
+            />
+            {canRecordResults && (
+              <Button
+                size="small"
+                variant="contained"
+                startIcon={<CloudUpload />}
+                onClick={() => setUploadDialogOpen(true)}
+                disabled={loading}
+                data-testid="automation-upload-button"
+              >
+                {t("junit.dashboard.uploadResult")}
+              </Button>
+            )}
+            {agentEnabled && agentRunnable && (
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<SmartToyIcon />}
+                title={t(
+                  "agentConnection.run.newTab",
+                  "에이전트 앱이 새 창에서 열립니다. 결과는 테스트실행으로 들어옵니다.",
+                )}
+                onClick={openAgentApp}
+                data-testid="automation-agent-run-button"
+              >
+                {t("agentConnection.run.button", "{name} 실행").replace(
+                  "{name}",
+                  agentName || t("agentConnection.title", "외부 QA 에이전트"),
+                )}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* 로딩 상태 */}
       {loading && <LinearProgress sx={{ mb: 2 }} />}
@@ -620,6 +621,8 @@ export default function JunitResultDashboard() {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
+            {/* 큰 숫자는 본문 색으로 쓰고 상태 색은 옆 아이콘·카드 바탕에만 남긴다 (ICT-509).
+                성공 색 숫자는 흰 바탕에서 2.1:1 이었다. */}
             <Grid container spacing={3}>
               <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <Card
@@ -640,7 +643,7 @@ export default function JunitResultDashboard() {
                       <Box>
                         <Typography
                           variant="h4"
-                          sx={{ color: RESULT_COLORS.PASS, fontWeight: "bold" }}
+                          sx={{ color: "text.primary", fontWeight: "bold" }}
                         >
                           {statistics.totalPassed || 0}
                         </Typography>
@@ -675,7 +678,7 @@ export default function JunitResultDashboard() {
                       <Box>
                         <Typography
                           variant="h4"
-                          sx={{ color: RESULT_COLORS.FAIL, fontWeight: "bold" }}
+                          sx={{ color: "text.primary", fontWeight: "bold" }}
                         >
                           {statistics.totalFailed || 0}
                         </Typography>
@@ -708,7 +711,7 @@ export default function JunitResultDashboard() {
                       <Box>
                         <Typography
                           variant="h4"
-                          sx={{ color: COLORS.ERROR, fontWeight: "bold" }}
+                          sx={{ color: "text.primary", fontWeight: "bold" }}
                         >
                           {statistics.totalErrors || 0}
                         </Typography>
@@ -736,7 +739,7 @@ export default function JunitResultDashboard() {
                     >
                       <Box>
                         <Typography variant="h4" color="text.secondary">
-                          {statistics.averageSuccessRate?.toFixed(1) || 0}%
+                          {formatPercent(statistics.averageSuccessRate)}
                         </Typography>
                         <Typography variant="body2" color="text.secondary">
                           {t("junit.stats.averageSuccessRate")}
@@ -813,11 +816,19 @@ export default function JunitResultDashboard() {
                         </RechartsPieChart>
                       </ResponsiveContainer>
                     ) : (
-                      <Box sx={{ textAlign: "center", py: 4 }}>
-                        <Typography color="text.secondary">
-                          {t("junit.empty.noResults", "테스트 결과가 없습니다")}
-                        </Typography>
-                      </Box>
+                      <EmptyState
+                        dense
+                        icon={PieChart}
+                        data-testid="junit-chart-status-empty"
+                        title={t(
+                          "junit.empty.noResults",
+                          "테스트 결과가 없습니다",
+                        )}
+                        description={t(
+                          "junit.empty.uploadPrompt",
+                          "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요.",
+                        )}
+                      />
                     )}
                   </CardContent>
                 </Card>
@@ -858,7 +869,10 @@ export default function JunitResultDashboard() {
                             }}
                             itemStyle={{ color: theme.palette.text.primary }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "0.8125rem" }} />
+                          <Legend
+                            formatter={legendTextFormatter}
+                            wrapperStyle={{ fontSize: "0.8125rem" }}
+                          />
                           <Bar
                             dataKey={t("junit.stats.passed")}
                             fill={RESULT_COLORS.PASS}
@@ -878,11 +892,19 @@ export default function JunitResultDashboard() {
                         </RechartsBarChart>
                       </ResponsiveContainer>
                     ) : (
-                      <Box sx={{ textAlign: "center", py: 4 }}>
-                        <Typography color="text.secondary">
-                          {t("junit.empty.noResults", "테스트 결과가 없습니다")}
-                        </Typography>
-                      </Box>
+                      <EmptyState
+                        dense
+                        icon={BarChart}
+                        data-testid="junit-chart-recent-empty"
+                        title={t(
+                          "junit.empty.noResults",
+                          "테스트 결과가 없습니다",
+                        )}
+                        description={t(
+                          "junit.empty.uploadPrompt",
+                          "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요.",
+                        )}
+                      />
                     )}
                   </CardContent>
                 </Card>
@@ -1436,53 +1458,27 @@ export default function JunitResultDashboard() {
                     </Table>
                   </TableContainer>
                 ) : (
-                  <Box sx={{ textAlign: "center", py: 4 }}>
-                    <CloudUpload
-                      sx={{ fontSize: 64, color: "text.secondary", mb: 2 }}
-                    />
-                    <Typography
-                      variant="h6"
-                      color="text.secondary"
-                      gutterBottom
-                    >
-                      {t("junit.empty.noResults", "테스트 결과가 없습니다")}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ mb: 2 }}
-                    >
-                      {t(
-                        "junit.empty.uploadPrompt",
-                        "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요.",
-                      )}
-                    </Typography>
-                    <Button
-                      variant="contained"
-                      startIcon={<CloudUpload />}
-                      onClick={() => setUploadDialogOpen(true)}
-                    >
-                      {t(
-                        "junit.empty.firstUpload",
-                        "첫 번째 테스트 결과 업로드",
-                      )}
-                    </Button>
-                  </Box>
+                  <EmptyState
+                    icon={CloudUpload}
+                    data-testid="junit-list-empty"
+                    title={t("junit.empty.noResults", "테스트 결과가 없습니다")}
+                    description={t(
+                      "junit.empty.uploadPrompt",
+                      "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요.",
+                    )}
+                    actionIcon={<CloudUpload />}
+                    actionLabel={t(
+                      "junit.empty.firstUpload",
+                      "첫 번째 테스트 결과 업로드",
+                    )}
+                    onAction={() => setUploadDialogOpen(true)}
+                  />
                 )}
               </CardContent>
             </Card>
           </AccordionDetails>
         </Accordion>
       </TabPanel>
-
-      {/* 업로드 FAB */}
-      <Fab
-        color="primary"
-        sx={{ position: "fixed", bottom: 16, right: 16 }}
-        onClick={() => setUploadDialogOpen(true)}
-      >
-        <Add />
-      </Fab>
 
       {/* 파일 업로드 다이얼로그 */}
       <JunitUploadDialog

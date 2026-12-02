@@ -3,7 +3,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { Box, Typography, Button } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import RefreshIcon from "@mui/icons-material/Refresh";
+import RefreshIconButton from "../common/RefreshIconButton.jsx";
 
 /**
  * 문서 목록 헤더 컴포넌트
@@ -29,23 +29,20 @@ function DocumentListHeader({
         mb: 2,
       }}
     >
+      {/* ICT-516: 칸 제목은 다른 화면과 같은 한 단계(굵은 16px, 기본 글자색)로 맞춘다 */}
       <Typography
         variant="h6"
-        className="gradient-heading text-grotesque"
-        sx={{ fontWeight: "bold" }}
+        component="h2"
+        sx={{ fontWeight: 700, fontSize: "1rem" }}
       >
         {title}
       </Typography>
-      <Box sx={{ display: "flex", gap: 1 }}>
-        <Button
-          variant="outlined"
-          color="secondary"
-          startIcon={<RefreshIcon />}
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <RefreshIconButton
           onClick={onRefresh}
           disabled={isRefreshing || isLoading}
-        >
-          {t("rag.document.list.refreshButton", "새로고침")}
-        </Button>
+          label={t("rag.document.list.refreshButton", "새로고침")}
+        />
         {canEdit && (
           <Button
             variant="contained"

@@ -72,8 +72,10 @@ function ChatControls({
               color="primary"
             />
           }
+          // ICT-516: 폭이 좁으면 「대화 자 / 동 저장」처럼 단어 중간에서 줄이 바뀌었다
+          sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
           label={
-            <Typography variant="body2">
+            <Typography variant="body2" noWrap>
               {t("rag.chat.persistToggle", "대화 자동 저장")}
             </Typography>
           }
@@ -86,8 +88,10 @@ function ChatControls({
               color="primary"
             />
           }
+          // ICT-516: 폭이 좁으면 「대화 자 / 동 저장」처럼 단어 중간에서 줄이 바뀌었다
+          sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
           label={
-            <Typography variant="body2">
+            <Typography variant="body2" noWrap>
               {t("rag.chat.useRagSearch", "RAG 문서 우선 검색")}
             </Typography>
           }
@@ -131,6 +135,7 @@ function ChatControls({
                 <IconButton
                   size="small"
                   onClick={() => projectId && onRefreshThreads(projectId)}
+                  aria-label={t("rag.chat.refreshThreads", "스레드 새로 고침")}
                   disabled={threadLoading}
                 >
                   <RefreshIcon fontSize="small" />

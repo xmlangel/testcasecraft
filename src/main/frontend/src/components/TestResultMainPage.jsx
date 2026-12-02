@@ -8,7 +8,6 @@ import {
   Card,
   CardContent,
   Grid,
-  Divider,
   Tabs,
   Tab,
   Paper,
@@ -25,7 +24,7 @@ import TestResultStatisticsDashboard from "./TestResultStatisticsDashboard.jsx";
 import TestResultDetailTable from "./TestCase/TestResultDetailTable.jsx";
 import { useAppContext } from "../context/AppContext.jsx";
 import { useTranslation } from "../context/I18nContext.jsx";
-import PageTitle from "./common/PageTitle.jsx";
+import PageHeader from "./common/PageHeader.jsx";
 import { PAGE_CONTAINER_SX } from "../styles/layoutConstants";
 
 /**
@@ -63,28 +62,8 @@ function TestResultMainPage() {
 
   return (
     <Box sx={PAGE_CONTAINER_SX.tabContent}>
-      {/* 페이지 헤더 - 반응형 개선 */}
-      <Box sx={{ mb: { xs: 2, md: 3 } }}>
-        <PageTitle
-          icon={BarChartIcon}
-          title={t("testResult.mainPage.title")}
-          sx={{ mb: { xs: 1, md: 2 } }}
-        />
-
-        <Typography
-          variant={isMobile ? "body2" : "body1"}
-          color="text.secondary"
-          sx={{
-            mb: { xs: 1.5, md: 2 },
-            lineHeight: { xs: 1.4, md: 1.5 },
-            display: { xs: "none", sm: "block" }, // 모바일에서 설명 숨김
-          }}
-        >
-          {t("testResult.mainPage.description")}
-        </Typography>
-
-        <Divider sx={{ mb: { xs: 2, md: 3 } }} />
-      </Box>
+      {/* ICT-516: 공통 머리줄. 제목 아래 설명문은 경로 표시와 겹쳐 뺐다 */}
+      <PageHeader icon={BarChartIcon} title={t("testResult.mainPage.title")} />
 
       {/* 메인 컨텐츠: 탭 기반 뷰 - 반응형 개선 */}
       <Paper sx={{ mb: 1, overflow: "hidden" }}>
@@ -117,21 +96,12 @@ function TestResultMainPage() {
                     ? t("testResult.tab.statistics")
                     : t("testResult.tab.statisticsFull")}
                 </Typography>
-                {!isMobile && (
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block", mt: 0.5, lineHeight: 1.2 }}
-                  >
-                    {t("testResult.tab.statisticsDescription")}
-                  </Typography>
-                )}
               </Box>
             }
             iconPosition={isMobile ? "top" : "start"}
             sx={{
-              minHeight: { xs: 48, md: 72 },
-              alignItems: { xs: "center", md: "flex-start" },
+              minHeight: 48,
+              alignItems: "center",
               textAlign: { xs: "center", md: "left" },
               minWidth: { xs: 80, sm: 120 },
               px: { xs: 1, sm: 2 },
@@ -150,21 +120,12 @@ function TestResultMainPage() {
                     ? t("testResult.tab.table")
                     : t("testResult.tab.tableFull")}
                 </Typography>
-                {!isMobile && (
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block", mt: 0.5, lineHeight: 1.2 }}
-                  >
-                    {t("testResult.tab.tableDescription")}
-                  </Typography>
-                )}
               </Box>
             }
             iconPosition={isMobile ? "top" : "start"}
             sx={{
-              minHeight: { xs: 48, md: 72 },
-              alignItems: { xs: "center", md: "flex-start" },
+              minHeight: 48,
+              alignItems: "center",
               textAlign: { xs: "center", md: "left" },
               minWidth: { xs: 80, sm: 120 },
               px: { xs: 1, sm: 2 },
