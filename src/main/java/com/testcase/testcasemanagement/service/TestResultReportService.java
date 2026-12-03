@@ -16,6 +16,7 @@ import com.testcase.testcasemanagement.repository.TestExecutionRepository;
 import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.repository.TestResultRepository;
 import com.testcase.testcasemanagement.service.report.ReportListOps;
+import com.testcase.testcasemanagement.service.report.TestResultReportDtoConverter;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.Objects;
@@ -39,6 +40,7 @@ public class TestResultReportService {
   private final TestResultRepository testResultRepository;
   private final TestCaseRepository testCaseRepository;
   private final ExportService exportService;
+  private final TestResultReportDtoConverter testResultReportDtoConverter;
 
   @Autowired
   public TestResultReportService(
@@ -54,6 +56,8 @@ public class TestResultReportService {
     this.testResultRepository = testResultRepository;
     this.testCaseRepository = testCaseRepository;
     this.exportService = exportService;
+    this.testResultReportDtoConverter =
+        new TestResultReportDtoConverter(testCaseRepository, testPlanRepository);
   }
 
   // 1. 프로젝트별 테스트 결과
@@ -471,13 +475,15 @@ public class TestResultReportService {
       List<TestResult> orderedResults =
           ids.stream().map(resultMap::get).filter(Objects::nonNull).collect(Collectors.toList());
 
-      List<TestResultReportDto> dtos = batchConvertToReportDtos(orderedResults);
+      List<TestResultReportDto> dtos =
+          testResultReportDtoConverter.batchConvertToReportDtos(orderedResults);
       return new PageImpl<>(dtos, pageable, total);
     }
 
     // 전체 조회
     Page<TestResult> resultPage = testResultRepository.findAll(pageable);
-    List<TestResultReportDto> dtos = batchConvertToReportDtos(resultPage.getContent());
+    List<TestResultReportDto> dtos =
+        testResultReportDtoConverter.batchConvertToReportDtos(resultPage.getContent());
     return new PageImpl<>(dtos, pageable, resultPage.getTotalElements());
   }
 
@@ -550,7 +556,8 @@ public class TestResultReportService {
     List<TestResult> pageContent =
         (start >= filteredResults.size()) ? new ArrayList<>() : filteredResults.subList(start, end);
 
-    List<TestResultReportDto> dtos = batchConvertToReportDtos(pageContent);
+    List<TestResultReportDto> dtos =
+        testResultReportDtoConverter.batchConvertToReportDtos(pageContent);
     return new PageImpl<>(dtos, pageable, filteredResults.size());
   }
 
@@ -1046,7 +1053,9 @@ public class TestResultReportService {
 
       TestResultReportDto dto;
       if (tr != null) {
-        dto = convertToReportDtoWithCache(tr, caseLookup, planNameById, folderPathCache);
+        dto =
+            testResultReportDtoConverter.convertToReportDtoWithCache(
+                tr, caseLookup, planNameById, folderPathCache);
 
         // ICT-JIRA-LATEST: 최신 결과에 JIRA 정보가 없으나 과거 이력에 있는 경우 JIRA 정보 합성
         if (!tr.hasJiraIssue() && jiraTr != null) {
@@ -1062,7 +1071,8 @@ public class TestResultReportService {
         dto = new TestResultReportDto();
         dto.setTestCaseId(tc.getId());
         dto.setTestCaseName(tc.getName());
-        dto.setFolderPath(buildFolderPathFromCache(tc, caseLookup, folderPathCache));
+        dto.setFolderPath(
+            testResultReportDtoConverter.buildFolderPathFromCache(tc, caseLookup, folderPathCache));
         dto.setResult(TestResultStatus.NOT_RUN.value());
 
         // ICT-JIRA-LATEST: 결과가 없더라도(미실행) 과거 이력에 JIRA가 있으면 표시
@@ -1077,7 +1087,7 @@ public class TestResultReportService {
         dto.setPriority(tc.getPriority());
         dto.setCategory(tc.getType());
         dto.setExecutionCount(0); // 미실행 시 0
-        applyTestCaseDetails(dto, tc);
+        TestResultReportDtoConverter.applyTestCaseDetails(dto, tc);
 
         // 플랜 정보 추가 (미실행 케이스라도 플랜 필터가 있으면 플랜 정보를 명시)
         if (!"PROJ".equals(planId) && planNameById.containsKey(planId)) {
@@ -1187,7 +1197,7 @@ public class TestResultReportService {
     TestExecution execution = testExecutionRepository.findById(executionId).orElse(null);
     if (execution != null && execution.getResults() != null) {
       return execution.getResults().stream()
-          .map(this::convertToReportDto)
+          .map(testResultReportDtoConverter::convertToReportDto)
           .collect(Collectors.toList());
     }
     return new ArrayList<>();
@@ -1309,227 +1319,6 @@ public class TestResultReportService {
 
   // ========== Helper Methods ==========
 
-  /**
-   * 배치로 TestResult 목록을 TestResultReportDto 목록으로 변환 (N+1 방지) testCase, testPlan을 한 번에 로딩하고 폴더 경로를
-   * 캐싱하여 DB 왕복을 최소화
-   */
-  private List<TestResultReportDto> batchConvertToReportDtos(List<TestResult> results) {
-    if (results.isEmpty()) return new ArrayList<>();
-
-    // 1. 고유 testCaseId 수집
-    Set<String> testCaseIds =
-        results.stream()
-            .map(TestResult::getTestCaseId)
-            .filter(Objects::nonNull)
-            .collect(Collectors.toSet());
-
-    // 2. testCase 계층 전체 배치 로딩 (폴더 경로 재귀에 필요한 조상 포함)
-    Map<String, TestCase> testCaseMap = new HashMap<>();
-    Set<String> toLoad = new HashSet<>(testCaseIds);
-    while (!toLoad.isEmpty()) {
-      List<TestCase> loaded = testCaseRepository.findAllById(toLoad);
-      toLoad = new HashSet<>();
-      for (TestCase tc : loaded) {
-        testCaseMap.put(tc.getId(), tc);
-        if (tc.getParentId() != null && !testCaseMap.containsKey(tc.getParentId())) {
-          toLoad.add(tc.getParentId());
-        }
-      }
-    }
-
-    // 3. 고유 testPlanId 배치 로딩
-    Set<String> testPlanIds =
-        results.stream()
-            .filter(r -> r.getTestExecution() != null)
-            .map(r -> r.getTestExecution().getTestPlanId())
-            .filter(Objects::nonNull)
-            .collect(Collectors.toSet());
-    Map<String, String> testPlanNameMap =
-        testPlanRepository.findAllById(testPlanIds).stream()
-            .collect(
-                Collectors.toMap(
-                    com.testcase.testcasemanagement.model.TestPlan::getId,
-                    com.testcase.testcasemanagement.model.TestPlan::getName));
-
-    // 4. 폴더 경로 캐시
-    Map<String, String> folderPathCache = new HashMap<>();
-
-    return results.stream()
-        .map(r -> convertToReportDtoWithCache(r, testCaseMap, testPlanNameMap, folderPathCache))
-        .collect(Collectors.toList());
-  }
-
-  /** 캐시를 활용한 단건 변환 */
-  private TestResultReportDto convertToReportDtoWithCache(
-      TestResult result,
-      Map<String, TestCase> testCaseMap,
-      Map<String, String> testPlanNameMap,
-      Map<String, String> folderPathCache) {
-
-    TestCase testCase =
-        result.getTestCaseId() != null ? testCaseMap.get(result.getTestCaseId()) : null;
-    String testCaseName = testCase != null ? testCase.getName() : "알 수 없는 테스트케이스";
-    String folderPath =
-        testCase != null ? buildFolderPathFromCache(testCase, testCaseMap, folderPathCache) : "루트";
-
-    String testPlanId =
-        result.getTestExecution() != null ? result.getTestExecution().getTestPlanId() : null;
-    String testPlanName = testPlanId != null ? testPlanNameMap.get(testPlanId) : null;
-
-    TestResultReportDto dto =
-        TestResultReportDto.builder()
-            .testCaseId(result.getTestCaseId())
-            .testCaseName(testCaseName)
-            .folderPath(folderPath)
-            .testPlanName(testPlanName)
-            .result(result.getResult())
-            .executedAt(result.getExecutedAt())
-            .executedBy(result.getExecutedBy() != null ? result.getExecutedBy().getId() : null)
-            .executorName(
-                result.getExecutedBy() != null ? result.getExecutedBy().getUsername() : null)
-            .notes(result.getNotes())
-            .tags(ReportListOps.toSortedTagList(result.getTags())) // ICT-427
-            .jiraIssueKey(result.getJiraIssueKey())
-            .jiraIssueUrl(result.getJiraIssueUrl())
-            .jiraStatus(result.getJiraStatus())
-            .jiraSyncStatus(
-                result.getJiraSyncStatus() != null ? result.getJiraSyncStatus().toString() : null)
-            .testExecutionId(
-                result.getTestExecution() != null ? result.getTestExecution().getId() : null)
-            .testExecutionName(
-                result.getTestExecution() != null ? result.getTestExecution().getName() : null)
-            .testPlanId(testPlanId)
-            .preCondition(testCase != null ? testCase.getPreCondition() : null)
-            .expectedResults(testCase != null ? testCase.getExpectedResults() : null)
-            .steps(testCase != null ? testCase.getSteps() : null)
-            .stepResults(toStepResultDtos(result)) // ICT-469
-            .attachmentCount(result.getActiveAttachmentCount())
-            .build();
-    applyTestCaseDetails(dto, testCase);
-    return dto;
-  }
-
-  /** ICT-472: 서버 내보내기 열(Display ID·설명·사후 조건·자동화·실행 타입·기법·연결 문서)용 케이스 정보 */
-  static void applyTestCaseDetails(TestResultReportDto dto, TestCase testCase) {
-    if (testCase == null) return;
-    dto.setDisplayId(testCase.getDisplayId());
-    dto.setDescription(testCase.getDescription());
-    dto.setPostCondition(testCase.getPostCondition());
-    dto.setIsAutomated(testCase.getIsAutomated());
-    dto.setExecutionType(testCase.getExecutionType());
-    dto.setTestTechnique(testCase.getTestTechnique());
-    dto.setLinkedDocumentIds(
-        testCase.getLinkedDocumentIds() != null
-            ? new ArrayList<>(testCase.getLinkedDocumentIds())
-            : null);
-  }
-
-  /** 폴더 경로 캐시를 사용한 재귀 경로 생성 (DB 왕복 없음) */
-  private String buildFolderPathFromCache(
-      TestCase testCase, Map<String, TestCase> allCases, Map<String, String> cache) {
-    String cached = cache.get(testCase.getId());
-    if (cached != null) return cached;
-
-    if (testCase.getParentId() == null) {
-      cache.put(testCase.getId(), "루트");
-      return "루트";
-    }
-    TestCase parent = allCases.get(testCase.getParentId());
-    if (parent == null) {
-      cache.put(testCase.getId(), "루트");
-      return "루트";
-    }
-    String parentPath = buildFolderPathFromCache(parent, allCases, cache);
-    String path = "루트".equals(parentPath) ? parent.getName() : parentPath + "/" + parent.getName();
-    cache.put(testCase.getId(), path);
-    return path;
-  }
-
-  /** TestResult를 TestResultReportDto로 변환 */
-  private TestResultReportDto convertToReportDto(TestResult result) {
-    // 테스트 케이스 정보 조회
-    TestCase testCase = null;
-    String testCaseName = null;
-    String folderPath = null;
-
-    if (result.getTestCaseId() != null) {
-      Optional<TestCase> testCaseOpt = testCaseRepository.findById(result.getTestCaseId());
-      if (testCaseOpt.isPresent()) {
-        testCase = testCaseOpt.get();
-        testCaseName = testCase.getName();
-
-        // 폴더 경로 생성 (상위 폴더들을 재귀적으로 찾아서 경로 생성)
-        folderPath = buildFolderPath(testCase);
-      }
-    }
-
-    // 테스트 플랜 정보 조회
-    String testPlanName = null;
-    if (result.getTestExecution() != null && result.getTestExecution().getTestPlanId() != null) {
-      Optional<com.testcase.testcasemanagement.model.TestPlan> testPlanOpt =
-          testPlanRepository.findById(result.getTestExecution().getTestPlanId());
-      if (testPlanOpt.isPresent()) {
-        testPlanName = testPlanOpt.get().getName();
-      }
-    }
-
-    TestResultReportDto dto =
-        TestResultReportDto.builder()
-            .testCaseId(result.getTestCaseId())
-            .testCaseName(testCaseName != null ? testCaseName : "알 수 없는 테스트케이스")
-            .folderPath(folderPath != null ? folderPath : "루트")
-            .testPlanName(testPlanName)
-            .result(result.getResult())
-            .executedAt(result.getExecutedAt())
-            .executedBy(result.getExecutedBy() != null ? result.getExecutedBy().getId() : null)
-            .executorName(
-                result.getExecutedBy() != null ? result.getExecutedBy().getUsername() : null)
-            .notes(result.getNotes())
-            .tags(ReportListOps.toSortedTagList(result.getTags())) // ICT-427
-            .jiraIssueKey(result.getJiraIssueKey())
-            .jiraIssueUrl(result.getJiraIssueUrl())
-            .jiraStatus(result.getJiraStatus())
-            .jiraSyncStatus(
-                result.getJiraSyncStatus() != null ? result.getJiraSyncStatus().toString() : null)
-            .testExecutionId(
-                result.getTestExecution() != null ? result.getTestExecution().getId() : null)
-            .testExecutionName(
-                result.getTestExecution() != null ? result.getTestExecution().getName() : null)
-            .testPlanId(
-                result.getTestExecution() != null
-                    ? result.getTestExecution().getTestPlanId()
-                    : null)
-            // ICT-277: 새로운 필드들 추가 - TestCase에서 가져오기
-            .preCondition(testCase != null ? testCase.getPreCondition() : null)
-            .expectedResults(testCase != null ? testCase.getExpectedResults() : null)
-            .steps(testCase != null ? testCase.getSteps() : null)
-            .stepResults(toStepResultDtos(result)) // ICT-469
-            .attachmentCount(result.getActiveAttachmentCount())
-            .build();
-    applyTestCaseDetails(dto, testCase);
-    return dto;
-  }
-
-  /** 테스트 케이스의 폴더 경로를 재귀적으로 생성 */
-  private String buildFolderPath(TestCase testCase) {
-    if (testCase.getParentId() == null) {
-      return "루트";
-    }
-
-    Optional<TestCase> parentOpt = testCaseRepository.findById(testCase.getParentId());
-    if (parentOpt.isPresent()) {
-      TestCase parent = parentOpt.get();
-      String parentPath = buildFolderPath(parent);
-      if ("루트".equals(parentPath)) {
-        return parent.getName();
-      } else {
-        return parentPath + "/" + parent.getName();
-      }
-    }
-
-    return "루트";
-  }
-
   /** JIRA 이슈에 대한 요약 정보 생성 */
   private JiraStatusSummaryDto createJiraStatusSummary(
       String jiraKey, List<TestResult> relatedResults) {
@@ -1586,18 +1375,10 @@ public class TestResultReportService {
   /** ICT-208: 테스트 결과 상세 조회 (통합 API용) */
   public Object getTestResultDetail(String resultId) {
     // ICT-469: 비어 있던 구현을 채운다. 스텝별 결과(stepResults)를 함께 싣는다
-    return testResultRepository.findById(resultId).map(this::convertToReportDto).orElse(null);
-  }
-
-  /** ICT-469: 결과의 스텝별 결과를 응답용으로 바꾼다. */
-  private static List<com.testcase.testcasemanagement.dto.TestResultStepDto> toStepResultDtos(
-      TestResult result) {
-    if (result.getSteps() == null || result.getSteps().isEmpty()) {
-      return new ArrayList<>();
-    }
-    return result.getSteps().stream()
-        .map(com.testcase.testcasemanagement.dto.TestResultStepDto::fromEntity)
-        .collect(Collectors.toList());
+    return testResultRepository
+        .findById(resultId)
+        .map(testResultReportDtoConverter::convertToReportDto)
+        .orElse(null);
   }
 
   private void updateLatestStatusCount(TestResultStatisticsDto statistics, String result) {
