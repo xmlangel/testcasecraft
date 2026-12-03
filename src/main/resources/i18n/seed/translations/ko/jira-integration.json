@@ -1,0 +1,603 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "jira.summary.title",
+      "value": "JIRA 상태 요약"
+    },
+    {
+      "key": "jira.summary.error",
+      "value": "JIRA 상태 정보를 불러오는데 실패했습니다: {error}"
+    },
+    {
+      "key": "jira.summary.noData",
+      "value": "연결된 JIRA 이슈가 없습니다."
+    },
+    {
+      "key": "jira.summary.filterAll",
+      "value": "전체"
+    },
+    {
+      "key": "jira.summary.filterFailed",
+      "value": "실패"
+    },
+    {
+      "key": "jira.summary.filterPassed",
+      "value": "통과"
+    },
+    {
+      "key": "jira.summary.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "jira.summary.latestTest",
+      "value": "최근 테스트:"
+    },
+    {
+      "key": "jira.summary.executionTime",
+      "value": "실행 시간:"
+    },
+    {
+      "key": "jira.summary.sync",
+      "value": "동기화:"
+    },
+    {
+      "key": "jira.status.connectionStatus",
+      "value": "JIRA 연결 상태"
+    },
+    {
+      "key": "jira.status.notConfigured",
+      "value": "JIRA 미설정"
+    },
+    {
+      "key": "jira.messages.noConfig",
+      "value": "JIRA 설정이 없습니다. 설정 페이지에서 JIRA 서버 정보를 등록해주세요."
+    },
+    {
+      "key": "jira.summary.summaryStats",
+      "value": "요약 통계"
+    },
+    {
+      "key": "jira.summary.totalIssues",
+      "value": "전체 이슈"
+    },
+    {
+      "key": "jira.summary.hasFailed",
+      "value": "실패 포함"
+    },
+    {
+      "key": "jira.summary.latestTest",
+      "value": "최근 테스트:"
+    },
+    {
+      "key": "jira.summary.executionTime",
+      "value": "실행 시간:"
+    },
+    {
+      "key": "jira.summary.sync",
+      "value": "동기화:"
+    },
+    {
+      "key": "jira.indicator.checkingStatus",
+      "value": "확인 중..."
+    },
+    {
+      "key": "jira.indicator.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "jira.indicator.connectionFailed",
+      "value": "연결 실패"
+    },
+    {
+      "key": "jira.indicator.setupRequired",
+      "value": "JIRA와 연동하려면 먼저 설정을 완료해주세요."
+    },
+    {
+      "key": "jira.indicator.setupButton",
+      "value": "JIRA 설정하기"
+    },
+    {
+      "key": "jira.indicator.settingsButton",
+      "value": "설정"
+    },
+    {
+      "key": "jira.indicator.refreshTooltip",
+      "value": "상태 새로고침"
+    },
+    {
+      "key": "jira.indicator.settingsTooltip",
+      "value": "JIRA 설정"
+    },
+    {
+      "key": "jira.indicator.connectionInfo",
+      "value": "연결 정보"
+    },
+    {
+      "key": "jira.indicator.server",
+      "value": "서버"
+    },
+    {
+      "key": "jira.indicator.user",
+      "value": "사용자"
+    },
+    {
+      "key": "jira.indicator.lastTested",
+      "value": "마지막 확인"
+    },
+    {
+      "key": "jira.indicator.lastUpdate",
+      "value": "업데이트"
+    },
+    {
+      "key": "jira.indicator.error",
+      "value": "오류"
+    },
+    {
+      "key": "jira.indicator.connectedMessage",
+      "value": "JIRA 서버와 정상적으로 연결되었습니다."
+    },
+    {
+      "key": "jira.indicator.connectionFailedMessage",
+      "value": "JIRA 서버 연결에 실패했습니다."
+    },
+    {
+      "key": "jira.config.dialogTitle.add",
+      "value": "JIRA 설정 추가"
+    },
+    {
+      "key": "jira.config.dialogTitle.edit",
+      "value": "JIRA 설정 수정"
+    },
+    {
+      "key": "jira.config.serverUrl",
+      "value": "JIRA 서버 URL"
+    },
+    {
+      "key": "jira.config.serverUrlPlaceholder",
+      "value": "https://your-domain.atlassian.net"
+    },
+    {
+      "key": "jira.config.serverUrlHelper",
+      "value": "JIRA 서버 URL을 입력하세요 (예: https://company.atlassian.net)"
+    },
+    {
+      "key": "jira.config.username",
+      "value": "사용자명 (이메일)"
+    },
+    {
+      "key": "jira.config.usernamePlaceholder",
+      "value": "user@company.com"
+    },
+    {
+      "key": "jira.config.usernameHelper",
+      "value": "JIRA 로그인에 사용하는 이메일 주소"
+    },
+    {
+      "key": "jira.config.apiToken",
+      "value": "API 토큰"
+    },
+    {
+      "key": "jira.config.apiTokenHelper",
+      "value": "JIRA API 토큰을 입력하세요"
+    },
+    {
+      "key": "jira.config.testProjectKey",
+      "value": "테스트 프로젝트 키 (선택사항)"
+    },
+    {
+      "key": "jira.config.testProjectKeyPlaceholder",
+      "value": "TEST"
+    },
+    {
+      "key": "jira.config.testProjectKeyHelper",
+      "value": "연결 테스트 시 사용할 프로젝트 키 (선택사항)"
+    },
+    {
+      "key": "jira.config.autoTest",
+      "value": "저장 전 자동으로 연결 테스트 수행"
+    },
+    {
+      "key": "jira.config.testButton",
+      "value": "연결 테스트"
+    },
+    {
+      "key": "jira.config.testing",
+      "value": "테스트 중..."
+    },
+    {
+      "key": "jira.config.testSuccess",
+      "value": "연결 성공"
+    },
+    {
+      "key": "jira.config.testFailed",
+      "value": "연결 실패"
+    },
+    {
+      "key": "jira.config.jiraVersion",
+      "value": "JIRA 버전"
+    },
+    {
+      "key": "jira.config.testTime",
+      "value": "테스트 시각"
+    },
+    {
+      "key": "jira.config.availableProjects",
+      "value": "사용 가능한 프로젝트:"
+    },
+    {
+      "key": "jira.config.moreProjects",
+      "value": "외 {count}개 프로젝트"
+    },
+    {
+      "key": "jira.config.apiTokenGuide",
+      "value": "API 토큰 생성 방법:"
+    },
+    {
+      "key": "jira.config.apiTokenStep1",
+      "value": "1. JIRA → 프로필 → 계정 설정 → 보안"
+    },
+    {
+      "key": "jira.config.apiTokenStep2",
+      "value": "2. \"API 토큰 만들기\" 클릭"
+    },
+    {
+      "key": "jira.config.apiTokenStep3",
+      "value": "3. 토큰 이름 입력 후 생성"
+    },
+    {
+      "key": "jira.config.apiTokenStep4",
+      "value": "4. 생성된 토큰을 복사하여 위에 입력"
+    },
+    {
+      "key": "jira.config.cancelButton",
+      "value": "취소"
+    },
+    {
+      "key": "jira.config.saveButton",
+      "value": "저장"
+    },
+    {
+      "key": "jira.config.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "jira.config.error.serverUrlRequired",
+      "value": "JIRA 서버 URL을 입력하세요"
+    },
+    {
+      "key": "jira.config.error.invalidUrl",
+      "value": "올바른 URL 형식을 입력하세요"
+    },
+    {
+      "key": "jira.config.error.usernameRequired",
+      "value": "사용자명을 입력하세요"
+    },
+    {
+      "key": "jira.config.error.apiTokenRequired",
+      "value": "API 토큰을 입력하세요"
+    },
+    {
+      "key": "jira.config.error.connectionTestFailed",
+      "value": "연결 테스트 응답이 없습니다. 서버 상태를 확인해주세요."
+    },
+    {
+      "key": "jira.config.error.testError",
+      "value": "연결 테스트 중 오류가 발생했습니다"
+    },
+    {
+      "key": "jira.config.confirm.saveWithoutTest",
+      "value": "JIRA 연결에 실패했습니다. 그래도 저장하시겠습니까?"
+    },
+    {
+      "key": "jira.config.error.general",
+      "value": "설정 저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "jira.api.connectionSuccess",
+      "value": "JIRA 연결 성공"
+    },
+    {
+      "key": "jira.api.authFailure",
+      "value": "인증 실패 또는 권한 부족"
+    },
+    {
+      "key": "jira.api.serverError",
+      "value": "JIRA 서버 오류"
+    },
+    {
+      "key": "jira.api.networkError",
+      "value": "네트워크 연결 실패"
+    },
+    {
+      "key": "jira.api.testFailure",
+      "value": "연결 테스트 실패"
+    },
+    {
+      "key": "jira.api.unknownError",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "jira.status.connectionStatus",
+      "value": "JIRA 연결 상태"
+    },
+    {
+      "key": "jira.status.connected",
+      "value": "연결됨"
+    },
+    {
+      "key": "jira.comment.dialogTitle",
+      "value": "JIRA 코멘트 추가"
+    },
+    {
+      "key": "jira.comment.connectionStatus.connected",
+      "value": "JIRA 연결됨 ({serverUrl})"
+    },
+    {
+      "key": "jira.comment.connectionStatus.notConnected",
+      "value": "JIRA 설정을 확인하거나 연결 상태를 점검해주세요"
+    },
+    {
+      "key": "jira.comment.error.noConfig",
+      "value": "JIRA 설정이 없거나 연결에 실패했습니다. 설정을 확인해주세요."
+    },
+    {
+      "key": "jira.comment.error.checkStatusFailed",
+      "value": "JIRA 연결 상태를 확인할 수 없습니다."
+    },
+    {
+      "key": "jira.comment.error.issueKeyRequired",
+      "value": "JIRA 이슈 키를 입력하세요."
+    },
+    {
+      "key": "jira.comment.error.invalidIssueKey",
+      "value": "올바른 JIRA 이슈 키 형식이 아닙니다. (예: TEST-123)"
+    },
+    {
+      "key": "jira.comment.error.commentRequired",
+      "value": "코멘트 내용을 입력하세요."
+    },
+    {
+      "key": "jira.comment.success.added",
+      "value": "JIRA 이슈에 코멘트가 성공적으로 추가되었습니다!"
+    },
+    {
+      "key": "jira.comment.detectedIssues.linked",
+      "value": "연결된 이슈 및 감지된 JIRA 이슈:"
+    },
+    {
+      "key": "jira.comment.detectedIssues.fromNotes",
+      "value": "테스트 노트에서 감지된 JIRA 이슈:"
+    },
+    {
+      "key": "jira.comment.detectedIssues.legend",
+      "value": "초록색: 연결된 이슈, 회색: 노트에서 감지된 이슈"
+    },
+    {
+      "key": "jira.comment.field.issueKey.label",
+      "value": "JIRA 이슈 키"
+    },
+    {
+      "key": "jira.comment.field.issueKey.placeholder",
+      "value": "예: TEST-123, BUG-456"
+    },
+    {
+      "key": "jira.comment.field.issueKey.helper",
+      "value": "JIRA 이슈 키를 입력하세요 (프로젝트키-번호 형식)"
+    },
+    {
+      "key": "jira.comment.field.autoGenerate.label",
+      "value": "테스트 결과 기반 자동 코멘트 생성"
+    },
+    {
+      "key": "jira.comment.field.comment.label",
+      "value": "코멘트 내용"
+    },
+    {
+      "key": "jira.comment.field.comment.placeholder",
+      "value": "JIRA 이슈에 추가할 코멘트를 입력하세요..."
+    },
+    {
+      "key": "jira.comment.field.comment.charCount",
+      "value": "{count} 글자"
+    },
+    {
+      "key": "jira.comment.testInfo.title",
+      "value": "테스트 정보:"
+    },
+    {
+      "key": "jira.comment.testInfo.result",
+      "value": "결과: {result}"
+    },
+    {
+      "key": "jira.comment.testInfo.notes",
+      "value": "테스트 노트"
+    },
+    {
+      "key": "jira.comment.button.close",
+      "value": "닫기"
+    },
+    {
+      "key": "jira.comment.button.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "jira.comment.button.send",
+      "value": "코멘트 전송"
+    },
+    {
+      "key": "jira.comment.button.sending",
+      "value": "전송 중..."
+    },
+    {
+      "key": "jira.comment.button.regenerate",
+      "value": "코멘트 재생성"
+    },
+    {
+      "key": "jira.comment.tab.edit",
+      "value": "편집"
+    },
+    {
+      "key": "jira.comment.tab.preview",
+      "value": "미리보기"
+    },
+    {
+      "key": "jira.comment.preview.empty",
+      "value": "미리 볼 내용이 없습니다."
+    },
+    {
+      "key": "jira.comment.template.title",
+      "value": "테스트 결과 업데이트"
+    },
+    {
+      "key": "jira.comment.template.testCase",
+      "value": "테스트케이스:"
+    },
+    {
+      "key": "jira.comment.template.result",
+      "value": "결과:"
+    },
+    {
+      "key": "jira.comment.template.executedAt",
+      "value": "실행 시각:"
+    },
+    {
+      "key": "jira.comment.template.details",
+      "value": "상세 내용:"
+    },
+    {
+      "key": "jira.comment.template.actionRequired",
+      "value": "조치 필요: 실패한 테스트를 검토하고 관련 이슈를 수정해 주세요."
+    },
+    {
+      "key": "jira.comment.template.footer",
+      "value": "Test Case Manager에서 자동 생성됨"
+    },
+    {
+      "key": "jira.comment.template.problemSteps",
+      "value": "실패·차단 스텝"
+    },
+    {
+      "key": "jira.history.dialogTitle",
+      "value": "JIRA 이슈 테스트 히스토리"
+    },
+    {
+      "key": "jira.history.column.execution",
+      "value": "테스트 실행"
+    },
+    {
+      "key": "jira.history.column.testcase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "jira.history.column.result",
+      "value": "결과"
+    },
+    {
+      "key": "jira.history.column.date",
+      "value": "실행 일시"
+    },
+    {
+      "key": "jira.history.column.executor",
+      "value": "실행자"
+    },
+    {
+      "key": "jira.history.column.notes",
+      "value": "메모"
+    },
+    {
+      "key": "jira.history.noResults",
+      "value": "해당 JIRA 이슈와 연결된 테스트 결과가 없습니다."
+    },
+    {
+      "key": "jira.history.tooltip",
+      "value": "클릭하여 테스트 히스토리 보기"
+    },
+    {
+      "key": "jira.create.dialogTitle",
+      "value": "JIRA 이슈 생성"
+    },
+    {
+      "key": "jira.create.field.project.label",
+      "value": "JIRA 프로젝트"
+    },
+    {
+      "key": "jira.create.field.issueType.label",
+      "value": "이슈 유형"
+    },
+    {
+      "key": "jira.create.field.summary.label",
+      "value": "요약"
+    },
+    {
+      "key": "jira.create.field.summary.placeholder",
+      "value": "이슈 요약을 입력하세요"
+    },
+    {
+      "key": "jira.create.field.description.label",
+      "value": "설명 (Markdown)"
+    },
+    {
+      "key": "jira.create.field.description.placeholder",
+      "value": "이슈 설명을 입력하세요"
+    },
+    {
+      "key": "jira.create.button.create",
+      "value": "이슈 생성"
+    },
+    {
+      "key": "jira.create.button.creating",
+      "value": "생성 중..."
+    },
+    {
+      "key": "jira.create.success.message",
+      "value": "JIRA 이슈가 성공적으로 생성되었습니다: {issueKey}"
+    },
+    {
+      "key": "jira.create.error.fetchIssueTypes",
+      "value": "이슈 유형을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "jira.create.error.fetchProjects",
+      "value": "JIRA 프로젝트 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "jira.create.error.fieldsRequired",
+      "value": "모든 필수 필드를 입력해주세요."
+    },
+    {
+      "key": "jira.create.template.preCondition",
+      "value": "### 사전 조건"
+    },
+    {
+      "key": "jira.create.template.expectedResult",
+      "value": "### 예상 결과"
+    },
+    {
+      "key": "jira.create.template.actualResult",
+      "value": "### 실제 결과"
+    },
+    {
+      "key": "jira.create.template.testCase",
+      "value": "**테스트케이스**: {name}"
+    },
+    {
+      "key": "jira.create.template.steps",
+      "value": "### 테스트 단계"
+    },
+    {
+      "key": "jira.create.template.stepExpected",
+      "value": "예상 결과"
+    },
+    {
+      "key": "jira.create.success.attachmentCount",
+      "value": "{count}개의 첨부파일이 함께 업로드되었습니다."
+    },
+    {
+      "key": "jira.create.error.attachmentFailed",
+      "value": "첨부파일 업로드 중 일부 오류가 발생했습니다: {message}"
+    }
+  ]
+}

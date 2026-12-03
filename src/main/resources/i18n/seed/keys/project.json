@@ -1,0 +1,400 @@
+{
+  "entries": [
+    {
+      "key": "project.title",
+      "category": "project",
+      "description": "프로젝트 관리 페이지 제목",
+      "defaultValue": "프로젝트 관리"
+    },
+    {
+      "key": "project.buttons.createNew",
+      "category": "project",
+      "description": "새 프로젝트 생성 버튼",
+      "defaultValue": "새 프로젝트 생성"
+    },
+    {
+      "key": "project.tabs.byOrganization",
+      "category": "project",
+      "description": "조직별 프로젝트 탭",
+      "defaultValue": "조직별 프로젝트"
+    },
+    {
+      "key": "project.tabs.independent",
+      "category": "project",
+      "description": "독립 프로젝트 탭",
+      "defaultValue": "독립 프로젝트"
+    },
+    {
+      "key": "project.tabs.all",
+      "category": "project",
+      "description": "전체 프로젝트 탭",
+      "defaultValue": "전체 프로젝트"
+    },
+    {
+      "key": "project.types.independent",
+      "category": "project",
+      "description": "독립 프로젝트 타입",
+      "defaultValue": "독립 프로젝트"
+    },
+    {
+      "key": "project.buttons.open",
+      "category": "project",
+      "description": "프로젝트 열기 버튼",
+      "defaultValue": "프로젝트 열기"
+    },
+    {
+      "key": "project.buttons.edit",
+      "category": "project",
+      "description": "프로젝트 편집 버튼",
+      "defaultValue": "편집"
+    },
+    {
+      "key": "project.buttons.transfer",
+      "category": "project",
+      "description": "프로젝트 이전 버튼",
+      "defaultValue": "이전"
+    },
+    {
+      "key": "project.buttons.delete",
+      "category": "project",
+      "description": "프로젝트 삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "project.buttons.forceDelete",
+      "category": "project",
+      "description": "강제 삭제 버튼",
+      "defaultValue": "강제 삭제"
+    },
+    {
+      "key": "project.tooltips.testCaseCount",
+      "category": "project",
+      "description": "테스트케이스 수 툴팁",
+      "defaultValue": "테스트케이스 수"
+    },
+    {
+      "key": "project.tooltips.memberCount",
+      "category": "project",
+      "description": "멤버 수 툴팁",
+      "defaultValue": "멤버 수"
+    },
+    {
+      "key": "project.stats.projectCount",
+      "category": "project",
+      "description": "프로젝트 수 통계",
+      "defaultValue": "{count}개 프로젝트"
+    },
+    {
+      "key": "project.messages.noOrganizationProjects",
+      "category": "project",
+      "description": "조직별 프로젝트 없음 메시지",
+      "defaultValue": "조직별 프로젝트가 없습니다"
+    },
+    {
+      "key": "project.messages.addOrganizationProjectsHint",
+      "category": "project",
+      "description": "조직 프로젝트 추가 힌트",
+      "defaultValue": "조직에 프로젝트를 추가하거나 새 조직 프로젝트를 생성해보세요."
+    },
+    {
+      "key": "project.messages.noProjectsInOrganization",
+      "category": "project",
+      "description": "조직 내 프로젝트 없음",
+      "defaultValue": "이 조직에는 아직 프로젝트가 없습니다."
+    },
+    {
+      "key": "project.messages.noIndependentProjects",
+      "category": "project",
+      "description": "독립 프로젝트 없음",
+      "defaultValue": "독립 프로젝트가 없습니다"
+    },
+    {
+      "key": "project.messages.addIndependentProjectsHint",
+      "category": "project",
+      "description": "독립 프로젝트 추가 힌트",
+      "defaultValue": "독립 프로젝트를 생성해보세요."
+    },
+    {
+      "key": "project.messages.noAllProjects",
+      "category": "project",
+      "description": "전체 프로젝트 없음",
+      "defaultValue": "등록된 프로젝트가 없습니다"
+    },
+    {
+      "key": "project.messages.addFirstProjectHint",
+      "category": "project",
+      "description": "첫 프로젝트 생성 힌트",
+      "defaultValue": "첫 번째 프로젝트를 생성해보세요."
+    },
+    {
+      "key": "project.form.nameRequired",
+      "category": "project",
+      "description": "프로젝트 이름 필수 입력",
+      "defaultValue": "프로젝트 이름을 입력해주세요."
+    },
+    {
+      "key": "project.dialog.create.title",
+      "category": "project",
+      "description": "프로젝트 생성 다이얼로그 제목",
+      "defaultValue": "새 프로젝트 생성"
+    },
+    {
+      "key": "project.dialog.edit.title",
+      "category": "project",
+      "description": "프로젝트 편집 다이얼로그 제목",
+      "defaultValue": "프로젝트 편집"
+    },
+    {
+      "key": "project.dialog.transfer.title",
+      "category": "project",
+      "description": "프로젝트 이전 다이얼로그 제목",
+      "defaultValue": "프로젝트 이전"
+    },
+    {
+      "key": "project.dialog.delete.title",
+      "category": "project",
+      "description": "프로젝트 삭제 다이얼로그 제목",
+      "defaultValue": "프로젝트 삭제 확인"
+    },
+    {
+      "key": "project.form.codeRequired",
+      "category": "project",
+      "description": "프로젝트 코드 필수 입력",
+      "defaultValue": "프로젝트 코드를 입력해주세요."
+    },
+    {
+      "key": "project.tooltips.automationTestCount",
+      "category": "project",
+      "description": "자동화 테스트 결과 수 툴팁",
+      "defaultValue": "자동화 테스트 결과 수"
+    },
+    {
+      "key": "project.buttons.openProject",
+      "category": "project",
+      "description": "프로젝트 열기 버튼",
+      "defaultValue": "프로젝트 열기"
+    },
+    {
+      "key": "project.buttons.addProject",
+      "category": "project",
+      "description": "프로젝트 추가 버튼",
+      "defaultValue": "프로젝트 추가"
+    },
+    {
+      "key": "project.buttons.createIndependent",
+      "category": "project",
+      "description": "독립 프로젝트 생성 버튼",
+      "defaultValue": "독립 프로젝트 생성"
+    },
+    {
+      "key": "project.buttons.createFirstIndependent",
+      "category": "project",
+      "description": "첫 번째 독립 프로젝트 생성 버튼",
+      "defaultValue": "첫 번째 독립 프로젝트 생성"
+    },
+    {
+      "key": "project.buttons.createProject",
+      "category": "project",
+      "description": "프로젝트 생성 버튼",
+      "defaultValue": "프로젝트 생성"
+    },
+    {
+      "key": "project.stats.totalProjectCount",
+      "category": "project",
+      "description": "총 프로젝트 수 통계",
+      "defaultValue": "총 {count}개 프로젝트"
+    },
+    {
+      "key": "project.messages.createIndependentProjectHint",
+      "category": "project",
+      "description": "독립 프로젝트 생성 힌트",
+      "defaultValue": "조직에 속하지 않는 개인 프로젝트를 생성해보세요."
+    },
+    {
+      "key": "project.messages.noParticipatingProjects",
+      "category": "project",
+      "description": "참여 중인 프로젝트 없음",
+      "defaultValue": "참여 중인 프로젝트가 없습니다"
+    },
+    {
+      "key": "project.messages.needInvitation",
+      "category": "project",
+      "description": "프로젝트 초대 필요",
+      "defaultValue": "프로젝트가 없는 사용자는 프로젝트에 초대가 되어야 이용이 가능합니다."
+    },
+    {
+      "key": "project.messages.requestInvitation",
+      "category": "project",
+      "description": "프로젝트 초대 요청",
+      "defaultValue": "시스템관리자에게 프로젝트 초대를 요청하세요."
+    },
+    {
+      "key": "project.menu.transfer",
+      "category": "project",
+      "description": "조직 이전 메뉴",
+      "defaultValue": "조직 이전"
+    },
+    {
+      "key": "project.menu.forceDelete",
+      "category": "project",
+      "description": "강제 삭제 메뉴",
+      "defaultValue": "강제 삭제"
+    },
+    {
+      "key": "project.dialog.editTitle",
+      "category": "project",
+      "description": "프로젝트 편집 다이얼로그 제목",
+      "defaultValue": "프로젝트 수정"
+    },
+    {
+      "key": "project.dialog.createTitle",
+      "category": "project",
+      "description": "프로젝트 생성 다이얼로그 제목",
+      "defaultValue": "새 프로젝트 생성"
+    },
+    {
+      "key": "project.form.name",
+      "category": "project",
+      "description": "프로젝트 이름 폼",
+      "defaultValue": "프로젝트 이름"
+    },
+    {
+      "key": "project.form.code",
+      "category": "project",
+      "description": "프로젝트 코드 폼",
+      "defaultValue": "프로젝트 코드"
+    },
+    {
+      "key": "project.form.codePlaceholder",
+      "category": "project",
+      "description": "프로젝트 코드 플레이스홀더",
+      "defaultValue": "예: PROJ001"
+    },
+    {
+      "key": "project.form.organization",
+      "category": "project",
+      "description": "소속 조직 폼",
+      "defaultValue": "소속 조직"
+    },
+    {
+      "key": "project.form.noOrganization",
+      "category": "project",
+      "description": "조직 없음 옵션",
+      "defaultValue": "독립 프로젝트 (조직 없음)"
+    },
+    {
+      "key": "project.form.description",
+      "category": "project",
+      "description": "설명 폼",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "project.form.descriptionPlaceholder",
+      "category": "project",
+      "description": "설명 플레이스홀더",
+      "defaultValue": "프로젝트에 대한 설명을 입력하세요..."
+    },
+    {
+      "key": "project.dialog.transferTitle",
+      "category": "project",
+      "description": "프로젝트 이전 다이얼로그 제목",
+      "defaultValue": "프로젝트 조직 이전"
+    },
+    {
+      "key": "project.form.targetOrganization",
+      "category": "project",
+      "description": "대상 조직 폼",
+      "defaultValue": "대상 조직"
+    },
+    {
+      "key": "project.form.convertToIndependent",
+      "category": "project",
+      "description": "독립 프로젝트 전환 옵션",
+      "defaultValue": "독립 프로젝트로 전환"
+    },
+    {
+      "key": "project.dialog.forceDeleteTitle",
+      "category": "project",
+      "description": "강제 삭제 다이얼로그 제목",
+      "defaultValue": "프로젝트 강제 삭제 확인"
+    },
+    {
+      "key": "project.dialog.deleteTitle",
+      "category": "project",
+      "description": "삭제 다이얼로그 제목",
+      "defaultValue": "프로젝트 삭제 확인"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningTitle",
+      "category": "project",
+      "description": "강제 삭제 경고 제목",
+      "defaultValue": "⚠️ 강제 삭제 경고"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningMessage",
+      "category": "project",
+      "description": "강제 삭제 경고 메시지",
+      "defaultValue": "연결된 모든 테스트 플랜, 테스트 케이스, 실행 이력이 함께 삭제됩니다! 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "project.dialog.deleteWarningMessage",
+      "category": "project",
+      "description": "삭제 경고 메시지",
+      "defaultValue": "이 작업은 되돌릴 수 없습니다. 프로젝트에 속한 모든 테스트케이스와 데이터도 함께 삭제됩니다."
+    },
+    {
+      "key": "project.dialog.transferDescription",
+      "category": "project",
+      "description": "조직이전 설명",
+      "defaultValue": "'{projectName}' 프로젝트를 다른 조직으로 이전하거나 독립 프로젝트로 만들 수 있습니다."
+    },
+    {
+      "key": "project.dialog.deleteConfirm",
+      "category": "project",
+      "description": "프로젝트 삭제 확인 메시지",
+      "defaultValue": "'{projectName}' 프로젝트를 정말 삭제하시겠습니까?"
+    },
+    {
+      "key": "project.dialog.forceDeleteConfirm",
+      "category": "project",
+      "description": "프로젝트 강제 삭제 확인 메시지",
+      "defaultValue": "'{projectName}' 프로젝트를 정말 강제 삭제하시겠습니까?"
+    },
+    {
+      "key": "projectHeader.breadcrumb.projects",
+      "category": "project",
+      "description": "프로젝트 브레드크럼",
+      "defaultValue": "프로젝트"
+    },
+    {
+      "key": "projectHeader.tabs.dashboard",
+      "category": "project",
+      "description": "대시보드 탭",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "projectHeader.tabs.testCases",
+      "category": "project",
+      "description": "테스트케이스 탭",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "projectHeader.tabs.testExecution",
+      "category": "project",
+      "description": "테스트실행 탭",
+      "defaultValue": "테스트실행"
+    },
+    {
+      "key": "projectHeader.tabs.testResults",
+      "category": "project",
+      "description": "테스트결과 탭",
+      "defaultValue": "테스트결과"
+    },
+    {
+      "key": "projectHeader.tabs.automation",
+      "category": "project",
+      "description": "자동화 테스트 탭",
+      "defaultValue": "자동화 테스트"
+    }
+  ]
+}

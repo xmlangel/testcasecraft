@@ -44,6 +44,9 @@ public class TranslationKeyRegistrationTest {
   public void 번역값이_있는_키는_모두_등록되어야_한다() throws IOException {
     Set<String> registered = scan(I18N.resolve("keys"), KEY_CALL);
     Set<String> translated = scan(I18N.resolve("translations"), VALUE_CALL);
+    // ICT-519: 대부분의 시드는 JSON 으로 옮겼다. 순서는 상관없으니 집합에 더한다.
+    registered.addAll(scanJson(SEED.resolve("keys")));
+    translated.addAll(scanJson(SEED.resolve("translations")));
 
     assertTrue(registered.size() > 1000, "키 스캔이 비었다. 경로·정규식을 확인하라: " + registered.size());
     assertTrue(translated.size() > 1000, "값 스캔이 비었다. 경로·정규식을 확인하라: " + translated.size());
@@ -58,8 +61,24 @@ public class TranslationKeyRegistrationTest {
     assertTrue(
         orphans.isEmpty(),
         "번역값은 있는데 키가 등록되지 않았다. 이 값들은 시딩에서 조용히 버려진다.\n"
-            + "  해당 키를 config/i18n/keys/ 의 초기화 클래스에 createTranslationKeyIfNotExists 로 추가하라.\n"
+            + "  해당 키를 src/main/resources/i18n/seed/keys/ 의 JSON 에 추가하라.\n"
             + orphans.stream().map(k -> "  - " + k).reduce("", (a, b) -> a + b + "\n"));
+  }
+
+  private static final Path SEED = Path.of("src/main/resources/i18n/seed");
+
+  /** 시드 JSON 의 {@code entries[].key} 를 모은다. */
+  private Set<String> scanJson(Path dir) throws IOException {
+    Set<String> found = new LinkedHashSet<>();
+    com.fasterxml.jackson.databind.ObjectMapper om = new com.fasterxml.jackson.databind.ObjectMapper();
+    try (Stream<Path> walk = Files.walk(dir)) {
+      for (Path file : walk.filter(p -> p.toString().endsWith(".json")).toList()) {
+        for (com.fasterxml.jackson.databind.JsonNode e : om.readTree(file.toFile()).path("entries")) {
+          found.add(e.path("key").asText());
+        }
+      }
+    }
+    return found;
   }
 
   /** `.backup` 파일은 대상이 아니다 — 컴파일되지 않으므로 시딩에 관여하지 않는다. */

@@ -1,0 +1,2507 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "organization.form.name",
+      "value": "Organization Name"
+    },
+    {
+      "key": "organization.dialog.delete.title",
+      "value": "Delete Organization"
+    },
+    {
+      "key": "organization.dialog.delete.message",
+      "value": "Are you sure you want to delete this organization?"
+    },
+    {
+      "key": "organization.dialog.invite.title",
+      "value": "Invite Member"
+    },
+    {
+      "key": "organization.dialog.createProject.title",
+      "value": "Create Project"
+    },
+    {
+      "key": "junit.dashboard.title",
+      "value": "JUnit Dashboard"
+    },
+    {
+      "key": "junit.table.status",
+      "value": "Status"
+    },
+    {
+      "key": "junit.upload.dialog.title",
+      "value": "Upload JUnit Results"
+    },
+    {
+      "key": "testCaseResult.page.title",
+      "value": "Test Case Results"
+    },
+    {
+      "key": "dashboard.title",
+      "value": "Dashboard"
+    },
+    {
+      "key": "dashboard.noData.message",
+      "value": "No data to display"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "value": "Failed to load JUnit results"
+    },
+    {
+      "key": "dashboard.error.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "dashboard.error.goToLogin",
+      "value": "Go to Login"
+    },
+    {
+      "key": "dashboard.error.details",
+      "value": "Details"
+    },
+    {
+      "key": "junit.stats.error",
+      "value": "Error"
+    },
+    {
+      "key": "junit.stats.errorTests",
+      "value": "Error Tests"
+    },
+    {
+      "key": "junit.stats.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "junit.stats.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "organization.form.nameRequired",
+      "value": "Organization name is required"
+    },
+    {
+      "key": "organization.buttons.createNew",
+      "value": "Create New Organization"
+    },
+    {
+      "key": "organization.buttons.firstOrganization",
+      "value": "Create First Organization"
+    },
+    {
+      "key": "organization.buttons.view",
+      "value": "View"
+    },
+    {
+      "key": "common.buttons.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "common.buttons.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "common.expand",
+      "value": "Expand"
+    },
+    {
+      "key": "common.collapse",
+      "value": "Collapse"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.buttons.create",
+      "value": "Create"
+    },
+    {
+      "key": "organization.dialog.delete.warning",
+      "value": "This action cannot be undone"
+    },
+    {
+      "key": "organization.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "project.form.name",
+      "value": "Project Name"
+    },
+    {
+      "key": "project.form.description",
+      "value": "Project Description"
+    },
+    {
+      "key": "testCase.form.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testCase.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "testCase.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "testCase.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "exploratory.editor.field.title",
+      "value": "Session Title"
+    },
+    {
+      "key": "header.nav.dashboard",
+      "value": "Dashboard"
+    },
+    {
+      "key": "header.nav.organizationManagement",
+      "value": "Organization Management"
+    },
+    {
+      "key": "header.nav.userManagement",
+      "value": "User Management"
+    },
+    {
+      "key": "header.nav.schedulerManagement",
+      "value": "Scheduler Management"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "value": "System Dashboard"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers",
+      "value": "Total Users"
+    },
+    {
+      "key": "common.buttons.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.save",
+      "value": "Save"
+    },
+    {
+      "key": "junit.empty.noResults",
+      "value": "No test results available"
+    },
+    {
+      "key": "junit.empty.uploadPrompt",
+      "value": "Upload JUnit XML files to analyze test results."
+    },
+    {
+      "key": "junit.empty.firstUpload",
+      "value": "Upload First Test Result"
+    },
+    {
+      "key": "junit.upload.fileSize",
+      "value": "Size"
+    },
+    {
+      "key": "junit.upload.changeFile",
+      "value": "Choose Another File"
+    },
+    {
+      "key": "junit.upload.executionInfo",
+      "value": "Test Execution Information"
+    },
+    {
+      "key": "junit.placeholder.description",
+      "value": "Description (optional)"
+    },
+    {
+      "key": "junit.upload.uploadingFile",
+      "value": "Uploading \"{fileName}\"..."
+    },
+    {
+      "key": "junit.upload.max",
+      "value": "Max"
+    },
+    {
+      "key": "junit.detail.upload",
+      "value": "Upload"
+    },
+    {
+      "key": "junit.detail.unknownUploader",
+      "value": "Unknown"
+    },
+    {
+      "key": "junit.editor.title",
+      "value": "Edit Test Case"
+    },
+    {
+      "key": "junit.editor.viewMode",
+      "value": "(View Mode)"
+    },
+    {
+      "key": "junit.editor.editMode",
+      "value": "(Edit Mode)"
+    },
+    {
+      "key": "junit.editor.viewOriginalData",
+      "value": "View Original Data"
+    },
+    {
+      "key": "junit.editor.editHistory",
+      "value": "Edit History"
+    },
+    {
+      "key": "junit.editor.status.passedDesc",
+      "value": "Test passed successfully"
+    },
+    {
+      "key": "junit.editor.status.failedDesc",
+      "value": "Test failed"
+    },
+    {
+      "key": "junit.editor.status.errorDesc",
+      "value": "An error occurred during test execution"
+    },
+    {
+      "key": "junit.editor.status.skippedDesc",
+      "value": "Test was skipped"
+    },
+    {
+      "key": "junit.editor.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "junit.editor.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "junit.editor.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "junit.editor.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "junit.editor.tagsPlaceholder",
+      "value": "Enter comma-separated tags (e.g., bug, regression, API)"
+    },
+    {
+      "key": "junit.editor.tagsHelp",
+      "value": "You can enter multiple tags separated by commas"
+    },
+    {
+      "key": "junit.editor.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "junit.editor.notesPlaceholder",
+      "value": "Enter additional notes for this test case"
+    },
+    {
+      "key": "junit.editor.preview",
+      "value": "Preview"
+    },
+    {
+      "key": "junit.editor.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "junit.editor.error.noTestCase",
+      "value": "Test case not found"
+    },
+    {
+      "key": "junit.editor.error.saveFailed",
+      "value": "Failed to save test case"
+    },
+    {
+      "key": "junit.editor.originalJunitData",
+      "value": "Original JUnit Data"
+    },
+    {
+      "key": "junit.editor.testName",
+      "value": "Test Name"
+    },
+    {
+      "key": "junit.editor.className",
+      "value": "Class Name"
+    },
+    {
+      "key": "junit.editor.executionTime",
+      "value": "Execution Time"
+    },
+    {
+      "key": "junit.editor.originalStatus",
+      "value": "Original Status"
+    },
+    {
+      "key": "junit.editor.failureMessage",
+      "value": "Failure Message"
+    },
+    {
+      "key": "junit.editor.stackTrace",
+      "value": "Stack Trace"
+    },
+    {
+      "key": "junit.editor.userEditInfo",
+      "value": "User Edit Information"
+    },
+    {
+      "key": "junit.editor.userDefinedTitle",
+      "value": "User-Defined Title"
+    },
+    {
+      "key": "junit.editor.userDefinedTitleHelp",
+      "value": "Enter a custom title for this test case."
+    },
+    {
+      "key": "junit.editor.userDefinedStatus",
+      "value": "User-Defined Status"
+    },
+    {
+      "key": "junit.editor.useOriginalStatus",
+      "value": "Use Original Status"
+    },
+    {
+      "key": "junit.editor.priorityLabel",
+      "value": "Priority"
+    },
+    {
+      "key": "rag.manager.noProject",
+      "value": "Please select a project first."
+    },
+    {
+      "key": "rag.upload.title",
+      "value": "Document Upload"
+    },
+    {
+      "key": "rag.upload.description",
+      "value": "Upload PDF, DOCX, DOC, TXT files to register them in the RAG system. (Maximum 50MB)"
+    },
+    {
+      "key": "rag.upload.dragAndDrop",
+      "value": "Drag files here or click to select"
+    },
+    {
+      "key": "rag.upload.selectFiles",
+      "value": "Select Files"
+    },
+    {
+      "key": "rag.upload.selectedFiles",
+      "value": "Selected Files"
+    },
+    {
+      "key": "rag.upload.uploading",
+      "value": "Uploading"
+    },
+    {
+      "key": "rag.upload.upload",
+      "value": "Upload"
+    },
+    {
+      "key": "rag.upload.error.unsupportedFileType",
+      "value": "Unsupported file type. (Only PDF, DOCX, DOC, TXT allowed)"
+    },
+    {
+      "key": "rag.upload.error.fileTooLarge",
+      "value": "File size is too large. (Maximum {maxSize}MB)"
+    },
+    {
+      "key": "rag.upload.error.noFilesSelected",
+      "value": "Please select files to upload."
+    },
+    {
+      "key": "rag.upload.parser.label",
+      "value": "Document Analysis Parser"
+    },
+    {
+      "key": "rag.upload.parser.pypdf2.description",
+      "value": "Basic local parser"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf.description",
+      "value": "Fast local parser with rich features"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf4llm.description",
+      "value": "LLM-optimized markdown extraction"
+    },
+    {
+      "key": "rag.upload.parser.upstage.description",
+      "value": "Cloud API with advanced layout analysis (requires upstage_api_key)"
+    },
+    {
+      "key": "rag.preview.loading",
+      "value": "Loading PDF..."
+    },
+    {
+      "key": "rag.preview.pdfOnly",
+      "value": "Only PDF files can be previewed."
+    },
+    {
+      "key": "rag.preview.error",
+      "value": "Unable to load PDF."
+    },
+    {
+      "key": "rag.document.status.pending",
+      "value": "Pending"
+    },
+    {
+      "key": "rag.document.status.analyzing",
+      "value": "Analyzing"
+    },
+    {
+      "key": "rag.document.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "rag.document.status.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "rag.document.empty",
+      "value": "No documents uploaded"
+    },
+    {
+      "key": "rag.document.emptyDescription",
+      "value": "Use the upload area above to register documents"
+    },
+    {
+      "key": "rag.document.list.title",
+      "value": "Uploaded Documents"
+    },
+    {
+      "key": "rag.document.list.fileName",
+      "value": "File Name"
+    },
+    {
+      "key": "rag.document.list.fileSize",
+      "value": "Size"
+    },
+    {
+      "key": "rag.document.list.status",
+      "value": "Status"
+    },
+    {
+      "key": "rag.document.list.chunks",
+      "value": "Chunks"
+    },
+    {
+      "key": "rag.document.list.uploadDate",
+      "value": "Upload Date"
+    },
+    {
+      "key": "rag.document.list.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "rag.document.download",
+      "value": "Download Document"
+    },
+    {
+      "key": "rag.document.delete",
+      "value": "Delete Document"
+    },
+    {
+      "key": "rag.document.deleteDialog.title",
+      "value": "Confirm Document Deletion"
+    },
+    {
+      "key": "rag.document.deleteDialog.message",
+      "value": "Are you sure you want to delete this document? This action cannot be undone."
+    },
+    {
+      "key": "rag.document.pagination.rowsPerPage",
+      "value": "Rows per page:"
+    },
+    {
+      "key": "rag.document.viewChunks",
+      "value": "View Chunks"
+    },
+    {
+      "key": "rag.document.list.regularDocuments",
+      "value": "Uploaded Documents"
+    },
+    {
+      "key": "rag.document.list.testCaseDocuments",
+      "value": "TestCase Documents"
+    },
+    {
+      "key": "rag.document.list.uploadButton",
+      "value": "Upload Document"
+    },
+    {
+      "key": "rag.document.global.promoteAction",
+      "value": "Move to Global Library"
+    },
+    {
+      "key": "rag.document.global.requestAction",
+      "value": "Request Global Registration"
+    },
+    {
+      "key": "rag.document.global.promoteTitle",
+      "value": "Move to Global Library"
+    },
+    {
+      "key": "rag.document.global.promoteDescription",
+      "value": "Move this document to the global RAG knowledge base accessible to every project."
+    },
+    {
+      "key": "rag.document.global.promoteReason",
+      "value": "Reason (optional)"
+    },
+    {
+      "key": "rag.document.global.promoteSuccess",
+      "value": "Document moved to the global RAG library."
+    },
+    {
+      "key": "rag.document.global.requestTitle",
+      "value": "Request Global Registration"
+    },
+    {
+      "key": "rag.document.global.requestSubmitted",
+      "value": "Global document registration request has been sent to the administrator."
+    },
+    {
+      "key": "rag.document.global.requestDescription",
+      "value": "Ask an admin to add this document to the global RAG knowledge base."
+    },
+    {
+      "key": "rag.document.global.requestMessage",
+      "value": "Additional message (optional)"
+    },
+    {
+      "key": "rag.document.global.requestSubmitted",
+      "value": "Your request has been sent to the administrator."
+    },
+    {
+      "key": "rag.similar.title",
+      "value": "Similar Search"
+    },
+    {
+      "key": "rag.similar.description",
+      "value": "Enter keywords or description, and the RAG system will find similar test cases or documents."
+    },
+    {
+      "key": "rag.similar.searchQuery",
+      "value": "Search Query"
+    },
+    {
+      "key": "rag.similar.searchPlaceholder",
+      "value": "e.g., Login functionality test, Sign-up validation"
+    },
+    {
+      "key": "rag.similar.search",
+      "value": "Search"
+    },
+    {
+      "key": "rag.similar.searching",
+      "value": "Searching..."
+    },
+    {
+      "key": "rag.similar.noResults",
+      "value": "No results found. Try different keywords."
+    },
+    {
+      "key": "rag.similar.resultsCount",
+      "value": "Search Results ({count})"
+    },
+    {
+      "key": "rag.similar.testCaseResults",
+      "value": "Test Cases"
+    },
+    {
+      "key": "rag.similar.documentResults",
+      "value": "Documents"
+    },
+    {
+      "key": "rag.similar.metadata",
+      "value": "Document ID: {documentId} | Chunk Order: {chunkIndex}"
+    },
+    {
+      "key": "rag.similar.copy",
+      "value": "Copy"
+    },
+    {
+      "key": "rag.similar.addTestCase",
+      "value": "Add as Test Case"
+    },
+    {
+      "key": "rag.similar.unknownDocument",
+      "value": "Unknown"
+    },
+    {
+      "key": "rag.similar.testCaseTitle",
+      "value": "Test Case - {fileName}"
+    },
+    {
+      "key": "rag.similar.sourceTestcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "rag.similar.sourceDocument",
+      "value": "Document"
+    },
+    {
+      "key": "rag.similar.noHighSimilarityResults",
+      "value": "No documents with 82% or higher similarity found. See below for lower similarity results."
+    },
+    {
+      "key": "rag.similar.lowSimilarityCollapsed",
+      "value": "Low similarity (click to view)"
+    },
+    {
+      "key": "rag.similar.advancedSettings",
+      "value": "Advanced Search Settings"
+    },
+    {
+      "key": "rag.similar.advancedSettings.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "rag.similar.advancedSettings.disabled",
+      "value": "Disabled"
+    },
+    {
+      "key": "rag.similar.advancedSettings.use",
+      "value": "Use Advanced Search"
+    },
+    {
+      "key": "rag.similar.searchMethod",
+      "value": "Search Method"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector",
+      "value": "Vector Search"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.description",
+      "value": "Semantic similarity-based (pure vector)"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25",
+      "value": "BM25 Search"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.description",
+      "value": "Keyword-based (exact word matching)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid",
+      "value": "Hybrid Search"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.description",
+      "value": "Vector + BM25 combined (RRF)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank",
+      "value": "Hybrid + Reranker ⭐"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.description",
+      "value": "Best quality (recommended) - slower"
+    },
+    {
+      "key": "rag.similar.weightAdjustment",
+      "value": "Search Weight Adjustment"
+    },
+    {
+      "key": "rag.similar.vectorWeight",
+      "value": "Vector Search: {weight}%"
+    },
+    {
+      "key": "rag.similar.bm25Weight",
+      "value": "BM25 Search: {weight}%"
+    },
+    {
+      "key": "rag.similar.recommendedSettings",
+      "value": "Recommended: Vector 60% + BM25 40% (optimized for Korean)"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.info",
+      "value": "📊 Search based on semantic similarity. Finds documents with similar meanings."
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.info",
+      "value": "🔍 Keyword-based search. Strong in exact word matching."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.info",
+      "value": "⚡ Combines vector and BM25 for balanced search results."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.info",
+      "value": "⭐ Reranks hybrid search results for the highest quality. (Processing time: ~2-3x)"
+    },
+    {
+      "key": "projectHeader.tabs.ragDocuments",
+      "value": "RAG Documents"
+    },
+    {
+      "key": "rag.chat.title",
+      "value": "AI Q&A"
+    },
+    {
+      "key": "rag.chat.exitFullScreen",
+      "value": "Exit Full Screen"
+    },
+    {
+      "key": "rag.chat.enterFullScreen",
+      "value": "Enter Full Screen"
+    },
+    {
+      "key": "rag.chat.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "rag.chat.clear",
+      "value": "Clear Conversation"
+    },
+    {
+      "key": "rag.chat.persistToggle",
+      "value": "Auto-save Conversation"
+    },
+    {
+      "key": "rag.state.disabled.title",
+      "value": "AI features are stopped"
+    },
+    {
+      "key": "rag.state.disabled.desc",
+      "value": "An administrator turned the AI features off. This is not an outage; turning it back on in the settings restores everything."
+    },
+    {
+      "key": "rag.state.queryOnly.title",
+      "value": "Adding new material is stopped"
+    },
+    {
+      "key": "rag.state.queryOnly.desc",
+      "value": "An administrator paused indexing. Asking questions and searching over material already registered keeps working."
+    },
+    {
+      "key": "rag.state.queryOnly.note",
+      "value": "Test cases added or changed while paused will not appear in search results."
+    },
+    {
+      "key": "rag.state.available",
+      "value": "{name} available"
+    },
+    {
+      "key": "rag.state.unavailable",
+      "value": "{name} unavailable"
+    },
+    {
+      "key": "rag.state.item.chat",
+      "value": "Questions and chat"
+    },
+    {
+      "key": "rag.state.item.search",
+      "value": "Document search"
+    },
+    {
+      "key": "rag.state.item.browse",
+      "value": "Document list and download"
+    },
+    {
+      "key": "rag.state.item.upload",
+      "value": "Document upload and analysis"
+    },
+    {
+      "key": "rag.state.item.index",
+      "value": "Test case indexing"
+    },
+    {
+      "key": "rag.document.error.vectorWriteDisabled",
+      "value": "Vector indexing is stopped, so this action is unavailable. Querying already-indexed material keeps working. An administrator can turn it back on in the settings."
+    },
+    {
+      "key": "rag.chat.useRagSearch",
+      "value": "Search RAG Documents First"
+    },
+    {
+      "key": "rag.chat.error.unknownCause",
+      "value": "The response could not be generated. No cause was reported, so the server log has to be checked."
+    },
+    {
+      "key": "rag.chat.error.gatewayTimeout",
+      "value": "The response did not arrive within the time limit and the connection was closed. The server may still be working on it. Try splitting the question or retrying shortly."
+    },
+    {
+      "key": "rag.chat.error.unauthorized",
+      "value": "The session has expired or you do not have permission. Sign in again and retry."
+    },
+    {
+      "key": "rag.chat.error.serverError",
+      "value": "The server could not process the request. Retry shortly; if it persists, the server log has to be checked."
+    },
+    {
+      "key": "rag.chat.error.networkFailed",
+      "value": "Could not reach the server. Check the network connection."
+    },
+    {
+      "key": "rag.chat.threadSelectLabel",
+      "value": "Saved Threads"
+    },
+    {
+      "key": "rag.chat.threadAutoOption",
+      "value": "Auto-create New Thread"
+    },
+    {
+      "key": "rag.chat.untitledThread",
+      "value": "Untitled Thread"
+    },
+    {
+      "key": "rag.chat.refreshThreads",
+      "value": "Refresh Threads"
+    },
+    {
+      "key": "rag.chat.deleteThread",
+      "value": "Delete Thread"
+    },
+    {
+      "key": "rag.chat.createThread",
+      "value": "New Thread"
+    },
+    {
+      "key": "rag.chat.manageThreadsAction",
+      "value": "Manage Threads"
+    },
+    {
+      "key": "rag.chat.categorySelectLabel",
+      "value": "Category"
+    },
+    {
+      "key": "rag.chat.empty",
+      "value": "Ask a question about the documents."
+    },
+    {
+      "key": "rag.chat.placeholder",
+      "value": "Enter your message..."
+    },
+    {
+      "key": "rag.chat.hint",
+      "value": "Shift + Enter: Line Break | Enter: Send"
+    },
+    {
+      "key": "rag.chat.deleteThreadConfirm",
+      "value": "Are you sure you want to delete this thread? All conversation history will be deleted."
+    },
+    {
+      "key": "rag.chat.threadTitleLabel",
+      "value": "Title"
+    },
+    {
+      "key": "rag.chat.threadDescriptionLabel",
+      "value": "Description (Optional)"
+    },
+    {
+      "key": "rag.chat.threadCreateAction",
+      "value": "Create"
+    },
+    {
+      "key": "rag.chat.editResponse",
+      "value": "Edit Response"
+    },
+    {
+      "key": "rag.chat.editPlaceholder",
+      "value": "Enter the revised response content."
+    },
+    {
+      "key": "rag.chat.deleteMessageTitle",
+      "value": "Delete Response"
+    },
+    {
+      "key": "rag.chat.deleteMessageConfirm",
+      "value": "Are you sure you want to delete this response? This action cannot be undone."
+    },
+    {
+      "key": "rag.chat.threadTitleRequired",
+      "value": "Please enter a thread title."
+    },
+    {
+      "key": "rag.chat.threadCreateFailed",
+      "value": "Failed to create thread."
+    },
+    {
+      "key": "rag.chat.threadDeleteFailed",
+      "value": "Failed to delete thread."
+    },
+    {
+      "key": "rag.chat.editFailed",
+      "value": "Failed to edit message."
+    },
+    {
+      "key": "rag.chat.messageDeleteFailed",
+      "value": "Failed to delete message."
+    },
+    {
+      "key": "rag.chat.manageThreads",
+      "value": "Manage Conversation Threads"
+    },
+    {
+      "key": "rag.chat.threadListLabel",
+      "value": "Thread List"
+    },
+    {
+      "key": "rag.chat.threadEmpty",
+      "value": "No saved threads."
+    },
+    {
+      "key": "rag.chat.threadDetailsLabel",
+      "value": "Thread Details"
+    },
+    {
+      "key": "rag.chat.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "rag.chat.threadNotFound",
+      "value": "Cannot find the selected thread."
+    },
+    {
+      "key": "rag.chat.threadLoadError",
+      "value": "Failed to load thread."
+    },
+    {
+      "key": "rag.chat.threadUpdateError",
+      "value": "Failed to update thread."
+    },
+    {
+      "key": "rag.chat.threadDeleteError",
+      "value": "Failed to delete thread."
+    },
+    {
+      "key": "rag.chat.threadArchivedLabel",
+      "value": "Archive"
+    },
+    {
+      "key": "rag.chat.threadMessagesLabel",
+      "value": "Conversation History"
+    },
+    {
+      "key": "rag.chat.threadMessagesEmpty",
+      "value": "No messages in this conversation."
+    },
+    {
+      "key": "rag.chat.roleAssistant",
+      "value": "Assistant"
+    },
+    {
+      "key": "rag.chat.roleUser",
+      "value": "User"
+    },
+    {
+      "key": "rag.chat.threadDeleteAction",
+      "value": "Delete"
+    },
+    {
+      "key": "rag.chat.threadSaveAction",
+      "value": "Save"
+    },
+    {
+      "key": "rag.chat.llmNotConfigured",
+      "value": "Default LLM Configuration Required"
+    },
+    {
+      "key": "rag.chat.llmNotConfiguredMessage",
+      "value": "To use AI Q&A, an administrator must set an LLM (Language Model) as the default. Please contact your administrator."
+    },
+    {
+      "key": "rag.chat.recheckLlm",
+      "value": "Recheck"
+    },
+    {
+      "key": "rag.chat.checkingLlm",
+      "value": "Checking LLM configuration..."
+    },
+    {
+      "key": "rag.chat.generatingAnswer",
+      "value": "AI is generating an answer..."
+    },
+    {
+      "key": "rag.chunks.dialog.title",
+      "value": "View Document Chunks"
+    },
+    {
+      "key": "rag.chunks.showMore",
+      "value": "Show More"
+    },
+    {
+      "key": "rag.chunks.showLess",
+      "value": "Show Less"
+    },
+    {
+      "key": "rag.chunks.summaryLoadFailed",
+      "value": "Failed to load LLM summary."
+    },
+    {
+      "key": "rag.chunks.empty",
+      "value": "No chunks available. Please analyze the document first."
+    },
+    {
+      "key": "rag.chunks.filteredMode",
+      "value": "Showing only AI-referenced chunks"
+    },
+    {
+      "key": "rag.chunks.loaded",
+      "value": "Loaded"
+    },
+    {
+      "key": "rag.chunks.scrollForMore",
+      "value": "Scroll for more"
+    },
+    {
+      "key": "rag.chunks.viewLlmSummary",
+      "value": "View LLM Analysis Summary"
+    },
+    {
+      "key": "rag.chunks.metadata",
+      "value": "Metadata"
+    },
+    {
+      "key": "rag.chunks.loadingMore",
+      "value": "Loading more chunks..."
+    },
+    {
+      "key": "rag.chunks.allLoaded",
+      "value": "All chunks loaded"
+    },
+    {
+      "key": "rag.chunks.viewCombinedSummary",
+      "value": "View LLM Analysis Summary"
+    },
+    {
+      "key": "rag.chunks.documentSummaryTitle",
+      "value": "LLM Analysis Summary"
+    },
+    {
+      "key": "rag.chunks.noLlmSummary",
+      "value": "No LLM analysis summary available yet."
+    },
+    {
+      "key": "rag.chunks.loadingLlmSummary",
+      "value": "Loading LLM analysis summary..."
+    },
+    {
+      "key": "rag.chunks.chunkLabel",
+      "value": "Chunk"
+    },
+    {
+      "key": "rag.chunks.llmSummaryTitle",
+      "value": "LLM Analysis Summary"
+    },
+    {
+      "key": "rag.chunks.originalText",
+      "value": "Original Text"
+    },
+    {
+      "key": "rag.chunks.llmAnalysis",
+      "value": "LLM Analysis Result"
+    },
+    {
+      "key": "rag.chunks.summaryNotReady",
+      "value": "Summary is not available yet."
+    },
+    {
+      "key": "rag.preview.loading",
+      "value": "Loading PDF..."
+    },
+    {
+      "key": "rag.analysis.llmConfig",
+      "value": "LLM Configuration"
+    },
+    {
+      "key": "rag.analysis.noActiveConfigs",
+      "value": "No active LLM configurations. Please add and activate a configuration in the LLM settings page."
+    },
+    {
+      "key": "rag.analysis.defaultOnlyInfo",
+      "value": "Only the default LLM configuration can be used for your role."
+    },
+    {
+      "key": "rag.analysis.selectConfig",
+      "value": "Select LLM Configuration"
+    },
+    {
+      "key": "rag.analysis.defaultBadge",
+      "value": "[Default]"
+    },
+    {
+      "key": "rag.analysis.selectedConfigInfo",
+      "value": "Selected Configuration Info"
+    },
+    {
+      "key": "rag.analysis.provider",
+      "value": "Provider:"
+    },
+    {
+      "key": "rag.analysis.model",
+      "value": "Model:"
+    },
+    {
+      "key": "rag.analysis.apiUrl",
+      "value": "API URL:"
+    },
+    {
+      "key": "rag.analysis.defaultValue",
+      "value": "Default"
+    },
+    {
+      "key": "rag.analysis.apiKey",
+      "value": "API Key (Optional)"
+    },
+    {
+      "key": "rag.analysis.apiKeyHelper",
+      "value": "Leave blank to use the API key saved in the selected LLM configuration"
+    },
+    {
+      "key": "rag.analysis.promptTemplate",
+      "value": "Prompt Template"
+    },
+    {
+      "key": "rag.analysis.promptTemplateHelper",
+      "value": "Use {chunk_text} placeholder"
+    },
+    {
+      "key": "rag.analysis.maxTokens",
+      "value": "Max Tokens"
+    },
+    {
+      "key": "rag.analysis.temperature",
+      "value": "Temperature"
+    },
+    {
+      "key": "rag.analysis.batchSize",
+      "value": "Batch Size (Chunks)"
+    },
+    {
+      "key": "rag.analysis.batchSizeHelper",
+      "value": "Number of chunks to process at once"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatch",
+      "value": "Pause After Each Batch"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatchTooltip",
+      "value": "Pause after each batch and wait for user confirmation"
+    },
+    {
+      "key": "rag.analysis.continueTooltip",
+      "value": "Continue analyzing all chunks without interruption"
+    },
+    {
+      "key": "rag.analysis.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "rag.analysis.processing",
+      "value": "Processing:"
+    },
+    {
+      "key": "rag.analysis.chunkNumber",
+      "value": "Chunk #{number}"
+    },
+    {
+      "key": "rag.analysis.completed",
+      "value": "Completed: {count}"
+    },
+    {
+      "key": "rag.analysis.total",
+      "value": "/ Total {count} Chunks"
+    },
+    {
+      "key": "rag.analysis.cost",
+      "value": "Cost:"
+    },
+    {
+      "key": "rag.analysis.results",
+      "value": "Analysis Results"
+    },
+    {
+      "key": "rag.analysis.originalText",
+      "value": "Original Text"
+    },
+    {
+      "key": "rag.analysis.llmResponse",
+      "value": "LLM Response"
+    },
+    {
+      "key": "rag.analysis.tokens",
+      "value": "Tokens"
+    },
+    {
+      "key": "rag.analysis.estimateCost",
+      "value": "Estimate Cost"
+    },
+    {
+      "key": "rag.analysis.stop",
+      "value": "Stop"
+    },
+    {
+      "key": "rag.analysis.resume",
+      "value": "Resume"
+    },
+    {
+      "key": "rag.analysis.pause",
+      "value": "Pause"
+    },
+    {
+      "key": "rag.analysis.costWarning.title",
+      "value": "Estimated LLM Analysis Cost"
+    },
+    {
+      "key": "rag.analysis.costWarning.highCostAlert",
+      "value": "This operation may incur significant costs. Do you want to continue?"
+    },
+    {
+      "key": "rag.analysis.costWarning.modelSection",
+      "value": "LLM Model"
+    },
+    {
+      "key": "rag.analysis.costWarning.targetSection",
+      "value": "Analysis Target"
+    },
+    {
+      "key": "rag.analysis.costWarning.chunkCount",
+      "value": "Total {count} Chunks"
+    },
+    {
+      "key": "rag.analysis.costWarning.tokenUsageSection",
+      "value": "Estimated Token Usage"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputTokens",
+      "value": "Input Tokens"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputTokens",
+      "value": "Output Tokens"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalTokens",
+      "value": "Total Tokens"
+    },
+    {
+      "key": "rag.analysis.costWarning.costSection",
+      "value": "Estimated Cost (USD)"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputCost",
+      "value": "Input Cost"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputCost",
+      "value": "Output Cost"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalCost",
+      "value": "Total Estimated Cost"
+    },
+    {
+      "key": "rag.analysis.costWarning.costPerChunk",
+      "value": "(Approximately ${cost} per chunk)"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceSection",
+      "value": "Model Pricing (per 1K tokens)"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceInput",
+      "value": "Input"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceOutput",
+      "value": "Output"
+    },
+    {
+      "key": "rag.analysis.costWarning.confirm",
+      "value": "Confirm & Start Analysis"
+    },
+    {
+      "key": "rag.analysis.costWarning.starting",
+      "value": "Starting..."
+    },
+    {
+      "key": "rag.analysis.error.costEstimate",
+      "value": "Failed to estimate cost."
+    },
+    {
+      "key": "rag.analysis.error.statusCheck",
+      "value": "Failed to check analysis status."
+    },
+    {
+      "key": "rag.analysis.error.startAnalysis",
+      "value": "Failed to start LLM analysis."
+    },
+    {
+      "key": "rag.analysis.error.resume",
+      "value": "Failed to resume analysis."
+    },
+    {
+      "key": "rag.analysis.error.restart",
+      "value": "Failed to restart analysis."
+    },
+    {
+      "key": "rag.analysis.error.pause",
+      "value": "Failed to pause analysis."
+    },
+    {
+      "key": "rag.analysis.error.cancel",
+      "value": "Failed to cancel analysis."
+    },
+    {
+      "key": "attachment.success.upload",
+      "value": "File uploaded successfully."
+    },
+    {
+      "key": "attachment.success.delete",
+      "value": "Attachment deleted successfully."
+    },
+    {
+      "key": "attachment.error.auth.failed",
+      "value": "User authentication failed."
+    },
+    {
+      "key": "attachment.error.upload.io",
+      "value": "An error occurred while saving the file."
+    },
+    {
+      "key": "attachment.error.upload.general",
+      "value": "A server error occurred."
+    },
+    {
+      "key": "attachment.error.list.failed",
+      "value": "An error occurred while retrieving the attachment list."
+    },
+    {
+      "key": "attachment.error.notfound",
+      "value": "Attachment not found."
+    },
+    {
+      "key": "attachment.error.info.failed",
+      "value": "An error occurred while retrieving attachment information."
+    },
+    {
+      "key": "attachment.error.delete.failed",
+      "value": "An error occurred while deleting the attachment."
+    },
+    {
+      "key": "attachment.error.storage.failed",
+      "value": "An error occurred while retrieving storage information."
+    },
+    {
+      "key": "rag.document.list.llmSummaryStatus",
+      "value": "LLM Summary Status"
+    },
+    {
+      "key": "rag.document.list.summaryProgress",
+      "value": "Summary Progress"
+    },
+    {
+      "key": "rag.document.list.analyzedChunks",
+      "value": "Analyzed Chunks"
+    },
+    {
+      "key": "rag.document.list.parser",
+      "value": "Parser"
+    },
+    {
+      "key": "rag.document.list.embeddingStatus",
+      "value": "Embedding"
+    },
+    {
+      "key": "rag.document.embedding.pending",
+      "value": "Pending"
+    },
+    {
+      "key": "rag.document.embedding.generating",
+      "value": "Generating"
+    },
+    {
+      "key": "rag.document.embedding.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "rag.document.embedding.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "rag.llmAnalysis.status.notStartedMessage",
+      "value": "LLM analysis has not been started yet. Please start LLM analysis from the document list."
+    },
+    {
+      "key": "rag.llmAnalysis.status.errorMessage",
+      "value": "An error occurred during analysis."
+    },
+    {
+      "key": "rag.llmAnalysis.status.processingPausedMessage",
+      "value": "LLM analysis is in progress. You can view the results of {analyzedChunks} analyzed chunks so far."
+    },
+    {
+      "key": "rag.document.summary.title",
+      "value": "LLM Analysis Summary - {documentName}"
+    },
+    {
+      "key": "rag.document.summary.fetchFailed",
+      "value": "Failed to fetch analysis results."
+    },
+    {
+      "key": "rag.document.summary.noData",
+      "value": "No results to display."
+    },
+    {
+      "key": "rag.document.list.refreshButton",
+      "value": "Refresh"
+    },
+    {
+      "key": "rag.document.summary.totalChunksLabel",
+      "value": "{count} chunks in total"
+    },
+    {
+      "key": "rag.document.summary.analyzedChunksLabel",
+      "value": "Analyzed: {count}"
+    },
+    {
+      "key": "rag.document.summary.progressLabel",
+      "value": "Progress: {progress}%"
+    },
+    {
+      "key": "rag.document.summary.resultsSummary",
+      "value": "LLM Analysis Results Summary"
+    },
+    {
+      "key": "rag.document.jobHistory.title",
+      "value": "Job History - {fileName}"
+    },
+    {
+      "key": "rag.document.jobHistory.jobId",
+      "value": "Job ID"
+    },
+    {
+      "key": "rag.document.jobHistory.llmProvider",
+      "value": "LLM Provider"
+    },
+    {
+      "key": "rag.document.jobHistory.llmModel",
+      "value": "LLM Model"
+    },
+    {
+      "key": "rag.document.jobHistory.status",
+      "value": "Status"
+    },
+    {
+      "key": "rag.document.jobHistory.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "rag.document.jobHistory.chunks",
+      "value": "Chunks"
+    },
+    {
+      "key": "rag.document.jobHistory.cost",
+      "value": "Cost (USD)"
+    },
+    {
+      "key": "rag.document.jobHistory.tokens",
+      "value": "Tokens"
+    },
+    {
+      "key": "rag.document.jobHistory.startTime",
+      "value": "Start Time"
+    },
+    {
+      "key": "rag.document.jobHistory.completedTime",
+      "value": "Completed Time"
+    },
+    {
+      "key": "rag.document.jobHistory.pausedTime",
+      "value": "Paused Time"
+    },
+    {
+      "key": "rag.document.jobHistory.errorMessage",
+      "value": "Error Message"
+    },
+    {
+      "key": "rag.document.jobHistory.hasError",
+      "value": "Error Exists"
+    },
+    {
+      "key": "rag.document.jobHistory.empty",
+      "value": "No job history available for this document."
+    },
+    {
+      "key": "rag.document.alert.pauseUnavailable",
+      "value": "Only jobs in progress can be paused."
+    },
+    {
+      "key": "rag.document.alert.resumeUnavailable",
+      "value": "Only paused jobs can be resumed."
+    },
+    {
+      "key": "rag.document.alert.statusLoading",
+      "value": "Loading job status. Please try again in a moment."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessing",
+      "value": "Analysis is already in progress."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessingWithProgress",
+      "value": "Analysis is already in progress. (Progress: {progress})"
+    },
+    {
+      "key": "common.create",
+      "value": "Create"
+    },
+    {
+      "key": "common.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "common.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "admin.llmConfig.title",
+      "value": "LLM Configuration Management"
+    },
+    {
+      "key": "admin.llmConfig.addConfig",
+      "value": "Add LLM Configuration"
+    },
+    {
+      "key": "admin.llmConfig.editConfig",
+      "value": "Edit LLM Configuration"
+    },
+    {
+      "key": "admin.llmConfig.createConfig",
+      "value": "Create LLM Configuration"
+    },
+    {
+      "key": "admin.llmConfig.name",
+      "value": "Name"
+    },
+    {
+      "key": "admin.llmConfig.provider",
+      "value": "Provider"
+    },
+    {
+      "key": "admin.llmConfig.model",
+      "value": "Model"
+    },
+    {
+      "key": "admin.llmConfig.apiUrl",
+      "value": "API URL"
+    },
+    {
+      "key": "admin.llmConfig.apiKey",
+      "value": "API Key"
+    },
+    {
+      "key": "admin.llmConfig.status",
+      "value": "Status"
+    },
+    {
+      "key": "admin.llmConfig.default",
+      "value": "Default"
+    },
+    {
+      "key": "admin.llmConfig.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "admin.llmConfig.active",
+      "value": "Active"
+    },
+    {
+      "key": "admin.llmConfig.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "admin.llmConfig.activate",
+      "value": "Activate"
+    },
+    {
+      "key": "admin.llmConfig.deactivate",
+      "value": "Deactivate"
+    },
+    {
+      "key": "admin.llmConfig.testConnection",
+      "value": "Test Connection"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefault",
+      "value": "Set as Default"
+    },
+    {
+      "key": "admin.llmConfig.noConfigs",
+      "value": "No LLM configurations available"
+    },
+    {
+      "key": "admin.llmConfig.message.allFieldsRequired",
+      "value": "Please fill in all required fields"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionSuccess",
+      "value": "Connection test successful!"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionFailed",
+      "value": "Connection test failed"
+    },
+    {
+      "key": "admin.llmConfig.message.invalidJson",
+      "value": "Template is not valid JSON format"
+    },
+    {
+      "key": "admin.llmConfig.message.confirmDelete",
+      "value": "Are you sure you want to delete this LLM configuration?"
+    },
+    {
+      "key": "admin.llmConfig.message.deleted",
+      "value": "LLM configuration has been deleted"
+    },
+    {
+      "key": "admin.llmConfig.message.updated",
+      "value": "LLM configuration has been updated"
+    },
+    {
+      "key": "admin.llmConfig.message.created",
+      "value": "LLM configuration has been created"
+    },
+    {
+      "key": "admin.llmConfig.message.saveFailed",
+      "value": "Failed to save"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.title",
+      "value": "No encryption key is configured on the server"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.intro",
+      "value": "API keys are encrypted before they are stored on the server. Without an encryption key, configurations cannot be saved and connections cannot be tested. A server administrator can resolve this with the following steps."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step1",
+      "value": "Generate a key on the server with the command below. AES-256 is used, so the key must be 32 bytes."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step2",
+      "value": "Set the generated value as a server environment variable. When running under Docker Compose, add it to both the .env file and the environment list in docker-compose.yml so that it reaches the container."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step3",
+      "value": "Restart the application, then run the connection test again on this screen."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.warning",
+      "value": "If API keys or JIRA tokens are already stored, they cannot be decrypted after the key changes and must be entered again. Keep the key in a safe place."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.showGuide",
+      "value": "Show how to fix"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.hideGuide",
+      "value": "Hide how to fix"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copyCommand",
+      "value": "Copy"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copied",
+      "value": "Copied"
+    },
+    {
+      "key": "admin.llmConfig.message.defaultChanged",
+      "value": "Default LLM configuration has been changed"
+    },
+    {
+      "key": "admin.llmConfig.message.activeChanged",
+      "value": "LLM configuration active status has been changed"
+    },
+    {
+      "key": "admin.llmConfig.tab.configList",
+      "value": "LLM Configuration List"
+    },
+    {
+      "key": "admin.llmConfig.tab.template",
+      "value": "Default Template"
+    },
+    {
+      "key": "admin.llmConfig.template.title",
+      "value": "📋 Test Case Generation Default Template"
+    },
+    {
+      "key": "admin.llmConfig.template.description1",
+      "value": "This template is automatically set when creating a new LLM configuration and is used as a reference format when requesting AI to generate test cases."
+    },
+    {
+      "key": "admin.llmConfig.template.description2",
+      "value": "You can modify this template for each LLM configuration."
+    },
+    {
+      "key": "admin.llmConfig.template.label",
+      "value": "Default Template JSON:"
+    },
+    {
+      "key": "admin.llmConfig.template.download",
+      "value": "Download"
+    },
+    {
+      "key": "admin.llmConfig.template.reset",
+      "value": "Reset"
+    },
+    {
+      "key": "admin.llmConfig.template.downloadJson",
+      "value": "Download JSON"
+    },
+    {
+      "key": "admin.llmConfig.template.usageTitle",
+      "value": "How to Use:"
+    },
+    {
+      "key": "admin.llmConfig.template.usage1",
+      "value": "1. This template is automatically applied when creating new LLM configurations."
+    },
+    {
+      "key": "admin.llmConfig.template.usage2",
+      "value": "2. You can modify this template individually for each LLM configuration."
+    },
+    {
+      "key": "admin.llmConfig.template.usage3",
+      "value": "3. When requesting \"test case\" in RAG chat, this template is automatically referenced."
+    },
+    {
+      "key": "admin.globalDoc.requests.title",
+      "value": "📨 Global Document Registration Requests"
+    },
+    {
+      "key": "admin.globalDoc.requests.empty",
+      "value": "No pending requests."
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedBy",
+      "value": "Requested By"
+    },
+    {
+      "key": "admin.globalDoc.requests.message",
+      "value": "Request Message"
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedAt",
+      "value": "Requested At"
+    },
+    {
+      "key": "admin.globalDoc.requests.approve",
+      "value": "Approve"
+    },
+    {
+      "key": "admin.globalDoc.requests.reject",
+      "value": "Reject"
+    },
+    {
+      "key": "admin.globalDoc.title",
+      "value": "🌐 Global RAG Document Management"
+    },
+    {
+      "key": "admin.globalDoc.description",
+      "value": "Manage the global knowledge base automatically referenced by all projects. (Admin only)"
+    },
+    {
+      "key": "admin.globalDoc.uploadFile",
+      "value": "Upload File"
+    },
+    {
+      "key": "admin.globalDoc.noDocuments",
+      "value": "No global documents yet. Upload your first document!"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsTitle",
+      "value": "📚 What are Global Documents?"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsDescription",
+      "value": "A global knowledge base automatically referenced by all projects. Managed with a special project ID ({0})."
+    },
+    {
+      "key": "admin.globalDoc.info.examplesTitle",
+      "value": "💡 Use Cases:"
+    },
+    {
+      "key": "admin.globalDoc.info.example1",
+      "value": "Company-wide coding conventions and development guidelines"
+    },
+    {
+      "key": "admin.globalDoc.info.example2",
+      "value": "Testing standards and quality management documents"
+    },
+    {
+      "key": "admin.globalDoc.info.example3",
+      "value": "Common project reference documents (API specs, architecture guides, etc.)"
+    },
+    {
+      "key": "admin.globalDoc.info.example4",
+      "value": "Organization-wide best practices and learning materials"
+    },
+    {
+      "key": "admin.globalDoc.info.techSpecsTitle",
+      "value": "⚙️ Technical Specifications:"
+    },
+    {
+      "key": "admin.globalDoc.info.supportedFormats",
+      "value": "Supported formats: PDF, DOCX, DOC, TXT (max 50MB)"
+    },
+    {
+      "key": "admin.globalDoc.info.autoSearch",
+      "value": "Automatically searched in all project RAG Q&A"
+    },
+    {
+      "key": "admin.globalDoc.info.adminOnly",
+      "value": "Upload/delete available to admins only (ADMIN permission required)"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadSuccess",
+      "value": "Global document \"{0}\" has been uploaded"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadFailed",
+      "value": "Failed to upload global document"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteSuccess",
+      "value": "Global document \"{0}\" has been deleted"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteFailed",
+      "value": "Failed to delete global document"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmDelete",
+      "value": "Are you sure you want to delete the global document \"{0}\"?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmAnalyze",
+      "value": "Are you sure you want to analyze the document \"{0}\"?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmEmbeddings",
+      "value": "Are you sure you want to generate embeddings for the document \"{0}\"?"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeStarted",
+      "value": "Document \"{0}\" analysis started"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeFailed",
+      "value": "Failed to start analysis"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsStarted",
+      "value": "Document \"{0}\" embedding generation started"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsFailed",
+      "value": "Failed to generate embeddings"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadSuccess",
+      "value": "Document \"{0}\" download completed"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadFailed",
+      "value": "Download failed"
+    },
+    {
+      "key": "admin.globalDoc.message.supportedFormats",
+      "value": "Supported file formats: PDF, DOCX, DOC, TXT"
+    },
+    {
+      "key": "admin.globalDoc.message.fileSizeLimit",
+      "value": "File size cannot exceed 50MB"
+    },
+    {
+      "key": "admin.globalDoc.message.unknownError",
+      "value": "Unknown error"
+    },
+    {
+      "key": "scheduler.title",
+      "value": "Scheduler Management"
+    },
+    {
+      "key": "scheduler.description",
+      "value": "Dynamically manage execution times for background tasks. Changes to cron expressions are applied immediately without server restart."
+    },
+    {
+      "key": "scheduler.currentTime",
+      "value": "Current Time ({timezone})"
+    },
+    {
+      "key": "scheduler.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "scheduler.status.changed",
+      "value": "Schedule status has been changed."
+    },
+    {
+      "key": "scheduler.task.executed",
+      "value": "Task has been executed."
+    },
+    {
+      "key": "scheduler.confirm.execute",
+      "value": "Execute \"{taskName}\" task immediately?"
+    },
+    {
+      "key": "scheduler.column.taskName",
+      "value": "Task Name"
+    },
+    {
+      "key": "scheduler.column.scheduleExpression",
+      "value": "Schedule Expression"
+    },
+    {
+      "key": "scheduler.column.type",
+      "value": "Type"
+    },
+    {
+      "key": "scheduler.column.nextExecution",
+      "value": "Next Execution"
+    },
+    {
+      "key": "scheduler.column.lastExecution",
+      "value": "Last Execution"
+    },
+    {
+      "key": "scheduler.column.status",
+      "value": "Status"
+    },
+    {
+      "key": "scheduler.column.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "scheduler.column.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "scheduler.time.seconds",
+      "value": "{seconds}s"
+    },
+    {
+      "key": "scheduler.time.minutes",
+      "value": "{minutes}m"
+    },
+    {
+      "key": "scheduler.time.hours",
+      "value": "{hours}h"
+    },
+    {
+      "key": "scheduler.time.days",
+      "value": "{days}d"
+    },
+    {
+      "key": "scheduler.tooltip.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "scheduler.tooltip.execute",
+      "value": "Execute Now"
+    },
+    {
+      "key": "scheduler.tooltip.autoScheduleBlocked",
+      "value": "This task never runs on a schedule. Use Execute Now when you need it."
+    },
+    {
+      "key": "scheduler.dialog.title",
+      "value": "Edit Schedule Configuration"
+    },
+    {
+      "key": "scheduler.dialog.taskKey",
+      "value": "Task Key:"
+    },
+    {
+      "key": "scheduler.dialog.scheduleType",
+      "value": "Schedule Type:"
+    },
+    {
+      "key": "scheduler.dialog.description",
+      "value": "Description:"
+    },
+    {
+      "key": "scheduler.dialog.cronExpression",
+      "value": "Cron Expression"
+    },
+    {
+      "key": "scheduler.dialog.cronHelper",
+      "value": "Format: sec min hour day month dow (e.g., 0 0 1 * * *)"
+    },
+    {
+      "key": "scheduler.dialog.cronExamples",
+      "value": "Cron Expression Examples"
+    },
+    {
+      "key": "scheduler.dialog.fixedRate",
+      "value": "Fixed Rate (milliseconds)"
+    },
+    {
+      "key": "scheduler.dialog.fixedDelay",
+      "value": "Fixed Delay (milliseconds)"
+    },
+    {
+      "key": "scheduler.dialog.currentValue",
+      "value": "Current value: {value}"
+    },
+    {
+      "key": "scheduler.dialog.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "scheduler.dialog.nextExecution",
+      "value": "Next execution scheduled: {time}"
+    },
+    {
+      "key": "scheduler.dialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "scheduler.dialog.save",
+      "value": "Save"
+    },
+    {
+      "key": "scheduler.dialog.updated",
+      "value": "Schedule configuration has been updated."
+    },
+    {
+      "key": "scheduler.cron.every5min",
+      "value": "Every 5 minutes"
+    },
+    {
+      "key": "scheduler.cron.everyHour",
+      "value": "Every hour on the hour"
+    },
+    {
+      "key": "scheduler.cron.midnight",
+      "value": "Every day at midnight"
+    },
+    {
+      "key": "scheduler.cron.daily1am",
+      "value": "Every day at 1 AM"
+    },
+    {
+      "key": "scheduler.cron.weekdays9am",
+      "value": "Every weekday at 9 AM"
+    },
+    {
+      "key": "scheduler.cron.monday9am",
+      "value": "Every Monday at 9 AM"
+    },
+    {
+      "key": "scheduler.error.cronRequired",
+      "value": "Please enter a cron expression"
+    },
+    {
+      "key": "scheduler.error.cronFormat",
+      "value": "Cron expression must have 6 fields (sec min hour day month dow)"
+    },
+    {
+      "key": "scheduler.error.fixedRatePositive",
+      "value": "Fixed Rate value must be greater than 0"
+    },
+    {
+      "key": "scheduler.error.fixedDelayPositive",
+      "value": "Fixed Delay value must be greater than 0"
+    },
+    {
+      "key": "scheduler.error.updateFailed",
+      "value": "Failed to update schedule configuration."
+    },
+    {
+      "key": "projectHeader.tabs.exploratorySessions",
+      "value": "Exploratory Sessions"
+    },
+    {
+      "key": "exploratory.workspace.title",
+      "value": "Exploratory Session Workspace"
+    },
+    {
+      "key": "exploratory.workspace.badgeDraft",
+      "value": "UI Draft"
+    },
+    {
+      "key": "exploratory.view.charterManagement",
+      "value": "Charter Management"
+    },
+    {
+      "key": "exploratory.view.sessionList",
+      "value": "Session List"
+    },
+    {
+      "key": "exploratory.view.sessionEditor",
+      "value": "Session Editor"
+    },
+    {
+      "key": "exploratory.view.debriefApproval",
+      "value": "Debrief/Approval"
+    },
+    {
+      "key": "exploratory.view.sessionDetail",
+      "value": "Session Detail"
+    },
+    {
+      "key": "exploratory.charter.filter.status",
+      "value": "Status Filter"
+    },
+    {
+      "key": "exploratory.charter.create",
+      "value": "Create Charter"
+    },
+    {
+      "key": "exploratory.charter.dialog.createTitle",
+      "value": "Create Charter"
+    },
+    {
+      "key": "exploratory.charter.dialog.editTitle",
+      "value": "Edit Charter"
+    },
+    {
+      "key": "exploratory.charter.dialog.name",
+      "value": "Charter Name"
+    },
+    {
+      "key": "exploratory.charter.dialog.mission",
+      "value": "Mission"
+    },
+    {
+      "key": "exploratory.charter.dialog.status",
+      "value": "Status"
+    },
+    {
+      "key": "exploratory.session.filter.tester",
+      "value": "Tester"
+    },
+    {
+      "key": "exploratory.session.filter.linkedCharter",
+      "value": "Linked Charter"
+    },
+    {
+      "key": "exploratory.session.filter.periodFrom",
+      "value": "Period From"
+    },
+    {
+      "key": "exploratory.session.filter.periodTo",
+      "value": "Period To"
+    },
+    {
+      "key": "exploratory.editor.timer.start",
+      "value": "Start"
+    },
+    {
+      "key": "exploratory.editor.timer.pause",
+      "value": "Pause"
+    },
+    {
+      "key": "exploratory.editor.timer.resume",
+      "value": "Resume"
+    },
+    {
+      "key": "exploratory.editor.timer.end",
+      "value": "End"
+    },
+    {
+      "key": "exploratory.editor.field.environment",
+      "value": "Environment"
+    },
+    {
+      "key": "exploratory.editor.field.version",
+      "value": "Version"
+    },
+    {
+      "key": "exploratory.editor.field.netDuration",
+      "value": "Target Duration (min)"
+    },
+    {
+      "key": "exploratory.editor.charterSection.autoMission",
+      "value": "Auto-bound Mission"
+    },
+    {
+      "key": "exploratory.editor.notes.title",
+      "value": "Test Notes"
+    },
+    {
+      "key": "exploratory.editor.issue.title",
+      "value": "Bugs/Issues"
+    },
+    {
+      "key": "exploratory.editor.artifact.title",
+      "value": "Data/Artifacts"
+    },
+    {
+      "key": "exploratory.editor.artifact.upload",
+      "value": "Upload Evidence"
+    },
+    {
+      "key": "exploratory.debrief.report.title",
+      "value": "Debrief Report"
+    },
+    {
+      "key": "exploratory.debrief.leadComment",
+      "value": "Lead Comment"
+    },
+    {
+      "key": "exploratory.debrief.action.approve",
+      "value": "Approve"
+    },
+    {
+      "key": "exploratory.debrief.action.requestChanges",
+      "value": "Request Changes"
+    },
+    {
+      "key": "admin.globalDoc.requests.title",
+      "value": "📨 Global Document Requests"
+    },
+    {
+      "key": "admin.globalDoc.requests.empty",
+      "value": "No pending requests."
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedBy",
+      "value": "Requester"
+    },
+    {
+      "key": "admin.globalDoc.requests.message",
+      "value": "Message"
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedAt",
+      "value": "Requested At"
+    },
+    {
+      "key": "admin.globalDoc.requests.approve",
+      "value": "Approve"
+    },
+    {
+      "key": "admin.globalDoc.requests.reject",
+      "value": "Reject"
+    },
+    {
+      "key": "admin.globalDoc.requests.approveNote",
+      "value": "Approval note (optional)"
+    },
+    {
+      "key": "admin.globalDoc.requests.approved",
+      "value": "Request approved."
+    },
+    {
+      "key": "admin.globalDoc.requests.approveFailed",
+      "value": "Failed to approve the request."
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectNote",
+      "value": "Rejection reason (optional)"
+    },
+    {
+      "key": "admin.globalDoc.requests.rejected",
+      "value": "Request rejected."
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectFailed",
+      "value": "Failed to reject the request."
+    },
+    {
+      "key": "exploratory.session.confirmDelete",
+      "value": "Are you sure you want to delete this session?"
+    },
+    {
+      "key": "exploratory.session.saveSuccess",
+      "value": "Session has been saved successfully."
+    },
+    {
+      "key": "exploratory.session.error.charterRequired",
+      "value": "Please select an assigned test charter."
+    },
+    {
+      "key": "exploratory.session.status.draft",
+      "value": "Draft"
+    },
+    {
+      "key": "exploratory.session.status.running",
+      "value": "Running"
+    },
+    {
+      "key": "exploratory.session.status.paused",
+      "value": "Paused"
+    },
+    {
+      "key": "exploratory.session.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "exploratory.session.status.submitted",
+      "value": "Submitted"
+    },
+    {
+      "key": "exploratory.session.status.approved",
+      "value": "Approved"
+    },
+    {
+      "key": "exploratory.session.status.archived",
+      "value": "Archived"
+    },
+    {
+      "key": "exploratory.session.status.needsUpdate",
+      "value": "Needs Update"
+    },
+    {
+      "key": "google.config.status",
+      "value": "Integration Status"
+    },
+    {
+      "key": "google.config.disconnect",
+      "value": "Disconnect"
+    },
+    {
+      "key": "google.config.email",
+      "value": "Connected Service Account (Email)"
+    },
+    {
+      "key": "google.config.projectId",
+      "value": "Project ID"
+    },
+    {
+      "key": "google.config.lastUpdated",
+      "value": "Last Updated"
+    },
+    {
+      "key": "google.config.active",
+      "value": "Active"
+    },
+    {
+      "key": "google.config.inputDesc",
+      "value": "Paste the entire contents of the service account key (JSON) file downloaded from Google Cloud Console below."
+    },
+    {
+      "key": "google.config.placeholder",
+      "value": "{ \"type\": \"service_account\", ... }"
+    },
+    {
+      "key": "google.config.save",
+      "value": "Save Integration Settings"
+    },
+    {
+      "key": "google.config.update",
+      "value": "Update Settings"
+    },
+    {
+      "key": "google.config.fetchError",
+      "value": "An error occurred while loading Google settings."
+    },
+    {
+      "key": "google.config.saveError",
+      "value": "An error occurred while saving settings. Please check the format."
+    },
+    {
+      "key": "google.config.error.jsonRequired",
+      "value": "Please enter the JSON key content."
+    },
+    {
+      "key": "google.config.success.save",
+      "value": "Google Sheets settings have been successfully saved."
+    },
+    {
+      "key": "google.config.confirm.delete",
+      "value": "Are you sure you want to completely delete the Google integration settings? Access to related functions may be restricted."
+    },
+    {
+      "key": "google.config.success.delete",
+      "value": "Google integration has been disconnected."
+    },
+    {
+      "key": "google.config.error.deleteFailed",
+      "value": "An error occurred while disconnecting the integration."
+    },
+    {
+      "key": "google.config.noConfigDesc",
+      "value": "To use the test case export function, please enter the Google service account key content below."
+    },
+    {
+      "key": "google.config.form.updateTitle",
+      "value": "Update Authentication Info"
+    },
+    {
+      "key": "google.config.form.registerTitle",
+      "value": "Register New Authentication Info"
+    },
+    {
+      "key": "google.config.button.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "google.config.guide.openButton",
+      "value": "View Detailed Guide in New Window"
+    },
+    {
+      "key": "google.import.connection_required",
+      "value": "Google Sheets integration is required. Please register your service account JSON key first."
+    },
+    {
+      "key": "google.export.connection_required",
+      "value": "Google Sheets integration is required. Please register your service account JSON key first."
+    },
+    {
+      "key": "google.guide.title",
+      "value": "How to Create and Configure Google Service Account"
+    },
+    {
+      "key": "google.guide.step1",
+      "value": "1. Create a project in Google Cloud Console and enable 'Google Sheets API'."
+    },
+    {
+      "key": "google.guide.step2",
+      "value": "2. Create a 'Service Account' and issue/download a JSON key."
+    },
+    {
+      "key": "google.guide.step3",
+      "value": "3. Copy the contents of the downloaded JSON file and paste it into the input field above."
+    },
+    {
+      "key": "google.guide.step4",
+      "value": "4. (Important) Click the 'Share' button in the target Google Sheet file."
+    },
+    {
+      "key": "google.guide.step5",
+      "value": "5. Add the Service Account email address as an 'Editor'."
+    },
+    {
+      "key": "guide.viewer.title",
+      "value": "Guide"
+    },
+    {
+      "key": "guide.viewer.loading",
+      "value": "Loading guide..."
+    },
+    {
+      "key": "guide.viewer.error",
+      "value": "The requested guide document could not be found or an error occurred while loading."
+    },
+    {
+      "key": "guide.viewer.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "guide.viewer.print",
+      "value": "Print"
+    },
+    {
+      "key": "guide.viewer.close",
+      "value": "Close"
+    }
+  ]
+}

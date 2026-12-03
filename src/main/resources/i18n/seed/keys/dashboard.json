@@ -1,0 +1,412 @@
+{
+  "entries": [
+    {
+      "key": "dashboard.title",
+      "category": "dashboard",
+      "description": "대시보드 페이지 제목",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "dashboard.lastUpdated",
+      "category": "dashboard",
+      "description": "최근 업데이트 라벨",
+      "defaultValue": "최근 업데이트: {date}"
+    },
+    {
+      "key": "dashboard.refresh.button",
+      "category": "dashboard",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "dashboard.refresh.tooltip",
+      "category": "dashboard",
+      "description": "대시보드 새로고침 툴팁",
+      "defaultValue": "대시보드 새로고침"
+    },
+    {
+      "key": "dashboard.project.totalTestCases",
+      "category": "dashboard",
+      "description": "총 테스트케이스 수",
+      "defaultValue": "총 테스트케이스: {count}개"
+    },
+    {
+      "key": "dashboard.project.totalFolders",
+      "category": "dashboard",
+      "description": "총 폴더 수",
+      "defaultValue": "폴더: {count}개"
+    },
+    {
+      "key": "dashboard.project.members",
+      "category": "dashboard",
+      "description": "프로젝트 멤버 수",
+      "defaultValue": "프로젝트 멤버: {count}명"
+    },
+    {
+      "key": "dashboard.charts.recentTestResults",
+      "category": "dashboard",
+      "description": "최근 테스트케이스 결과 차트",
+      "defaultValue": "최근 테스트케이스 결과"
+    },
+    {
+      "key": "dashboard.charts.testResultsTrend",
+      "category": "dashboard",
+      "description": "테스트케이스 결과 추이 차트",
+      "defaultValue": "테스트케이스 결과 추이"
+    },
+    {
+      "key": "dashboard.charts.openTestRunResults",
+      "category": "dashboard",
+      "description": "오픈 테스트런별 결과 차트",
+      "defaultValue": "오픈 테스트런별 테스트케이스 결과"
+    },
+    {
+      "key": "dashboard.charts.assigneeResults",
+      "category": "dashboard",
+      "description": "담당자별 결과 차트",
+      "defaultValue": "오픈 테스트런 담당자별 테스트케이스 결과"
+    },
+    {
+      "key": "dashboard.charts.testPlanResults",
+      "category": "dashboard",
+      "description": "테스트 플랜별 결과 차트",
+      "defaultValue": "테스트 플랜별 최근 테스트 결과"
+    },
+    {
+      "key": "dashboard.charts.notRunTrend",
+      "category": "dashboard",
+      "description": "미실행 추이 차트",
+      "defaultValue": "오픈 테스트런 미실행 테스트케이스 추이"
+    },
+    {
+      "key": "dashboard.charts.last15Days",
+      "category": "dashboard",
+      "description": "최근 15일 필터",
+      "defaultValue": "최근 15일"
+    },
+    {
+      "key": "dashboard.loading.data",
+      "category": "dashboard",
+      "description": "대시보드 데이터 로딩",
+      "defaultValue": "📊 대시보드 데이터를 불러오는 중..."
+    },
+    {
+      "key": "dashboard.loading.chart",
+      "category": "dashboard",
+      "description": "차트 데이터 로딩",
+      "defaultValue": "데이터 로딩 중..."
+    },
+    {
+      "key": "dashboard.noData.message",
+      "category": "dashboard",
+      "description": "데이터 없음 메시지",
+      "defaultValue": "📋 대시보드 데이터가 없습니다. 프로젝트에 테스트 결과가 있는지 확인해주세요."
+    },
+    {
+      "key": "dashboard.noData.chart",
+      "category": "dashboard",
+      "description": "차트 데이터 없음",
+      "defaultValue": "표시할 데이터가 없습니다."
+    },
+    {
+      "key": "dashboard.noData.noActiveTestRuns",
+      "category": "dashboard",
+      "description": "진행 중인 테스트런 없음",
+      "defaultValue": "진행 중인 테스트런이 없습니다."
+    },
+    {
+      "key": "dashboard.error.solution",
+      "category": "dashboard",
+      "description": "에러 해결방법",
+      "defaultValue": "💡 해결방법: {action}"
+    },
+    {
+      "key": "dashboard.error.retry",
+      "category": "dashboard",
+      "description": "다시 시도 버튼",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "dashboard.error.goToLogin",
+      "category": "dashboard",
+      "description": "로그인 페이지로",
+      "defaultValue": "로그인 페이지로"
+    },
+    {
+      "key": "dashboard.error.details",
+      "category": "dashboard",
+      "description": "상세 정보",
+      "defaultValue": "상세 정보"
+    },
+    {
+      "key": "dashboard.status.complete",
+      "category": "dashboard",
+      "description": "완료 상태",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "dashboard.status.failureRate",
+      "category": "dashboard",
+      "description": "실패율",
+      "defaultValue": "실패 {rate}%"
+    },
+    {
+      "key": "dashboard.status.completedCount",
+      "category": "dashboard",
+      "description": "완료 건수",
+      "defaultValue": "{completed} / {total} 완료"
+    },
+    {
+      "key": "dashboard.sections.summary",
+      "category": "dashboard",
+      "description": "프로젝트 요약 섹션 제목",
+      "defaultValue": "프로젝트 요약"
+    },
+    {
+      "key": "dashboard.sections.charts",
+      "category": "dashboard",
+      "description": "테스트 현황 섹션 제목",
+      "defaultValue": "테스트 현황 및 트렌드"
+    },
+    {
+      "key": "dashboard.sections.details",
+      "category": "dashboard",
+      "description": "상세 분석 섹션 제목",
+      "defaultValue": "상세 분석"
+    },
+    {
+      "key": "dashboard.messages.selectProject",
+      "category": "dashboard",
+      "description": "프로젝트 선택 요청",
+      "defaultValue": "프로젝트를 선택해주세요."
+    },
+    {
+      "key": "dashboard.results.pass",
+      "category": "dashboard",
+      "description": "성공 결과",
+      "defaultValue": "성공"
+    },
+    {
+      "key": "dashboard.results.fail",
+      "category": "dashboard",
+      "description": "실패 결과",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "dashboard.results.blocked",
+      "category": "dashboard",
+      "description": "차단됨 결과",
+      "defaultValue": "차단됨"
+    },
+    {
+      "key": "dashboard.results.skipped",
+      "category": "dashboard",
+      "description": "건너뜀 결과",
+      "defaultValue": "건너뜀"
+    },
+    {
+      "key": "dashboard.results.notrun",
+      "category": "dashboard",
+      "description": "미실행 결과",
+      "defaultValue": "미실행"
+    },
+    {
+      "key": "dashboard.status.pass",
+      "category": "dashboard",
+      "description": "성공 차트 라벨",
+      "defaultValue": "성공"
+    },
+    {
+      "key": "dashboard.status.fail",
+      "category": "dashboard",
+      "description": "실패 차트 라벨",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "dashboard.status.blocked",
+      "category": "dashboard",
+      "description": "차단됨 차트 라벨",
+      "defaultValue": "차단됨"
+    },
+    {
+      "key": "dashboard.status.notrun",
+      "category": "dashboard",
+      "description": "미실행 차트 라벨",
+      "defaultValue": "미실행"
+    },
+    {
+      "key": "dashboard.status.skipped",
+      "category": "dashboard",
+      "description": "건너뜀 차트 라벨",
+      "defaultValue": "건너뜀"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "category": "dashboard",
+      "description": "시스템 대시보드 제목",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalOrganizations",
+      "category": "dashboard",
+      "description": "총 조직 수 메트릭",
+      "defaultValue": "총 조직 수"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalOrganizations.subtitle",
+      "category": "dashboard",
+      "description": "총 조직 수 부제목",
+      "defaultValue": "활성 조직"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalProjects",
+      "category": "dashboard",
+      "description": "총 프로젝트 수 메트릭",
+      "defaultValue": "총 프로젝트 수"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalProjects.subtitle",
+      "category": "dashboard",
+      "description": "총 프로젝트 수 부제목",
+      "defaultValue": "전체 프로젝트"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalTestCases",
+      "category": "dashboard",
+      "description": "총 테스트케이스 메트릭",
+      "defaultValue": "총 테스트케이스"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalTestCases.subtitle",
+      "category": "dashboard",
+      "description": "총 테스트케이스 부제목",
+      "defaultValue": "작성된 테스트케이스"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers",
+      "category": "dashboard",
+      "description": "총 사용자 수 메트릭",
+      "defaultValue": "총 사용자 수"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers.subtitle",
+      "category": "dashboard",
+      "description": "총 사용자 수 부제목",
+      "defaultValue": "등록된 사용자"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalMembers",
+      "category": "dashboard",
+      "description": "총 멤버 수 메트릭",
+      "defaultValue": "총 프로젝트 참여"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalMembers.subtitle",
+      "category": "dashboard",
+      "description": "총 멤버 수 부제목",
+      "defaultValue": "프로젝트 멤버십 수"
+    },
+    {
+      "key": "organization.dashboard.tabs.organizationStatus",
+      "category": "dashboard",
+      "description": "조직 현황 탭",
+      "defaultValue": "조직 현황"
+    },
+    {
+      "key": "organization.dashboard.tabs.testStatistics",
+      "category": "dashboard",
+      "description": "테스트 통계 탭",
+      "defaultValue": "테스트 통계"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution",
+      "category": "dashboard",
+      "description": "조직별 프로젝트 분포 차트",
+      "defaultValue": "조직별 프로젝트 분포"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.projects",
+      "category": "dashboard",
+      "description": "프로젝트 수 차트 라벨",
+      "defaultValue": "프로젝트 수"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.members",
+      "category": "dashboard",
+      "description": "멤버 수 차트 라벨",
+      "defaultValue": "멤버 수"
+    },
+    {
+      "key": "organization.dashboard.charts.organizationList",
+      "category": "dashboard",
+      "description": "조직 목록 제목",
+      "defaultValue": "조직 목록"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDistribution",
+      "category": "dashboard",
+      "description": "테스트 결과 분포 차트",
+      "defaultValue": "테스트 결과 분포"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDetails",
+      "category": "dashboard",
+      "description": "테스트 결과 상세 제목",
+      "defaultValue": "테스트 결과 상세"
+    },
+    {
+      "key": "organization.dashboard.list.projectCount",
+      "category": "dashboard",
+      "description": "프로젝트 개수 표시",
+      "defaultValue": "프로젝트: {count}개"
+    },
+    {
+      "key": "organization.dashboard.list.memberCount",
+      "category": "dashboard",
+      "description": "멤버 개수 표시",
+      "defaultValue": "멤버: {count}명"
+    },
+    {
+      "key": "organization.dashboard.testResults.success",
+      "category": "dashboard",
+      "description": "성공 테스트 결과",
+      "defaultValue": "성공"
+    },
+    {
+      "key": "organization.dashboard.testResults.failure",
+      "category": "dashboard",
+      "description": "실패 테스트 결과",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "organization.dashboard.testResults.blocked",
+      "category": "dashboard",
+      "description": "차단됨 테스트 결과",
+      "defaultValue": "차단됨"
+    },
+    {
+      "key": "organization.dashboard.testResults.notRun",
+      "category": "dashboard",
+      "description": "미실행 테스트 결과",
+      "defaultValue": "미실행"
+    },
+    {
+      "key": "dashboard.source.manual",
+      "category": "dashboard",
+      "description": "수동 테스트 소스",
+      "defaultValue": "수동 테스트"
+    },
+    {
+      "key": "dashboard.source.automated",
+      "category": "dashboard",
+      "description": "자동화 테스트 소스",
+      "defaultValue": "자동화 테스트"
+    },
+    {
+      "key": "dashboard.source.total",
+      "category": "dashboard",
+      "description": "전체 합계 소스",
+      "defaultValue": "전체 합계"
+    }
+  ]
+}

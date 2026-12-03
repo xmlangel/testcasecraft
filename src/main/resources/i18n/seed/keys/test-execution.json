@@ -1,0 +1,1090 @@
+{
+  "entries": [
+    {
+      "key": "testExecution.createTitle",
+      "category": "testExecution",
+      "description": "테스트 실행 등록 제목",
+      "defaultValue": "테스트 실행 등록"
+    },
+    {
+      "key": "testExecution.list.title",
+      "category": "testExecution",
+      "description": "실행 이력 제목",
+      "defaultValue": "실행 이력"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "category": "testExecution",
+      "description": "새 실행 버튼",
+      "defaultValue": "새 실행"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "category": "testExecution",
+      "description": "실행 이력 없음 메시지",
+      "defaultValue": "실행 이력이 없습니다."
+    },
+    {
+      "key": "testExecution.list.delete",
+      "category": "testExecution",
+      "description": "실행 삭제 확인",
+      "defaultValue": "실행 삭제"
+    },
+    {
+      "key": "testExecution.list.deleteConfirm",
+      "category": "testExecution",
+      "description": "실행 삭제 확인 메시지",
+      "defaultValue": "정말로 이 실행을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.form.name",
+      "category": "testExecution",
+      "description": "실행명 라벨",
+      "defaultValue": "실행명"
+    },
+    {
+      "key": "testExecution.form.testPlan",
+      "category": "testExecution",
+      "description": "테스트 계획 라벨",
+      "defaultValue": "테스트 계획"
+    },
+    {
+      "key": "testExecution.form.description",
+      "category": "testExecution",
+      "description": "설명 라벨",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "testExecution.form.status",
+      "category": "testExecution",
+      "description": "상태 라벨",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "testExecution.form.startDate",
+      "category": "testExecution",
+      "description": "시작일시 라벨",
+      "defaultValue": "시작일시"
+    },
+    {
+      "key": "testExecution.form.endDate",
+      "category": "testExecution",
+      "description": "종료일시 라벨",
+      "defaultValue": "종료일시"
+    },
+    {
+      "key": "testExecution.form.progress",
+      "category": "testExecution",
+      "description": "진행률 라벨",
+      "defaultValue": "진행률"
+    },
+    {
+      "key": "testExecution.form.executionInfo",
+      "category": "testExecution",
+      "description": "실행 정보 제목",
+      "defaultValue": "실행 정보"
+    },
+    {
+      "key": "testExecution.executionSummary",
+      "category": "testExecution",
+      "description": "실행 요약 제목",
+      "defaultValue": "실행 요약"
+    },
+    {
+      "key": "testExecution.buttons.save",
+      "category": "testExecution",
+      "description": "저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "testExecution.buttons.saveAndStart",
+      "category": "testExecution",
+      "description": "저장 및 시작 버튼",
+      "defaultValue": "저장 및 시작"
+    },
+    {
+      "key": "testExecution.buttons.start",
+      "category": "testExecution",
+      "description": "실행시작 버튼",
+      "defaultValue": "실행시작"
+    },
+    {
+      "key": "testExecution.buttons.complete",
+      "category": "testExecution",
+      "description": "실행완료 버튼",
+      "defaultValue": "실행완료"
+    },
+    {
+      "key": "testExecution.buttons.restart",
+      "category": "testExecution",
+      "description": "재실행 버튼",
+      "defaultValue": "재실행"
+    },
+    {
+      "key": "testExecution.buttons.list",
+      "category": "testExecution",
+      "description": "목록 버튼",
+      "defaultValue": "목록"
+    },
+    {
+      "key": "testExecution.buttons.cancel",
+      "category": "testExecution",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testExecution.buttons.resultInput",
+      "category": "testExecution",
+      "description": "결과입력 버튼",
+      "defaultValue": "결과입력"
+    },
+    {
+      "key": "testExecution.buttons.previousResults",
+      "category": "testExecution",
+      "description": "이전결과 버튼",
+      "defaultValue": "이전결과"
+    },
+    {
+      "key": "testExecution.buttons.attachments",
+      "category": "testExecution",
+      "description": "첨부파일 버튼",
+      "defaultValue": "첨부파일"
+    },
+    {
+      "key": "testExecution.buttons.executionGuide",
+      "category": "testExecution",
+      "description": "실행 절차 버튼",
+      "defaultValue": "실행 절차"
+    },
+    {
+      "key": "testExecution.buttons.hideGuide",
+      "category": "testExecution",
+      "description": "안내 숨기기 버튼",
+      "defaultValue": "안내 숨기기"
+    },
+    {
+      "key": "testExecution.buttons.close",
+      "category": "testExecution",
+      "description": "닫기 버튼",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "testExecution.table.folderCase",
+      "category": "testExecution",
+      "description": "폴더/케이스 컬럼",
+      "defaultValue": "폴더/케이스"
+    },
+    {
+      "key": "testExecution.table.caseName",
+      "category": "testExecution",
+      "description": "케이스명 컬럼",
+      "defaultValue": "케이스명"
+    },
+    {
+      "key": "testExecution.table.result",
+      "category": "testExecution",
+      "description": "결과 컬럼",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testExecution.table.executedAt",
+      "category": "testExecution",
+      "description": "실행일시 컬럼",
+      "defaultValue": "실행일시"
+    },
+    {
+      "key": "testExecution.table.executedBy",
+      "category": "testExecution",
+      "description": "실행자 컬럼",
+      "defaultValue": "실행자"
+    },
+    {
+      "key": "testExecution.table.notes",
+      "category": "testExecution",
+      "description": "비고 컬럼",
+      "defaultValue": "비고"
+    },
+    {
+      "key": "testExecution.table.jiraId",
+      "category": "testExecution",
+      "description": "JIRA ID 컬럼",
+      "defaultValue": "JIRA ID"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "category": "testExecution",
+      "description": "첨부파일 컬럼",
+      "defaultValue": "첨부파일"
+    },
+    {
+      "key": "testExecution.table.executionId",
+      "category": "testExecution",
+      "description": "실행 ID 컬럼",
+      "defaultValue": "실행ID"
+    },
+    {
+      "key": "testExecution.table.executionName",
+      "category": "testExecution",
+      "description": "실행명 컬럼",
+      "defaultValue": "실행명"
+    },
+    {
+      "key": "testExecution.table.folder",
+      "category": "testExecution",
+      "description": "폴더 컬럼",
+      "defaultValue": "폴더"
+    },
+    {
+      "key": "testExecution.table.tags",
+      "category": "testExecution",
+      "description": "태그 컬럼",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "testExecution.tree.expandFolder",
+      "category": "testExecution",
+      "description": "폴더 펼치기 버튼",
+      "defaultValue": "폴더 펼치기"
+    },
+    {
+      "key": "testExecution.tree.collapseFolder",
+      "category": "testExecution",
+      "description": "폴더 접기 버튼",
+      "defaultValue": "폴더 접기"
+    },
+    {
+      "key": "testExecution.tree.expandAll",
+      "category": "testExecution",
+      "description": "폴더 모두 펼치기 버튼",
+      "defaultValue": "폴더 모두 펼치기"
+    },
+    {
+      "key": "testExecution.tree.collapseAll",
+      "category": "testExecution",
+      "description": "폴더 모두 접기 버튼",
+      "defaultValue": "폴더 모두 접기"
+    },
+    {
+      "key": "testExecution.tree.disabledByFilter",
+      "category": "testExecution",
+      "description": "필터 적용 중 접기 비활성 안내",
+      "defaultValue": "필터가 걸려 있어 모두 펼쳐 보여줍니다"
+    },
+    {
+      "key": "testExecution.table.selectAll",
+      "category": "testExecution",
+      "description": "전체 선택 체크박스 aria-label",
+      "defaultValue": "모든 테스트케이스 선택"
+    },
+    {
+      "key": "testExecution.table.selectTestCase",
+      "category": "testExecution",
+      "description": "개별 테스트케이스 선택 체크박스 aria-label",
+      "defaultValue": "테스트케이스 선택:"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "category": "testExecution",
+      "description": "시작 전 상태",
+      "defaultValue": "Not Started"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "category": "testExecution",
+      "description": "진행 중 상태",
+      "defaultValue": "In Progress"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "category": "testExecution",
+      "description": "완료 상태",
+      "defaultValue": "Completed"
+    },
+    {
+      "key": "testExecution.stats.pass",
+      "category": "testExecution",
+      "description": "통과 통계",
+      "defaultValue": "Pass: {count}"
+    },
+    {
+      "key": "testExecution.stats.fail",
+      "category": "testExecution",
+      "description": "실패 통계",
+      "defaultValue": "Fail: {count}"
+    },
+    {
+      "key": "testExecution.stats.notrun",
+      "category": "testExecution",
+      "description": "미실행 통계",
+      "defaultValue": "NotRun: {count}"
+    },
+    {
+      "key": "testExecution.stats.blocked",
+      "category": "testExecution",
+      "description": "블록됨 통계",
+      "defaultValue": "Blocked: {count}"
+    },
+    {
+      "key": "testExecution.stats.total",
+      "category": "testExecution",
+      "description": "총 개수",
+      "defaultValue": "총 {count} 건"
+    },
+    {
+      "key": "testExecution.options.startImmediately",
+      "category": "testExecution",
+      "description": "즉시 실행 시작 옵션",
+      "defaultValue": "저장 후 즉시 실행 시작"
+    },
+    {
+      "key": "testExecution.options.startImmediately.description",
+      "category": "testExecution",
+      "description": "즉시 실행 시작 설명",
+      "defaultValue": "체크하면 저장과 동시에 테스트 실행이 '진행 중' 상태로 변경되며, 창을 닫지 않고 현재 화면에서 바로 테스트를 시작할 수 있습니다"
+    },
+    {
+      "key": "testExecution.previousResults.executionDate",
+      "category": "testExecution",
+      "description": "실행일시 컬럼",
+      "defaultValue": "실행일시"
+    },
+    {
+      "key": "testExecution.previousResults.executionId",
+      "category": "testExecution",
+      "description": "실행ID 컬럼",
+      "defaultValue": "실행ID"
+    },
+    {
+      "key": "testExecution.previousResults.executionName",
+      "category": "testExecution",
+      "description": "실행명 컬럼",
+      "defaultValue": "실행명"
+    },
+    {
+      "key": "testExecution.previousResults.executor",
+      "category": "testExecution",
+      "description": "실행자 컬럼",
+      "defaultValue": "실행자"
+    },
+    {
+      "key": "testExecution.pagination.showing",
+      "category": "testExecution",
+      "description": "페이지 정보 표시",
+      "defaultValue": "총 {total}개 항목 중 {start}-{end}개 표시"
+    },
+    {
+      "key": "testExecution.pagination.page",
+      "category": "testExecution",
+      "description": "페이지 정보",
+      "defaultValue": "페이지 {current} / {total}"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "category": "testExecution",
+      "description": "테스트 결과 첨부파일 제목",
+      "defaultValue": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.attachments.view",
+      "category": "testExecution",
+      "description": "첨부파일 보기",
+      "defaultValue": "첨부파일 보기"
+    },
+    {
+      "key": "testExecution.progress",
+      "category": "testExecution",
+      "description": "진행률",
+      "defaultValue": "진행률"
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "category": "testExecution",
+      "description": "실행 삭제 제목",
+      "defaultValue": "실행 삭제"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "category": "testExecution",
+      "description": "실행 삭제 확인 메시지",
+      "defaultValue": "정말로 이 실행을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "category": "testExecution",
+      "description": "취소",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "category": "testExecution",
+      "description": "삭제",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testExecution.list.searchPlaceholder",
+      "category": "testExecution",
+      "description": "검색 플레이스홀더",
+      "defaultValue": "제목 검색"
+    },
+    {
+      "key": "testExecution.list.refresh",
+      "category": "testExecution",
+      "description": "목록 새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "testExecution.form.executionName",
+      "category": "testExecution",
+      "description": "실행명",
+      "defaultValue": "실행명"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "category": "testExecution",
+      "description": "테스트 실행 절차 안내",
+      "defaultValue": "📋 테스트 실행 절차 안내"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "category": "testExecution",
+      "description": "1단계 제목",
+      "defaultValue": "1. 테스트 실행 준비"
+    },
+    {
+      "key": "testExecution.guide.step1.description",
+      "category": "testExecution",
+      "description": "1단계 설명",
+      "defaultValue": "실행명, 테스트 계획, 설명을 입력하고 '저장' 버튼을 클릭합니다."
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "category": "testExecution",
+      "description": "2단계 제목",
+      "defaultValue": "2. 실행 시작"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "category": "testExecution",
+      "description": "2단계 설명",
+      "defaultValue": "'실행시작' 버튼을 클릭하면 테스트 실행이 '진행 중' 상태로 변경됩니다."
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "category": "testExecution",
+      "description": "3단계 제목",
+      "defaultValue": "3. 테스트 케이스 실행"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "category": "testExecution",
+      "description": "3단계 설명",
+      "defaultValue": "각 테스트 케이스의 '결과입력' 버튼을 클릭하여 테스트 결과를 기록합니다."
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "category": "testExecution",
+      "description": "4단계 제목",
+      "defaultValue": "4. 실행 완료"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "category": "testExecution",
+      "description": "4단계 설명",
+      "defaultValue": "모든 테스트가 완료되면 '실행완료' 버튼을 클릭하여 실행을 완료합니다."
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "category": "testExecution",
+      "description": "5단계 제목",
+      "defaultValue": "5. 결과 확인"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "category": "testExecution",
+      "description": "5단계 설명",
+      "defaultValue": "진행률과 결과 통계를 확인하고, 필요시 '이전결과' 버튼으로 과거 실행 내역을 조회할 수 있습니다."
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "category": "testExecution",
+      "description": "6단계 제목",
+      "defaultValue": "6. 재실행 (완료 후)"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "category": "testExecution",
+      "description": "6단계 설명",
+      "defaultValue": "완료된 테스트 실행은 '재실행' 버튼을 클릭하여 다시 진행 중 상태로 변경하고 추가 테스트를 수행할 수 있습니다."
+    },
+    {
+      "key": "testExecution.table.viewAttachments",
+      "category": "testExecution",
+      "description": "첨부파일 보기 툴팁",
+      "defaultValue": "첨부파일 보기"
+    },
+    {
+      "key": "testExecution.form.registerTitle",
+      "category": "testExecution",
+      "description": "테스트 실행 등록 제목",
+      "defaultValue": "테스트 실행 등록"
+    },
+    {
+      "key": "testExecution.form.editTitle",
+      "category": "testExecution",
+      "description": "테스트 실행 편집 제목",
+      "defaultValue": "테스트 실행: {name}"
+    },
+    {
+      "key": "testExecution.form.editTitleFallback",
+      "category": "testExecution",
+      "description": "실행 이름 대체 제목",
+      "defaultValue": "테스트 실행"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "category": "testExecution",
+      "description": "첨부파일",
+      "defaultValue": "첨부파일"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "category": "testExecution",
+      "description": "첨부파일 다이얼로그 제목",
+      "defaultValue": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "common.list",
+      "category": "common",
+      "description": "목록",
+      "defaultValue": "목록"
+    },
+    {
+      "key": "common.cancel",
+      "category": "common",
+      "description": "취소",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testExecution.pagination.info",
+      "category": "testExecution",
+      "description": "페이지 정보",
+      "defaultValue": "총 {totalItems}개 항목 중 {start}-{end}개 표시"
+    },
+    {
+      "key": "testExecution.pagination.page",
+      "category": "testExecution",
+      "description": "페이지",
+      "defaultValue": "페이지 {current} / {total}"
+    },
+    {
+      "key": "testExecution.previousResults.table.tags",
+      "category": "testExecution",
+      "description": "태그",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "testExecution.previousResults.table.actions",
+      "category": "testExecution",
+      "description": "작업",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "testExecution.previousResults.action.edit",
+      "category": "testExecution",
+      "description": "수정",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "testExecution.previousResults.action.delete",
+      "category": "testExecution",
+      "description": "삭제",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.title",
+      "category": "testExecution",
+      "description": "테스트 결과 삭제 제목",
+      "defaultValue": "테스트 결과 삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.confirm",
+      "category": "testExecution",
+      "description": "테스트 결과 삭제 확인",
+      "defaultValue": "정말로 이 테스트 결과를 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.previousResults.delete.info",
+      "category": "testExecution",
+      "description": "삭제할 결과 정보",
+      "defaultValue": "결과: {result} | 실행일시: {executedAt}"
+    },
+    {
+      "key": "testExecution.previousResults.delete.cancel",
+      "category": "testExecution",
+      "description": "취소",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testExecution.previousResults.delete.delete",
+      "category": "testExecution",
+      "description": "삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.deleting",
+      "category": "testExecution",
+      "description": "삭제 중",
+      "defaultValue": "삭제 중..."
+    },
+    {
+      "key": "testExecution.previousResults.attachments.title",
+      "category": "testExecution",
+      "description": "테스트 결과 첨부파일 다이얼로그 제목",
+      "defaultValue": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.jira.urlNotSet",
+      "category": "testExecution",
+      "description": "JIRA URL 미설정",
+      "defaultValue": "{issueKey} (JIRA URL 미설정)"
+    },
+    {
+      "key": "testExecution.jira.historical",
+      "category": "testExecution",
+      "description": "JIRA 과거 연결 이력 안내",
+      "defaultValue": "과거 연결 이력"
+    },
+    {
+      "key": "testExecution.form.saveAndStart",
+      "category": "testExecution",
+      "description": "저장 및 시작",
+      "defaultValue": "저장 및 시작"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyLabel",
+      "category": "testExecution",
+      "description": "즉시 실행 시작",
+      "defaultValue": "저장 후 즉시 실행 시작"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyDescription",
+      "category": "testExecution",
+      "description": "즉시 실행 시작 설명",
+      "defaultValue": "체크하면 저장과 동시에 테스트 실행이 '진행 중' 상태로 변경되며, 창을 닫지 않고 현재 화면에서 바로 테스트를 시작할 수 있습니다"
+    },
+    {
+      "key": "testExecution.guide.hide",
+      "category": "testExecution",
+      "description": "안내 숨기기",
+      "defaultValue": "안내 숨기기"
+    },
+    {
+      "key": "testExecution.guide.show",
+      "category": "testExecution",
+      "description": "실행 절차",
+      "defaultValue": "실행 절차"
+    },
+    {
+      "key": "testExecution.actions.enterResult",
+      "category": "testExecution",
+      "description": "결과입력",
+      "defaultValue": "결과입력"
+    },
+    {
+      "key": "testExecution.actions.prevResults",
+      "category": "testExecution",
+      "description": "이전결과",
+      "defaultValue": "이전결과"
+    },
+    {
+      "key": "testExecution.actions.startExecution",
+      "category": "testExecution",
+      "description": "실행시작",
+      "defaultValue": "실행시작"
+    },
+    {
+      "key": "testExecution.actions.completeExecution",
+      "category": "testExecution",
+      "description": "실행완료",
+      "defaultValue": "실행완료"
+    },
+    {
+      "key": "testExecution.actions.restartExecution",
+      "category": "testExecution",
+      "description": "재실행",
+      "defaultValue": "재실행"
+    },
+    {
+      "key": "testExecution.table.enterResult",
+      "category": "testExecution",
+      "description": "결과입력",
+      "defaultValue": "결과입력"
+    },
+    {
+      "key": "testExecution.table.prevResults",
+      "category": "testExecution",
+      "description": "이전결과",
+      "defaultValue": "이전결과"
+    },
+    {
+      "key": "testExecution.prevResults.title",
+      "category": "testExecution",
+      "description": "이전 실행 결과",
+      "defaultValue": "이전 실행 결과"
+    },
+    {
+      "key": "testExecution.prevResults.noResults",
+      "category": "testExecution",
+      "description": "이전 실행 결과 없음",
+      "defaultValue": "이전 실행 결과가 없습니다."
+    },
+    {
+      "key": "testExecution.attachments.dialogTitle",
+      "category": "testExecution",
+      "description": "테스트 결과 첨부파일",
+      "defaultValue": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "category": "testExecution",
+      "description": "테스트 실행 가이드",
+      "defaultValue": "테스트 실행 가이드"
+    },
+    {
+      "key": "testExecution.guide.hideGuide",
+      "category": "testExecution",
+      "description": "가이드 숨기기",
+      "defaultValue": "가이드 숨기기"
+    },
+    {
+      "key": "testExecution.guide.showGuide",
+      "category": "testExecution",
+      "description": "가이드 보기",
+      "defaultValue": "가이드 보기"
+    },
+    {
+      "key": "testExecution.form.description",
+      "category": "testExecution",
+      "description": "설명",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "category": "testExecution",
+      "description": "단계 1 제목",
+      "defaultValue": "단계 1: 테스트 플랜 선택"
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "category": "testExecution",
+      "description": "단계 2 제목",
+      "defaultValue": "단계 2: 실행 정보 입력"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "category": "testExecution",
+      "description": "단계 2 설명",
+      "defaultValue": "테스트 실행명, 설명, 담당자 등 기본 정보를 입력합니다"
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "category": "testExecution",
+      "description": "단계 3 제목",
+      "defaultValue": "단계 3: 테스트 케이스 확인"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "category": "testExecution",
+      "description": "단계 3 설명",
+      "defaultValue": "선택된 테스트 플랜의 케이스들을 확인하고 실행 순서를 조정할 수 있습니다"
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "category": "testExecution",
+      "description": "단계 4 제목",
+      "defaultValue": "단계 4: 실행 시작"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "category": "testExecution",
+      "description": "단계 4 설명",
+      "defaultValue": "모든 정보를 확인 후 테스트 실행을 시작합니다"
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "category": "testExecution",
+      "description": "단계 5 제목",
+      "defaultValue": "단계 5: 결과 입력"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "category": "testExecution",
+      "description": "단계 5 설명",
+      "defaultValue": "각 테스트 케이스별로 실행 결과를 입력합니다"
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "category": "testExecution",
+      "description": "단계 6 제목",
+      "defaultValue": "단계 6: 실행 완료"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "category": "testExecution",
+      "description": "단계 6 설명",
+      "defaultValue": "모든 테스트 케이스 실행이 완료되면 전체 실행을 종료합니다"
+    },
+    {
+      "key": "testExecution.form.totalCount",
+      "category": "testExecution",
+      "description": "총 개수",
+      "defaultValue": "총 {count}건"
+    },
+    {
+      "key": "testExecution.table.noData",
+      "category": "testExecution",
+      "description": "데이터 없음",
+      "defaultValue": "표시할 데이터가 없습니다."
+    },
+    {
+      "key": "testExecution.form.tags",
+      "category": "testExecution",
+      "description": "태그 라벨",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "testExecution.form.tagsPlaceholder",
+      "category": "testExecution",
+      "description": "태그 입력 안내",
+      "defaultValue": "태그를 입력하고 Enter를 누르세요"
+    },
+    {
+      "key": "testExecution.helper.tags",
+      "category": "testExecution",
+      "description": "태그 도움말",
+      "defaultValue": "여러 태그를 입력할 수 있습니다."
+    },
+    {
+      "key": "testExecution.bulk.selectedCount",
+      "category": "testExecution",
+      "description": "선택된 개수",
+      "defaultValue": "{count}개 선택됨"
+    },
+    {
+      "key": "testExecution.bulk.actionToolbar.deselect",
+      "category": "testExecution",
+      "description": "선택 해제 버튼",
+      "defaultValue": "선택 해제"
+    },
+    {
+      "key": "testExecution.bulk.dialog.title",
+      "category": "testExecution",
+      "description": "일괄 결과 입력 다이얼로그 제목",
+      "defaultValue": "일괄 결과 입력"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectedCases",
+      "category": "testExecution",
+      "description": "선택된 테스트케이스",
+      "defaultValue": "선택된 테스트케이스"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectResult",
+      "category": "testExecution",
+      "description": "결과 선택",
+      "defaultValue": "결과 선택"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonNotes",
+      "category": "testExecution",
+      "description": "공통 비고",
+      "defaultValue": "공통 비고"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonTags",
+      "category": "testExecution",
+      "description": "공통 태그",
+      "defaultValue": "공통 태그"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonJiraId",
+      "category": "testExecution",
+      "description": "공통 JIRA ID",
+      "defaultValue": "공통 JIRA ID"
+    },
+    {
+      "key": "testExecution.bulk.dialog.confirm",
+      "category": "testExecution",
+      "description": "확인 버튼",
+      "defaultValue": "확인"
+    },
+    {
+      "key": "testExecution.bulk.dialog.cancel",
+      "category": "testExecution",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testExecution.bulk.success",
+      "category": "testExecution",
+      "description": "일괄 결과 저장 성공",
+      "defaultValue": "{count}개 테스트케이스 결과가 저장되었습니다"
+    },
+    {
+      "key": "testExecution.bulk.error",
+      "category": "testExecution",
+      "description": "일괄 결과 저장 오류",
+      "defaultValue": "일괄 결과 저장 중 오류 발생: {error}"
+    },
+    {
+      "key": "testExecution.bulk.processing",
+      "category": "testExecution",
+      "description": "일괄 처리 진행 중",
+      "defaultValue": "{current}/{total} 처리 중..."
+    },
+    {
+      "key": "testExecution.table.priority",
+      "category": "testExecution",
+      "description": "우선순위 컬럼",
+      "defaultValue": "우선순위"
+    },
+    {
+      "key": "testExecution.filter.title",
+      "category": "testExecution",
+      "description": "필터 제목",
+      "defaultValue": "필터"
+    },
+    {
+      "key": "testExecution.filter.active",
+      "category": "testExecution",
+      "description": "필터 적용 중 표시",
+      "defaultValue": "적용 중"
+    },
+    {
+      "key": "testExecution.filter.all",
+      "category": "testExecution",
+      "description": "전체 선택",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "testExecution.filter.priority",
+      "category": "testExecution",
+      "description": "우선순위 필터",
+      "defaultValue": "우선순위"
+    },
+    {
+      "key": "testExecution.filter.priority.high",
+      "category": "testExecution",
+      "description": "높은 우선순위",
+      "defaultValue": "높음"
+    },
+    {
+      "key": "testExecution.filter.priority.medium",
+      "category": "testExecution",
+      "description": "중간 우선순위",
+      "defaultValue": "중간"
+    },
+    {
+      "key": "testExecution.filter.priority.low",
+      "category": "testExecution",
+      "description": "낮은 우선순위",
+      "defaultValue": "낮음"
+    },
+    {
+      "key": "testExecution.filter.result",
+      "category": "testExecution",
+      "description": "결과 필터",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testExecution.filter.result.pass",
+      "category": "testExecution",
+      "description": "통과 결과",
+      "defaultValue": "PASS"
+    },
+    {
+      "key": "testExecution.filter.result.fail",
+      "category": "testExecution",
+      "description": "실패 결과",
+      "defaultValue": "FAIL"
+    },
+    {
+      "key": "testExecution.filter.result.blocked",
+      "category": "testExecution",
+      "description": "블록 결과",
+      "defaultValue": "BLOCKED"
+    },
+    {
+      "key": "testExecution.filter.result.notRun",
+      "category": "testExecution",
+      "description": "미실행 결과",
+      "defaultValue": "NOT RUN"
+    },
+    {
+      "key": "testExecution.filter.executedBy",
+      "category": "testExecution",
+      "description": "실행자 필터",
+      "defaultValue": "실행자"
+    },
+    {
+      "key": "testExecution.filter.executedBy.placeholder",
+      "category": "testExecution",
+      "description": "실행자 입력 안내",
+      "defaultValue": "username"
+    },
+    {
+      "key": "testExecution.filter.jiraIssueKey",
+      "category": "testExecution",
+      "description": "JIRA 아이디 필터",
+      "defaultValue": "JIRA 아이디"
+    },
+    {
+      "key": "testExecution.filter.testCaseId",
+      "category": "testExecution",
+      "description": "ICT-435 케이스 아이디 필터",
+      "defaultValue": "케이스 아이디"
+    },
+    {
+      "key": "testExecution.filter.testCaseId.placeholder",
+      "category": "testExecution",
+      "description": "ICT-435 케이스 아이디 필터 입력 안내",
+      "defaultValue": "TC-0001, TC-0002 (콤마로 여러 개)"
+    },
+    {
+      "key": "testExecution.filter.apply",
+      "category": "testExecution",
+      "description": "필터 적용 버튼",
+      "defaultValue": "적용"
+    },
+    {
+      "key": "testExecution.filter.clear",
+      "category": "testExecution",
+      "description": "필터 초기화 버튼",
+      "defaultValue": "초기화"
+    },
+    {
+      "key": "testExecution.filter.testCaseName",
+      "category": "testExecution",
+      "description": "테스트 케이스명 필터",
+      "defaultValue": "테스트 케이스명"
+    },
+    {
+      "key": "testExecution.filter.testCaseName.placeholder",
+      "category": "testExecution",
+      "description": "테스트 케이스명 입력 안내",
+      "defaultValue": "케이스명 검색"
+    },
+    {
+      "key": "testExecution.table.actions",
+      "category": "testExecution",
+      "description": "작업 컬럼 헤더",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "testExecution.error.alreadyCompleted",
+      "category": "testExecution",
+      "description": "완료된 실행 결과 업데이트 차단 오류",
+      "defaultValue": "이미 완료된 테스트 실행입니다. 결과를 입력하거나 수정할 수 없습니다."
+    }
+  ]
+}

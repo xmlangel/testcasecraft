@@ -19,8 +19,14 @@ const TRANSLATIONS_DIR = join(
   "../../../java/com/testcase/testcasemanagement/config/i18n/translations",
 );
 
-const koreanValues = () =>
-  readdirSync(TRANSLATIONS_DIR)
+// ICT-519: 대부분의 한국어 시드는 JSON 으로 옮겼다. 남은 Java 시드와 JSON 을 함께 읽는다.
+const SEED_KO_DIR = join(here, "../../../resources/i18n/seed/translations/ko");
+
+const seedEntries = (file) =>
+  JSON.parse(readFileSync(join(SEED_KO_DIR, file), "utf8")).entries;
+
+const koreanValues = () => [
+  ...readdirSync(TRANSLATIONS_DIR)
     .filter((f) => f.startsWith("Korean") && f.endsWith(".java"))
     .flatMap((f) => {
       const src = readFileSync(join(TRANSLATIONS_DIR, f), "utf8");
@@ -28,7 +34,13 @@ const koreanValues = () =>
         file: f,
         value: m[1],
       }));
-    });
+    }),
+  ...readdirSync(SEED_KO_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .flatMap((f) =>
+      seedEntries(f).map((e) => ({ file: `seed/ko/${f}`, value: e.value })),
+    ),
+];
 
 const FORBIDDEN = [
   { pattern: /테스트 케이스/, use: "테스트케이스" },
@@ -49,15 +61,9 @@ describe("한국어 용어 표기", () => {
 
   // 이 파일은 같은 키를 위에서 영어로 한 번 넣고 아래에서 한국어로 덮어쓴다. 마지막 값이 화면에 남는다.
   it("실행 상태 「진행 중」은 띄어 쓴다 (마지막으로 넣는 값 기준)", () => {
-    const src = readFileSync(
-      join(TRANSLATIONS_DIR, "KoreanTestExecutionTranslations.java"),
-      "utf8",
-    );
-    const values = [
-      ...src.matchAll(
-        /"testExecution\.status\.inProgress",\s*languageCode,\s*"([^"]*)"/g,
-      ),
-    ].map((m) => m[1]);
+    const values = seedEntries("test-execution.json")
+      .filter((e) => e.key === "testExecution.status.inProgress")
+      .map((e) => e.value);
     expect(values.length).toBeGreaterThan(0);
     expect(values.at(-1)).toBe("진행 중");
   });

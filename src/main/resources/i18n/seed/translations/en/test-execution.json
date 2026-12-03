@@ -1,0 +1,707 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "testExecution.list.title",
+      "value": "Execution History"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "value": "New Execution"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "value": "No execution history found."
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "Delete Execution"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "value": "Are you sure you want to delete this execution?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testExecution.list.searchPlaceholder",
+      "value": "Title Search"
+    },
+    {
+      "key": "testExecution.list.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "testExecution.form.executionName",
+      "value": "Execution Name"
+    },
+    {
+      "key": "testExecution.form.testPlan",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "testExecution.executionSummary",
+      "value": "Execution Summary"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "📋 Test Execution Procedure Guide"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "1. Test Execution Preparation"
+    },
+    {
+      "key": "testExecution.guide.step1.description",
+      "value": "Enter execution name, test plan, and description, then click the 'Save' button."
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "2. Start Execution"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "Click the 'Start Execution' button to change the test execution status to 'In Progress'."
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "3. Execute Test Cases"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "Click the 'Enter Result' button for each test case to record test results."
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "4. Complete Execution"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "When all tests are completed, click the 'Complete Execution' button to finish the execution."
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "5. View Results"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "Check progress and result statistics. Use the 'Previous Results' button to view past execution history if needed."
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "6. Re-execution (After Completion)"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "Completed test executions can be restarted by clicking the 'Restart' button to change back to 'In Progress' status for additional testing."
+    },
+    {
+      "key": "testExecution.pagination.info",
+      "value": "Showing {start}-{end} of {totalItems} items"
+    },
+    {
+      "key": "testExecution.pagination.page",
+      "value": "Page {current} / {total}"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "value": "Test Result Attachments"
+    },
+    {
+      "key": "testExecution.jira.urlNotSet",
+      "value": "{issueKey} (JIRA URL not set)"
+    },
+    {
+      "key": "testExecution.jira.historical",
+      "value": "Historical Linkage"
+    },
+    {
+      "key": "testExecution.form.status",
+      "value": "Status"
+    },
+    {
+      "key": "testExecution.table.folderCase",
+      "value": "Folder/Case"
+    },
+    {
+      "key": "testExecution.actions.enterResult",
+      "value": "Add"
+    },
+    {
+      "key": "testExecution.actions.prevResults",
+      "value": "Previous Results"
+    },
+    {
+      "key": "testExecution.actions.startExecution",
+      "value": "Start Execution"
+    },
+    {
+      "key": "testExecution.actions.completeExecution",
+      "value": "Complete Execution"
+    },
+    {
+      "key": "testExecution.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "testExecution.table.caseName",
+      "value": "Case Name"
+    },
+    {
+      "key": "testExecution.table.result",
+      "value": "Result"
+    },
+    {
+      "key": "testExecution.table.executedAt",
+      "value": "Executed At"
+    },
+    {
+      "key": "testExecution.table.executedBy",
+      "value": "Executed By"
+    },
+    {
+      "key": "testExecution.table.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testExecution.table.jiraId",
+      "value": "JIRA ID"
+    },
+    {
+      "key": "testExecution.table.enterResult",
+      "value": "Enter Result"
+    },
+    {
+      "key": "testExecution.table.prevResults",
+      "value": "Previous Results"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "value": "Attachments"
+    },
+    {
+      "key": "testExecution.table.executionId",
+      "value": "Execution ID"
+    },
+    {
+      "key": "testExecution.table.executionName",
+      "value": "Execution Name"
+    },
+    {
+      "key": "testExecution.form.saveAndStart",
+      "value": "Save and Start"
+    },
+    {
+      "key": "testExecution.form.executionName",
+      "value": "Execution Name"
+    },
+    {
+      "key": "testExecution.form.testPlan",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "testExecution.form.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyLabel",
+      "value": "Start Immediately"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyDescription",
+      "value": "Start execution immediately after saving."
+    },
+    {
+      "key": "testExecution.actions.restartExecution",
+      "value": "Restart"
+    },
+    {
+      "key": "testExecution.prevResults.title",
+      "value": "Previous Execution Results"
+    },
+    {
+      "key": "testExecution.prevResults.noResults",
+      "value": "No previous execution results found."
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "testExecution.list.title",
+      "value": "Test Executions"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "value": "New Execution"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "value": "No test executions found."
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "Delete Execution"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "value": "Are you sure you want to delete this test execution?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "📋 Test Execution Procedure Guide"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "1. Enter Execution Information"
+    },
+    {
+      "key": "testExecution.guide.step1.description",
+      "value": "Enter basic information such as execution name, test plan, and description."
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "2. Start Execution"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "Click 'Start Execution' button to change the test execution status to 'In Progress'."
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "3. Execute Test Cases"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "Click 'Enter Result' button for each test case to record test results."
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "4. Complete Execution"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "Once all tests are completed, click 'Complete Execution' button to finish the execution."
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "5. Check Results"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "Check progress and result statistics. Use 'Previous Results' button to view past execution history if needed."
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "6. Re-run (After Completion)"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "Completed test executions can be restarted by clicking 'Re-run' button to change back to 'In Progress' status for additional testing."
+    },
+    {
+      "key": "testExecution.table.viewAttachments",
+      "value": "View Attachments"
+    },
+    {
+      "key": "testExecution.form.registerTitle",
+      "value": "Register Test Execution"
+    },
+    {
+      "key": "testExecution.form.executionInfo",
+      "value": "Execution Info"
+    },
+    {
+      "key": "testExecution.form.startDate",
+      "value": "Start Date"
+    },
+    {
+      "key": "testExecution.form.endDate",
+      "value": "End Date"
+    },
+    {
+      "key": "testExecution.form.editTitle",
+      "value": "Test Execution: {name}"
+    },
+    {
+      "key": "testExecution.form.editTitleFallback",
+      "value": "Test Execution"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "value": "Attachments"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "value": "Test Result Attachments"
+    },
+    {
+      "key": "testExecution.form.totalCount",
+      "value": "Total {count} items"
+    },
+    {
+      "key": "testExecution.table.noData",
+      "value": "No data to display."
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "Test Execution Guide"
+    },
+    {
+      "key": "testExecution.guide.hideGuide",
+      "value": "Hide Guide"
+    },
+    {
+      "key": "testExecution.guide.showGuide",
+      "value": "Show Guide"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "Step 1: Select Test Plan"
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "Step 2: Enter Execution Info"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "Enter basic information such as test execution name, description, and assignee"
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "Step 3: Review Test Cases"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "Review the test cases in the selected test plan and adjust execution order if needed"
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "Step 4: Start Execution"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "After confirming all information, start the test execution"
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "Step 5: Enter Results"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "Enter execution results for each test case"
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "Step 6: Complete Execution"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "Complete the entire execution when all test cases are finished"
+    },
+    {
+      "key": "testExecution.list.title",
+      "value": "Test Execution List"
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "Delete Test Execution"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "testExecution.form.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testExecution.form.tagsPlaceholder",
+      "value": "Enter tags and press Enter"
+    },
+    {
+      "key": "testExecution.helper.tags",
+      "value": "You can enter multiple tags."
+    },
+    {
+      "key": "testExecution.bulk.selectedCount",
+      "value": "{count} selected"
+    },
+    {
+      "key": "testExecution.bulk.actionToolbar.deselect",
+      "value": "Deselect"
+    },
+    {
+      "key": "testExecution.bulk.dialog.title",
+      "value": "Bulk Result Input"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectedCases",
+      "value": "Selected Test Cases"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectResult",
+      "value": "Select Result"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonNotes",
+      "value": "Common Notes"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonTags",
+      "value": "Common Tags"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonJiraId",
+      "value": "Common JIRA ID"
+    },
+    {
+      "key": "testExecution.bulk.dialog.confirm",
+      "value": "Confirm"
+    },
+    {
+      "key": "testExecution.bulk.dialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testExecution.bulk.success",
+      "value": "Results saved for {count} test cases"
+    },
+    {
+      "key": "testExecution.bulk.error",
+      "value": "Error during bulk result save: {error}"
+    },
+    {
+      "key": "testExecution.bulk.processing",
+      "value": "Processing {current}/{total}..."
+    },
+    {
+      "key": "testExecution.table.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testExecution.table.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testExecution.table.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testExecution.tree.expandFolder",
+      "value": "Expand folder"
+    },
+    {
+      "key": "testExecution.tree.collapseFolder",
+      "value": "Collapse folder"
+    },
+    {
+      "key": "testExecution.tree.expandAll",
+      "value": "Expand all folders"
+    },
+    {
+      "key": "testExecution.tree.collapseAll",
+      "value": "Collapse all folders"
+    },
+    {
+      "key": "testExecution.tree.disabledByFilter",
+      "value": "A filter is active, so all folders stay expanded"
+    },
+    {
+      "key": "testExecution.table.selectAll",
+      "value": "Select all test cases"
+    },
+    {
+      "key": "testExecution.table.selectTestCase",
+      "value": "Select test case:"
+    },
+    {
+      "key": "testExecution.filter.title",
+      "value": "Filter"
+    },
+    {
+      "key": "testExecution.filter.active",
+      "value": "Active"
+    },
+    {
+      "key": "testExecution.filter.all",
+      "value": "All"
+    },
+    {
+      "key": "testExecution.filter.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testExecution.filter.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "testExecution.filter.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "testExecution.filter.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "testExecution.filter.result",
+      "value": "Result"
+    },
+    {
+      "key": "testExecution.filter.result.pass",
+      "value": "PASS"
+    },
+    {
+      "key": "testExecution.filter.result.fail",
+      "value": "FAIL"
+    },
+    {
+      "key": "testExecution.filter.result.blocked",
+      "value": "BLOCKED"
+    },
+    {
+      "key": "testExecution.filter.result.notRun",
+      "value": "NOT RUN"
+    },
+    {
+      "key": "testExecution.filter.executedBy",
+      "value": "Executed By"
+    },
+    {
+      "key": "testExecution.filter.executedBy.placeholder",
+      "value": "username"
+    },
+    {
+      "key": "testExecution.filter.jiraIssueKey",
+      "value": "JIRA Issue Key"
+    },
+    {
+      "key": "testExecution.filter.testCaseId",
+      "value": "Test Case ID"
+    },
+    {
+      "key": "testExecution.filter.testCaseId.placeholder",
+      "value": "TC-0001, TC-0002 (comma-separated)"
+    },
+    {
+      "key": "testExecution.filter.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "testExecution.filter.clear",
+      "value": "Clear"
+    },
+    {
+      "key": "testExecution.filter.testCaseName",
+      "value": "Test Case Name"
+    },
+    {
+      "key": "testExecution.filter.testCaseName.placeholder",
+      "value": "Search Case Name"
+    },
+    {
+      "key": "testExecution.previousResults.table.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testExecution.previousResults.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "testExecution.previousResults.action.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testExecution.previousResults.action.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testExecution.previousResults.delete.title",
+      "value": "Delete Test Result"
+    },
+    {
+      "key": "testExecution.previousResults.delete.confirm",
+      "value": "Are you sure you want to delete this test result?"
+    },
+    {
+      "key": "testExecution.previousResults.delete.info",
+      "value": "Result: {result} | Executed At: {executedAt}"
+    },
+    {
+      "key": "testExecution.previousResults.delete.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testExecution.previousResults.delete.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testExecution.previousResults.delete.deleting",
+      "value": "Deleting..."
+    },
+    {
+      "key": "testExecution.previousResults.attachments.title",
+      "value": "Test Result Attachments"
+    },
+    {
+      "key": "testExecution.table.actions",
+      "value": "Task"
+    }
+  ]
+}

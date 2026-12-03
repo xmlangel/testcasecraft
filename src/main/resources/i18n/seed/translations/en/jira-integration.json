@@ -1,0 +1,615 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "jira.summary.title",
+      "value": "JIRA Status Summary"
+    },
+    {
+      "key": "jira.summary.filterAll",
+      "value": "All"
+    },
+    {
+      "key": "jira.summary.filterInProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "jira.summary.filterFailed",
+      "value": "Failed"
+    },
+    {
+      "key": "jira.summary.filterPassed",
+      "value": "Passed"
+    },
+    {
+      "key": "jira.summary.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "jira.summary.loadingData",
+      "value": "Loading JIRA data..."
+    },
+    {
+      "key": "jira.summary.error",
+      "value": "Error: {error}"
+    },
+    {
+      "key": "jira.summary.noData",
+      "value": "No JIRA issues found."
+    },
+    {
+      "key": "jira.summary.testResultsCount",
+      "value": "Test Results ({count})"
+    },
+    {
+      "key": "jira.summary.summaryStats",
+      "value": "Summary Statistics"
+    },
+    {
+      "key": "jira.summary.totalIssues",
+      "value": "Total Issues"
+    },
+    {
+      "key": "jira.summary.connectedResults",
+      "value": "Connected Results"
+    },
+    {
+      "key": "jira.summary.hasNoFailed",
+      "value": "No Failures"
+    },
+    {
+      "key": "jira.summary.hasFailed",
+      "value": "Has Failures"
+    },
+    {
+      "key": "jira.summary.latestTest",
+      "value": "Latest Test:"
+    },
+    {
+      "key": "jira.summary.executionTime",
+      "value": "Execution Time:"
+    },
+    {
+      "key": "jira.summary.sync",
+      "value": "Sync:"
+    },
+    {
+      "key": "jira.status.connectionStatus",
+      "value": "JIRA Connection Status"
+    },
+    {
+      "key": "jira.status.notConfigured",
+      "value": "JIRA Not Configured"
+    },
+    {
+      "key": "jira.messages.noConfig",
+      "value": "JIRA settings are missing. Please register JIRA server information on the settings page."
+    },
+    {
+      "key": "jira.indicator.checkingStatus",
+      "value": "Checking..."
+    },
+    {
+      "key": "jira.indicator.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "jira.indicator.connectionFailed",
+      "value": "Connection Failed"
+    },
+    {
+      "key": "jira.indicator.setupRequired",
+      "value": "Please complete the setup to integrate with JIRA."
+    },
+    {
+      "key": "jira.indicator.setupButton",
+      "value": "Setup JIRA"
+    },
+    {
+      "key": "jira.indicator.settingsButton",
+      "value": "Settings"
+    },
+    {
+      "key": "jira.indicator.refreshTooltip",
+      "value": "Refresh Status"
+    },
+    {
+      "key": "jira.indicator.settingsTooltip",
+      "value": "JIRA Settings"
+    },
+    {
+      "key": "jira.indicator.connectionInfo",
+      "value": "Connection Info"
+    },
+    {
+      "key": "jira.indicator.server",
+      "value": "Server"
+    },
+    {
+      "key": "jira.indicator.user",
+      "value": "User"
+    },
+    {
+      "key": "jira.indicator.lastTested",
+      "value": "Last Tested"
+    },
+    {
+      "key": "jira.indicator.lastUpdate",
+      "value": "Last Update"
+    },
+    {
+      "key": "jira.indicator.error",
+      "value": "Error"
+    },
+    {
+      "key": "jira.indicator.connectedMessage",
+      "value": "Successfully connected to JIRA server."
+    },
+    {
+      "key": "jira.indicator.connectionFailedMessage",
+      "value": "Failed to connect to JIRA server."
+    },
+    {
+      "key": "jira.config.dialogTitle.add",
+      "value": "Add JIRA Settings"
+    },
+    {
+      "key": "jira.config.dialogTitle.edit",
+      "value": "Edit JIRA Settings"
+    },
+    {
+      "key": "jira.config.serverUrl",
+      "value": "JIRA Server URL"
+    },
+    {
+      "key": "jira.config.serverUrlPlaceholder",
+      "value": "https://your-domain.atlassian.net"
+    },
+    {
+      "key": "jira.config.serverUrlHelper",
+      "value": "Enter your JIRA server URL (e.g., https://company.atlassian.net)"
+    },
+    {
+      "key": "jira.config.username",
+      "value": "Username (Email)"
+    },
+    {
+      "key": "jira.config.usernamePlaceholder",
+      "value": "user@company.com"
+    },
+    {
+      "key": "jira.config.usernameHelper",
+      "value": "Email address used for JIRA login"
+    },
+    {
+      "key": "jira.config.apiToken",
+      "value": "API Token"
+    },
+    {
+      "key": "jira.config.apiTokenHelper",
+      "value": "Enter your JIRA API token"
+    },
+    {
+      "key": "jira.config.testProjectKey",
+      "value": "Test Project Key (Optional)"
+    },
+    {
+      "key": "jira.config.testProjectKeyPlaceholder",
+      "value": "TEST"
+    },
+    {
+      "key": "jira.config.testProjectKeyHelper",
+      "value": "Project key to use for connection test (optional)"
+    },
+    {
+      "key": "jira.config.autoTest",
+      "value": "Automatically test connection before saving"
+    },
+    {
+      "key": "jira.config.testButton",
+      "value": "Test Connection"
+    },
+    {
+      "key": "jira.config.testing",
+      "value": "Testing..."
+    },
+    {
+      "key": "jira.config.testSuccess",
+      "value": "Connection Successful"
+    },
+    {
+      "key": "jira.config.testFailed",
+      "value": "Connection Failed"
+    },
+    {
+      "key": "jira.config.jiraVersion",
+      "value": "JIRA Version"
+    },
+    {
+      "key": "jira.config.testTime",
+      "value": "Test Time"
+    },
+    {
+      "key": "jira.config.availableProjects",
+      "value": "Available Projects:"
+    },
+    {
+      "key": "jira.config.moreProjects",
+      "value": "{count} more projects"
+    },
+    {
+      "key": "jira.config.apiTokenGuide",
+      "value": "How to generate API token:"
+    },
+    {
+      "key": "jira.config.apiTokenStep1",
+      "value": "1. JIRA → Profile → Account Settings → Security"
+    },
+    {
+      "key": "jira.config.apiTokenStep2",
+      "value": "2. Click \"Create API token\""
+    },
+    {
+      "key": "jira.config.apiTokenStep3",
+      "value": "3. Enter token name and create"
+    },
+    {
+      "key": "jira.config.apiTokenStep4",
+      "value": "4. Copy the generated token and paste above"
+    },
+    {
+      "key": "jira.config.cancelButton",
+      "value": "Cancel"
+    },
+    {
+      "key": "jira.config.saveButton",
+      "value": "Save"
+    },
+    {
+      "key": "jira.config.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "jira.config.error.serverUrlRequired",
+      "value": "Please enter JIRA server URL"
+    },
+    {
+      "key": "jira.config.error.invalidUrl",
+      "value": "Please enter a valid URL format"
+    },
+    {
+      "key": "jira.config.error.usernameRequired",
+      "value": "Please enter username"
+    },
+    {
+      "key": "jira.config.error.apiTokenRequired",
+      "value": "Please enter API token"
+    },
+    {
+      "key": "jira.config.error.connectionTestFailed",
+      "value": "No response from connection test. Please check server status."
+    },
+    {
+      "key": "jira.config.error.testError",
+      "value": "An error occurred during connection test"
+    },
+    {
+      "key": "jira.config.confirm.saveWithoutTest",
+      "value": "JIRA connection failed. Do you still want to save?"
+    },
+    {
+      "key": "jira.config.error.general",
+      "value": "An error occurred while saving settings."
+    },
+    {
+      "key": "jira.api.connectionSuccess",
+      "value": "JIRA Connection Successful"
+    },
+    {
+      "key": "jira.api.authFailure",
+      "value": "Authentication failed or insufficient permissions"
+    },
+    {
+      "key": "jira.api.serverError",
+      "value": "JIRA Server Error"
+    },
+    {
+      "key": "jira.api.networkError",
+      "value": "Network Connection Failed"
+    },
+    {
+      "key": "jira.api.testFailure",
+      "value": "Connection Test Failed"
+    },
+    {
+      "key": "jira.api.unknownError",
+      "value": "Unknown Error"
+    },
+    {
+      "key": "jira.status.connectionStatus",
+      "value": "JIRA Connection Status"
+    },
+    {
+      "key": "jira.status.connected",
+      "value": "Connected"
+    },
+    {
+      "key": "jira.comment.dialogTitle",
+      "value": "Add JIRA Comment"
+    },
+    {
+      "key": "jira.comment.connectionStatus.connected",
+      "value": "JIRA Connected ({serverUrl})"
+    },
+    {
+      "key": "jira.comment.connectionStatus.notConnected",
+      "value": "Please check JIRA settings or connection status"
+    },
+    {
+      "key": "jira.comment.error.noConfig",
+      "value": "JIRA is not configured or connection failed. Please check settings."
+    },
+    {
+      "key": "jira.comment.error.checkStatusFailed",
+      "value": "Unable to check JIRA connection status."
+    },
+    {
+      "key": "jira.comment.error.issueKeyRequired",
+      "value": "Please enter JIRA issue key."
+    },
+    {
+      "key": "jira.comment.error.invalidIssueKey",
+      "value": "Invalid JIRA issue key format. (e.g., TEST-123)"
+    },
+    {
+      "key": "jira.comment.error.commentRequired",
+      "value": "Please enter comment content."
+    },
+    {
+      "key": "jira.comment.success.added",
+      "value": "Comment successfully added to JIRA issue!"
+    },
+    {
+      "key": "jira.comment.detectedIssues.linked",
+      "value": "Linked and Detected JIRA Issues:"
+    },
+    {
+      "key": "jira.comment.detectedIssues.fromNotes",
+      "value": "JIRA Issues Detected in Test Notes:"
+    },
+    {
+      "key": "jira.comment.detectedIssues.legend",
+      "value": "Green: Linked issues, Gray: Detected in notes"
+    },
+    {
+      "key": "jira.comment.field.issueKey.label",
+      "value": "JIRA Issue Key"
+    },
+    {
+      "key": "jira.comment.field.issueKey.placeholder",
+      "value": "e.g., TEST-123, BUG-456"
+    },
+    {
+      "key": "jira.comment.field.issueKey.helper",
+      "value": "Enter JIRA issue key (PROJECT-NUMBER format)"
+    },
+    {
+      "key": "jira.comment.field.autoGenerate.label",
+      "value": "Auto-generate comment from test result"
+    },
+    {
+      "key": "jira.comment.field.comment.label",
+      "value": "Comment Content"
+    },
+    {
+      "key": "jira.comment.field.comment.placeholder",
+      "value": "Enter comment to add to JIRA issue..."
+    },
+    {
+      "key": "jira.comment.field.comment.charCount",
+      "value": "{count} characters"
+    },
+    {
+      "key": "jira.comment.testInfo.title",
+      "value": "Test Information:"
+    },
+    {
+      "key": "jira.comment.testInfo.result",
+      "value": "Result: {result}"
+    },
+    {
+      "key": "jira.comment.testInfo.notes",
+      "value": "Test Notes"
+    },
+    {
+      "key": "jira.comment.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "jira.comment.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "jira.comment.button.send",
+      "value": "Send Comment"
+    },
+    {
+      "key": "jira.comment.button.sending",
+      "value": "Sending..."
+    },
+    {
+      "key": "jira.comment.button.regenerate",
+      "value": "Regenerate Comment"
+    },
+    {
+      "key": "jira.comment.tab.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "jira.comment.tab.preview",
+      "value": "Preview"
+    },
+    {
+      "key": "jira.comment.preview.empty",
+      "value": "No content to preview."
+    },
+    {
+      "key": "jira.comment.template.title",
+      "value": "Test Result Update"
+    },
+    {
+      "key": "jira.comment.template.testCase",
+      "value": "Test Case:"
+    },
+    {
+      "key": "jira.comment.template.result",
+      "value": "Result:"
+    },
+    {
+      "key": "jira.comment.template.executedAt",
+      "value": "Executed At:"
+    },
+    {
+      "key": "jira.comment.template.details",
+      "value": "Details:"
+    },
+    {
+      "key": "jira.comment.template.actionRequired",
+      "value": "Action Required: Please review the failed test and fix related issues."
+    },
+    {
+      "key": "jira.comment.template.footer",
+      "value": "Auto-generated by Test Case Manager"
+    },
+    {
+      "key": "jira.comment.template.problemSteps",
+      "value": "Failed or blocked steps"
+    },
+    {
+      "key": "jira.history.dialogTitle",
+      "value": "JIRA Issue Test History"
+    },
+    {
+      "key": "jira.history.column.execution",
+      "value": "Test Execution"
+    },
+    {
+      "key": "jira.history.column.testcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "jira.history.column.result",
+      "value": "Result"
+    },
+    {
+      "key": "jira.history.column.date",
+      "value": "Execution Date"
+    },
+    {
+      "key": "jira.history.column.executor",
+      "value": "Executor"
+    },
+    {
+      "key": "jira.history.column.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "jira.history.noResults",
+      "value": "No test results linked to this JIRA issue."
+    },
+    {
+      "key": "jira.history.tooltip",
+      "value": "Click to view test history"
+    },
+    {
+      "key": "jira.create.dialogTitle",
+      "value": "Create JIRA Issue"
+    },
+    {
+      "key": "jira.create.field.project.label",
+      "value": "JIRA Project"
+    },
+    {
+      "key": "jira.create.field.issueType.label",
+      "value": "Issue Type"
+    },
+    {
+      "key": "jira.create.field.summary.label",
+      "value": "Summary"
+    },
+    {
+      "key": "jira.create.field.summary.placeholder",
+      "value": "Enter issue summary"
+    },
+    {
+      "key": "jira.create.field.description.label",
+      "value": "Description (Markdown)"
+    },
+    {
+      "key": "jira.create.field.description.placeholder",
+      "value": "Enter issue description"
+    },
+    {
+      "key": "jira.create.button.create",
+      "value": "Create Issue"
+    },
+    {
+      "key": "jira.create.button.creating",
+      "value": "Creating..."
+    },
+    {
+      "key": "jira.create.success.message",
+      "value": "JIRA issue successfully created: {issueKey}"
+    },
+    {
+      "key": "jira.create.error.fetchIssueTypes",
+      "value": "Failed to load issue types."
+    },
+    {
+      "key": "jira.create.error.fetchProjects",
+      "value": "Failed to load JIRA projects."
+    },
+    {
+      "key": "jira.create.error.fieldsRequired",
+      "value": "Please enter all required fields."
+    },
+    {
+      "key": "jira.create.template.preCondition",
+      "value": "### Pre-conditions"
+    },
+    {
+      "key": "jira.create.template.expectedResult",
+      "value": "### Expected Results"
+    },
+    {
+      "key": "jira.create.template.actualResult",
+      "value": "### Actual Results"
+    },
+    {
+      "key": "jira.create.template.testCase",
+      "value": "**Test Case**: {name}"
+    },
+    {
+      "key": "jira.create.template.steps",
+      "value": "### Test Steps"
+    },
+    {
+      "key": "jira.create.template.stepExpected",
+      "value": "Expected"
+    },
+    {
+      "key": "jira.create.error.noConfig",
+      "value": "JIRA integration is not configured. Please complete JIRA integration on the settings page first."
+    },
+    {
+      "key": "jira.create.success.attachmentCount",
+      "value": "{count} attachments have been uploaded together."
+    },
+    {
+      "key": "jira.create.error.attachmentFailed",
+      "value": "Some errors occurred during attachment upload: {message}"
+    }
+  ]
+}

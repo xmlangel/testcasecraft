@@ -1,0 +1,739 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "testExecution.list.title",
+      "value": "실행 이력"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "value": "새 실행"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "value": "실행 이력이 없습니다."
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "실행 삭제"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "value": "정말로 이 실행을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "testExecution.form.executionName",
+      "value": "실행명"
+    },
+    {
+      "key": "testExecution.form.testPlan",
+      "value": "테스트 계획"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "testExecution.executionSummary",
+      "value": "실행 요약"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "📋 테스트 실행 절차 안내"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "1. 테스트 실행 준비"
+    },
+    {
+      "key": "testExecution.guide.step1.description",
+      "value": "실행명, 테스트 계획, 설명을 입력하고 '저장' 버튼을 클릭합니다."
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "2. 실행 시작"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "'실행시작' 버튼을 클릭하면 테스트 실행이 '진행 중' 상태로 변경됩니다."
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "3. 테스트케이스 실행"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "각 테스트케이스의 '결과입력' 버튼을 클릭하여 테스트 결과를 기록합니다."
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "4. 실행 완료"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "모든 테스트가 완료되면 '실행완료' 버튼을 클릭하여 실행을 완료합니다."
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "5. 결과 확인"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "진행률과 결과 통계를 확인하고, 필요시 '이전결과' 버튼으로 과거 실행 내역을 조회할 수 있습니다."
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "6. 재실행 (완료 후)"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "완료된 테스트 실행은 '재실행' 버튼을 클릭하여 다시 진행 중 상태로 변경하고 추가 테스트를 수행할 수 있습니다."
+    },
+    {
+      "key": "testExecution.table.executionId",
+      "value": "실행ID"
+    },
+    {
+      "key": "testExecution.table.executionName",
+      "value": "실행명"
+    },
+    {
+      "key": "testExecution.pagination.info",
+      "value": "총 {totalItems}개 항목 중 {start}-{end}개 표시"
+    },
+    {
+      "key": "testExecution.pagination.page",
+      "value": "페이지 {current} / {total}"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "value": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.jira.urlNotSet",
+      "value": "{issueKey} (JIRA URL 미설정)"
+    },
+    {
+      "key": "testExecution.jira.historical",
+      "value": "과거 연결 이력"
+    },
+    {
+      "key": "testExecution.form.status",
+      "value": "상태"
+    },
+    {
+      "key": "testExecution.table.folderCase",
+      "value": "폴더/케이스"
+    },
+    {
+      "key": "testExecution.actions.enterResult",
+      "value": "입력"
+    },
+    {
+      "key": "testExecution.actions.prevResults",
+      "value": "이전 결과"
+    },
+    {
+      "key": "testExecution.table.prevResults",
+      "value": "이전 결과"
+    },
+    {
+      "key": "testExecution.actions.startExecution",
+      "value": "실행시작"
+    },
+    {
+      "key": "testExecution.actions.completeExecution",
+      "value": "실행완료"
+    },
+    {
+      "key": "testExecution.progress",
+      "value": "진행률"
+    },
+    {
+      "key": "testExecution.table.caseName",
+      "value": "케이스명"
+    },
+    {
+      "key": "testExecution.table.result",
+      "value": "결과"
+    },
+    {
+      "key": "testExecution.table.executedAt",
+      "value": "실행일시"
+    },
+    {
+      "key": "testExecution.table.executedBy",
+      "value": "실행자"
+    },
+    {
+      "key": "testExecution.table.notes",
+      "value": "노트"
+    },
+    {
+      "key": "testExecution.table.jiraId",
+      "value": "JIRA ID"
+    },
+    {
+      "key": "testExecution.table.enterResult",
+      "value": "결과입력"
+    },
+    {
+      "key": "testExecution.table.prevResults",
+      "value": "이전결과"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "value": "첨부파일"
+    },
+    {
+      "key": "testExecution.table.executionId",
+      "value": "실행ID"
+    },
+    {
+      "key": "testExecution.table.executionName",
+      "value": "실행명"
+    },
+    {
+      "key": "testExecution.form.saveAndStart",
+      "value": "저장 후 시작"
+    },
+    {
+      "key": "testExecution.form.executionName",
+      "value": "실행명"
+    },
+    {
+      "key": "testExecution.form.testPlan",
+      "value": "테스트 플랜"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "testExecution.form.progress",
+      "value": "진행률"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyLabel",
+      "value": "즉시 시작"
+    },
+    {
+      "key": "testExecution.form.startImmediatelyDescription",
+      "value": "저장 후 바로 실행을 시작합니다."
+    },
+    {
+      "key": "testExecution.actions.restartExecution",
+      "value": "재실행"
+    },
+    {
+      "key": "testExecution.prevResults.title",
+      "value": "이전 실행 결과"
+    },
+    {
+      "key": "testExecution.prevResults.noResults",
+      "value": "이전 실행 결과가 없습니다."
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "시작 전"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "진행 중"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "testExecution.list.title",
+      "value": "테스트 실행"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "value": "새 실행"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "value": "등록된 테스트 실행이 없습니다."
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "실행 삭제"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "value": "이 테스트 실행을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "📋 테스트 실행 절차 안내"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "1. 실행 정보 입력"
+    },
+    {
+      "key": "testExecution.guide.step1.description",
+      "value": "실행명, 테스트플랜, 설명 등 기본 정보를 입력합니다."
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "2. 실행 시작"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "'실행시작' 버튼을 클릭하면 테스트 실행이 '진행 중' 상태로 변경됩니다."
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "3. 테스트케이스 실행"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "각 테스트케이스의 '결과입력' 버튼을 클릭하여 테스트 결과를 기록합니다."
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "4. 실행 완료"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "모든 테스트가 완료되면 '실행완료' 버튼을 클릭하여 실행을 완료합니다."
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "5. 결과 확인"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "진행률과 결과 통계를 확인하고, 필요시 '이전결과' 버튼으로 과거 실행 내역을 조회할 수 있습니다."
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "6. 재실행 (완료 후)"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "완료된 테스트 실행은 '재실행' 버튼을 클릭하여 다시 진행 중 상태로 변경하고 추가 테스트를 수행할 수 있습니다."
+    },
+    {
+      "key": "testExecution.table.viewAttachments",
+      "value": "첨부파일 보기"
+    },
+    {
+      "key": "testExecution.form.registerTitle",
+      "value": "테스트 실행 등록"
+    },
+    {
+      "key": "testExecution.form.executionInfo",
+      "value": "실행 정보"
+    },
+    {
+      "key": "testExecution.form.startDate",
+      "value": "시작일시"
+    },
+    {
+      "key": "testExecution.form.endDate",
+      "value": "종료일시"
+    },
+    {
+      "key": "testExecution.form.editTitle",
+      "value": "테스트 실행: {name}"
+    },
+    {
+      "key": "testExecution.form.editTitleFallback",
+      "value": "테스트 실행"
+    },
+    {
+      "key": "testExecution.table.attachments",
+      "value": "첨부파일"
+    },
+    {
+      "key": "testExecution.attachments.title",
+      "value": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.form.totalCount",
+      "value": "총 {count}건"
+    },
+    {
+      "key": "testExecution.table.noData",
+      "value": "표시할 데이터가 없습니다."
+    },
+    {
+      "key": "testExecution.guide.title",
+      "value": "테스트 실행 가이드"
+    },
+    {
+      "key": "testExecution.guide.hideGuide",
+      "value": "가이드 숨기기"
+    },
+    {
+      "key": "testExecution.guide.showGuide",
+      "value": "가이드 보기"
+    },
+    {
+      "key": "testExecution.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "testExecution.guide.step1.title",
+      "value": "단계 1: 테스트 플랜 선택"
+    },
+    {
+      "key": "testExecution.guide.step2.title",
+      "value": "단계 2: 실행 정보 입력"
+    },
+    {
+      "key": "testExecution.guide.step2.description",
+      "value": "테스트 실행명, 설명, 담당자 등 기본 정보를 입력합니다"
+    },
+    {
+      "key": "testExecution.guide.step3.title",
+      "value": "단계 3: 테스트케이스 확인"
+    },
+    {
+      "key": "testExecution.guide.step3.description",
+      "value": "선택된 테스트 플랜의 케이스들을 확인하고 실행 순서를 조정할 수 있습니다"
+    },
+    {
+      "key": "testExecution.guide.step4.title",
+      "value": "단계 4: 실행 시작"
+    },
+    {
+      "key": "testExecution.guide.step4.description",
+      "value": "모든 정보를 확인 후 테스트 실행을 시작합니다"
+    },
+    {
+      "key": "testExecution.guide.step5.title",
+      "value": "단계 5: 결과 입력"
+    },
+    {
+      "key": "testExecution.guide.step5.description",
+      "value": "각 테스트케이스별로 실행 결과를 입력합니다"
+    },
+    {
+      "key": "testExecution.guide.step6.title",
+      "value": "단계 6: 실행 완료"
+    },
+    {
+      "key": "testExecution.guide.step6.description",
+      "value": "모든 테스트케이스 실행이 완료되면 전체 실행을 종료합니다"
+    },
+    {
+      "key": "testExecution.list.title",
+      "value": "테스트 실행 목록"
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "value": "테스트 실행 삭제"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "value": "시작 안됨"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "value": "진행 중"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "testExecution.list.newExecution",
+      "value": "새 실행"
+    },
+    {
+      "key": "testExecution.list.noExecutions",
+      "value": "실행 목록이 없습니다"
+    },
+    {
+      "key": "testExecution.list.delete.confirm",
+      "value": "이 테스트 실행을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.list.delete.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testExecution.list.delete.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testExecution.list.searchPlaceholder",
+      "value": "제목 검색"
+    },
+    {
+      "key": "testExecution.list.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "testExecution.form.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testExecution.form.tagsPlaceholder",
+      "value": "태그를 입력하고 Enter를 누르세요"
+    },
+    {
+      "key": "testExecution.helper.tags",
+      "value": "여러 태그를 입력할 수 있습니다."
+    },
+    {
+      "key": "testExecution.bulk.selectedCount",
+      "value": "{count}개 선택됨"
+    },
+    {
+      "key": "testExecution.bulk.actionToolbar.deselect",
+      "value": "선택 해제"
+    },
+    {
+      "key": "testExecution.bulk.dialog.title",
+      "value": "일괄 결과 입력"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectedCases",
+      "value": "선택된 테스트케이스"
+    },
+    {
+      "key": "testExecution.bulk.dialog.selectResult",
+      "value": "결과 선택"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonNotes",
+      "value": "공통 비고"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonTags",
+      "value": "공통 태그"
+    },
+    {
+      "key": "testExecution.bulk.dialog.commonJiraId",
+      "value": "공통 JIRA ID"
+    },
+    {
+      "key": "testExecution.bulk.dialog.confirm",
+      "value": "확인"
+    },
+    {
+      "key": "testExecution.bulk.dialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testExecution.bulk.success",
+      "value": "{count}개 테스트케이스 결과가 저장되었습니다"
+    },
+    {
+      "key": "testExecution.bulk.error",
+      "value": "일괄 결과 저장 중 오류 발생: {error}"
+    },
+    {
+      "key": "testExecution.bulk.processing",
+      "value": "{current}/{total} 처리 중..."
+    },
+    {
+      "key": "testExecution.table.folder",
+      "value": "폴더"
+    },
+    {
+      "key": "testExecution.table.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testExecution.table.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testExecution.tree.expandFolder",
+      "value": "폴더 펼치기"
+    },
+    {
+      "key": "testExecution.tree.collapseFolder",
+      "value": "폴더 접기"
+    },
+    {
+      "key": "testExecution.tree.expandAll",
+      "value": "폴더 모두 펼치기"
+    },
+    {
+      "key": "testExecution.tree.collapseAll",
+      "value": "폴더 모두 접기"
+    },
+    {
+      "key": "testExecution.tree.disabledByFilter",
+      "value": "필터가 걸려 있어 모두 펼쳐 보여줍니다"
+    },
+    {
+      "key": "testExecution.table.selectAll",
+      "value": "모든 테스트케이스 선택"
+    },
+    {
+      "key": "testExecution.table.selectTestCase",
+      "value": "테스트케이스 선택:"
+    },
+    {
+      "key": "testExecution.filter.title",
+      "value": "필터"
+    },
+    {
+      "key": "testExecution.filter.active",
+      "value": "적용 중"
+    },
+    {
+      "key": "testExecution.filter.all",
+      "value": "전체"
+    },
+    {
+      "key": "testExecution.filter.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testExecution.filter.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "testExecution.filter.priority.medium",
+      "value": "중간"
+    },
+    {
+      "key": "testExecution.filter.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "testExecution.filter.result",
+      "value": "결과"
+    },
+    {
+      "key": "testExecution.filter.result.pass",
+      "value": "PASS"
+    },
+    {
+      "key": "testExecution.filter.result.fail",
+      "value": "FAIL"
+    },
+    {
+      "key": "testExecution.filter.result.blocked",
+      "value": "BLOCKED"
+    },
+    {
+      "key": "testExecution.filter.result.notRun",
+      "value": "NOT RUN"
+    },
+    {
+      "key": "testExecution.filter.executedBy",
+      "value": "실행자"
+    },
+    {
+      "key": "testExecution.filter.executedBy.placeholder",
+      "value": "username"
+    },
+    {
+      "key": "testExecution.filter.jiraIssueKey",
+      "value": "JIRA 아이디"
+    },
+    {
+      "key": "testExecution.filter.testCaseId",
+      "value": "케이스 아이디"
+    },
+    {
+      "key": "testExecution.filter.testCaseId.placeholder",
+      "value": "TC-0001, TC-0002 (콤마로 여러 개)"
+    },
+    {
+      "key": "testExecution.filter.apply",
+      "value": "적용"
+    },
+    {
+      "key": "testExecution.filter.clear",
+      "value": "초기화"
+    },
+    {
+      "key": "testExecution.filter.testCaseName",
+      "value": "테스트케이스명"
+    },
+    {
+      "key": "testExecution.filter.testCaseName.placeholder",
+      "value": "케이스명 검색"
+    },
+    {
+      "key": "testExecution.previousResults.table.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testExecution.previousResults.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "testExecution.previousResults.action.edit",
+      "value": "수정"
+    },
+    {
+      "key": "testExecution.previousResults.action.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.title",
+      "value": "테스트 결과 삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.confirm",
+      "value": "정말로 이 테스트 결과를 삭제하시겠습니까?"
+    },
+    {
+      "key": "testExecution.previousResults.delete.info",
+      "value": "결과: {result} | 실행일시: {executedAt}"
+    },
+    {
+      "key": "testExecution.previousResults.delete.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testExecution.previousResults.delete.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testExecution.previousResults.delete.deleting",
+      "value": "삭제 중..."
+    },
+    {
+      "key": "testExecution.previousResults.attachments.title",
+      "value": "테스트 결과 첨부파일"
+    },
+    {
+      "key": "testExecution.table.actions",
+      "value": "작업"
+    }
+  ]
+}

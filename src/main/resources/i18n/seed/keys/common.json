@@ -1,0 +1,994 @@
+{
+  "entries": [
+    {
+      "key": "button.save",
+      "category": "button",
+      "description": "저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "button.cancel",
+      "category": "button",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "button.delete",
+      "category": "button",
+      "description": "삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "button.edit",
+      "category": "button",
+      "description": "편집 버튼",
+      "defaultValue": "편집"
+    },
+    {
+      "key": "button.add",
+      "category": "button",
+      "description": "추가 버튼",
+      "defaultValue": "추가"
+    },
+    {
+      "key": "button.close",
+      "category": "button",
+      "description": "닫기 버튼",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "button.confirm",
+      "category": "button",
+      "description": "확인 버튼",
+      "defaultValue": "확인"
+    },
+    {
+      "key": "message.success",
+      "category": "message",
+      "description": "성공 메시지",
+      "defaultValue": "성공적으로 처리되었습니다."
+    },
+    {
+      "key": "message.error",
+      "category": "message",
+      "description": "오류 메시지",
+      "defaultValue": "오류가 발생했습니다."
+    },
+    {
+      "key": "message.loading",
+      "category": "message",
+      "description": "로딩 메시지",
+      "defaultValue": "로딩 중..."
+    },
+    {
+      "key": "validation.email",
+      "category": "validation",
+      "description": "이메일 형식 검증",
+      "defaultValue": "올바른 이메일 형식을 입력하세요."
+    },
+    {
+      "key": "validation.min_length",
+      "category": "validation",
+      "description": "최소 길이 검증",
+      "defaultValue": "최소 {0}글자 이상 입력하세요."
+    },
+    {
+      "key": "validation.max_length",
+      "category": "validation",
+      "description": "최대 길이 검증",
+      "defaultValue": "최대 {0}글자까지 입력 가능합니다."
+    },
+    {
+      "key": "validation.required.all",
+      "category": "validation",
+      "description": "모든 필드 필수 입력",
+      "defaultValue": "모든 필드를 입력해주세요."
+    },
+    {
+      "key": "validation.password.mismatch",
+      "category": "validation",
+      "description": "비밀번호 불일치",
+      "defaultValue": "비밀번호가 일치하지 않습니다."
+    },
+    {
+      "key": "language.select",
+      "category": "language",
+      "description": "언어 선택 라벨",
+      "defaultValue": "언어 선택"
+    },
+    {
+      "key": "language.korean",
+      "category": "language",
+      "description": "한국어",
+      "defaultValue": "한국어"
+    },
+    {
+      "key": "language.english",
+      "category": "language",
+      "description": "영어",
+      "defaultValue": "English"
+    },
+    {
+      "key": "language.japanese",
+      "category": "language",
+      "description": "일본어",
+      "defaultValue": "日本語"
+    },
+    {
+      "key": "language.chinese",
+      "category": "language",
+      "description": "중국어",
+      "defaultValue": "中文"
+    },
+    {
+      "key": "language.settings.title",
+      "category": "language",
+      "description": "언어 설정 제목",
+      "defaultValue": "언어 설정"
+    },
+    {
+      "key": "language.settings.description",
+      "category": "language",
+      "description": "언어 설정 설명",
+      "defaultValue": "선호하는 언어를 선택하면 전체 애플리케이션에서 해당 언어로 표시됩니다."
+    },
+    {
+      "key": "language.interface",
+      "category": "language",
+      "description": "인터페이스 언어 라벨",
+      "defaultValue": "인터페이스 언어"
+    },
+    {
+      "key": "language.helperText",
+      "category": "language",
+      "description": "언어 변경 도움말",
+      "defaultValue": "변경된 언어는 즉시 적용되며 자동으로 저장됩니다."
+    },
+    {
+      "key": "language.current",
+      "category": "language",
+      "description": "현재 언어",
+      "defaultValue": "현재 언어:"
+    },
+    {
+      "key": "header.nav.dashboard",
+      "category": "header",
+      "description": "대시보드 네비게이션",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "header.nav.organizationManagement",
+      "category": "header",
+      "description": "조직 관리 네비게이션",
+      "defaultValue": "조직 관리"
+    },
+    {
+      "key": "header.nav.userManagement",
+      "category": "header",
+      "description": "사용자 관리 네비게이션",
+      "defaultValue": "사용자 관리"
+    },
+    {
+      "key": "header.nav.mailSettings",
+      "category": "header",
+      "description": "메일 설정 네비게이션",
+      "defaultValue": "메일 설정"
+    },
+    {
+      "key": "header.nav.translationManagement",
+      "category": "header",
+      "description": "번역 관리 네비게이션",
+      "defaultValue": "번역 관리"
+    },
+    {
+      "key": "header.nav.llmConfig",
+      "category": "header",
+      "description": "LLM 설정 네비게이션",
+      "defaultValue": "LLM 설정"
+    },
+    {
+      "key": "header.nav.schedulerManagement",
+      "category": "header",
+      "description": "스케줄러 관리 네비게이션",
+      "defaultValue": "스케줄러 관리"
+    },
+    {
+      "key": "header.nav.projectSelection",
+      "category": "header",
+      "description": "프로젝트 선택 네비게이션",
+      "defaultValue": "프로젝트 선택"
+    },
+    {
+      "key": "header.userMenu.profile",
+      "category": "header",
+      "description": "사용자 프로필 메뉴",
+      "defaultValue": "프로필"
+    },
+    {
+      "key": "header.userMenu.logout",
+      "category": "header",
+      "description": "로그아웃 메뉴",
+      "defaultValue": "로그아웃"
+    },
+    {
+      "key": "common.loading",
+      "category": "common",
+      "description": "로딩 메시지",
+      "defaultValue": "로딩 중..."
+    },
+    {
+      "key": "common.unauthorized.title",
+      "category": "common",
+      "description": "인증 실패 제목",
+      "defaultValue": "접근 권한이 없습니다"
+    },
+    {
+      "key": "common.unauthorized.description",
+      "category": "common",
+      "description": "인증 실패 설명",
+      "defaultValue": "이 페이지에 접근할 권한이 없습니다. 관리자에게 문의하세요."
+    },
+    {
+      "key": "common.unauthorized.loginButton",
+      "category": "common",
+      "description": "로그인 버튼",
+      "defaultValue": "로그인하기"
+    },
+    {
+      "key": "common.changeLanguage",
+      "category": "common",
+      "description": "언어 변경 툴팁",
+      "defaultValue": "언어 변경"
+    },
+    {
+      "key": "common.buttons.delete",
+      "category": "common",
+      "description": "공통 삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "category": "common",
+      "description": "공통 취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "common.buttons.save",
+      "category": "common",
+      "description": "공통 저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "common.buttons.create",
+      "category": "common",
+      "description": "공통 생성 버튼",
+      "defaultValue": "생성"
+    },
+    {
+      "key": "common.buttons.edit",
+      "category": "common",
+      "description": "공통 수정 버튼",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "common.buttons.update",
+      "category": "common",
+      "description": "공통 업데이트 버튼",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "common.close",
+      "category": "common",
+      "description": "닫기",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "common.select",
+      "category": "common",
+      "description": "선택",
+      "defaultValue": "선택"
+    },
+    {
+      "key": "common.list",
+      "category": "common",
+      "description": "목록",
+      "defaultValue": "목록"
+    },
+    {
+      "key": "common.save",
+      "category": "common",
+      "description": "공통 저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "common.create",
+      "category": "common",
+      "description": "공통 생성 버튼",
+      "defaultValue": "생성"
+    },
+    {
+      "key": "common.edit",
+      "category": "common",
+      "description": "공통 수정 버튼",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "common.delete",
+      "category": "common",
+      "description": "공통 삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "common.unauthorized.backToProjects",
+      "category": "common",
+      "description": "프로젝트 목록으로 돌아가기",
+      "defaultValue": "프로젝트 목록으로"
+    },
+    {
+      "key": "common.actions.view",
+      "category": "common",
+      "description": "보기 액션",
+      "defaultValue": "보기"
+    },
+    {
+      "key": "common.expand",
+      "category": "common",
+      "description": "펼치기",
+      "defaultValue": "펼치기"
+    },
+    {
+      "key": "common.collapse",
+      "category": "common",
+      "description": "접기",
+      "defaultValue": "접기"
+    },
+    {
+      "key": "common.excel",
+      "category": "common",
+      "description": "Excel",
+      "defaultValue": "Excel (.xlsx)"
+    },
+    {
+      "key": "common.googleSheets",
+      "category": "common",
+      "description": "Google Sheets",
+      "defaultValue": "Google Sheets"
+    },
+    {
+      "key": "common.field",
+      "category": "common",
+      "description": "필드 라벨",
+      "defaultValue": "필드"
+    },
+    {
+      "key": "common.value",
+      "category": "common",
+      "description": "값 라벨",
+      "defaultValue": "값"
+    },
+    {
+      "key": "common.emptyValue",
+      "category": "common",
+      "description": "빈 값 표시",
+      "defaultValue": "빈 값"
+    },
+    {
+      "key": "common.spreadsheet.row",
+      "category": "common",
+      "description": "행(Row) 라벨",
+      "defaultValue": "행"
+    },
+    {
+      "key": "common.settings",
+      "category": "common",
+      "description": "설정 이동 버튼",
+      "defaultValue": "설정으로 이동"
+    },
+    {
+      "key": "common.link",
+      "category": "common",
+      "description": "연결",
+      "defaultValue": "연결"
+    },
+    {
+      "key": "common.unlink",
+      "category": "common",
+      "description": "연결 해제",
+      "defaultValue": "연결 해제"
+    },
+    {
+      "key": "common.noResults",
+      "category": "common",
+      "description": "검색 결과 없음",
+      "defaultValue": "검색 결과가 없습니다."
+    },
+    {
+      "key": "common.search",
+      "category": "common",
+      "description": "검색",
+      "defaultValue": "검색"
+    },
+    {
+      "key": "admin.llmConfig.title",
+      "category": "admin",
+      "description": "LLM 설정 관리 제목",
+      "defaultValue": "LLM 설정 관리"
+    },
+    {
+      "key": "admin.llmConfig.addConfig",
+      "category": "admin",
+      "description": "LLM 설정 추가 버튼",
+      "defaultValue": "LLM 설정 추가"
+    },
+    {
+      "key": "admin.llmConfig.editConfig",
+      "category": "admin",
+      "description": "LLM 설정 수정",
+      "defaultValue": "LLM 설정 수정"
+    },
+    {
+      "key": "admin.llmConfig.createConfig",
+      "category": "admin",
+      "description": "LLM 설정 생성",
+      "defaultValue": "LLM 설정 생성"
+    },
+    {
+      "key": "admin.llmConfig.name",
+      "category": "admin",
+      "description": "이름",
+      "defaultValue": "이름"
+    },
+    {
+      "key": "admin.llmConfig.provider",
+      "category": "admin",
+      "description": "제공자",
+      "defaultValue": "제공자"
+    },
+    {
+      "key": "admin.llmConfig.model",
+      "category": "admin",
+      "description": "모델",
+      "defaultValue": "모델"
+    },
+    {
+      "key": "admin.llmConfig.apiUrl",
+      "category": "admin",
+      "description": "API URL",
+      "defaultValue": "API URL"
+    },
+    {
+      "key": "admin.llmConfig.apiKey",
+      "category": "admin",
+      "description": "API Key",
+      "defaultValue": "API Key"
+    },
+    {
+      "key": "admin.llmConfig.status",
+      "category": "admin",
+      "description": "상태",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "admin.llmConfig.default",
+      "category": "admin",
+      "description": "기본",
+      "defaultValue": "기본"
+    },
+    {
+      "key": "admin.llmConfig.actions",
+      "category": "admin",
+      "description": "작업",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "admin.llmConfig.active",
+      "category": "admin",
+      "description": "활성",
+      "defaultValue": "활성"
+    },
+    {
+      "key": "admin.llmConfig.inactive",
+      "category": "admin",
+      "description": "비활성",
+      "defaultValue": "비활성"
+    },
+    {
+      "key": "admin.llmConfig.activate",
+      "category": "admin",
+      "description": "활성화",
+      "defaultValue": "활성화"
+    },
+    {
+      "key": "admin.llmConfig.deactivate",
+      "category": "admin",
+      "description": "비활성화",
+      "defaultValue": "비활성화"
+    },
+    {
+      "key": "admin.llmConfig.testConnection",
+      "category": "admin",
+      "description": "연결 테스트",
+      "defaultValue": "연결 테스트"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefault",
+      "category": "admin",
+      "description": "기본 설정으로 지정",
+      "defaultValue": "기본 설정으로 지정"
+    },
+    {
+      "key": "admin.llmConfig.noConfigs",
+      "category": "admin",
+      "description": "LLM 설정이 없습니다",
+      "defaultValue": "LLM 설정이 없습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.allFieldsRequired",
+      "category": "admin",
+      "description": "모든 필수 필드 입력",
+      "defaultValue": "모든 필수 필드를 입력해주세요"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionSuccess",
+      "category": "admin",
+      "description": "연결 성공",
+      "defaultValue": "연결 테스트 성공!"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionFailed",
+      "category": "admin",
+      "description": "연결 실패",
+      "defaultValue": "연결 테스트 실패"
+    },
+    {
+      "key": "admin.llmConfig.message.invalidJson",
+      "category": "admin",
+      "description": "유효하지 않은 JSON",
+      "defaultValue": "템플릿이 유효한 JSON 형식이 아닙니다"
+    },
+    {
+      "key": "admin.llmConfig.message.confirmDelete",
+      "category": "admin",
+      "description": "삭제 확인",
+      "defaultValue": "정말 이 LLM 설정을 삭제하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.message.deleted",
+      "category": "admin",
+      "description": "삭제 완료",
+      "defaultValue": "LLM 설정이 삭제되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.updated",
+      "category": "admin",
+      "description": "수정 완료",
+      "defaultValue": "LLM 설정이 수정되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.created",
+      "category": "admin",
+      "description": "생성 완료",
+      "defaultValue": "LLM 설정이 생성되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.defaultChanged",
+      "category": "admin",
+      "description": "기본 설정 변경",
+      "defaultValue": "기본 LLM 설정이 변경되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.activeChanged",
+      "category": "admin",
+      "description": "활성 상태 변경",
+      "defaultValue": "LLM 설정 활성 상태가 변경되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.saveFailed",
+      "category": "admin",
+      "description": "저장 실패",
+      "defaultValue": "저장에 실패했습니다"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.title",
+      "category": "admin",
+      "description": "암호화 키 미설정 안내 제목",
+      "defaultValue": "서버에 암호화 키가 설정되어 있지 않습니다"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.intro",
+      "category": "admin",
+      "description": "암호화 키 미설정 안내 도입",
+      "defaultValue": "API Key 는 서버에 저장하기 전에 암호화합니다. 암호화 키가 없으면 설정 저장과 연결 테스트를 할 수 없습니다. 서버 관리자가 다음 순서로 설정하면 해결됩니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step1",
+      "category": "admin",
+      "description": "암호화 키 안내 1단계",
+      "defaultValue": "서버에서 아래 명령으로 키를 만듭니다. AES-256 을 쓰므로 32바이트여야 합니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step2",
+      "category": "admin",
+      "description": "암호화 키 안내 2단계",
+      "defaultValue": "만든 값을 서버 환경변수에 지정합니다. Docker Compose 로 운영한다면 .env 파일과 docker-compose.yml 의 environment 목록 양쪽에 넣어야 컨테이너까지 전달됩니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step3",
+      "category": "admin",
+      "description": "암호화 키 안내 3단계",
+      "defaultValue": "애플리케이션을 다시 시작한 뒤 이 화면에서 연결 테스트를 다시 실행합니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.warning",
+      "category": "admin",
+      "description": "암호화 키 교체 주의",
+      "defaultValue": "이미 저장해 둔 API Key 나 JIRA 토큰이 있다면 키를 바꾼 뒤에는 복호화할 수 없어 다시 입력해야 합니다. 키는 분실하지 않도록 따로 보관하세요."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.showGuide",
+      "category": "admin",
+      "description": "해결 방법 펼치기",
+      "defaultValue": "해결 방법 보기"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.hideGuide",
+      "category": "admin",
+      "description": "해결 방법 접기",
+      "defaultValue": "해결 방법 접기"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copyCommand",
+      "category": "admin",
+      "description": "명령 복사",
+      "defaultValue": "복사"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copied",
+      "category": "admin",
+      "description": "복사 완료",
+      "defaultValue": "복사했습니다"
+    },
+    {
+      "key": "admin.llmConfig.tab.configList",
+      "category": "admin",
+      "description": "LLM 설정 목록 탭",
+      "defaultValue": "LLM 설정 목록"
+    },
+    {
+      "key": "admin.llmConfig.tab.template",
+      "category": "admin",
+      "description": "기본 템플릿 탭",
+      "defaultValue": "기본 템플릿"
+    },
+    {
+      "key": "admin.llmConfig.template.title",
+      "category": "admin",
+      "description": "템플릿 제목",
+      "defaultValue": "테스트 케이스 생성 기본 템플릿"
+    },
+    {
+      "key": "admin.llmConfig.template.description1",
+      "category": "admin",
+      "description": "템플릿 설명1",
+      "defaultValue": "이 템플릿은 새로운 LLM 설정 생성 시 자동으로 설정되며, AI에게 테스트 케이스 생성을 요청할 때 참고 형식으로 사용됩니다."
+    },
+    {
+      "key": "admin.llmConfig.template.description2",
+      "category": "admin",
+      "description": "템플릿 설명2",
+      "defaultValue": "각 LLM 설정별로 이 템플릿을 수정하여 사용할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.template.label",
+      "category": "admin",
+      "description": "기본 템플릿 JSON 라벨",
+      "defaultValue": "기본 템플릿 JSON:"
+    },
+    {
+      "key": "admin.llmConfig.template.download",
+      "category": "admin",
+      "description": "템플릿 다운로드",
+      "defaultValue": "다운로드"
+    },
+    {
+      "key": "admin.llmConfig.template.reset",
+      "category": "admin",
+      "description": "템플릿 초기화",
+      "defaultValue": "초기화"
+    },
+    {
+      "key": "admin.llmConfig.template.downloadJson",
+      "category": "admin",
+      "description": "JSON 다운로드",
+      "defaultValue": "JSON 다운로드"
+    },
+    {
+      "key": "admin.llmConfig.template.usageTitle",
+      "category": "admin",
+      "description": "사용 방법 제목",
+      "defaultValue": "사용 방법:"
+    },
+    {
+      "key": "admin.llmConfig.template.usage1",
+      "category": "admin",
+      "description": "사용 방법 1",
+      "defaultValue": "1. LLM 설정 생성 시 이 템플릿이 자동으로 적용됩니다."
+    },
+    {
+      "key": "admin.llmConfig.template.usage2",
+      "category": "admin",
+      "description": "사용 방법 2",
+      "defaultValue": "2. 각 LLM 설정에서 개별적으로 템플릿을 수정할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.template.usage3",
+      "category": "admin",
+      "description": "사용 방법 3",
+      "defaultValue": "3. RAG 채팅에서 \"테스트 케이스\"를 포함한 요청 시 자동으로 템플릿을 참고합니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.title",
+      "category": "admin",
+      "description": "공통 문서 등록 요청 제목",
+      "defaultValue": "📨 공통 문서 등록 요청"
+    },
+    {
+      "key": "admin.globalDoc.requests.empty",
+      "category": "admin",
+      "description": "요청 없음 메시지",
+      "defaultValue": "대기 중인 요청이 없습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedBy",
+      "category": "admin",
+      "description": "요청자 컬럼",
+      "defaultValue": "요청자"
+    },
+    {
+      "key": "admin.globalDoc.requests.message",
+      "category": "admin",
+      "description": "요청 메모 컬럼",
+      "defaultValue": "요청 메모"
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedAt",
+      "category": "admin",
+      "description": "요청 일시 컬럼",
+      "defaultValue": "요청 일시"
+    },
+    {
+      "key": "admin.globalDoc.requests.approve",
+      "category": "admin",
+      "description": "승인 버튼",
+      "defaultValue": "승인"
+    },
+    {
+      "key": "admin.globalDoc.requests.reject",
+      "category": "admin",
+      "description": "거절 버튼",
+      "defaultValue": "거절"
+    },
+    {
+      "key": "admin.globalDoc.title",
+      "category": "admin",
+      "description": "공통 RAG 문서 관리",
+      "defaultValue": "공통 RAG 문서 관리"
+    },
+    {
+      "key": "admin.globalDoc.description",
+      "category": "admin",
+      "description": "공통 문서 설명",
+      "defaultValue": "모든 프로젝트에서 자동으로 참조되는 글로벌 지식 베이스를 관리합니다. (관리자 전용)"
+    },
+    {
+      "key": "admin.globalDoc.uploadFile",
+      "category": "admin",
+      "description": "파일 업로드",
+      "defaultValue": "파일 업로드"
+    },
+    {
+      "key": "admin.globalDoc.noDocuments",
+      "category": "admin",
+      "description": "문서 없음",
+      "defaultValue": "아직 공통 문서가 없습니다. 첫 번째 문서를 업로드해보세요!"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsTitle",
+      "category": "admin",
+      "description": "공통 문서란 제목",
+      "defaultValue": "📚 공통 문서란?"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsDescription",
+      "category": "admin",
+      "description": "공통 문서 설명",
+      "defaultValue": "모든 프로젝트에서 자동으로 참조되는 글로벌 지식 베이스입니다. 특수 프로젝트 ID({0})로 관리됩니다."
+    },
+    {
+      "key": "admin.globalDoc.info.examplesTitle",
+      "category": "admin",
+      "description": "활용 예시 제목",
+      "defaultValue": "💡 활용 예시:"
+    },
+    {
+      "key": "admin.globalDoc.info.example1",
+      "category": "admin",
+      "description": "활용 예시 1",
+      "defaultValue": "회사 공통 코딩 컨벤션 및 개발 가이드라인"
+    },
+    {
+      "key": "admin.globalDoc.info.example2",
+      "category": "admin",
+      "description": "활용 예시 2",
+      "defaultValue": "테스트 작성 표준 및 품질 관리 문서"
+    },
+    {
+      "key": "admin.globalDoc.info.example3",
+      "category": "admin",
+      "description": "활용 예시 3",
+      "defaultValue": "프로젝트 공통 참조 문서 (API 명세, 아키텍처 가이드 등)"
+    },
+    {
+      "key": "admin.globalDoc.info.example4",
+      "category": "admin",
+      "description": "활용 예시 4",
+      "defaultValue": "조직 전체의 모범 사례 및 학습 자료"
+    },
+    {
+      "key": "admin.globalDoc.info.techSpecsTitle",
+      "category": "admin",
+      "description": "기술 사양 제목",
+      "defaultValue": "⚙️ 기술 사양:"
+    },
+    {
+      "key": "admin.globalDoc.info.supportedFormats",
+      "category": "admin",
+      "description": "지원 형식",
+      "defaultValue": "지원 형식: PDF, DOCX, DOC, TXT (최대 50MB)"
+    },
+    {
+      "key": "admin.globalDoc.info.autoSearch",
+      "category": "admin",
+      "description": "자동 검색",
+      "defaultValue": "모든 프로젝트의 RAG Q&A에서 자동 검색됨"
+    },
+    {
+      "key": "admin.globalDoc.info.adminOnly",
+      "category": "admin",
+      "description": "관리자 전용",
+      "defaultValue": "관리자만 업로드/삭제 가능 (ADMIN 권한 필요)"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadSuccess",
+      "category": "admin",
+      "description": "업로드 성공",
+      "defaultValue": "공통 문서 \"{0}\"이 업로드되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadFailed",
+      "category": "admin",
+      "description": "업로드 실패",
+      "defaultValue": "공통 문서 업로드 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteSuccess",
+      "category": "admin",
+      "description": "삭제 성공",
+      "defaultValue": "공통 문서 \"{0}\"이 삭제되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteFailed",
+      "category": "admin",
+      "description": "삭제 실패",
+      "defaultValue": "공통 문서 삭제 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmDelete",
+      "category": "admin",
+      "description": "삭제 확인",
+      "defaultValue": "공통 문서 \"{0}\"을 삭제하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmAnalyze",
+      "category": "admin",
+      "description": "분석 확인",
+      "defaultValue": "문서 \"{0}\"을 분석하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmEmbeddings",
+      "category": "admin",
+      "description": "임베딩 확인",
+      "defaultValue": "문서 \"{0}\"의 임베딩을 생성하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeStarted",
+      "category": "admin",
+      "description": "분석 시작",
+      "defaultValue": "문서 \"{0}\" 분석 시작됨"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsStarted",
+      "category": "admin",
+      "description": "임베딩 시작",
+      "defaultValue": "문서 \"{0}\" 임베딩 생성 시작됨"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeFailed",
+      "category": "admin",
+      "description": "분석 실패",
+      "defaultValue": "분석 시작 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsFailed",
+      "category": "admin",
+      "description": "임베딩 실패",
+      "defaultValue": "임베딩 생성 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadSuccess",
+      "category": "admin",
+      "description": "다운로드 성공",
+      "defaultValue": "문서 \"{0}\" 다운로드 완료"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadFailed",
+      "category": "admin",
+      "description": "다운로드 실패",
+      "defaultValue": "다운로드 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.supportedFormats",
+      "category": "admin",
+      "description": "지원 형식",
+      "defaultValue": "지원되는 파일 형식: PDF, DOCX, DOC, TXT"
+    },
+    {
+      "key": "admin.globalDoc.message.fileSizeLimit",
+      "category": "admin",
+      "description": "파일 크기 제한",
+      "defaultValue": "파일 크기는 50MB를 초과할 수 없습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.unknownError",
+      "category": "admin",
+      "description": "알 수 없는 오류",
+      "defaultValue": "알 수 없는 오류"
+    },
+    {
+      "key": "guide.viewer.title",
+      "category": "guide",
+      "description": "가이드 뷰어 제목",
+      "defaultValue": "가이드"
+    },
+    {
+      "key": "guide.viewer.loading",
+      "category": "guide",
+      "description": "가이드 로딩 중 메시지",
+      "defaultValue": "가이드 로딩 중..."
+    },
+    {
+      "key": "guide.viewer.error",
+      "category": "guide",
+      "description": "가이드 로딩 오류 메시지",
+      "defaultValue": "요청하신 가이드 문서를 찾을 수 없거나 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "guide.viewer.retry",
+      "category": "guide",
+      "description": "가이드 재시도 버튼",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "guide.viewer.print",
+      "category": "guide",
+      "description": "가이드 인쇄 버튼",
+      "defaultValue": "인쇄"
+    },
+    {
+      "key": "guide.viewer.close",
+      "category": "guide",
+      "description": "가이드 닫기 버튼",
+      "defaultValue": "닫기"
+    }
+  ]
+}

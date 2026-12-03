@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "key": "attachment.success.upload",
+      "category": "attachment",
+      "description": "파일 업로드 성공 메시지",
+      "defaultValue": "파일이 성공적으로 업로드되었습니다."
+    },
+    {
+      "key": "attachment.success.delete",
+      "category": "attachment",
+      "description": "파일 삭제 성공 메시지",
+      "defaultValue": "첨부파일이 성공적으로 삭제되었습니다."
+    },
+    {
+      "key": "attachment.error.auth.failed",
+      "category": "attachment",
+      "description": "사용자 인증 실패 메시지",
+      "defaultValue": "사용자 인증에 실패했습니다."
+    },
+    {
+      "key": "attachment.error.upload.io",
+      "category": "attachment",
+      "description": "파일 저장 IO 오류 메시지",
+      "defaultValue": "파일 저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.upload.general",
+      "category": "attachment",
+      "description": "파일 업로드 일반 오류 메시지",
+      "defaultValue": "서버 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.list.failed",
+      "category": "attachment",
+      "description": "첨부파일 목록 조회 실패 메시지",
+      "defaultValue": "첨부파일 목록을 조회하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.notfound",
+      "category": "attachment",
+      "description": "첨부파일을 찾을 수 없음 메시지",
+      "defaultValue": "첨부파일을 찾을 수 없습니다."
+    },
+    {
+      "key": "attachment.error.info.failed",
+      "category": "attachment",
+      "description": "첨부파일 정보 조회 실패 메시지",
+      "defaultValue": "첨부파일 정보를 조회하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.delete.failed",
+      "category": "attachment",
+      "description": "첨부파일 삭제 실패 메시지",
+      "defaultValue": "첨부파일을 삭제하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.storage.failed",
+      "category": "attachment",
+      "description": "스토리지 정보 조회 실패 메시지",
+      "defaultValue": "스토리지 정보를 조회하는 중 오류가 발생했습니다."
+    }
+  ]
+}

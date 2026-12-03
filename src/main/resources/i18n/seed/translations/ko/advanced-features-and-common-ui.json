@@ -1,0 +1,2479 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "organization.dashboard.testResults.success",
+      "value": "성공"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution",
+      "value": "프로젝트 분포"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.projects",
+      "value": "프로젝트"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.members",
+      "value": "멤버"
+    },
+    {
+      "key": "organization.dashboard.charts.organizationList",
+      "value": "조직 목록"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDistribution",
+      "value": "테스트 결과 분포"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDetails",
+      "value": "테스트 결과 상세"
+    },
+    {
+      "key": "organization.table.user",
+      "value": "사용자"
+    },
+    {
+      "key": "organization.table.role",
+      "value": "역할"
+    },
+    {
+      "key": "organization.table.joinDate",
+      "value": "가입일"
+    },
+    {
+      "key": "organization.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "common.search.keyword",
+      "value": "키워드 검색"
+    },
+    {
+      "key": "common.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "common.expand",
+      "value": "펼치기"
+    },
+    {
+      "key": "common.collapse",
+      "value": "접기"
+    },
+    {
+      "key": "junit.confirm.deleteResult",
+      "value": "이 결과를 삭제하시겠습니까?"
+    },
+    {
+      "key": "junit.chart.testStatusDistribution",
+      "value": "테스트 상태 분포"
+    },
+    {
+      "key": "junit.chart.recentExecutionResults",
+      "value": "최근 실행 결과"
+    },
+    {
+      "key": "junit.table.recentTestExecutionResults",
+      "value": "최근 테스트 실행 결과"
+    },
+    {
+      "key": "junit.table.executionName",
+      "value": "실행명"
+    },
+    {
+      "key": "junit.table.fileName",
+      "value": "파일명"
+    },
+    {
+      "key": "junit.table.totalTests",
+      "value": "총 테스트"
+    },
+    {
+      "key": "junit.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "dashboard.charts.recentTestResults",
+      "value": "최근 테스트 결과"
+    },
+    {
+      "key": "dashboard.charts.testResultsTrend",
+      "value": "테스트 결과 추이"
+    },
+    {
+      "key": "dashboard.charts.last15Days",
+      "value": "최근 15일"
+    },
+    {
+      "key": "dashboard.loading.chart",
+      "value": "차트 로딩 중..."
+    },
+    {
+      "key": "dashboard.noData.chart",
+      "value": "차트 데이터 없음"
+    },
+    {
+      "key": "dashboard.charts.openTestRunResults",
+      "value": "열린 테스트 실행 결과"
+    },
+    {
+      "key": "exploratory.editor.field.title",
+      "value": "세션 제목"
+    },
+    {
+      "key": "header.nav.dashboard",
+      "value": "대시보드"
+    },
+    {
+      "key": "header.nav.organizationManagement",
+      "value": "조직 관리"
+    },
+    {
+      "key": "header.nav.userManagement",
+      "value": "사용자 관리"
+    },
+    {
+      "key": "header.nav.llmConfig",
+      "value": "LLM 설정"
+    },
+    {
+      "key": "header.nav.schedulerManagement",
+      "value": "스케줄러 관리"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "value": "시스템 대시보드"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers",
+      "value": "전체 사용자 수"
+    },
+    {
+      "key": "common.buttons.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "common.save",
+      "value": "저장"
+    },
+    {
+      "key": "junit.empty.noResults",
+      "value": "테스트 결과가 없습니다"
+    },
+    {
+      "key": "junit.empty.uploadPrompt",
+      "value": "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요."
+    },
+    {
+      "key": "junit.empty.firstUpload",
+      "value": "첫 번째 테스트 결과 업로드"
+    },
+    {
+      "key": "junit.upload.fileSize",
+      "value": "크기"
+    },
+    {
+      "key": "junit.upload.changeFile",
+      "value": "다른 파일 선택"
+    },
+    {
+      "key": "junit.upload.executionInfo",
+      "value": "테스트 실행 정보"
+    },
+    {
+      "key": "junit.placeholder.description",
+      "value": "설명 (선택사항)"
+    },
+    {
+      "key": "junit.upload.uploadingFile",
+      "value": "\"{fileName}\" 업로드 중..."
+    },
+    {
+      "key": "junit.upload.max",
+      "value": "최대"
+    },
+    {
+      "key": "junit.detail.upload",
+      "value": "업로드"
+    },
+    {
+      "key": "junit.detail.unknownUploader",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "junit.editor.title",
+      "value": "테스트케이스 편집"
+    },
+    {
+      "key": "junit.editor.viewMode",
+      "value": "(보기 모드)"
+    },
+    {
+      "key": "junit.editor.editMode",
+      "value": "(편집 모드)"
+    },
+    {
+      "key": "junit.editor.viewOriginalData",
+      "value": "원본 데이터 보기"
+    },
+    {
+      "key": "junit.editor.editHistory",
+      "value": "편집 이력"
+    },
+    {
+      "key": "junit.editor.status.passedDesc",
+      "value": "테스트가 성공적으로 통과했습니다"
+    },
+    {
+      "key": "junit.editor.status.failedDesc",
+      "value": "테스트가 실패했습니다"
+    },
+    {
+      "key": "junit.editor.status.errorDesc",
+      "value": "테스트 실행 중 오류가 발생했습니다"
+    },
+    {
+      "key": "junit.editor.status.skippedDesc",
+      "value": "테스트가 건너뛰어졌습니다"
+    },
+    {
+      "key": "junit.editor.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "junit.editor.priority.medium",
+      "value": "보통"
+    },
+    {
+      "key": "junit.editor.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "junit.editor.tags",
+      "value": "태그"
+    },
+    {
+      "key": "junit.editor.tagsPlaceholder",
+      "value": "쉼표로 구분하여 입력 (예: 버그, 회귀테스트, API)"
+    },
+    {
+      "key": "junit.editor.tagsHelp",
+      "value": "쉼표로 구분하여 여러 태그를 입력할 수 있습니다"
+    },
+    {
+      "key": "junit.editor.notes",
+      "value": "노트"
+    },
+    {
+      "key": "junit.editor.notesPlaceholder",
+      "value": "테스트케이스에 대한 추가 메모를 입력하세요"
+    },
+    {
+      "key": "junit.editor.preview",
+      "value": "미리보기"
+    },
+    {
+      "key": "junit.editor.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "junit.editor.error.noTestCase",
+      "value": "테스트케이스를 찾을 수 없습니다"
+    },
+    {
+      "key": "junit.editor.error.saveFailed",
+      "value": "테스트케이스 저장에 실패했습니다"
+    },
+    {
+      "key": "junit.editor.originalJunitData",
+      "value": "원본 JUnit 데이터"
+    },
+    {
+      "key": "junit.editor.testName",
+      "value": "테스트 이름"
+    },
+    {
+      "key": "junit.editor.className",
+      "value": "클래스명"
+    },
+    {
+      "key": "junit.editor.executionTime",
+      "value": "실행 시간"
+    },
+    {
+      "key": "junit.editor.originalStatus",
+      "value": "원본 상태"
+    },
+    {
+      "key": "junit.editor.failureMessage",
+      "value": "실패 메시지"
+    },
+    {
+      "key": "junit.editor.stackTrace",
+      "value": "스택 트레이스"
+    },
+    {
+      "key": "junit.editor.userEditInfo",
+      "value": "사용자 편집 정보"
+    },
+    {
+      "key": "junit.editor.userDefinedTitle",
+      "value": "사용자 정의 제목"
+    },
+    {
+      "key": "junit.editor.userDefinedTitleHelp",
+      "value": "테스트케이스에 대한 사용자 정의 제목을 입력하세요."
+    },
+    {
+      "key": "junit.editor.userDefinedStatus",
+      "value": "사용자 정의 상태"
+    },
+    {
+      "key": "junit.editor.useOriginalStatus",
+      "value": "원본 상태 사용"
+    },
+    {
+      "key": "junit.editor.priorityLabel",
+      "value": "우선순위"
+    },
+    {
+      "key": "rag.manager.noProject",
+      "value": "프로젝트를 먼저 선택해주세요."
+    },
+    {
+      "key": "rag.upload.title",
+      "value": "문서 업로드"
+    },
+    {
+      "key": "rag.upload.description",
+      "value": "PDF, DOCX, DOC, TXT 파일을 업로드하여 RAG 시스템에 등록할 수 있습니다. (최대 50MB)"
+    },
+    {
+      "key": "rag.upload.dragAndDrop",
+      "value": "파일을 이곳에 드래그하거나 클릭하여 선택하세요"
+    },
+    {
+      "key": "rag.upload.selectFiles",
+      "value": "파일 선택"
+    },
+    {
+      "key": "rag.upload.selectedFiles",
+      "value": "선택된 파일"
+    },
+    {
+      "key": "rag.upload.uploading",
+      "value": "업로드 중"
+    },
+    {
+      "key": "rag.upload.upload",
+      "value": "업로드"
+    },
+    {
+      "key": "rag.upload.error.unsupportedFileType",
+      "value": "지원하지 않는 파일 형식입니다. (PDF, DOCX, DOC, TXT만 가능)"
+    },
+    {
+      "key": "rag.upload.error.fileTooLarge",
+      "value": "파일 크기가 너무 큽니다. (최대 {maxSize}MB)"
+    },
+    {
+      "key": "rag.upload.error.noFilesSelected",
+      "value": "업로드할 파일을 선택해주세요."
+    },
+    {
+      "key": "rag.upload.parser.label",
+      "value": "문서 분석 파서"
+    },
+    {
+      "key": "rag.upload.parser.pypdf2.description",
+      "value": "기본 로컬 파서"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf.description",
+      "value": "다양한 기능을 갖춘 빠른 로컬 파서"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf4llm.description",
+      "value": "LLM 최적화 마크다운 추출"
+    },
+    {
+      "key": "rag.upload.parser.upstage.description",
+      "value": "고급 레이아웃 분석이 가능한 클라우드 API (upstage_api_key 필요)"
+    },
+    {
+      "key": "rag.preview.loading",
+      "value": "PDF를 불러오는 중..."
+    },
+    {
+      "key": "rag.preview.pdfOnly",
+      "value": "PDF 파일만 미리보기가 가능합니다."
+    },
+    {
+      "key": "rag.preview.error",
+      "value": "PDF를 불러올 수 없습니다."
+    },
+    {
+      "key": "rag.document.status.pending",
+      "value": "대기 중"
+    },
+    {
+      "key": "rag.document.status.analyzing",
+      "value": "분석 중"
+    },
+    {
+      "key": "rag.document.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "rag.document.status.failed",
+      "value": "실패"
+    },
+    {
+      "key": "rag.document.empty",
+      "value": "업로드된 문서가 없습니다"
+    },
+    {
+      "key": "rag.document.emptyDescription",
+      "value": "상단의 업로드 영역을 사용하여 문서를 등록하세요"
+    },
+    {
+      "key": "rag.document.list.title",
+      "value": "업로드된 문서"
+    },
+    {
+      "key": "rag.document.list.fileName",
+      "value": "파일명"
+    },
+    {
+      "key": "rag.document.list.fileSize",
+      "value": "크기"
+    },
+    {
+      "key": "rag.document.list.status",
+      "value": "상태"
+    },
+    {
+      "key": "rag.document.list.chunks",
+      "value": "청크 수"
+    },
+    {
+      "key": "rag.document.list.uploadDate",
+      "value": "업로드 일시"
+    },
+    {
+      "key": "rag.document.list.actions",
+      "value": "작업"
+    },
+    {
+      "key": "rag.document.download",
+      "value": "문서 다운로드"
+    },
+    {
+      "key": "rag.document.delete",
+      "value": "문서 삭제"
+    },
+    {
+      "key": "rag.document.deleteDialog.title",
+      "value": "문서 삭제 확인"
+    },
+    {
+      "key": "rag.document.deleteDialog.message",
+      "value": "이 문서를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "rag.document.pagination.rowsPerPage",
+      "value": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.document.viewChunks",
+      "value": "청크 보기"
+    },
+    {
+      "key": "rag.document.list.regularDocuments",
+      "value": "업로드된 문서"
+    },
+    {
+      "key": "rag.document.list.testCaseDocuments",
+      "value": "테스트케이스 문서"
+    },
+    {
+      "key": "rag.document.list.uploadButton",
+      "value": "문서 업로드"
+    },
+    {
+      "key": "rag.document.global.promoteAction",
+      "value": "공통 문서로 이동"
+    },
+    {
+      "key": "rag.document.global.requestAction",
+      "value": "공통 문서 등록 요청"
+    },
+    {
+      "key": "rag.document.global.promoteTitle",
+      "value": "공통 문서로 이동"
+    },
+    {
+      "key": "rag.document.global.promoteDescription",
+      "value": "선택한 문서를 모든 프로젝트에서 활용 가능한 공통 RAG 문서로 이동합니다."
+    },
+    {
+      "key": "rag.document.global.promoteReason",
+      "value": "이동 사유 (선택)"
+    },
+    {
+      "key": "rag.document.global.promoteSuccess",
+      "value": "문서가 공통 RAG 문서로 이동되었습니다."
+    },
+    {
+      "key": "rag.document.global.requestTitle",
+      "value": "공통 문서 등록 요청"
+    },
+    {
+      "key": "rag.document.global.requestSubmitted",
+      "value": "관리자에게 공통 문서 등록 요청이 전송되었습니다."
+    },
+    {
+      "key": "rag.document.global.requestDescription",
+      "value": "관리자에게 이 문서를 공통 RAG 문서로 등록해달라고 요청합니다."
+    },
+    {
+      "key": "rag.document.global.requestMessage",
+      "value": "추가 메시지 (선택)"
+    },
+    {
+      "key": "rag.document.global.requestSubmitted",
+      "value": "관리자에게 요청이 전송되었습니다."
+    },
+    {
+      "key": "rag.similar.title",
+      "value": "유사 검색"
+    },
+    {
+      "key": "rag.similar.description",
+      "value": "키워드나 설명을 입력하면 RAG 시스템이 유사한 테스트케이스 또는 문서를 찾아줍니다."
+    },
+    {
+      "key": "rag.similar.searchQuery",
+      "value": "검색어"
+    },
+    {
+      "key": "rag.similar.searchPlaceholder",
+      "value": "예: 로그인 기능 테스트, 회원가입 유효성 검사"
+    },
+    {
+      "key": "rag.similar.search",
+      "value": "검색"
+    },
+    {
+      "key": "rag.similar.searching",
+      "value": "검색 중..."
+    },
+    {
+      "key": "rag.similar.noResults",
+      "value": "검색 결과가 없습니다. 다른 키워드로 시도해보세요."
+    },
+    {
+      "key": "rag.similar.resultsCount",
+      "value": "검색 결과 ({count}개)"
+    },
+    {
+      "key": "rag.similar.testCaseResults",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "rag.similar.documentResults",
+      "value": "문서"
+    },
+    {
+      "key": "rag.similar.metadata",
+      "value": "문서 ID: {documentId} | 청크 순서: {chunkIndex}"
+    },
+    {
+      "key": "rag.similar.copy",
+      "value": "복사"
+    },
+    {
+      "key": "rag.similar.addTestCase",
+      "value": "테스트케이스로 추가"
+    },
+    {
+      "key": "rag.similar.unknownDocument",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "rag.similar.testCaseTitle",
+      "value": "테스트케이스 - {fileName}"
+    },
+    {
+      "key": "rag.similar.sourceTestcase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "rag.similar.sourceDocument",
+      "value": "문서"
+    },
+    {
+      "key": "rag.similar.noHighSimilarityResults",
+      "value": "81% 이상의 유사도를 가진 문서가 없습니다. 아래에서 유사도가 낮은 결과를 확인하세요."
+    },
+    {
+      "key": "rag.similar.lowSimilarityCollapsed",
+      "value": "유사도 낮음 (클릭하여 보기)"
+    },
+    {
+      "key": "rag.similar.advancedSettings",
+      "value": "고급 검색 설정"
+    },
+    {
+      "key": "rag.similar.advancedSettings.enabled",
+      "value": "활성화"
+    },
+    {
+      "key": "rag.similar.advancedSettings.disabled",
+      "value": "비활성화"
+    },
+    {
+      "key": "rag.similar.advancedSettings.use",
+      "value": "고급 검색 사용"
+    },
+    {
+      "key": "rag.similar.searchMethod",
+      "value": "검색 방법"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector",
+      "value": "벡터 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.description",
+      "value": "의미적 유사도 기반 (순수 벡터)"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25",
+      "value": "BM25 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.description",
+      "value": "키워드 기반 (정확한 단어 매칭)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid",
+      "value": "하이브리드 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.description",
+      "value": "벡터 + BM25 결합 (RRF)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank",
+      "value": "하이브리드 + Reranker ⭐"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.description",
+      "value": "최고 품질 (권장) - 느림"
+    },
+    {
+      "key": "rag.similar.weightAdjustment",
+      "value": "검색 가중치 조정"
+    },
+    {
+      "key": "rag.similar.vectorWeight",
+      "value": "벡터 검색: {weight}%"
+    },
+    {
+      "key": "rag.similar.bm25Weight",
+      "value": "BM25 검색: {weight}%"
+    },
+    {
+      "key": "rag.similar.recommendedSettings",
+      "value": "추천 설정: 벡터 60% + BM25 40% (한국어 최적화)"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.info",
+      "value": "📊 의미적 유사도를 기반으로 검색합니다. 비슷한 의미를 가진 문서를 찾습니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.info",
+      "value": "🔍 키워드 기반 검색입니다. 정확한 단어 매칭에 강합니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.info",
+      "value": "⚡ 벡터와 BM25를 결합하여 균형잡힌 검색 결과를 제공합니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.info",
+      "value": "⭐ 하이브리드 검색 후 Reranker로 재순위를 매겨 최고 품질의 결과를 제공합니다. (처리 시간: 약 2-3배)"
+    },
+    {
+      "key": "projectHeader.tabs.ragDocuments",
+      "value": "RAG 문서"
+    },
+    {
+      "key": "rag.chat.title",
+      "value": "AI 질의응답"
+    },
+    {
+      "key": "rag.chat.exitFullScreen",
+      "value": "전체화면 종료"
+    },
+    {
+      "key": "rag.chat.enterFullScreen",
+      "value": "전체화면 보기"
+    },
+    {
+      "key": "rag.chat.retry",
+      "value": "재시도"
+    },
+    {
+      "key": "rag.chat.clear",
+      "value": "대화 초기화"
+    },
+    {
+      "key": "rag.chat.persistToggle",
+      "value": "대화 자동 저장"
+    },
+    {
+      "key": "rag.state.disabled.title",
+      "value": "AI 기능이 중지되어 있습니다"
+    },
+    {
+      "key": "rag.state.disabled.desc",
+      "value": "관리자가 AI 기능을 껐습니다. 장애가 아니며, 관리자 설정에서 다시 켜면 그대로 돌아옵니다."
+    },
+    {
+      "key": "rag.state.queryOnly.title",
+      "value": "새 자료 등록이 중지되어 있습니다"
+    },
+    {
+      "key": "rag.state.queryOnly.desc",
+      "value": "관리자가 색인을 멈췄습니다. 이미 등록된 자료로 질문하고 검색하는 것은 그대로 됩니다."
+    },
+    {
+      "key": "rag.state.queryOnly.note",
+      "value": "멈춘 동안 추가하거나 수정한 테스트케이스는 검색 결과에 나오지 않습니다."
+    },
+    {
+      "key": "rag.state.available",
+      "value": "{name} 가능"
+    },
+    {
+      "key": "rag.state.unavailable",
+      "value": "{name} 불가"
+    },
+    {
+      "key": "rag.state.item.chat",
+      "value": "질문·대화"
+    },
+    {
+      "key": "rag.state.item.search",
+      "value": "문서 검색"
+    },
+    {
+      "key": "rag.state.item.browse",
+      "value": "문서 목록·내려받기"
+    },
+    {
+      "key": "rag.state.item.upload",
+      "value": "문서 등록·분석"
+    },
+    {
+      "key": "rag.state.item.index",
+      "value": "테스트케이스 색인"
+    },
+    {
+      "key": "rag.document.error.vectorWriteDisabled",
+      "value": "벡터 색인이 중지되어 있어 이 작업을 할 수 없습니다. 이미 색인된 자료로 질문하는 것은 그대로 됩니다. 관리자 설정에서 다시 켤 수 있습니다."
+    },
+    {
+      "key": "rag.chat.useRagSearch",
+      "value": "RAG 문서 우선 검색"
+    },
+    {
+      "key": "rag.chat.error.unknownCause",
+      "value": "응답을 만들지 못했습니다. 원인이 전달되지 않아 서버 로그를 확인해야 합니다."
+    },
+    {
+      "key": "rag.chat.error.gatewayTimeout",
+      "value": "응답이 제한 시간 안에 오지 않아 연결이 끊겼습니다. 서버는 아직 처리하고 있을 수 있습니다. 질문을 짧게 나누거나 잠시 후 다시 시도해 주세요."
+    },
+    {
+      "key": "rag.chat.error.unauthorized",
+      "value": "인증이 만료되었거나 권한이 없습니다. 다시 로그인한 뒤 시도해 주세요."
+    },
+    {
+      "key": "rag.chat.error.serverError",
+      "value": "서버에서 요청을 처리하지 못했습니다. 잠시 후 다시 시도하고, 계속되면 서버 로그를 확인해야 합니다."
+    },
+    {
+      "key": "rag.chat.error.networkFailed",
+      "value": "서버에 연결하지 못했습니다. 네트워크 상태를 확인해 주세요."
+    },
+    {
+      "key": "rag.chat.threadSelectLabel",
+      "value": "저장된 스레드"
+    },
+    {
+      "key": "rag.chat.threadAutoOption",
+      "value": "새 스레드 자동 생성"
+    },
+    {
+      "key": "rag.chat.untitledThread",
+      "value": "제목 없는 스레드"
+    },
+    {
+      "key": "rag.chat.refreshThreads",
+      "value": "스레드 새로 고침"
+    },
+    {
+      "key": "rag.chat.deleteThread",
+      "value": "스레드 삭제"
+    },
+    {
+      "key": "rag.chat.createThread",
+      "value": "새 스레드"
+    },
+    {
+      "key": "rag.chat.manageThreadsAction",
+      "value": "스레드 관리"
+    },
+    {
+      "key": "rag.chat.categorySelectLabel",
+      "value": "카테고리"
+    },
+    {
+      "key": "rag.chat.empty",
+      "value": "문서에 대해 질문해보세요."
+    },
+    {
+      "key": "rag.chat.placeholder",
+      "value": "메시지를 입력하세요..."
+    },
+    {
+      "key": "rag.chat.hint",
+      "value": "Shift + Enter: 줄바꿈 | Enter: 전송"
+    },
+    {
+      "key": "rag.chat.deleteThreadConfirm",
+      "value": "현재 스레드를 삭제하시겠습니까? 대화 내용이 모두 삭제됩니다."
+    },
+    {
+      "key": "rag.chat.threadTitleLabel",
+      "value": "제목"
+    },
+    {
+      "key": "rag.chat.threadDescriptionLabel",
+      "value": "설명 (선택)"
+    },
+    {
+      "key": "rag.chat.threadCreateAction",
+      "value": "생성"
+    },
+    {
+      "key": "rag.chat.editResponse",
+      "value": "응답 편집"
+    },
+    {
+      "key": "rag.chat.editPlaceholder",
+      "value": "수정할 답변 내용을 입력하세요."
+    },
+    {
+      "key": "rag.chat.deleteMessageTitle",
+      "value": "응답 삭제"
+    },
+    {
+      "key": "rag.chat.deleteMessageConfirm",
+      "value": "이 응답을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다."
+    },
+    {
+      "key": "rag.chat.threadTitleRequired",
+      "value": "스레드 제목을 입력해주세요."
+    },
+    {
+      "key": "rag.chat.threadCreateFailed",
+      "value": "스레드를 생성하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadDeleteFailed",
+      "value": "스레드를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.editFailed",
+      "value": "메시지를 수정하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.messageDeleteFailed",
+      "value": "메시지를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.manageThreads",
+      "value": "대화 스레드 관리"
+    },
+    {
+      "key": "rag.chat.threadListLabel",
+      "value": "스레드 목록"
+    },
+    {
+      "key": "rag.chat.threadEmpty",
+      "value": "저장된 스레드가 없습니다."
+    },
+    {
+      "key": "rag.chat.threadDetailsLabel",
+      "value": "스레드 상세"
+    },
+    {
+      "key": "rag.chat.refresh",
+      "value": "새로 고침"
+    },
+    {
+      "key": "rag.chat.threadNotFound",
+      "value": "선택한 스레드를 찾을 수 없습니다."
+    },
+    {
+      "key": "rag.chat.threadLoadError",
+      "value": "스레드를 불러오지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadUpdateError",
+      "value": "스레드를 수정하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadDeleteError",
+      "value": "스레드를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadArchivedLabel",
+      "value": "보관 처리"
+    },
+    {
+      "key": "rag.chat.threadMessagesLabel",
+      "value": "대화 내용"
+    },
+    {
+      "key": "rag.chat.threadMessagesEmpty",
+      "value": "대화 메시지가 없습니다."
+    },
+    {
+      "key": "rag.chat.roleAssistant",
+      "value": "어시스턴트"
+    },
+    {
+      "key": "rag.chat.roleUser",
+      "value": "사용자"
+    },
+    {
+      "key": "rag.chat.threadDeleteAction",
+      "value": "삭제"
+    },
+    {
+      "key": "rag.chat.threadSaveAction",
+      "value": "저장"
+    },
+    {
+      "key": "rag.chat.llmNotConfigured",
+      "value": "기본 LLM 설정이 필요합니다"
+    },
+    {
+      "key": "rag.chat.llmNotConfiguredMessage",
+      "value": "AI 질의응답 기능을 사용하려면 관리자가 LLM(Language Model)을 기본값으로 설정해야 합니다. 관리자에게 문의해주세요."
+    },
+    {
+      "key": "rag.chat.recheckLlm",
+      "value": "다시 확인"
+    },
+    {
+      "key": "rag.chat.checkingLlm",
+      "value": "LLM 설정 확인 중..."
+    },
+    {
+      "key": "rag.chat.generatingAnswer",
+      "value": "AI가 답변을 생성하고 있습니다..."
+    },
+    {
+      "key": "rag.chunks.dialog.title",
+      "value": "문서 청크 보기"
+    },
+    {
+      "key": "rag.chunks.showMore",
+      "value": "더보기"
+    },
+    {
+      "key": "rag.chunks.showLess",
+      "value": "간략히"
+    },
+    {
+      "key": "rag.chunks.summaryLoadFailed",
+      "value": "LLM 요약을 불러오지 못했습니다."
+    },
+    {
+      "key": "rag.chunks.empty",
+      "value": "청크가 없습니다. 문서를 먼저 분석해주세요."
+    },
+    {
+      "key": "rag.chunks.filteredMode",
+      "value": "AI가 참조한 청크만 표시"
+    },
+    {
+      "key": "rag.chunks.loaded",
+      "value": "로드됨"
+    },
+    {
+      "key": "rag.chunks.scrollForMore",
+      "value": "스크롤하여 더 보기"
+    },
+    {
+      "key": "rag.chunks.viewLlmSummary",
+      "value": "LLM 분석 요약 보기"
+    },
+    {
+      "key": "rag.chunks.metadata",
+      "value": "메타데이터"
+    },
+    {
+      "key": "rag.chunks.loadingMore",
+      "value": "추가 청크 로딩 중..."
+    },
+    {
+      "key": "rag.chunks.allLoaded",
+      "value": "모든 청크를 불러왔습니다"
+    },
+    {
+      "key": "rag.chunks.viewCombinedSummary",
+      "value": "LLM 분석 요약 보기"
+    },
+    {
+      "key": "rag.chunks.documentSummaryTitle",
+      "value": "LLM 분석 요약"
+    },
+    {
+      "key": "rag.chunks.noLlmSummary",
+      "value": "아직 확인할 수 있는 LLM 분석 요약이 없습니다."
+    },
+    {
+      "key": "rag.chunks.loadingLlmSummary",
+      "value": "LLM 분석 요약을 불러오는 중입니다..."
+    },
+    {
+      "key": "rag.chunks.chunkLabel",
+      "value": "청크"
+    },
+    {
+      "key": "rag.chunks.llmSummaryTitle",
+      "value": "LLM 분석 요약"
+    },
+    {
+      "key": "rag.chunks.originalText",
+      "value": "원본 텍스트"
+    },
+    {
+      "key": "rag.chunks.llmAnalysis",
+      "value": "LLM 분석 결과"
+    },
+    {
+      "key": "rag.chunks.summaryNotReady",
+      "value": "아직 요약을 확인할 수 없습니다."
+    },
+    {
+      "key": "rag.preview.loading",
+      "value": "PDF를 불러오는 중..."
+    },
+    {
+      "key": "rag.analysis.llmConfig",
+      "value": "LLM 설정"
+    },
+    {
+      "key": "rag.analysis.noActiveConfigs",
+      "value": "활성화된 LLM 설정이 없습니다. LLM 설정 페이지에서 설정을 추가하고 활성화하세요."
+    },
+    {
+      "key": "rag.analysis.defaultOnlyInfo",
+      "value": "일반 사용자는 기본 LLM 설정만 사용할 수 있습니다."
+    },
+    {
+      "key": "rag.analysis.selectConfig",
+      "value": "LLM 설정 선택"
+    },
+    {
+      "key": "rag.analysis.defaultBadge",
+      "value": "[기본]"
+    },
+    {
+      "key": "rag.analysis.selectedConfigInfo",
+      "value": "선택된 설정 정보"
+    },
+    {
+      "key": "rag.analysis.provider",
+      "value": "제공자:"
+    },
+    {
+      "key": "rag.analysis.model",
+      "value": "모델:"
+    },
+    {
+      "key": "rag.analysis.apiUrl",
+      "value": "API URL:"
+    },
+    {
+      "key": "rag.analysis.defaultValue",
+      "value": "기본값"
+    },
+    {
+      "key": "rag.analysis.apiKey",
+      "value": "API 키 (선택)"
+    },
+    {
+      "key": "rag.analysis.apiKeyHelper",
+      "value": "비워두면 선택한 LLM 설정에 저장된 API 키 사용"
+    },
+    {
+      "key": "rag.analysis.promptTemplate",
+      "value": "프롬프트 템플릿"
+    },
+    {
+      "key": "rag.analysis.promptTemplateHelper",
+      "value": "{chunk_text} 플레이스홀더를 사용하세요"
+    },
+    {
+      "key": "rag.analysis.maxTokens",
+      "value": "최대 토큰"
+    },
+    {
+      "key": "rag.analysis.temperature",
+      "value": "온도"
+    },
+    {
+      "key": "rag.analysis.batchSize",
+      "value": "배치 크기 (청크 개수)"
+    },
+    {
+      "key": "rag.analysis.batchSizeHelper",
+      "value": "한 번에 처리할 청크 개수"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatch",
+      "value": "배치마다 일시정지"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatchTooltip",
+      "value": "배치마다 일시정지하고 사용자 확인을 기다립니다"
+    },
+    {
+      "key": "rag.analysis.continueTooltip",
+      "value": "모든 청크를 중단 없이 계속 분석합니다"
+    },
+    {
+      "key": "rag.analysis.progress",
+      "value": "진행 상황"
+    },
+    {
+      "key": "rag.analysis.processing",
+      "value": "처리 중:"
+    },
+    {
+      "key": "rag.analysis.chunkNumber",
+      "value": "{number}번 청크"
+    },
+    {
+      "key": "rag.analysis.completed",
+      "value": "완료: {count}개"
+    },
+    {
+      "key": "rag.analysis.total",
+      "value": "/ 전체 {count} 청크"
+    },
+    {
+      "key": "rag.analysis.cost",
+      "value": "비용:"
+    },
+    {
+      "key": "rag.analysis.results",
+      "value": "분석 결과"
+    },
+    {
+      "key": "rag.analysis.originalText",
+      "value": "원본 텍스트"
+    },
+    {
+      "key": "rag.analysis.llmResponse",
+      "value": "LLM 응답"
+    },
+    {
+      "key": "rag.analysis.tokens",
+      "value": "토큰"
+    },
+    {
+      "key": "rag.analysis.estimateCost",
+      "value": "비용 추정"
+    },
+    {
+      "key": "rag.analysis.stop",
+      "value": "중단"
+    },
+    {
+      "key": "rag.analysis.resume",
+      "value": "재개"
+    },
+    {
+      "key": "rag.analysis.pause",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.analysis.costWarning.title",
+      "value": "LLM 분석 비용 예상"
+    },
+    {
+      "key": "rag.analysis.costWarning.highCostAlert",
+      "value": "이 작업은 비용이 많이 발생할 수 있습니다. 계속하시겠습니까?"
+    },
+    {
+      "key": "rag.analysis.costWarning.modelSection",
+      "value": "LLM 모델"
+    },
+    {
+      "key": "rag.analysis.costWarning.targetSection",
+      "value": "분석 대상"
+    },
+    {
+      "key": "rag.analysis.costWarning.chunkCount",
+      "value": "총 {count} 개 청크"
+    },
+    {
+      "key": "rag.analysis.costWarning.tokenUsageSection",
+      "value": "예상 토큰 사용량"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputTokens",
+      "value": "입력 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputTokens",
+      "value": "출력 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalTokens",
+      "value": "총 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.costSection",
+      "value": "예상 비용 (USD)"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputCost",
+      "value": "입력 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputCost",
+      "value": "출력 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalCost",
+      "value": "총 예상 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.costPerChunk",
+      "value": "(청크당 약 ${cost})"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceSection",
+      "value": "모델 가격표 (1K 토큰 기준)"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceInput",
+      "value": "입력"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceOutput",
+      "value": "출력"
+    },
+    {
+      "key": "rag.analysis.costWarning.confirm",
+      "value": "확인 및 분석 시작"
+    },
+    {
+      "key": "rag.analysis.costWarning.starting",
+      "value": "시작 중..."
+    },
+    {
+      "key": "rag.analysis.error.costEstimate",
+      "value": "비용 추정에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.statusCheck",
+      "value": "분석 상태 확인에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.startAnalysis",
+      "value": "LLM 분석 시작에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.resume",
+      "value": "분석 재개에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.restart",
+      "value": "분석 재시작에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.pause",
+      "value": "일시정지에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.cancel",
+      "value": "취소에 실패했습니다."
+    },
+    {
+      "key": "attachment.success.upload",
+      "value": "파일이 성공적으로 업로드되었습니다."
+    },
+    {
+      "key": "attachment.success.delete",
+      "value": "첨부파일이 성공적으로 삭제되었습니다."
+    },
+    {
+      "key": "attachment.error.auth.failed",
+      "value": "사용자 인증에 실패했습니다."
+    },
+    {
+      "key": "attachment.error.upload.io",
+      "value": "파일 저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.upload.general",
+      "value": "서버 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.list.failed",
+      "value": "첨부파일 목록을 조회하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.notfound",
+      "value": "첨부파일을 찾을 수 없습니다."
+    },
+    {
+      "key": "attachment.error.info.failed",
+      "value": "첨부파일 정보를 조회하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.delete.failed",
+      "value": "첨부파일을 삭제하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachment.error.storage.failed",
+      "value": "스토리지 정보를 조회하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "rag.document.list.llmSummaryStatus",
+      "value": "LLM 요약 상태"
+    },
+    {
+      "key": "rag.document.list.summaryProgress",
+      "value": "요약 진행율"
+    },
+    {
+      "key": "rag.document.list.analyzedChunks",
+      "value": "분석 청크"
+    },
+    {
+      "key": "rag.document.summary.title",
+      "value": "LLM 분석 요약 - {documentName}"
+    },
+    {
+      "key": "rag.document.summary.fetchFailed",
+      "value": "분석 결과 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.summary.noData",
+      "value": "표시할 결과가 없습니다."
+    },
+    {
+      "key": "rag.document.list.refreshButton",
+      "value": "새로고침"
+    },
+    {
+      "key": "rag.document.summary.totalChunksLabel",
+      "value": "총 {count}개 청크"
+    },
+    {
+      "key": "rag.document.summary.analyzedChunksLabel",
+      "value": "분석 완료: {count}개"
+    },
+    {
+      "key": "rag.document.summary.progressLabel",
+      "value": "진행률: {progress}%"
+    },
+    {
+      "key": "rag.document.summary.resultsSummary",
+      "value": "LLM 분석 결과 요약"
+    },
+    {
+      "key": "rag.document.jobHistory.title",
+      "value": "작업 이력 - {fileName}"
+    },
+    {
+      "key": "rag.document.jobHistory.jobId",
+      "value": "작업 ID"
+    },
+    {
+      "key": "rag.document.jobHistory.llmProvider",
+      "value": "LLM 제공자"
+    },
+    {
+      "key": "rag.document.jobHistory.llmModel",
+      "value": "LLM 모델"
+    },
+    {
+      "key": "rag.document.jobHistory.status",
+      "value": "상태"
+    },
+    {
+      "key": "rag.document.jobHistory.progress",
+      "value": "진행률"
+    },
+    {
+      "key": "rag.document.jobHistory.chunks",
+      "value": "청크"
+    },
+    {
+      "key": "rag.document.jobHistory.cost",
+      "value": "비용 (USD)"
+    },
+    {
+      "key": "rag.document.jobHistory.tokens",
+      "value": "토큰"
+    },
+    {
+      "key": "rag.document.jobHistory.startTime",
+      "value": "시작 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.completedTime",
+      "value": "완료 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.pausedTime",
+      "value": "일시정지 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.errorMessage",
+      "value": "에러 메시지"
+    },
+    {
+      "key": "rag.document.jobHistory.hasError",
+      "value": "에러 있음"
+    },
+    {
+      "key": "rag.document.jobHistory.empty",
+      "value": "이 문서에 대한 작업 이력이 없습니다."
+    },
+    {
+      "key": "rag.document.alert.pauseUnavailable",
+      "value": "진행 중인 작업만 일시정지할 수 있습니다."
+    },
+    {
+      "key": "rag.document.alert.resumeUnavailable",
+      "value": "일시정지된 작업만 재개할 수 있습니다."
+    },
+    {
+      "key": "rag.document.alert.statusLoading",
+      "value": "작업 상태를 불러오는 중입니다. 잠시 후 다시 시도해주세요."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessing",
+      "value": "이미 분석이 진행 중입니다."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessingWithProgress",
+      "value": "이미 분석이 진행 중입니다. (진행율: {progress})"
+    },
+    {
+      "key": "rag.document.list.parser",
+      "value": "파서"
+    },
+    {
+      "key": "rag.document.list.embeddingStatus",
+      "value": "임베딩"
+    },
+    {
+      "key": "rag.document.embedding.pending",
+      "value": "대기 중"
+    },
+    {
+      "key": "rag.document.embedding.generating",
+      "value": "생성 중"
+    },
+    {
+      "key": "rag.document.embedding.completed",
+      "value": "완료"
+    },
+    {
+      "key": "rag.document.embedding.failed",
+      "value": "실패"
+    },
+    {
+      "key": "rag.llmAnalysis.status.notStartedMessage",
+      "value": "아직 LLM 분석이 실행되지 않았습니다. 문서 목록에서 LLM 분석을 시작해주세요."
+    },
+    {
+      "key": "rag.llmAnalysis.status.errorMessage",
+      "value": "분석 중 오류가 발생했습니다."
+    },
+    {
+      "key": "rag.llmAnalysis.status.processingPausedMessage",
+      "value": "LLM 분석이 진행 중입니다. 현재까지 분석된 {analyzedChunks}개 청크의 결과를 확인할 수 있습니다."
+    },
+    {
+      "key": "common.create",
+      "value": "생성"
+    },
+    {
+      "key": "common.edit",
+      "value": "수정"
+    },
+    {
+      "key": "common.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "admin.llmConfig.title",
+      "value": "LLM 설정 관리"
+    },
+    {
+      "key": "admin.llmConfig.addConfig",
+      "value": "LLM 설정 추가"
+    },
+    {
+      "key": "admin.llmConfig.editConfig",
+      "value": "LLM 설정 수정"
+    },
+    {
+      "key": "admin.llmConfig.createConfig",
+      "value": "LLM 설정 생성"
+    },
+    {
+      "key": "admin.llmConfig.name",
+      "value": "이름"
+    },
+    {
+      "key": "admin.llmConfig.provider",
+      "value": "제공자"
+    },
+    {
+      "key": "admin.llmConfig.model",
+      "value": "모델"
+    },
+    {
+      "key": "admin.llmConfig.apiUrl",
+      "value": "API URL"
+    },
+    {
+      "key": "admin.llmConfig.apiKey",
+      "value": "API Key"
+    },
+    {
+      "key": "admin.llmConfig.status",
+      "value": "상태"
+    },
+    {
+      "key": "admin.llmConfig.default",
+      "value": "기본"
+    },
+    {
+      "key": "admin.llmConfig.actions",
+      "value": "작업"
+    },
+    {
+      "key": "admin.llmConfig.active",
+      "value": "활성"
+    },
+    {
+      "key": "admin.llmConfig.inactive",
+      "value": "비활성"
+    },
+    {
+      "key": "admin.llmConfig.activate",
+      "value": "활성화"
+    },
+    {
+      "key": "admin.llmConfig.deactivate",
+      "value": "비활성화"
+    },
+    {
+      "key": "admin.llmConfig.testConnection",
+      "value": "연결 테스트"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefault",
+      "value": "기본 설정으로 지정"
+    },
+    {
+      "key": "admin.llmConfig.noConfigs",
+      "value": "LLM 설정이 없습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.allFieldsRequired",
+      "value": "모든 필수 필드를 입력해주세요"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionSuccess",
+      "value": "연결 테스트 성공!"
+    },
+    {
+      "key": "admin.llmConfig.message.connectionFailed",
+      "value": "연결 테스트 실패"
+    },
+    {
+      "key": "admin.llmConfig.message.invalidJson",
+      "value": "템플릿이 유효한 JSON 형식이 아닙니다"
+    },
+    {
+      "key": "admin.llmConfig.message.confirmDelete",
+      "value": "정말 이 LLM 설정을 삭제하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.message.deleted",
+      "value": "LLM 설정이 삭제되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.updated",
+      "value": "LLM 설정이 수정되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.created",
+      "value": "LLM 설정이 생성되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.defaultChanged",
+      "value": "기본 LLM 설정이 변경되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.activeChanged",
+      "value": "LLM 설정 활성 상태가 변경되었습니다"
+    },
+    {
+      "key": "admin.llmConfig.message.saveFailed",
+      "value": "저장에 실패했습니다"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.title",
+      "value": "서버에 암호화 키가 설정되어 있지 않습니다"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.intro",
+      "value": "API Key 는 서버에 저장하기 전에 암호화합니다. 암호화 키가 없으면 설정 저장과 연결 테스트를 할 수 없습니다. 서버 관리자가 다음 순서로 설정하면 해결됩니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step1",
+      "value": "서버에서 아래 명령으로 키를 만듭니다. AES-256 을 쓰므로 32바이트여야 합니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step2",
+      "value": "만든 값을 서버 환경변수에 지정합니다. Docker Compose 로 운영한다면 .env 파일과 docker-compose.yml 의 environment 목록 양쪽에 넣어야 컨테이너까지 전달됩니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.step3",
+      "value": "애플리케이션을 다시 시작한 뒤 이 화면에서 연결 테스트를 다시 실행합니다."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.warning",
+      "value": "이미 저장해 둔 API Key 나 JIRA 토큰이 있다면 키를 바꾼 뒤에는 복호화할 수 없어 다시 입력해야 합니다. 키는 분실하지 않도록 따로 보관하세요."
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.showGuide",
+      "value": "해결 방법 보기"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.hideGuide",
+      "value": "해결 방법 접기"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copyCommand",
+      "value": "복사"
+    },
+    {
+      "key": "admin.llmConfig.help.encryptionKey.copied",
+      "value": "복사했습니다"
+    },
+    {
+      "key": "admin.llmConfig.tab.configList",
+      "value": "LLM 설정 목록"
+    },
+    {
+      "key": "admin.llmConfig.tab.template",
+      "value": "기본 템플릿"
+    },
+    {
+      "key": "admin.llmConfig.template.title",
+      "value": "📋 테스트케이스 생성 기본 템플릿"
+    },
+    {
+      "key": "admin.llmConfig.template.description1",
+      "value": "이 템플릿은 새로운 LLM 설정 생성 시 자동으로 설정되며, AI에게 테스트케이스 생성을 요청할 때 참고 형식으로 사용됩니다."
+    },
+    {
+      "key": "admin.llmConfig.template.description2",
+      "value": "각 LLM 설정별로 이 템플릿을 수정하여 사용할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.template.label",
+      "value": "기본 템플릿 JSON:"
+    },
+    {
+      "key": "admin.llmConfig.template.download",
+      "value": "다운로드"
+    },
+    {
+      "key": "admin.llmConfig.template.reset",
+      "value": "초기화"
+    },
+    {
+      "key": "admin.llmConfig.template.downloadJson",
+      "value": "JSON 다운로드"
+    },
+    {
+      "key": "admin.llmConfig.template.usageTitle",
+      "value": "사용 방법:"
+    },
+    {
+      "key": "admin.llmConfig.template.usage1",
+      "value": "1. LLM 설정 생성 시 이 템플릿이 자동으로 적용됩니다."
+    },
+    {
+      "key": "admin.llmConfig.template.usage2",
+      "value": "2. 각 LLM 설정에서 개별적으로 템플릿을 수정할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.template.usage3",
+      "value": "3. RAG 채팅에서 \"테스트케이스\"를 포함한 요청 시 자동으로 템플릿을 참고합니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.title",
+      "value": "📨 공통 문서 등록 요청"
+    },
+    {
+      "key": "admin.globalDoc.requests.empty",
+      "value": "대기 중인 요청이 없습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedBy",
+      "value": "요청자"
+    },
+    {
+      "key": "admin.globalDoc.requests.message",
+      "value": "요청 메모"
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedAt",
+      "value": "요청 일시"
+    },
+    {
+      "key": "admin.globalDoc.requests.approve",
+      "value": "승인"
+    },
+    {
+      "key": "admin.globalDoc.requests.reject",
+      "value": "거절"
+    },
+    {
+      "key": "admin.globalDoc.title",
+      "value": "🌐 공통 RAG 문서 관리"
+    },
+    {
+      "key": "admin.globalDoc.description",
+      "value": "모든 프로젝트에서 자동으로 참조되는 글로벌 지식 베이스를 관리합니다. (관리자 전용)"
+    },
+    {
+      "key": "admin.globalDoc.uploadFile",
+      "value": "파일 업로드"
+    },
+    {
+      "key": "admin.globalDoc.noDocuments",
+      "value": "아직 공통 문서가 없습니다. 첫 번째 문서를 업로드해보세요!"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsTitle",
+      "value": "📚 공통 문서란?"
+    },
+    {
+      "key": "admin.globalDoc.info.whatIsDescription",
+      "value": "모든 프로젝트에서 자동으로 참조되는 글로벌 지식 베이스입니다. 특수 프로젝트 ID({0})로 관리됩니다."
+    },
+    {
+      "key": "admin.globalDoc.info.examplesTitle",
+      "value": "💡 활용 예시:"
+    },
+    {
+      "key": "admin.globalDoc.info.example1",
+      "value": "회사 공통 코딩 컨벤션 및 개발 가이드라인"
+    },
+    {
+      "key": "admin.globalDoc.info.example2",
+      "value": "테스트 작성 표준 및 품질 관리 문서"
+    },
+    {
+      "key": "admin.globalDoc.info.example3",
+      "value": "프로젝트 공통 참조 문서 (API 명세, 아키텍처 가이드 등)"
+    },
+    {
+      "key": "admin.globalDoc.info.example4",
+      "value": "조직 전체의 모범 사례 및 학습 자료"
+    },
+    {
+      "key": "admin.globalDoc.info.techSpecsTitle",
+      "value": "⚙️ 기술 사양:"
+    },
+    {
+      "key": "admin.globalDoc.info.supportedFormats",
+      "value": "지원 형식: PDF, DOCX, DOC, TXT (최대 50MB)"
+    },
+    {
+      "key": "admin.globalDoc.info.autoSearch",
+      "value": "모든 프로젝트의 RAG Q&A에서 자동 검색됨"
+    },
+    {
+      "key": "admin.globalDoc.info.adminOnly",
+      "value": "관리자만 업로드/삭제 가능 (ADMIN 권한 필요)"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadSuccess",
+      "value": "공통 문서 \"{0}\"이 업로드되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.uploadFailed",
+      "value": "공통 문서 업로드 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteSuccess",
+      "value": "공통 문서 \"{0}\"이 삭제되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.deleteFailed",
+      "value": "공통 문서 삭제 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmDelete",
+      "value": "공통 문서 \"{0}\"을 삭제하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmAnalyze",
+      "value": "문서 \"{0}\"을 분석하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmEmbeddings",
+      "value": "문서 \"{0}\"의 임베딩을 생성하시겠습니까?"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeStarted",
+      "value": "문서 \"{0}\" 분석 시작됨"
+    },
+    {
+      "key": "admin.globalDoc.message.analyzeFailed",
+      "value": "분석 시작 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsStarted",
+      "value": "문서 \"{0}\" 임베딩 생성 시작됨"
+    },
+    {
+      "key": "admin.globalDoc.message.embeddingsFailed",
+      "value": "임베딩 생성 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadSuccess",
+      "value": "문서 \"{0}\" 다운로드 완료"
+    },
+    {
+      "key": "admin.globalDoc.message.downloadFailed",
+      "value": "다운로드 실패"
+    },
+    {
+      "key": "admin.globalDoc.message.supportedFormats",
+      "value": "지원되는 파일 형식: PDF, DOCX, DOC, TXT"
+    },
+    {
+      "key": "admin.globalDoc.message.fileSizeLimit",
+      "value": "파일 크기는 50MB를 초과할 수 없습니다"
+    },
+    {
+      "key": "admin.globalDoc.message.unknownError",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "scheduler.title",
+      "value": "스케줄러 관리"
+    },
+    {
+      "key": "scheduler.description",
+      "value": "백그라운드 작업의 실행 시간을 동적으로 관리합니다. Cron 표현식을 변경하면 서버 재시작 없이 즉시 반영됩니다."
+    },
+    {
+      "key": "scheduler.currentTime",
+      "value": "현재 시간 ({timezone})"
+    },
+    {
+      "key": "scheduler.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "scheduler.status.changed",
+      "value": "스케줄 상태가 변경되었습니다."
+    },
+    {
+      "key": "scheduler.task.executed",
+      "value": "작업이 실행되었습니다."
+    },
+    {
+      "key": "scheduler.confirm.execute",
+      "value": "\"{taskName}\" 작업을 즉시 실행하시겠습니까?"
+    },
+    {
+      "key": "scheduler.column.taskName",
+      "value": "작업 이름"
+    },
+    {
+      "key": "scheduler.column.scheduleExpression",
+      "value": "스케줄 표현식"
+    },
+    {
+      "key": "scheduler.column.type",
+      "value": "타입"
+    },
+    {
+      "key": "scheduler.column.nextExecution",
+      "value": "다음 실행"
+    },
+    {
+      "key": "scheduler.column.lastExecution",
+      "value": "마지막 실행"
+    },
+    {
+      "key": "scheduler.column.status",
+      "value": "상태"
+    },
+    {
+      "key": "scheduler.column.enabled",
+      "value": "활성화"
+    },
+    {
+      "key": "scheduler.column.actions",
+      "value": "작업"
+    },
+    {
+      "key": "scheduler.time.seconds",
+      "value": "{seconds}초"
+    },
+    {
+      "key": "scheduler.time.minutes",
+      "value": "{minutes}분"
+    },
+    {
+      "key": "scheduler.time.hours",
+      "value": "{hours}시간"
+    },
+    {
+      "key": "scheduler.time.days",
+      "value": "{days}일"
+    },
+    {
+      "key": "scheduler.tooltip.edit",
+      "value": "편집"
+    },
+    {
+      "key": "scheduler.tooltip.execute",
+      "value": "즉시 실행"
+    },
+    {
+      "key": "scheduler.tooltip.autoScheduleBlocked",
+      "value": "자동 실행하지 않는 작업입니다. 필요할 때 즉시 실행으로 돌리세요."
+    },
+    {
+      "key": "scheduler.dialog.title",
+      "value": "스케줄 설정 편집"
+    },
+    {
+      "key": "scheduler.dialog.taskKey",
+      "value": "작업 키:"
+    },
+    {
+      "key": "scheduler.dialog.scheduleType",
+      "value": "스케줄 타입:"
+    },
+    {
+      "key": "scheduler.dialog.description",
+      "value": "설명:"
+    },
+    {
+      "key": "scheduler.dialog.cronExpression",
+      "value": "Cron 표현식"
+    },
+    {
+      "key": "scheduler.dialog.cronHelper",
+      "value": "형식: 초 분 시 일 월 요일 (예: 0 0 1 * * *)"
+    },
+    {
+      "key": "scheduler.dialog.cronExamples",
+      "value": "Cron 표현식 예시"
+    },
+    {
+      "key": "scheduler.dialog.fixedRate",
+      "value": "Fixed Rate (밀리초)"
+    },
+    {
+      "key": "scheduler.dialog.fixedDelay",
+      "value": "Fixed Delay (밀리초)"
+    },
+    {
+      "key": "scheduler.dialog.currentValue",
+      "value": "현재 값: {value}"
+    },
+    {
+      "key": "scheduler.dialog.enabled",
+      "value": "활성화"
+    },
+    {
+      "key": "scheduler.dialog.nextExecution",
+      "value": "다음 실행 예정: {time}"
+    },
+    {
+      "key": "scheduler.dialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "scheduler.dialog.save",
+      "value": "저장"
+    },
+    {
+      "key": "scheduler.dialog.updated",
+      "value": "스케줄 설정이 업데이트되었습니다."
+    },
+    {
+      "key": "scheduler.cron.every5min",
+      "value": "매 5분마다"
+    },
+    {
+      "key": "scheduler.cron.everyHour",
+      "value": "매 시간 정각"
+    },
+    {
+      "key": "scheduler.cron.midnight",
+      "value": "매일 자정"
+    },
+    {
+      "key": "scheduler.cron.daily1am",
+      "value": "매일 새벽 1시"
+    },
+    {
+      "key": "scheduler.cron.weekdays9am",
+      "value": "평일 오전 9시"
+    },
+    {
+      "key": "scheduler.cron.monday9am",
+      "value": "매주 월요일 오전 9시"
+    },
+    {
+      "key": "scheduler.error.cronRequired",
+      "value": "Cron 표현식을 입력하세요"
+    },
+    {
+      "key": "scheduler.error.cronFormat",
+      "value": "Cron 표현식은 6개 필드여야 합니다 (초 분 시 일 월 요일)"
+    },
+    {
+      "key": "scheduler.error.fixedRatePositive",
+      "value": "Fixed Rate 값은 0보다 커야 합니다"
+    },
+    {
+      "key": "scheduler.error.fixedDelayPositive",
+      "value": "Fixed Delay 값은 0보다 커야 합니다"
+    },
+    {
+      "key": "scheduler.error.updateFailed",
+      "value": "스케줄 설정 업데이트에 실패했습니다."
+    },
+    {
+      "key": "projectHeader.tabs.exploratorySessions",
+      "value": "탐색 세션"
+    },
+    {
+      "key": "exploratory.workspace.title",
+      "value": "탐색 세션 워크스페이스"
+    },
+    {
+      "key": "exploratory.workspace.badgeDraft",
+      "value": "UI 초안"
+    },
+    {
+      "key": "exploratory.view.charterManagement",
+      "value": "차터 관리"
+    },
+    {
+      "key": "exploratory.view.sessionList",
+      "value": "세션 목록"
+    },
+    {
+      "key": "exploratory.view.sessionEditor",
+      "value": "세션 작성/편집"
+    },
+    {
+      "key": "exploratory.view.debriefApproval",
+      "value": "디브리프/승인"
+    },
+    {
+      "key": "exploratory.view.sessionDetail",
+      "value": "세션 상세"
+    },
+    {
+      "key": "exploratory.charter.filter.status",
+      "value": "상태 필터"
+    },
+    {
+      "key": "exploratory.charter.create",
+      "value": "차터 생성"
+    },
+    {
+      "key": "exploratory.charter.dialog.createTitle",
+      "value": "차터 생성"
+    },
+    {
+      "key": "exploratory.charter.dialog.editTitle",
+      "value": "차터 편집"
+    },
+    {
+      "key": "exploratory.charter.dialog.name",
+      "value": "차터 이름"
+    },
+    {
+      "key": "exploratory.charter.dialog.mission",
+      "value": "미션"
+    },
+    {
+      "key": "exploratory.charter.dialog.status",
+      "value": "상태"
+    },
+    {
+      "key": "exploratory.session.filter.tester",
+      "value": "테스터"
+    },
+    {
+      "key": "exploratory.session.filter.linkedCharter",
+      "value": "연결 차터"
+    },
+    {
+      "key": "exploratory.session.filter.periodFrom",
+      "value": "기간 시작"
+    },
+    {
+      "key": "exploratory.session.filter.periodTo",
+      "value": "기간 종료"
+    },
+    {
+      "key": "exploratory.editor.timer.start",
+      "value": "Start"
+    },
+    {
+      "key": "exploratory.editor.timer.pause",
+      "value": "Pause"
+    },
+    {
+      "key": "exploratory.editor.timer.resume",
+      "value": "Resume"
+    },
+    {
+      "key": "exploratory.editor.timer.end",
+      "value": "End"
+    },
+    {
+      "key": "exploratory.editor.field.environment",
+      "value": "환경"
+    },
+    {
+      "key": "exploratory.editor.field.version",
+      "value": "버전"
+    },
+    {
+      "key": "exploratory.editor.charterSection.autoMission",
+      "value": "자동 바인딩된 미션"
+    },
+    {
+      "key": "exploratory.editor.notes.title",
+      "value": "테스트 노트"
+    },
+    {
+      "key": "exploratory.editor.issue.title",
+      "value": "버그/이슈"
+    },
+    {
+      "key": "exploratory.editor.artifact.title",
+      "value": "데이터/산출물"
+    },
+    {
+      "key": "exploratory.editor.artifact.upload",
+      "value": "증적 업로드"
+    },
+    {
+      "key": "exploratory.debrief.report.title",
+      "value": "디브리프 리포트"
+    },
+    {
+      "key": "exploratory.debrief.leadComment",
+      "value": "리드 코멘트"
+    },
+    {
+      "key": "exploratory.debrief.action.approve",
+      "value": "승인"
+    },
+    {
+      "key": "exploratory.debrief.action.requestChanges",
+      "value": "보완요청"
+    },
+    {
+      "key": "admin.globalDoc.requests.title",
+      "value": "📨 공통 문서 등록 요청"
+    },
+    {
+      "key": "admin.globalDoc.requests.empty",
+      "value": "대기 중인 요청이 없습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedBy",
+      "value": "요청자"
+    },
+    {
+      "key": "admin.globalDoc.requests.message",
+      "value": "요청 메모"
+    },
+    {
+      "key": "admin.globalDoc.requests.requestedAt",
+      "value": "요청 일시"
+    },
+    {
+      "key": "admin.globalDoc.requests.approve",
+      "value": "승인"
+    },
+    {
+      "key": "admin.globalDoc.requests.reject",
+      "value": "거절"
+    },
+    {
+      "key": "admin.globalDoc.requests.approveNote",
+      "value": "승인 메모 (선택)"
+    },
+    {
+      "key": "admin.globalDoc.requests.approved",
+      "value": "요청을 승인했습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.approveFailed",
+      "value": "요청 승인에 실패했습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectNote",
+      "value": "거절 사유 (선택)"
+    },
+    {
+      "key": "admin.globalDoc.requests.rejected",
+      "value": "요청을 거절했습니다."
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectFailed",
+      "value": "요청 거절에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.confirmDelete",
+      "value": "정말로 이 세션을 삭제하시겠습니까?"
+    },
+    {
+      "key": "exploratory.session.saveSuccess",
+      "value": "세션이 저장되었습니다."
+    },
+    {
+      "key": "exploratory.session.error.charterRequired",
+      "value": "할당된 테스트 차터를 선택해야 합니다."
+    },
+    {
+      "key": "exploratory.session.status.draft",
+      "value": "작성 중"
+    },
+    {
+      "key": "exploratory.session.status.running",
+      "value": "수행 중"
+    },
+    {
+      "key": "exploratory.session.status.paused",
+      "value": "일시 정지"
+    },
+    {
+      "key": "exploratory.editor.field.netDuration",
+      "value": "목표 수행 시간 (분)"
+    },
+    {
+      "key": "exploratory.session.status.completed",
+      "value": "수행 완료"
+    },
+    {
+      "key": "exploratory.session.status.submitted",
+      "value": "제출됨"
+    },
+    {
+      "key": "exploratory.session.status.approved",
+      "value": "승인됨"
+    },
+    {
+      "key": "exploratory.session.status.archived",
+      "value": "보관됨"
+    },
+    {
+      "key": "exploratory.session.status.needsUpdate",
+      "value": "보완 필요"
+    },
+    {
+      "key": "google.config.status",
+      "value": "연동 상태"
+    },
+    {
+      "key": "google.config.disconnect",
+      "value": "연동 해제"
+    },
+    {
+      "key": "google.config.email",
+      "value": "연결된 서비스 계정 (Email)"
+    },
+    {
+      "key": "google.config.projectId",
+      "value": "프로젝트 ID"
+    },
+    {
+      "key": "google.config.lastUpdated",
+      "value": "최종 업데이트"
+    },
+    {
+      "key": "google.config.active",
+      "value": "활성화됨"
+    },
+    {
+      "key": "google.config.inputDesc",
+      "value": "Google Cloud Console에서 다운로드한 서비스 계정 키(JSON) 파일의 전체 내용을 아래에 붙여넣으세요."
+    },
+    {
+      "key": "google.config.placeholder",
+      "value": "{ \"type\": \"service_account\", ... }"
+    },
+    {
+      "key": "google.config.save",
+      "value": "연동 설정 저장"
+    },
+    {
+      "key": "google.config.update",
+      "value": "설정 업데이트"
+    },
+    {
+      "key": "google.config.fetchError",
+      "value": "구글 설정을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "google.config.saveError",
+      "value": "설정 저장 중 오류가 발생했습니다. 형식을 확인해주세요."
+    },
+    {
+      "key": "google.config.error.jsonRequired",
+      "value": "JSON 키 내용을 입력해주세요."
+    },
+    {
+      "key": "google.config.success.save",
+      "value": "Google Sheets 설정이 성공적으로 저장되었습니다."
+    },
+    {
+      "key": "google.config.confirm.delete",
+      "value": "구글 연동 설정을 완전히 삭제하시겠습니까? 관련 기능 사용이 제한될 수 있습니다."
+    },
+    {
+      "key": "google.config.success.delete",
+      "value": "Google 연동이 해제되었습니다."
+    },
+    {
+      "key": "google.config.error.deleteFailed",
+      "value": "연동 해제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "google.config.noConfigDesc",
+      "value": "테스트케이스 내보내기 기능을 사용하려면 아래에 Google 서비스 계정 키 내용을 입력해주세요."
+    },
+    {
+      "key": "google.config.form.updateTitle",
+      "value": "인증 정보 업데이트"
+    },
+    {
+      "key": "google.config.form.registerTitle",
+      "value": "새 인증 정보 등록"
+    },
+    {
+      "key": "google.config.button.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "google.config.guide.openButton",
+      "value": "상세 가이드 새 창으로 보기"
+    },
+    {
+      "key": "google.import.connection_required",
+      "value": "Google Sheets 연동 설정이 필요합니다. 서비스 계정 JSON 키를 먼저 등록해 주세요."
+    },
+    {
+      "key": "google.export.connection_required",
+      "value": "Google Sheets 연동 설정이 필요합니다. 서비스 계정 JSON 키를 먼저 등록해 주세요."
+    },
+    {
+      "key": "google.guide.title",
+      "value": "Google 서비스 계정 생성 및 설정 방법"
+    },
+    {
+      "key": "google.guide.step1",
+      "value": "1. Google Cloud Console에서 프로젝트를 생성하고 'Google Sheets API'를 활성화합니다."
+    },
+    {
+      "key": "google.guide.step2",
+      "value": "2. '서비스 계정'을 생성하고 JSON 형식의 키를 발급받아 다운로드합니다."
+    },
+    {
+      "key": "google.guide.step3",
+      "value": "3. 다운로드한 JSON 파일의 내용을 복사하여 위의 입력란에 붙여넣고 저장합니다."
+    },
+    {
+      "key": "google.guide.step4",
+      "value": "4. (중요) 내보낼 대상 구글 시트 파일에서 '공유' 버튼을 클릭합니다."
+    },
+    {
+      "key": "google.guide.step5",
+      "value": "5. 서비스 계정의 이메일 주소를 '편집자' 권한으로 추가하여 저장합니다."
+    },
+    {
+      "key": "guide.viewer.title",
+      "value": "가이드"
+    },
+    {
+      "key": "guide.viewer.loading",
+      "value": "가이드 로딩 중..."
+    },
+    {
+      "key": "guide.viewer.error",
+      "value": "요청하신 가이드 문서를 찾을 수 없거나 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "guide.viewer.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "guide.viewer.print",
+      "value": "인쇄"
+    },
+    {
+      "key": "guide.viewer.close",
+      "value": "닫기"
+    }
+  ]
+}

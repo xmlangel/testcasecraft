@@ -1,0 +1,316 @@
+{
+  "entries": [
+    {
+      "key": "testPlan.form.title.create",
+      "category": "testPlan",
+      "description": "새 테스트 플랜 생성",
+      "defaultValue": "새 테스트 플랜 생성"
+    },
+    {
+      "key": "testPlan.form.title.edit",
+      "category": "testPlan",
+      "description": "테스트 플랜 수정",
+      "defaultValue": "테스트 플랜 수정"
+    },
+    {
+      "key": "testPlan.form.title.view",
+      "category": "testPlan",
+      "description": "테스트 플랜 보기 제목",
+      "defaultValue": "테스트 플랜"
+    },
+    {
+      "key": "testPlan.workspace.executionActions",
+      "category": "testPlan",
+      "description": "실행 항목 메뉴 버튼",
+      "defaultValue": "실행 메뉴"
+    },
+    {
+      "key": "testPlan.form.planName",
+      "category": "testPlan",
+      "description": "플랜 이름",
+      "defaultValue": "플랜 이름"
+    },
+    {
+      "key": "testPlan.form.description",
+      "category": "testPlan",
+      "description": "설명",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "testPlan.form.testcaseSelection",
+      "category": "testPlan",
+      "description": "테스트케이스 선택",
+      "defaultValue": "테스트케이스 선택"
+    },
+    {
+      "key": "testPlan.form.selectedCount",
+      "category": "testPlan",
+      "description": "{count}개 선택됨",
+      "defaultValue": "{count}개 선택됨"
+    },
+    {
+      "key": "testPlan.form.projectSelectFirst",
+      "category": "testPlan",
+      "description": "프로젝트를 먼저 선택해주세요",
+      "defaultValue": "프로젝트를 먼저 선택해주세요"
+    },
+    {
+      "key": "testPlan.form.button.cancel",
+      "category": "testPlan",
+      "description": "취소",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testPlan.form.button.save",
+      "category": "testPlan",
+      "description": "저장",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "testPlan.form.button.processing",
+      "category": "testPlan",
+      "description": "처리 중...",
+      "defaultValue": "처리 중..."
+    },
+    {
+      "key": "testPlan.validation.nameRequired",
+      "category": "testPlan",
+      "description": "테스트 플랜 이름은 필수 입력 항목입니다",
+      "defaultValue": "테스트 플랜 이름은 필수 입력 항목입니다"
+    },
+    {
+      "key": "testPlan.validation.testcaseRequired",
+      "category": "testPlan",
+      "description": "최소 한 개 이상의 테스트케이스를 선택해야 합니다",
+      "defaultValue": "최소 한 개 이상의 테스트케이스를 선택해야 합니다"
+    },
+    {
+      "key": "testPlan.error.saveFailed",
+      "category": "testPlan",
+      "description": "저장 처리 중 오류가 발생했습니다: ",
+      "defaultValue": "저장 처리 중 오류가 발생했습니다: "
+    },
+    {
+      "key": "testPlan.list.title",
+      "category": "testPlan",
+      "description": "테스트 플랜 목록",
+      "defaultValue": "테스트 플랜 목록"
+    },
+    {
+      "key": "testPlan.list.add",
+      "category": "testPlan",
+      "description": "테스트 플랜 추가",
+      "defaultValue": "테스트 플랜 추가"
+    },
+    {
+      "key": "testPlan.list.table.name",
+      "category": "testPlan",
+      "description": "헤더: 이름",
+      "defaultValue": "이름"
+    },
+    {
+      "key": "testPlan.list.table.description",
+      "category": "testPlan",
+      "description": "헤더: 설명",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "testPlan.list.table.testcaseCount",
+      "category": "testPlan",
+      "description": "헤더: 테스트케이스 수",
+      "defaultValue": "테스트케이스 수"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "category": "testPlan",
+      "description": "헤더: 자동화 테스트",
+      "defaultValue": "자동화 테스트"
+    },
+    {
+      "key": "testPlan.list.table.createdAt",
+      "category": "testPlan",
+      "description": "헤더: 생성일",
+      "defaultValue": "생성일"
+    },
+    {
+      "key": "testPlan.list.table.execute",
+      "category": "testPlan",
+      "description": "헤더: 실행",
+      "defaultValue": "실행"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "category": "testPlan",
+      "description": "헤더: 자동화 테스트 연결",
+      "defaultValue": "자동화 테스트 연결"
+    },
+    {
+      "key": "testPlan.list.table.edit",
+      "category": "testPlan",
+      "description": "헤더: 수정",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "testPlan.list.table.delete",
+      "category": "testPlan",
+      "description": "헤더: 삭제",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testPlan.list.empty.message",
+      "category": "testPlan",
+      "description": "등록된 테스트 플랜이 없습니다.",
+      "defaultValue": "등록된 테스트 플랜이 없습니다."
+    },
+    {
+      "key": "testPlan.execution.list.createdAt",
+      "category": "testPlan",
+      "description": "생성일",
+      "defaultValue": "생성일"
+    },
+    {
+      "key": "testPlan.execution.dialog.title",
+      "category": "testPlan",
+      "description": "테스트 실행 - {planName}",
+      "defaultValue": "테스트 실행 - {planName}"
+    },
+    {
+      "key": "testPlan.execution.button.newExecution",
+      "category": "testPlan",
+      "description": "새 실행 생성",
+      "defaultValue": "새 실행 생성"
+    },
+    {
+      "key": "testPlan.execution.empty.message",
+      "category": "testPlan",
+      "description": "이 테스트 플랜의 실행 이력이 없습니다.",
+      "defaultValue": "이 테스트 플랜의 실행 이력이 없습니다."
+    },
+    {
+      "key": "testPlan.execution.progress",
+      "category": "testPlan",
+      "description": "진행률:",
+      "defaultValue": "진행률:"
+    },
+    {
+      "key": "testPlan.execution.action.edit",
+      "category": "testPlan",
+      "description": "편집",
+      "defaultValue": "편집"
+    },
+    {
+      "key": "testPlan.execution.action.view",
+      "category": "testPlan",
+      "description": "전체화면 보기",
+      "defaultValue": "전체화면 보기"
+    },
+    {
+      "key": "testPlan.execution.dialog.close",
+      "category": "testPlan",
+      "description": "닫기",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "testPlan.delete.dialog.title",
+      "category": "testPlan",
+      "description": "테스트 플랜 삭제",
+      "defaultValue": "테스트 플랜 삭제"
+    },
+    {
+      "key": "testPlan.delete.dialog.message",
+      "category": "testPlan",
+      "description": "정말로 이 테스트 플랜을 삭제하시겠습니까? 삭제 시 복구할 수 없습니다.",
+      "defaultValue": "정말로 이 테스트 플랜을 삭제하시겠습니까? 삭제 시 복구할 수 없습니다."
+    },
+    {
+      "key": "testPlan.delete.button.cancel",
+      "category": "testPlan",
+      "description": "취소",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testPlan.delete.button.delete",
+      "category": "testPlan",
+      "description": "삭제",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testPlan.selector.label",
+      "category": "testPlan",
+      "description": "테스트 플랜 선택",
+      "defaultValue": "테스트 플랜 선택"
+    },
+    {
+      "key": "testPlan.selector.all",
+      "category": "testPlan",
+      "description": "전체",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "testPlan.selector.caseCount",
+      "category": "testPlan",
+      "description": "{count}개 케이스",
+      "defaultValue": "{count}개 케이스"
+    },
+    {
+      "key": "testPlan.selector.selected",
+      "category": "testPlan",
+      "description": "선택된 플랜: {planName}",
+      "defaultValue": "선택된 플랜: {planName}"
+    },
+    {
+      "key": "testPlan.selector.testcaseCount",
+      "category": "testPlan",
+      "description": "({count}개 테스트케이스)",
+      "defaultValue": "({count}개 테스트케이스)"
+    },
+    {
+      "key": "testPlan.status.notStarted",
+      "category": "testPlan",
+      "description": "Not Started",
+      "defaultValue": "Not Started"
+    },
+    {
+      "key": "testPlan.status.inProgress",
+      "category": "testPlan",
+      "description": "In Progress",
+      "defaultValue": "In Progress"
+    },
+    {
+      "key": "testPlan.status.completed",
+      "category": "testPlan",
+      "description": "Completed",
+      "defaultValue": "Completed"
+    },
+    {
+      "key": "testPlan.tab.label",
+      "category": "testPlan",
+      "description": "테스트플랜",
+      "defaultValue": "테스트플랜"
+    },
+    {
+      "key": "testPlan.execution.automated.title",
+      "category": "testPlan",
+      "description": "연결된 자동화 테스트 제목",
+      "defaultValue": "연결된 자동화 테스트"
+    },
+    {
+      "key": "testPlan.execution.automated.empty",
+      "category": "testPlan",
+      "description": "연결된 자동화 테스트 없음 메시지",
+      "defaultValue": "연결된 자동화 테스트가 없습니다."
+    },
+    {
+      "key": "testPlan.linkAutomated.title",
+      "category": "testPlan",
+      "description": "자동화 테스트 연결 다이얼로그 제목",
+      "defaultValue": "자동화 테스트 연결"
+    },
+    {
+      "key": "testPlan.linkAutomated.searchPlaceholder",
+      "category": "testPlan",
+      "description": "자동화 테스트 검색 필드 안내문",
+      "defaultValue": "실행 이름 또는 파일명으로 검색"
+    }
+  ]
+}
