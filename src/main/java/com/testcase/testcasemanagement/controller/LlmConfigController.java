@@ -4,6 +4,7 @@ package com.testcase.testcasemanagement.controller;
 import com.testcase.testcasemanagement.dto.ApiResponse;
 import com.testcase.testcasemanagement.dto.llm.LlmConfigDTO;
 import com.testcase.testcasemanagement.exception.EncryptionKeyNotConfiguredException;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.LlmConfig.LlmProvider;
 import com.testcase.testcasemanagement.service.LlmConfigService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -20,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * LLM 설정 관리 API 컨트롤러
@@ -135,7 +137,8 @@ public class LlmConfigController {
 
   @Operation(
       summary = "특정 LLM 설정 조회",
-      description = """
+      description =
+          """
           ID로 특정 LLM 설정을 조회합니다.
 
           **권한**: ADMIN
@@ -162,9 +165,7 @@ public class LlmConfigController {
     return llmConfigService
         .getConfigById(id)
         .map(config -> ResponseEntity.ok(ApiResponse.success(config)))
-        .orElse(
-            ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("LLM configuration not found")));
+        .orElseThrow(() -> new ResourceNotFoundException("LLM configuration not found"));
   }
 
   @Operation(
@@ -196,9 +197,7 @@ public class LlmConfigController {
     return llmConfigService
         .getDefaultConfig()
         .map(config -> ResponseEntity.ok(ApiResponse.success(config)))
-        .orElse(
-            ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("No default LLM configuration")));
+        .orElseThrow(() -> new ResourceNotFoundException("No default LLM configuration"));
   }
 
   @Operation(
@@ -264,21 +263,14 @@ public class LlmConfigController {
   public ResponseEntity<ApiResponse<LlmConfigDTO>> createConfig(
       @Valid @RequestBody LlmConfigDTO configDTO) {
     log.info("➕ LLM 설정 생성 요청: name={}", configDTO.getName());
+    LlmConfigDTO createdConfig;
     try {
-      LlmConfigDTO createdConfig = llmConfigService.createConfig(configDTO);
-      return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(createdConfig));
-    } catch (EncryptionKeyNotConfiguredException e) {
-      // 서버에 암호화 키가 없는 상태. 화면이 해결 안내를 띄울 수 있도록 errorCode 를 함께 내려준다.
-      log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
+      createdConfig = llmConfigService.createConfig(configDTO);
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("❌ LLM 설정 생성 실패", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.error("Failed to create LLM configuration: " + e.getMessage()));
+      // 요청 값 오류. 전역 처리기에는 이 예외 처리기가 없어 500 이 되므로 원래 400 과 문구를 지킨다. 설정 화면이 문구를 보여 준다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(createdConfig));
   }
 
   @Operation(
@@ -316,21 +308,14 @@ public class LlmConfigController {
       @Parameter(description = "LLM 설정 ID", required = true) @PathVariable String id,
       @Valid @RequestBody LlmConfigDTO configDTO) {
     log.info("✏️ LLM 설정 수정 요청: id={}", id);
+    LlmConfigDTO updatedConfig;
     try {
-      LlmConfigDTO updatedConfig = llmConfigService.updateConfig(id, configDTO);
-      return ResponseEntity.ok(ApiResponse.success(updatedConfig));
-    } catch (EncryptionKeyNotConfiguredException e) {
-      // 서버에 암호화 키가 없는 상태. 화면이 해결 안내를 띄울 수 있도록 errorCode 를 함께 내려준다.
-      log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
+      updatedConfig = llmConfigService.updateConfig(id, configDTO);
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("❌ LLM 설정 수정 실패", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.error("Failed to update LLM configuration: " + e.getMessage()));
+      // 요청 값 오류. 전역 처리기에는 이 예외 처리기가 없어 500 이 되므로 원래 400 과 문구를 지킨다. 설정 화면이 문구를 보여 준다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(updatedConfig));
   }
 
   @Operation(
@@ -367,14 +352,11 @@ public class LlmConfigController {
     log.info("🗑️ LLM 설정 삭제 요청: id={}", id);
     try {
       llmConfigService.deleteConfig(id);
-      return ResponseEntity.ok(ApiResponse.success(null, "LLM 설정이 삭제되었습니다"));
     } catch (IllegalArgumentException | IllegalStateException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("❌ LLM 설정 삭제 실패", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.error("Failed to delete LLM configuration: " + e.getMessage()));
+      // 요청 값 오류·상태 오류(없는 설정, 기본 설정 삭제 등). 전역 처리기로 보내면 500 이 되므로 원래 400 과 문구를 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(null, "LLM 설정이 삭제되었습니다"));
   }
 
   @Operation(
@@ -408,16 +390,14 @@ public class LlmConfigController {
   public ResponseEntity<ApiResponse<LlmConfigDTO>> setDefaultConfig(
       @Parameter(description = "LLM 설정 ID", required = true) @PathVariable String id) {
     log.info("⭐ 기본 설정 지정 요청: id={}", id);
+    LlmConfigDTO updatedConfig;
     try {
-      LlmConfigDTO updatedConfig = llmConfigService.setDefaultConfig(id);
-      return ResponseEntity.ok(ApiResponse.success(updatedConfig, "기본 설정으로 지정되었습니다"));
+      updatedConfig = llmConfigService.setDefaultConfig(id);
     } catch (IllegalArgumentException | IllegalStateException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("❌ 기본 설정 지정 실패", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.error("Failed to set default configuration: " + e.getMessage()));
+      // 요청 값 오류·상태 오류(없는 설정, 기본 설정 삭제 등). 전역 처리기로 보내면 500 이 되므로 원래 400 과 문구를 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(updatedConfig, "기본 설정으로 지정되었습니다"));
   }
 
   @Operation(
@@ -454,16 +434,19 @@ public class LlmConfigController {
   public ResponseEntity<ApiResponse<LlmConfigDTO>> testConnection(
       @Parameter(description = "LLM 설정 ID", required = true) @PathVariable String id) {
     log.info("🔌 LLM 연결 테스트 요청: id={}", id);
+    LlmConfigDTO testedConfig;
     try {
-      LlmConfigDTO testedConfig = llmConfigService.testConnection(id);
-      return ResponseEntity.ok(ApiResponse.success(testedConfig, "연결 테스트 성공"));
+      testedConfig = llmConfigService.testConnection(id);
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (Exception e) {
+      // 남긴 catch: 외부 LLM 서버 연결 실패를 흡수한다. 연결 시험은 실패도 결과이므로 500 이 아니라 400 과 원인 문구를 돌려주고,
+      // 설정 화면이 그 문구로 무엇이 틀렸는지(주소·키·모델) 보여 준다.
       log.error("❌ 연결 테스트 실패", e);
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error("Connection test failed: " + e.getMessage()));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Connection test failed: " + e.getMessage(), e);
     }
+    return ResponseEntity.ok(ApiResponse.success(testedConfig, "연결 테스트 성공"));
   }
 
   @Operation(
@@ -512,19 +495,19 @@ public class LlmConfigController {
         configDTO.getModelName());
     try {
       llmConfigService.testUnsavedSettings(configDTO);
-      return ResponseEntity.ok(ApiResponse.success(null, "연결 테스트 성공"));
     } catch (EncryptionKeyNotConfiguredException e) {
-      // 서버에 암호화 키가 없는 상태. 화면이 해결 안내를 띄울 수 있도록 errorCode 를 함께 내려준다.
-      log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
+      // 아래 처리기로 보낸다. 다음 catch 에 걸리면 연결 실패 문구로 바뀌어 화면이 해결 안내를 띄우지 못한다.
+      throw e;
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (Exception e) {
+      // 남긴 catch: 외부 LLM 서버 연결 실패를 흡수한다. 연결 시험은 실패도 결과이므로 500 이 아니라 400 과 원인 문구를 돌려주고,
+      // 설정 화면이 그 문구로 무엇이 틀렸는지(주소·키·모델) 보여 준다.
       log.error("❌ 저장하지 않고 설정 테스트 실패", e);
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error("Connection test failed: " + e.getMessage()));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Connection test failed: " + e.getMessage(), e);
     }
+    return ResponseEntity.ok(ApiResponse.success(null, "연결 테스트 성공"));
   }
 
   @Operation(
@@ -559,16 +542,14 @@ public class LlmConfigController {
   public ResponseEntity<ApiResponse<LlmConfigDTO>> toggleActive(
       @Parameter(description = "LLM 설정 ID", required = true) @PathVariable String id) {
     log.info("🔄 활성/비활성 토글 요청: id={}", id);
+    LlmConfigDTO updatedConfig;
     try {
-      LlmConfigDTO updatedConfig = llmConfigService.toggleActive(id);
-      return ResponseEntity.ok(ApiResponse.success(updatedConfig));
+      updatedConfig = llmConfigService.toggleActive(id);
     } catch (IllegalArgumentException | IllegalStateException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("❌ 활성/비활성 토글 실패", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.error("Failed to toggle active status: " + e.getMessage()));
+      // 요청 값 오류·상태 오류(없는 설정, 기본 설정 삭제 등). 전역 처리기로 보내면 500 이 되므로 원래 400 과 문구를 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(updatedConfig));
   }
 
   @Operation(
@@ -592,5 +573,17 @@ public class LlmConfigController {
   public ResponseEntity<ApiResponse<String>> getDefaultTemplate() {
     log.info("📋 기본 테스트 케이스 템플릿 조회 요청");
     return ResponseEntity.ok(ApiResponse.success(LlmConfigDTO.DEFAULT_TEST_CASE_TEMPLATE));
+  }
+
+  /**
+   * 서버에 암호화 키가 없어 설정 저장·시험을 거부한 경우. 설정 화면(LlmConfigContext)은 본문에 success·data 가 있을 때만 errorCode 를
+   * 읽어 해결 안내를 띄운다. ErrorResponse 에는 그 키가 없으므로 이 경우만 원래 ApiResponse 본문(400)을 유지한다(ICT-520).
+   */
+  @ExceptionHandler(EncryptionKeyNotConfiguredException.class)
+  public ResponseEntity<ApiResponse<Void>> handleEncryptionKeyNotConfigured(
+      EncryptionKeyNotConfiguredException e) {
+    log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
+    return ResponseEntity.badRequest()
+        .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
   }
 }

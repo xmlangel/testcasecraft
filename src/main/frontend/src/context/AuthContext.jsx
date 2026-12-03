@@ -13,6 +13,7 @@ import {
   resetRuntimeConfig,
 } from "../utils/apiConstants.js";
 import { useTranslation, useI18n } from "./I18nContext";
+import { buildAuthError } from "../utils/authError";
 
 // 토큰 갱신 및 사용자 정보 조회를 위한 상수 (데모 연동용)
 const USE_DEMO_DATA = import.meta.env.VITE_USE_DEMO_DATA === "true";
@@ -426,10 +427,9 @@ export const AuthProvider = ({ children }) => {
     });
 
     if (!res.ok) {
-      const msg = await res.text();
-      throw new Error(
-        msg ||
-          t("auth.login_failed", "아이디 또는 비밀번호가 올바르지 않습니다."),
+      throw await buildAuthError(
+        res,
+        t("auth.login_failed", "아이디 또는 비밀번호가 올바르지 않습니다."),
       );
     }
 
@@ -444,10 +444,24 @@ export const AuthProvider = ({ children }) => {
       body: JSON.stringify({ username, password, name, email }),
     });
     if (!res.ok) {
-      const msg = await res.text();
-      throw new Error(
-        msg || t("auth.register_failed", "회원가입에 실패했습니다."),
+      const error = await buildAuthError(
+        res,
+        t("auth.register_failed", "회원가입에 실패했습니다."),
       );
+      // 가입 중복은 어느 칸이 겹쳤는지 화면 언어로 알려 준다.
+      // 예약 사용자명도 field=username 을 싣지만 문구가 달라 errorCode 로 가른다.
+      if (error.errorCode === "USERNAME_ALREADY_EXISTS") {
+        error.message = t(
+          "register.error.usernameTaken",
+          "이미 사용 중인 아이디입니다.",
+        );
+      } else if (error.errorCode === "EMAIL_ALREADY_EXISTS") {
+        error.message = t(
+          "register.error.emailTaken",
+          "이미 등록된 이메일입니다.",
+        );
+      }
+      throw error;
     }
     return res.json();
   };
@@ -458,9 +472,9 @@ export const AuthProvider = ({ children }) => {
       body: JSON.stringify({ name, email, timezone }),
     });
     if (!res.ok) {
-      const msg = await res.text();
-      throw new Error(
-        msg || t("profile.update_failed", "정보 변경에 실패했습니다."),
+      throw await buildAuthError(
+        res,
+        t("profile.update_failed", "정보 변경에 실패했습니다."),
       );
     }
     return res.json();

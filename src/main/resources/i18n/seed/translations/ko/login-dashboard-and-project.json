@@ -56,6 +56,14 @@
       "value": "회원가입 중 오류가 발생했습니다."
     },
     {
+      "key": "register.error.usernameTaken",
+      "value": "이미 사용 중인 아이디입니다."
+    },
+    {
+      "key": "register.error.emailTaken",
+      "value": "이미 등록된 이메일입니다."
+    },
+    {
       "key": "auth.session.expired.title",
       "value": "세션 만료"
     },
