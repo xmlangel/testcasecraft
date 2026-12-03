@@ -19,10 +19,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /** JIRA 통합 관련 REST API 컨트롤러 ICT-162: JIRA API 클라이언트 및 연동 서비스 구현 */
 @RestController
@@ -64,26 +66,16 @@ public class JiraIntegrationController {
   @GetMapping("/extract-issues")
   @Operation(summary = "텍스트에서 JIRA 이슈 키 추출", description = "주어진 텍스트에서 JIRA 이슈 키 패턴을 찾아 추출합니다")
   public ResponseEntity<List<String>> extractJiraIssueKeys(@RequestParam String text) {
-    try {
-      List<String> issueKeys = jiraIntegrationService.extractJiraIssueKeys(text);
-      return ResponseEntity.ok(issueKeys);
-    } catch (Exception e) {
-      log.error("JIRA 이슈 키 추출 실패", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    List<String> issueKeys = jiraIntegrationService.extractJiraIssueKeys(text);
+    return ResponseEntity.ok(issueKeys);
   }
 
   /** JIRA 이슈 키 유효성 검증 */
   @GetMapping("/validate-issue-key")
   @Operation(summary = "JIRA 이슈 키 유효성 검증", description = "JIRA 이슈 키 형식이 올바른지 검증합니다")
   public ResponseEntity<Boolean> validateJiraIssueKey(@RequestParam String issueKey) {
-    try {
-      boolean isValid = jiraIntegrationService.isValidJiraIssueKey(issueKey);
-      return ResponseEntity.ok(isValid);
-    } catch (Exception e) {
-      log.error("JIRA 이슈 키 검증 실패: {}", issueKey, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    boolean isValid = jiraIntegrationService.isValidJiraIssueKey(issueKey);
+    return ResponseEntity.ok(isValid);
   }
 
   /** JIRA 이슈 존재 여부 확인 ICT-184: 이슈 입력 시 존재 여부 검증 */
@@ -109,6 +101,8 @@ public class JiraIntegrationController {
       return ResponseEntity.ok(result);
 
     } catch (Exception e) {
+      // 외부 JIRA 호출 실패를 흡수한다. 화면은 200 본문의 exists=false·errorMessage 로
+      // "이슈 확인 불가" 를 표시하며, 오류 응답으로 바꾸면 이슈 연결 입력 흐름이 끊긴다.
       log.error("JIRA 이슈 존재 확인 실패: issueKey={}", issueKey, e);
       return ResponseEntity.ok(
           JiraConfigDto.IssueExistsDto.builder()
@@ -140,6 +134,8 @@ public class JiraIntegrationController {
       return ResponseEntity.ok(result);
 
     } catch (Exception e) {
+      // 외부 JIRA 호출 실패를 흡수한다. 화면은 200 본문의 success=false·errorMessage 를
+      // 대화 상자에 그대로 보여 주므로 응답 형식을 유지한다.
       log.error("JIRA 이슈 생성 실패", e);
       return ResponseEntity.ok(
           JiraConfigDto.IssueCreateResponseDto.builder()
@@ -155,79 +151,64 @@ public class JiraIntegrationController {
   public ResponseEntity<List<JiraConfigDto.IssueTypeDto>> getIssueTypes(
       @RequestParam(required = false) String projectKey) {
 
-    try {
-      String userId = securityContextUtil.getCurrentUserId();
-      if (userId == null) {
-        return ResponseEntity.status(401).build();
-      }
-
-      List<JiraConfigDto.IssueTypeDto> issueTypes =
-          jiraIntegrationService.getIssueTypes(userId, projectKey);
-      return ResponseEntity.ok(issueTypes);
-
-    } catch (Exception e) {
-      log.error("JIRA 이슈 유형 조회 실패: projectKey={}", projectKey, e);
-      return ResponseEntity.internalServerError().build();
+    String userId = securityContextUtil.getCurrentUserId();
+    if (userId == null) {
+      return ResponseEntity.status(401).build();
     }
+
+    List<JiraConfigDto.IssueTypeDto> issueTypes =
+        jiraIntegrationService.getIssueTypes(userId, projectKey);
+    return ResponseEntity.ok(issueTypes);
   }
 
   /** 개별 테스트 결과에 수동으로 JIRA 코멘트 추가 */
   @PostMapping("/add-test-result-comment")
   @Operation(summary = "테스트 결과 JIRA 코멘트 추가", description = "개별 테스트 결과를 JIRA 이슈에 코멘트로 추가합니다")
-  public ResponseEntity<Map<String, Object>> addTestResultComment(
+  public ResponseEntity<CommentResult> addTestResultComment(
       @RequestParam String testResultId,
       @RequestParam String jiraIssueKey,
       Authentication authentication) {
 
-    try {
-      String userId = authentication.getName();
+    String userId = authentication.getName();
 
-      // 테스트 결과 조회
-      TestResult testResult =
-          testResultRepository
-              .findById(testResultId)
-              .orElseThrow(
-                  () -> new IllegalArgumentException("Test result not found: " + testResultId));
+    // 테스트 결과 조회
+    TestResult testResult =
+        testResultRepository
+            .findById(testResultId)
+            .orElseThrow(
+                () -> new IllegalArgumentException("Test result not found: " + testResultId));
 
-      // 이슈 키 유효성 검증
-      if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
-        return ResponseEntity.badRequest()
-            .body(Map.of("success", false, "message", "Invalid JIRA issue key"));
-      }
+    // 이슈 키 유효성 검증
+    if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid JIRA issue key");
+    }
 
-      // JIRA 코멘트 추가
-      boolean success =
-          jiraIntegrationService.addManualTestResultComment(userId, jiraIssueKey, testResult);
+    // JIRA 코멘트 추가
+    boolean success =
+        jiraIntegrationService.addManualTestResultComment(userId, jiraIssueKey, testResult);
 
-      if (success) {
-        // TestResult에 JIRA 이슈 정보 업데이트
-        testResult.setJiraIssueKey(jiraIssueKey);
-        testResult.markJiraSyncSuccess(null); // 코멘트 ID는 실제 구현에서 반환받아야 함
-        testResultRepository.save(testResult);
+    if (success) {
+      // TestResult에 JIRA 이슈 정보 업데이트
+      testResult.setJiraIssueKey(jiraIssueKey);
+      testResult.markJiraSyncSuccess(null); // 코멘트 ID는 실제 구현에서 반환받아야 함
+      testResultRepository.save(testResult);
 
-        // ICT-198: 대시보드 캐시 무효화
-        try {
-          if (testResult.getTestExecution() != null
-              && testResult.getTestExecution().getProject() != null) {
-            String projectId = testResult.getTestExecution().getProject().getId();
-            // 캐시 제거됨 - 직접 데이터베이스에서 조회됨
-            log.info("대시보드 캐시가 무효화되었습니다. projectId: {}", projectId);
-          }
-        } catch (Exception e) {
-          log.error("대시보드 캐시 무효화 실패: {}", e.getMessage());
+      // ICT-198: 대시보드 캐시 무효화
+      try {
+        if (testResult.getTestExecution() != null
+            && testResult.getTestExecution().getProject() != null) {
+          String projectId = testResult.getTestExecution().getProject().getId();
+          // 캐시 제거됨 - 직접 데이터베이스에서 조회됨
+          log.info("대시보드 캐시가 무효화되었습니다. projectId: {}", projectId);
         }
-
-        return ResponseEntity.ok(
-            Map.of("success", true, "message", "테스트 결과가 JIRA 이슈에 성공적으로 추가되었습니다"));
-      } else {
-        return ResponseEntity.ok(Map.of("success", false, "message", "Failed to add JIRA comment"));
+      } catch (Exception e) {
+        // 코멘트 등록은 이미 끝났으므로 부가 작업 실패로 응답을 바꾸지 않는다(로그만 남김).
+        log.error("대시보드 캐시 무효화 실패: {}", e.getMessage());
       }
 
-    } catch (Exception e) {
-      log.error(
-          "테스트 결과 JIRA 코멘트 추가 실패: testResultId={}, jiraIssueKey={}", testResultId, jiraIssueKey, e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("success", false, "message", "A server error occurred: " + e.getMessage()));
+      return ResponseEntity.ok(new CommentResult(true, "테스트 결과가 JIRA 이슈에 성공적으로 추가되었습니다"));
+    } else {
+      return ResponseEntity.ok(new CommentResult(false, "Failed to add JIRA comment"));
     }
   }
 
@@ -239,22 +220,16 @@ public class JiraIntegrationController {
   public ResponseEntity<List<TestResult>> getTestResultsByJiraIssue(
       @RequestParam String jiraIssueKey, @RequestParam(defaultValue = "10") int limit) {
 
-    try {
-      if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
-        return ResponseEntity.badRequest().build();
-      }
-
-      Pageable pageable = PageRequest.of(0, limit);
-      List<TestResult> testResults =
-          testResultRepository.findRecentResultsByJiraIssue(jiraIssueKey, pageable);
-
-      // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
-      return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
-
-    } catch (Exception e) {
-      log.error("JIRA 이슈 연결 테스트 결과 조회 실패: {}", jiraIssueKey, e);
-      return ResponseEntity.internalServerError().build();
+    if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid JIRA issue key");
     }
+
+    Pageable pageable = PageRequest.of(0, limit);
+    List<TestResult> testResults =
+        testResultRepository.findRecentResultsByJiraIssue(jiraIssueKey, pageable);
+
+    // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
+    return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
   }
 
   @GetMapping("/all-test-results-by-issue")
@@ -264,20 +239,15 @@ public class JiraIntegrationController {
   public ResponseEntity<List<TestResult>> getAllTestResultsByJiraIssue(
       @RequestParam String jiraIssueKey) {
 
-    try {
-      if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
-        return ResponseEntity.badRequest().build();
-      }
-
-      List<TestResult> testResults =
-          testResultRepository.findByJiraIssueKeyOrderByExecutedAtDesc(jiraIssueKey);
-
-      // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
-      return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
-    } catch (Exception e) {
-      log.error("JIRA 이슈 연결 모든 테스트 결과 조회 실패: {}, {}", jiraIssueKey, e.getMessage());
-      return ResponseEntity.internalServerError().build();
+    if (!jiraIntegrationService.isValidJiraIssueKey(jiraIssueKey)) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid JIRA issue key");
     }
+
+    List<TestResult> testResults =
+        testResultRepository.findByJiraIssueKeyOrderByExecutedAtDesc(jiraIssueKey);
+
+    // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
+    return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
   }
 
   /** JIRA 동기화가 필요한 테스트 결과 조회 */
@@ -292,24 +262,18 @@ public class JiraIntegrationController {
       @RequestParam(required = false) String projectId,
       @RequestParam(defaultValue = "50") int limit) {
 
-    try {
-      Pageable pageable = PageRequest.of(0, limit);
-      List<JiraSyncStatus> syncStatuses =
-          List.of(JiraSyncStatus.NOT_SYNCED, JiraSyncStatus.FAILED, JiraSyncStatus.RETRY_REQUIRED);
+    Pageable pageable = PageRequest.of(0, limit);
+    List<JiraSyncStatus> syncStatuses =
+        List.of(JiraSyncStatus.NOT_SYNCED, JiraSyncStatus.FAILED, JiraSyncStatus.RETRY_REQUIRED);
 
-      List<TestResult> pendingResults;
-      if (projectId != null && !projectId.isEmpty()) {
-        pendingResults = testResultRepository.findByProjectAndSyncStatusIn(projectId, syncStatuses);
-      } else {
-        pendingResults = testResultRepository.findBySyncStatusIn(syncStatuses, pageable);
-      }
-
-      return ResponseEntity.ok(pendingResults);
-
-    } catch (Exception e) {
-      log.error("동기화 대기 테스트 결과 조회 실패: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
+    List<TestResult> pendingResults;
+    if (projectId != null && !projectId.isEmpty()) {
+      pendingResults = testResultRepository.findByProjectAndSyncStatusIn(projectId, syncStatuses);
+    } else {
+      pendingResults = testResultRepository.findBySyncStatusIn(syncStatuses, pageable);
     }
+
+    return ResponseEntity.ok(pendingResults);
   }
 
   /** JIRA 동기화 상태 통계 조회 */
@@ -321,90 +285,59 @@ public class JiraIntegrationController {
   public ResponseEntity<List<Map<String, Object>>> getSyncStatusStatistics(
       @RequestParam(required = false) String projectId) {
 
-    try {
-      List<Map<String, Object>> statistics =
-          testResultRepository.findJiraSyncStatusStatistics(projectId);
-      return ResponseEntity.ok(statistics);
-
-    } catch (Exception e) {
-      log.error("JIRA 동기화 상태 통계 조회 실패: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    List<Map<String, Object>> statistics =
+        testResultRepository.findJiraSyncStatusStatistics(projectId);
+    return ResponseEntity.ok(statistics);
   }
 
   /** 실패한 JIRA 동기화 재시도 */
   @PostMapping("/retry-failed-syncs")
   @PreAuthorize("hasRole('ADMIN')")
   @Operation(summary = "실패한 JIRA 동기화 재시도", description = "실패한 JIRA 동기화를 재시도합니다 (관리자 전용, 전 프로젝트 대상)")
-  public ResponseEntity<Map<String, Object>> retryFailedSyncs(
+  public ResponseEntity<RetryResult> retryFailedSyncs(
       @RequestParam(defaultValue = "30") int retryDelayMinutes,
       @RequestParam(defaultValue = "20") int batchSize) {
 
-    try {
-      LocalDateTime retryAfter = LocalDateTime.now().minusMinutes(retryDelayMinutes);
-      Pageable pageable = PageRequest.of(0, batchSize);
+    LocalDateTime retryAfter = LocalDateTime.now().minusMinutes(retryDelayMinutes);
+    Pageable pageable = PageRequest.of(0, batchSize);
 
-      List<TestResult> failedSyncs =
-          testResultRepository.findFailedSyncsForRetry(retryAfter, pageable);
+    List<TestResult> failedSyncs =
+        testResultRepository.findFailedSyncsForRetry(retryAfter, pageable);
 
-      if (failedSyncs.isEmpty()) {
-        return ResponseEntity.ok(
-            Map.of("success", true, "message", "재시도할 실패한 동기화가 없습니다", "retryCount", 0));
-      }
-
-      // 상태를 RETRY_REQUIRED로 변경
-      List<String> failedIds = failedSyncs.stream().map(TestResult::getId).toList();
-
-      testResultRepository.updateJiraSyncStatus(
-          failedIds, JiraSyncStatus.RETRY_REQUIRED, "재시도 대상으로 설정됨 - " + LocalDateTime.now());
-
-      return ResponseEntity.ok(
-          Map.of("success", true, "message", "재시도 대상으로 설정되었습니다", "retryCount", failedSyncs.size()));
-
-    } catch (Exception e) {
-      log.error("실패한 JIRA 동기화 재시도 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("success", false, "message", "A server error occurred: " + e.getMessage()));
+    if (failedSyncs.isEmpty()) {
+      return ResponseEntity.ok(new RetryResult(true, "재시도할 실패한 동기화가 없습니다", 0));
     }
+
+    // 상태를 RETRY_REQUIRED로 변경
+    List<String> failedIds = failedSyncs.stream().map(TestResult::getId).toList();
+
+    testResultRepository.updateJiraSyncStatus(
+        failedIds, JiraSyncStatus.RETRY_REQUIRED, "재시도 대상으로 설정됨 - " + LocalDateTime.now());
+
+    return ResponseEntity.ok(new RetryResult(true, "재시도 대상으로 설정되었습니다", failedSyncs.size()));
   }
 
   /** 타임아웃된 진행 중 동기화 정리 */
   @PostMapping("/cleanup-timed-out-syncs")
   @PreAuthorize("hasRole('ADMIN')")
   @Operation(summary = "타임아웃 동기화 정리", description = "오래된 진행 중 상태의 동기화를 정리합니다 (관리자 전용, 전 프로젝트 대상)")
-  public ResponseEntity<Map<String, Object>> cleanupTimedOutSyncs(
+  public ResponseEntity<CleanupResult> cleanupTimedOutSyncs(
       @RequestParam(defaultValue = "30") int timeoutMinutes) {
 
-    try {
-      LocalDateTime timeoutTime = LocalDateTime.now().minusMinutes(timeoutMinutes);
-      List<TestResult> timedOutSyncs =
-          testResultRepository.findTimedOutInProgressSyncs(timeoutTime);
+    LocalDateTime timeoutTime = LocalDateTime.now().minusMinutes(timeoutMinutes);
+    List<TestResult> timedOutSyncs = testResultRepository.findTimedOutInProgressSyncs(timeoutTime);
 
-      if (timedOutSyncs.isEmpty()) {
-        return ResponseEntity.ok(
-            Map.of("success", true, "message", "타임아웃된 동기화가 없습니다", "cleanupCount", 0));
-      }
-
-      // 상태를 RETRY_REQUIRED로 변경
-      List<String> timedOutIds = timedOutSyncs.stream().map(TestResult::getId).toList();
-
-      testResultRepository.updateJiraSyncStatus(
-          timedOutIds, JiraSyncStatus.RETRY_REQUIRED, "타임아웃으로 인한 재시도 설정 - " + LocalDateTime.now());
-
-      return ResponseEntity.ok(
-          Map.of(
-              "success",
-              true,
-              "message",
-              "타임아웃된 동기화가 정리되었습니다",
-              "cleanupCount",
-              timedOutSyncs.size()));
-
-    } catch (Exception e) {
-      log.error("타임아웃된 JIRA 동기화 정리 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("success", false, "message", "A server error occurred: " + e.getMessage()));
+    if (timedOutSyncs.isEmpty()) {
+      return ResponseEntity.ok(new CleanupResult(true, "타임아웃된 동기화가 없습니다", 0));
     }
+
+    // 상태를 RETRY_REQUIRED로 변경
+    List<String> timedOutIds = timedOutSyncs.stream().map(TestResult::getId).toList();
+
+    testResultRepository.updateJiraSyncStatus(
+        timedOutIds, JiraSyncStatus.RETRY_REQUIRED, "타임아웃으로 인한 재시도 설정 - " + LocalDateTime.now());
+
+    return ResponseEntity.ok(new CleanupResult(true, "타임아웃된 동기화가 정리되었습니다", timedOutSyncs.size()));
   }
 
   /**
@@ -419,64 +352,68 @@ public class JiraIntegrationController {
       getLatestExecutionContextByJiraIssue(
           @org.springframework.web.bind.annotation.RequestParam String issueKey) {
 
-    try {
-      if (!jiraIntegrationService.isValidJiraIssueKey(issueKey)) {
-        return org.springframework.http.ResponseEntity.badRequest().build();
-      }
-
-      // 최근 10개의 결과를 조회하여 중복 제거된 실행 목록 생성
-      org.springframework.data.domain.Pageable pageable =
-          org.springframework.data.domain.PageRequest.of(0, 20);
-      java.util.List<com.testcase.testcasemanagement.model.TestResult> results =
-          testResultRepository.findRecentResultsByJiraIssue(issueKey, pageable);
-
-      if (results.isEmpty()) {
-        return org.springframework.http.ResponseEntity.notFound().build();
-      }
-
-      // 실행 ID 기준으로 중복을 제거하면서 정보 추출
-      java.util.Map<String, java.util.Map<String, Object>> executionMap =
-          new java.util.LinkedHashMap<>();
-
-      for (com.testcase.testcasemanagement.model.TestResult res : results) {
-        if (res.getTestExecution() == null) continue;
-
-        String execId = res.getTestExecution().getId();
-        if (!executionMap.containsKey(execId)) {
-          java.util.Map<String, Object> info = new java.util.HashMap<>();
-          info.put(
-              "projectId",
-              res.getTestExecution().getProject() != null
-                  ? res.getTestExecution().getProject().getId()
-                  : "");
-          info.put(
-              "projectName",
-              res.getTestExecution().getProject() != null
-                  ? res.getTestExecution().getProject().getName()
-                  : "");
-          info.put("executionId", execId);
-          info.put("executionName", res.getTestExecution().getName());
-          info.put("status", res.getTestExecution().getStatus().toString());
-          info.put(
-              "startDate",
-              res.getTestExecution().getStartDate() != null
-                  ? res.getTestExecution().getStartDate().toString()
-                  : "");
-          info.put("testCaseId", res.getTestCaseId()); // 대표 케이스 ID
-
-          executionMap.put(execId, info);
-        }
-
-        // 최대 10개까지만 유지
-        if (executionMap.size() >= 10) break;
-      }
-
-      return org.springframework.http.ResponseEntity.ok(
-          new java.util.ArrayList<>(executionMap.values()));
-
-    } catch (Exception e) {
-      log.error("JIRA 이슈 기반 실행 컨텍스트 목록 조회 실패: {}", issueKey, e);
-      return org.springframework.http.ResponseEntity.internalServerError().build();
+    if (!jiraIntegrationService.isValidJiraIssueKey(issueKey)) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid JIRA issue key");
     }
+
+    // 최근 10개의 결과를 조회하여 중복 제거된 실행 목록 생성
+    org.springframework.data.domain.Pageable pageable =
+        org.springframework.data.domain.PageRequest.of(0, 20);
+    java.util.List<com.testcase.testcasemanagement.model.TestResult> results =
+        testResultRepository.findRecentResultsByJiraIssue(issueKey, pageable);
+
+    if (results.isEmpty()) {
+      // 프런트(JiraIssueRedirect.jsx)가 404 를 "연결된 결과 없음" 안내로 분기하므로 빈 404 를 유지한다.
+      return org.springframework.http.ResponseEntity.notFound().build();
+    }
+
+    // 실행 ID 기준으로 중복을 제거하면서 정보 추출
+    java.util.Map<String, java.util.Map<String, Object>> executionMap =
+        new java.util.LinkedHashMap<>();
+
+    for (com.testcase.testcasemanagement.model.TestResult res : results) {
+      if (res.getTestExecution() == null) continue;
+
+      String execId = res.getTestExecution().getId();
+      if (!executionMap.containsKey(execId)) {
+        java.util.Map<String, Object> info = new java.util.HashMap<>();
+        info.put(
+            "projectId",
+            res.getTestExecution().getProject() != null
+                ? res.getTestExecution().getProject().getId()
+                : "");
+        info.put(
+            "projectName",
+            res.getTestExecution().getProject() != null
+                ? res.getTestExecution().getProject().getName()
+                : "");
+        info.put("executionId", execId);
+        info.put("executionName", res.getTestExecution().getName());
+        info.put("status", res.getTestExecution().getStatus().toString());
+        info.put(
+            "startDate",
+            res.getTestExecution().getStartDate() != null
+                ? res.getTestExecution().getStartDate().toString()
+                : "");
+        info.put("testCaseId", res.getTestCaseId()); // 대표 케이스 ID
+
+        executionMap.put(execId, info);
+      }
+
+      // 최대 10개까지만 유지
+      if (executionMap.size() >= 10) break;
+    }
+
+    return org.springframework.http.ResponseEntity.ok(
+        new java.util.ArrayList<>(executionMap.values()));
   }
+
+  /** 코멘트 추가 결과. 필드 이름은 기존 응답 Map 의 키와 같다. */
+  public record CommentResult(boolean success, String message) {}
+
+  /** 실패 동기화 재시도 설정 결과. 필드 이름은 기존 응답 Map 의 키와 같다. */
+  public record RetryResult(boolean success, String message, int retryCount) {}
+
+  /** 타임아웃 동기화 정리 결과. 필드 이름은 기존 응답 Map 의 키와 같다. */
+  public record CleanupResult(boolean success, String message, int cleanupCount) {}
 }
