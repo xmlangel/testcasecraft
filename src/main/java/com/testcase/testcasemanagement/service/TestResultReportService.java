@@ -17,6 +17,7 @@ import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.repository.TestResultRepository;
 import com.testcase.testcasemanagement.service.report.ReportListOps;
 import com.testcase.testcasemanagement.service.report.TestResultReportDtoConverter;
+import com.testcase.testcasemanagement.service.report.TestResultSummaryAggregator;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.Objects;
@@ -41,6 +42,7 @@ public class TestResultReportService {
   private final TestCaseRepository testCaseRepository;
   private final ExportService exportService;
   private final TestResultReportDtoConverter testResultReportDtoConverter;
+  private final TestResultSummaryAggregator testResultSummaryAggregator;
 
   @Autowired
   public TestResultReportService(
@@ -58,81 +60,32 @@ public class TestResultReportService {
     this.exportService = exportService;
     this.testResultReportDtoConverter =
         new TestResultReportDtoConverter(testCaseRepository, testPlanRepository);
+    this.testResultSummaryAggregator = new TestResultSummaryAggregator(testExecutionRepository);
   }
 
   // 1. 프로젝트별 테스트 결과
   public Map<String, Object> getTestResultsByProject(String projectId) {
-    List<TestExecution> executions = testExecutionRepository.findByProjectId(projectId);
-    return aggregateTestResults(executions);
+    return testResultSummaryAggregator.getTestResultsByProject(projectId);
   }
 
   // 2. 프로젝트별 담당자 테스트 결과
   public List<Map<String, Object>> getTestResultsByProjectAndAssignee(String projectId) {
-    List<TestExecution> executions = testExecutionRepository.findByProjectId(projectId);
-    return aggregateTestResultsByAssignee(executions);
+    return testResultSummaryAggregator.getTestResultsByProjectAndAssignee(projectId);
   }
 
   // 3. 테스트플랜별 테스트 결과
   public Map<String, Object> getTestResultsByTestPlan(String testPlanId) {
-    List<TestExecution> executions = testExecutionRepository.findByTestPlanId(testPlanId);
-    return aggregateTestResults(executions);
+    return testResultSummaryAggregator.getTestResultsByTestPlan(testPlanId);
   }
 
   // 4. 테스트플랜별 담당자 테스트 결과
   public List<Map<String, Object>> getTestResultsByTestPlanAndAssignee(String testPlanId) {
-    List<TestExecution> executions = testExecutionRepository.findByTestPlanId(testPlanId);
-    return aggregateTestResultsByAssignee(executions);
-  }
-
-  // Helper: 전체 결과 집계
-  private Map<String, Object> aggregateTestResults(List<TestExecution> executions) {
-    Map<String, Integer> statusCount = new HashMap<>();
-    statusCount.put(TestResultStatus.PASS.value(), 0);
-    statusCount.put(TestResultStatus.FAIL.value(), 0);
-    statusCount.put(TestResultStatus.BLOCKED.value(), 0);
-    statusCount.put(TestResultStatus.SKIPPED.value(), 0);
-    // 저장 정본은 "NOT_RUN"(언더스코어) — "NOTRUN" init 키는 저장값과 불일치해 고아 버킷이었다.
-    statusCount.put(TestResultStatus.NOT_RUN.value(), 0);
-
-    for (TestExecution execution : executions) {
-      for (TestResult result : execution.getResults()) {
-        // null result 는 null 맵 키를 만들어 소비 측 오류를 유발 — NOT_RUN 으로 정규화
-        String status =
-            result.getResult() != null ? result.getResult() : TestResultStatus.NOT_RUN.value();
-        statusCount.put(status, statusCount.getOrDefault(status, 0) + 1);
-      }
-    }
-    Map<String, Object> result = new HashMap<>();
-    result.put("totalCases", statusCount.values().stream().mapToInt(Integer::intValue).sum());
-    result.put("statusCount", statusCount);
-    return result;
+    return testResultSummaryAggregator.getTestResultsByTestPlanAndAssignee(testPlanId);
   }
 
   // Helper: 담당자별 결과 집계 (Assignee 정보가 TestResult에 있다고 가정)
   private List<Map<String, Object>> aggregateTestResultsByAssignee(List<TestExecution> executions) {
-    Map<String, Map<String, Integer>> assigneeMap = new HashMap<>();
-    for (TestExecution execution : executions) {
-      for (TestResult result : execution.getResults()) {
-        String assignee =
-            result.getExecutedBy() != null
-                ? String.valueOf(result.getExecutedBy())
-                : "<not assigned>";
-        assigneeMap.putIfAbsent(assignee, new HashMap<>());
-        Map<String, Integer> statusCount = assigneeMap.get(assignee);
-        // null result 는 null 맵 키 버킷을 만들어 소비 측 혼선 → NOT_RUN 으로 정규화
-        String status =
-            result.getResult() != null ? result.getResult() : TestResultStatus.NOT_RUN.value();
-        statusCount.put(status, statusCount.getOrDefault(status, 0) + 1);
-      }
-    }
-    List<Map<String, Object>> list = new ArrayList<>();
-    for (Map.Entry<String, Map<String, Integer>> entry : assigneeMap.entrySet()) {
-      Map<String, Object> map = new HashMap<>();
-      map.put("assignee", entry.getKey());
-      map.putAll(entry.getValue());
-      list.add(map);
-    }
-    return list;
+    return testResultSummaryAggregator.aggregateTestResultsByAssignee(executions);
   }
 
   // ========== ICT-185: 새로운 테스트 결과 리포트 메서드들 ==========
