@@ -56,6 +56,14 @@
       "value": "An error occurred during registration."
     },
     {
+      "key": "register.error.usernameTaken",
+      "value": "This username is already in use."
+    },
+    {
+      "key": "register.error.emailTaken",
+      "value": "This email is already registered."
+    },
+    {
       "key": "auth.session.expired.title",
       "value": "Session Expired"
     },
