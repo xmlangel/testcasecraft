@@ -16,7 +16,7 @@ public class SchedulerKeysInitializer {
   private final TranslationKeyRepository translationKeyRepository;
 
   public void initialize() {
-    System.out.println("SchedulerKeysInitializer.initialize() 시작!");
+    log.info("SchedulerKeysInitializer.initialize() 시작!");
     log.info("스케줄러 번역 키 초기화 시작");
 
     // 스케줄러 관리 페이지 (SchedulerManagement.jsx)
@@ -134,7 +134,7 @@ public class SchedulerKeysInitializer {
 
     // 스케줄러 목록 (SchedulerList.jsx)
 
-    System.out.println("SchedulerKeysInitializer.initialize() 완료! 스케줄러 키들 초기화됨");
+    log.info("SchedulerKeysInitializer.initialize() 완료! 스케줄러 키들 초기화됨");
     log.info("스케줄러 번역 키 초기화 완료");
   }
 

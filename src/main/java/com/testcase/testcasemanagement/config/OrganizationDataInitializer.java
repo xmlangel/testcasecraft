@@ -1,5 +1,6 @@
 package com.testcase.testcasemanagement.config;
 
+import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.model.*;
 import com.testcase.testcasemanagement.repository.*;
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @Order(2) // DataInitializer(Order=1) 다음에 실행
+@Slf4j
 @ConditionalOnProperty(name = "testcase.init.enabled", havingValue = "true", matchIfMissing = false)
 public class OrganizationDataInitializer implements CommandLineRunner {
 
@@ -51,23 +53,23 @@ public class OrganizationDataInitializer implements CommandLineRunner {
     ensureAdminMembership();
 
     // 최종 검증
-    System.out.println("=== 최종 admin 멤버십 검증 ===");
+    log.info("=== 최종 admin 멤버십 검증 ===");
     User finalAdminUser = userRepository.findByUsername("admin").orElse(null);
     if (finalAdminUser != null) {
-      System.out.println("최종 admin 사용자 ID: " + finalAdminUser.getId());
+      log.info("최종 admin 사용자 ID: " + finalAdminUser.getId());
       List<Organization> allOrgs = organizationRepository.findAll();
       allOrgs.forEach(
           org -> {
             boolean isMember =
                 organizationUserRepository.existsByOrganizationIdAndUserId(
                     org.getId(), finalAdminUser.getId());
-            System.out.println(org.getName() + " 멤버십: " + isMember);
+            log.info(org.getName() + " 멤버십: " + isMember);
           });
     }
   }
 
   private void initializeOrganizationData() {
-    System.out.println("조직 관리 시스템 테스트 데이터 초기화 시작...");
+    log.info("조직 관리 시스템 테스트 데이터 초기화 시작...");
 
     // 1. 기존 사용자 확인 및 설정 (DataInitializer와 호환성 확보)
     User adminUser = userRepository.findByUsername("admin").orElse(null);
@@ -89,7 +91,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
     // 기존 조직이 있고 조직별 프로젝트도 존재하면 멤버십만 확인하고 종료
     if (organizationRepository.count() > 0
         && projectRepository.countByOrganizationIsNotNull() > 0) {
-      System.out.println(
+      log.info(
           "기존 조직 "
               + organizationRepository.count()
               + "개, 조직별 프로젝트 "
@@ -118,9 +120,9 @@ public class OrganizationDataInitializer implements CommandLineRunner {
 
     try {
       qaProject1 = createProject("모바일 앱 테스트 프로젝트", "MOBILE-TEST", "iOS/Android 앱 테스트케이스 관리", qaOrg);
-      System.out.println("✅ QA 모바일 앱 테스트 프로젝트 생성 완료: " + qaProject1.getName());
+      log.info("✅ QA 모바일 앱 테스트 프로젝트 생성 완료: " + qaProject1.getName());
     } catch (Exception e) {
-      System.out.println("❌ QA 모바일 앱 테스트 프로젝트 생성 실패: " + e.getMessage());
+      log.info("❌ QA 모바일 앱 테스트 프로젝트 생성 실패: " + e.getMessage());
     }
 
     // 5. 프로젝트-사용자 관계 설정 - QA팀 모바일 앱 테스트 프로젝트만 배정
@@ -128,118 +130,118 @@ public class OrganizationDataInitializer implements CommandLineRunner {
       createProjectMember(qaProject1, testerUser, ProjectUser.ProjectRole.PROJECT_MANAGER);
       createProjectMember(qaProject1, managerUser, ProjectUser.ProjectRole.TESTER);
       createProjectMember(qaProject1, developerUser, ProjectUser.ProjectRole.CONTRIBUTOR);
-      System.out.println("✅ " + qaProject1.getName() + " 멤버 배정 완료 (3명)");
+      log.info("✅ " + qaProject1.getName() + " 멤버 배정 완료 (3명)");
     }
 
-    System.out.println("조직 관리 시스템 테스트 데이터 초기화 완료!");
-    System.out.println("생성된 조직: " + organizationRepository.count() + "개 (QA팀)");
-    System.out.println("생성된 프로젝트: " + projectRepository.count() + "개 (모바일 앱 테스트)");
-    System.out.println("조직 멤버십: " + organizationUserRepository.count() + "개");
+    log.info("조직 관리 시스템 테스트 데이터 초기화 완료!");
+    log.info("생성된 조직: " + organizationRepository.count() + "개 (QA팀)");
+    log.info("생성된 프로젝트: " + projectRepository.count() + "개 (모바일 앱 테스트)");
+    log.info("조직 멤버십: " + organizationUserRepository.count() + "개");
 
     // 초기화 후에도 admin 멤버십 확인
     ensureAdminMembership();
   }
 
   private void ensureAdminUserSetup(User adminUser) {
-    System.out.println("기존 admin 사용자 설정 확인 및 업데이트...");
-    System.out.println("현재 admin 사용자 ID: " + adminUser.getId());
+    log.info("기존 admin 사용자 설정 확인 및 업데이트...");
+    log.info("현재 admin 사용자 ID: " + adminUser.getId());
 
     boolean needsUpdate = false;
 
     // admin 사용자의 역할이 ADMIN이 아니면 업데이트
     if (!"ADMIN".equals(adminUser.getRole())) {
-      System.out.println("admin 사용자 역할을 " + adminUser.getRole() + " -> ADMIN으로 업데이트");
+      log.info("admin 사용자 역할을 " + adminUser.getRole() + " -> ADMIN으로 업데이트");
       adminUser.setRole("ADMIN");
       needsUpdate = true;
     } else {
-      System.out.println("admin 사용자는 이미 ADMIN 역할을 가지고 있습니다.");
+      log.info("admin 사용자는 이미 ADMIN 역할을 가지고 있습니다.");
     }
 
     // admin 사용자의 비밀번호 확인 및 재설정 (시드/데모 모드 전용 — 운영에서는 이 클래스가 실행되지 않음)
     String seedPassword = seedAdminPassword();
     if (!passwordEncoder.matches(seedPassword, adminUser.getPassword())) {
-      System.out.println("admin 사용자 비밀번호 재설정");
+      log.info("admin 사용자 비밀번호 재설정");
       adminUser.setPassword(passwordEncoder.encode(seedPassword));
       needsUpdate = true;
     } else {
-      System.out.println("admin 사용자 비밀번호 정상 확인");
+      log.info("admin 사용자 비밀번호 정상 확인");
     }
 
     if (needsUpdate) {
       try {
         adminUser.setUpdatedAt(LocalDateTime.now());
         userRepository.save(adminUser);
-        System.out.println("admin 사용자 정보 업데이트 완료");
+        log.info("admin 사용자 정보 업데이트 완료");
       } catch (Exception e) {
-        System.out.println("⚠️ admin 사용자 정보 업데이트 실패: " + e.getMessage());
+        log.info("⚠️ admin 사용자 정보 업데이트 실패: " + e.getMessage());
       }
     }
 
     // 기존 admin 멤버십 모두 제거하고 다시 생성
-    System.out.println("기존 admin 멤버십 정리...");
+    log.info("기존 admin 멤버십 정리...");
     List<OrganizationUser> existingMemberships =
         organizationUserRepository.findByUserId(adminUser.getId());
-    System.out.println("기존 멤버십 수: " + existingMemberships.size());
+    log.info("기존 멤버십 수: " + existingMemberships.size());
     if (!existingMemberships.isEmpty()) {
       organizationUserRepository.deleteAll(existingMemberships);
-      System.out.println("기존 admin 멤버십 " + existingMemberships.size() + "개 제거 완료");
+      log.info("기존 admin 멤버십 " + existingMemberships.size() + "개 제거 완료");
     }
   }
 
   private void ensureAdminMembership() {
-    System.out.println("admin 사용자 조직 멤버십 확인...");
+    log.info("admin 사용자 조직 멤버십 확인...");
 
     User adminUser = userRepository.findByUsername("admin").orElse(null);
     if (adminUser != null) {
-      System.out.println("admin 사용자 발견: ID = " + adminUser.getId());
+      log.info("admin 사용자 발견: ID = " + adminUser.getId());
 
       List<Organization> allOrgs = organizationRepository.findAll();
-      System.out.println("총 조직 수: " + allOrgs.size());
+      log.info("총 조직 수: " + allOrgs.size());
 
       for (Organization org : allOrgs) {
-        System.out.println("조직 처리: " + org.getName() + " (ID: " + org.getId() + ")");
+        log.info("조직 처리: " + org.getName() + " (ID: " + org.getId() + ")");
 
         boolean isMember =
             organizationUserRepository.existsByOrganizationIdAndUserId(
                 org.getId(), adminUser.getId());
-        System.out.println("  멤버십 존재 여부: " + isMember);
+        log.info("  멤버십 존재 여부: " + isMember);
 
         if (!isMember) {
-          System.out.println("  admin을 " + org.getName() + " 조직에 ADMIN으로 추가");
+          log.info("  admin을 " + org.getName() + " 조직에 ADMIN으로 추가");
           try {
             createOrganizationMember(org, adminUser, OrganizationUser.OrganizationRole.ADMIN);
-            System.out.println("  ✅ admin 멤버십 추가 성공");
+            log.info("  ✅ admin 멤버십 추가 성공");
 
             // 추가 후 다시 확인
             boolean recheck =
                 organizationUserRepository.existsByOrganizationIdAndUserId(
                     org.getId(), adminUser.getId());
-            System.out.println("  재확인 결과: " + recheck);
+            log.info("  재확인 결과: " + recheck);
           } catch (Exception e) {
-            System.out.println("  ❌ admin 멤버십 추가 실패: " + e.getMessage());
-            e.printStackTrace();
+            log.info("  ❌ admin 멤버십 추가 실패: " + e.getMessage());
+            log.error("처리 중 오류", e);
           }
         } else {
-          System.out.println("  admin은 이미 " + org.getName() + " 조직의 멤버입니다.");
+          log.info("  admin은 이미 " + org.getName() + " 조직의 멤버입니다.");
         }
       }
 
       // 최종 멤버십 상태 확인
-      System.out.println("=== 최종 admin 멤버십 상태 ===");
+      log.info("=== 최종 admin 멤버십 상태 ===");
       long totalMemberships = organizationUserRepository.countByUserId(adminUser.getId());
-      System.out.println("admin의 총 멤버십 수: " + totalMemberships);
+      log.info("admin의 총 멤버십 수: " + totalMemberships);
 
       List<OrganizationUser> adminMemberships =
           organizationUserRepository.findByUserId(adminUser.getId());
       for (OrganizationUser membership : adminMemberships) {
-        System.out.println(
+        log.info(
             "  - 조직: "
                 + membership.getOrganization().getName()
                 + ", 역할: "
                 + membership.getRoleInOrganization());
       }
     } else {
-      System.out.println("❌ admin 사용자를 찾을 수 없습니다!");
+      log.info("❌ admin 사용자를 찾을 수 없습니다!");
     }
   }
 
@@ -260,7 +262,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
               try {
                 return userRepository.save(user);
               } catch (org.springframework.dao.DataIntegrityViolationException e) {
-                System.out.println("⚠️ 사용자 생성 건너뜀 (이미 존재): " + username);
+                log.info("⚠️ 사용자 생성 건너뜀 (이미 존재): " + username);
                 return userRepository.findByUsername(username).orElseThrow();
               }
             });
@@ -280,12 +282,12 @@ public class OrganizationDataInitializer implements CommandLineRunner {
               user.setRole("ADMIN"); // 시스템 관리자 역할
               user.setCreatedAt(LocalDateTime.now());
               user.setUpdatedAt(LocalDateTime.now());
-              System.out.println("시스템 관리자 계정 생성: " + username + " (role: ADMIN)");
-              System.out.println("시스템 관리자 계정 생성: " + username + " (role: ADMIN)");
+              log.info("시스템 관리자 계정 생성: " + username + " (role: ADMIN)");
+              log.info("시스템 관리자 계정 생성: " + username + " (role: ADMIN)");
               try {
                 return userRepository.save(user);
               } catch (org.springframework.dao.DataIntegrityViolationException e) {
-                System.out.println("⚠️ 시스템 관리자 계정 생성 건너뜀 (이미 존재): " + username);
+                log.info("⚠️ 시스템 관리자 계정 생성 건너뜀 (이미 존재): " + username);
                 return userRepository.findByUsername(username).orElseThrow();
               }
             });
@@ -306,7 +308,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
         .findByName(name)
         .orElseGet(
             () -> {
-              System.out.println("새 조직 생성: " + name);
+              log.info("새 조직 생성: " + name);
               return createOrganization(name, description);
             });
   }
@@ -317,7 +319,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
     boolean exists =
         organizationUserRepository.existsByOrganizationIdAndUserId(org.getId(), user.getId());
     if (exists) {
-      System.out.println("이미 존재하는 멤버십: " + org.getName() + " - " + user.getUsername());
+      log.info("이미 존재하는 멤버십: " + org.getName() + " - " + user.getUsername());
       return;
     }
 
@@ -329,7 +331,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
     orgUser.setCreatedAt(LocalDateTime.now());
     orgUser.setUpdatedAt(LocalDateTime.now());
     organizationUserRepository.save(orgUser);
-    System.out.println(
+    log.info(
         "새 멤버십 생성: " + org.getName() + " - " + user.getUsername() + " (역할: " + role + ")");
   }
 
@@ -349,7 +351,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
         existing.setOrganization(organization);
         existing.setUpdatedAt(LocalDateTime.now());
         projectRepository.save(existing);
-        System.out.println("ℹ️ 기존 프로젝트에 조직을 연결했습니다: " + code);
+        log.info("ℹ️ 기존 프로젝트에 조직을 연결했습니다: " + code);
       }
       return existing;
     }

@@ -1,6 +1,7 @@
 // src/main/java/com/testcase/testcasemanagement/service/CustomUserDetailsService.java
 package com.testcase.testcasemanagement.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.model.User;
 import com.testcase.testcasemanagement.repository.UserRepository;
 import java.util.Collection;
@@ -12,6 +13,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -30,7 +32,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     // ICT-169: 비활성화된 사용자 로그인 방지
     if (!user.getIsActive()) {
-      System.out.println("SECURITY - Login attempt by inactive user: " + username);
+      log.info("SECURITY - Login attempt by inactive user: " + username);
       throw new org.springframework.security.authentication.DisabledException(
           "User account is disabled: " + username);
     }

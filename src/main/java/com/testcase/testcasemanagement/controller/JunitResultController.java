@@ -41,6 +41,8 @@ public class JunitResultController {
 
   @Autowired private JunitResultService junitResultService;
 
+  @Autowired private ObjectMapper objectMapper;
+
   @Autowired private JunitAsyncProcessingService asyncProcessingService;
 
   @Value("${junit.file.large-size-threshold:52428800}") // 50MB
@@ -983,7 +985,7 @@ public class JunitResultController {
         try {
           @SuppressWarnings("unchecked")
           List<Map<String, Object>> steps =
-              new ObjectMapper().readValue(tc.getTestSteps(), List.class);
+              objectMapper.readValue(tc.getTestSteps(), List.class);
           tracelog.put("testSteps", steps);
         } catch (Exception e) {
           logger.warn("Failed to parse testSteps JSON: {}", e.getMessage());
@@ -998,7 +1000,7 @@ public class JunitResultController {
         try {
           @SuppressWarnings("unchecked")
           Map<String, Object> properties =
-              new ObjectMapper().readValue(tc.getProperties(), Map.class);
+              objectMapper.readValue(tc.getProperties(), Map.class);
           details.put("properties", properties);
         } catch (Exception e) {
           logger.warn("Failed to parse properties JSON: {}", e.getMessage());

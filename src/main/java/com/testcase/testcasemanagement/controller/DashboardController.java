@@ -632,9 +632,7 @@ public class DashboardController {
       ProjectStatisticsDto statistics = dashboardService.getProjectStatistics(projectId);
       return ResponseEntity.ok(statistics);
     } catch (Exception e) {
-      // 로깅 처리 (실제 구현에서는 Logger 사용 권장)
-      System.err.println("프로젝트 통계 조회 중 오류 발생: " + e.getMessage());
-      e.printStackTrace();
+      logger.error("프로젝트 통계 조회 중 오류 발생: " + e.getMessage(), e);
 
       // 오류 발생 시 기본값으로 빈 통계 반환
       ProjectStatisticsDto emptyStatistics = new ProjectStatisticsDto();

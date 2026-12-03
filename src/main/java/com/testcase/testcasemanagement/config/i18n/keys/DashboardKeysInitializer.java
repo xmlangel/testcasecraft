@@ -16,7 +16,7 @@ public class DashboardKeysInitializer {
   private final TranslationKeyRepository translationKeyRepository;
 
   public void initialize() {
-    System.out.println("DashboardKeysInitializer.initialize() 시작!");
+    log.info("DashboardKeysInitializer.initialize() 시작!");
     log.info("대시보드 번역 키 초기화 시작");
 
     // 대시보드 페이지 키들
@@ -213,7 +213,7 @@ public class DashboardKeysInitializer {
         "dashboard.source.automated", "dashboard", "자동화 테스트 소스", "자동화 테스트");
     createTranslationKeyIfNotExists("dashboard.source.total", "dashboard", "전체 합계 소스", "전체 합계");
 
-    System.out.println(
+    log.info(
         "DashboardKeysInitializer.initialize() 완료! organization.dashboard 및 usage 키들 초기화됨");
     log.info("대시보드 번역 키 초기화 완료 - organization.dashboard 및 usage 키들 포함");
   }

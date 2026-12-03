@@ -57,6 +57,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @Service
 public class TestCaseService {
+  /** 스레드 안전하므로 메서드마다 만들지 않고 하나를 재사용한다. 스프링 빈과 설정이 달라 빈으로 바꾸지 않는다. */
+  private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
+
   private final TestCaseRepository testCaseRepository;
   private final TestCaseDisplayIdService displayIdService;
   private final ApplicationEventPublisher eventPublisher;
@@ -1380,7 +1383,7 @@ public class TestCaseService {
         return value;
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      log.error("값 변환 중 오류", e);
       return null;
     }
     return null;
@@ -2166,7 +2169,7 @@ public class TestCaseService {
 
   /** 샘플 JSON 문자열 생성 */
   public String generateSampleJson() {
-    ObjectMapper mapper = new ObjectMapper();
+    ObjectMapper mapper = JSON_MAPPER;
     ObjectNode root = mapper.createObjectNode();
     root.put("version", "1.0");
     root.put("exportedAt", LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
@@ -2385,7 +2388,7 @@ public class TestCaseService {
             .findById(projectId)
             .orElseThrow(() -> new IllegalArgumentException("Invalid project ID: " + projectId));
     try {
-      ObjectMapper mapper = new ObjectMapper();
+      ObjectMapper mapper = JSON_MAPPER;
       JsonNode root = mapper.readTree(is);
       JsonNode testCasesNode = root.get("testCases");
       if (testCasesNode == null || !testCasesNode.isArray()) {
@@ -2684,7 +2687,7 @@ public class TestCaseService {
   private List<Map<String, String>> parseJsonToRowMaps(InputStream is) {
     List<Map<String, String>> rows = new ArrayList<>();
     try {
-      ObjectMapper mapper = new ObjectMapper();
+      ObjectMapper mapper = JSON_MAPPER;
       JsonNode root = mapper.readTree(is);
       JsonNode arr = root.get("testCases");
       if (arr == null || !arr.isArray()) return rows;
@@ -2781,7 +2784,7 @@ public class TestCaseService {
     Map<String, String> idToName = buildIdToNameMap(testCases);
     Optional<Project> projectOpt = projectRepository.findById(projectId);
 
-    ObjectMapper mapper = new ObjectMapper();
+    ObjectMapper mapper = JSON_MAPPER;
     ObjectNode root = mapper.createObjectNode();
     root.put("version", "1.0");
     root.put("exportedAt", LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
