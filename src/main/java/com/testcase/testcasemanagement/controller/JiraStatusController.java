@@ -13,10 +13,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /** ICT-189: JIRA 상태 통합 및 중복 제거 컨트롤러 테스트 결과의 JIRA ID들을 통합하여 중복을 제거하고 현재 상태를 조회하는 API */
 @RestController
@@ -51,17 +54,11 @@ public class JiraStatusController {
     String userId = resolveUserId(principal);
     log.info("프로젝트 JIRA 상태 요약 조회 요청: 사용자={}, projectId={}", userId, projectId);
 
-    try {
-      List<JiraStatusSummaryDto> summary =
-          jiraStatusAggregationService.getProjectJiraStatusSummary(userId, projectId);
+    List<JiraStatusSummaryDto> summary =
+        jiraStatusAggregationService.getProjectJiraStatusSummary(userId, projectId);
 
-      log.info("프로젝트 JIRA 상태 요약 조회 완료: projectId={}, 요약 개수={}", projectId, summary.size());
-      return ResponseEntity.ok(summary);
-
-    } catch (Exception e) {
-      log.error("프로젝트 JIRA 상태 요약 조회 실패: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    log.info("프로젝트 JIRA 상태 요약 조회 완료: projectId={}, 요약 개수={}", projectId, summary.size());
+    return ResponseEntity.ok(summary);
   }
 
   /**
@@ -86,28 +83,22 @@ public class JiraStatusController {
     String userId = resolveUserId(principal);
     log.info("JIRA 이슈 상세 상태 조회 요청: 사용자={}, jiraId={}", userId, jiraId);
 
-    try {
-      // JIRA 이슈 키 형식 검증
-      if (!isValidJiraIssueKey(jiraId)) {
-        log.warn("잘못된 JIRA 이슈 키 형식: {}", jiraId);
-        return ResponseEntity.badRequest().build();
-      }
-
-      JiraStatusSummaryDto detail =
-          jiraStatusAggregationService.getJiraStatusDetail(userId, jiraId);
-
-      if (detail == null) {
-        log.info("로컬 통합 정보에서 JIRA 이슈를 찾을 수 없음 (정상: 신규 이슈): {}", jiraId);
-        return ResponseEntity.notFound().build();
-      }
-
-      log.info("JIRA 이슈 상세 상태 조회 완료: jiraId={}", jiraId);
-      return ResponseEntity.ok(detail);
-
-    } catch (Exception e) {
-      log.error("JIRA 이슈 상세 상태 조회 실패: jiraId={}", jiraId, e);
-      return ResponseEntity.internalServerError().build();
+    // JIRA 이슈 키 형식 검증
+    if (!isValidJiraIssueKey(jiraId)) {
+      log.warn("잘못된 JIRA 이슈 키 형식: {}", jiraId);
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid JIRA issue key format");
     }
+
+    JiraStatusSummaryDto detail = jiraStatusAggregationService.getJiraStatusDetail(userId, jiraId);
+
+    if (detail == null) {
+      // 신규 이슈라 로컬 정보가 없다는 정상 응답이므로 빈 404 를 유지한다.
+      log.info("로컬 통합 정보에서 JIRA 이슈를 찾을 수 없음 (정상: 신규 이슈): {}", jiraId);
+      return ResponseEntity.notFound().build();
+    }
+
+    log.info("JIRA 이슈 상세 상태 조회 완료: jiraId={}", jiraId);
+    return ResponseEntity.ok(detail);
   }
 
   /**
@@ -130,18 +121,11 @@ public class JiraStatusController {
     String userId = resolveUserId(principal);
     log.info("프로젝트 JIRA 상태 강제 새로고침 요청: 사용자={}, projectId={}", userId, projectId);
 
-    try {
-      List<JiraStatusSummaryDto> refreshedSummary =
-          jiraStatusAggregationService.refreshProjectJiraStatus(userId, projectId);
+    List<JiraStatusSummaryDto> refreshedSummary =
+        jiraStatusAggregationService.refreshProjectJiraStatus(userId, projectId);
 
-      log.info(
-          "프로젝트 JIRA 상태 강제 새로고침 완료: projectId={}, 요약 개수={}", projectId, refreshedSummary.size());
-      return ResponseEntity.ok(refreshedSummary);
-
-    } catch (Exception e) {
-      log.error("프로젝트 JIRA 상태 강제 새로고침 실패: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    log.info("프로젝트 JIRA 상태 강제 새로고침 완료: projectId={}, 요약 개수={}", projectId, refreshedSummary.size());
+    return ResponseEntity.ok(refreshedSummary);
   }
 
   /**
@@ -159,7 +143,7 @@ public class JiraStatusController {
     @ApiResponse(responseCode = "400", description = "잘못된 요청 파라미터"),
     @ApiResponse(responseCode = "500", description = "서버 내부 오류")
   })
-  public ResponseEntity<?> getBatchProjectJiraStatusSummary(
+  public ResponseEntity<Map<String, List<JiraStatusSummaryDto>>> getBatchProjectJiraStatusSummary(
       @Parameter(hidden = true) java.security.Principal principal,
       @Parameter(description = "프로젝트 ID 목록", required = true) @RequestBody
           List<String> projectIds) {
@@ -167,42 +151,38 @@ public class JiraStatusController {
     String userId = resolveUserId(principal);
     log.info("배치 프로젝트 JIRA 상태 요약 조회 요청: 사용자={}, projectIds={}", userId, projectIds);
 
-    try {
-      if (projectIds == null || projectIds.isEmpty()) {
-        return ResponseEntity.badRequest().body("Project ID list is required");
-      }
-
-      if (projectIds.size() > 20) {
-        return ResponseEntity.badRequest().body("A maximum of 20 projects can be queried at once");
-      }
-
-      // 병렬 스트림을 사용한 배치 처리
-      var batchResult =
-          projectIds.parallelStream()
-              .collect(
-                  java.util.stream.Collectors.toMap(
-                      projectId -> projectId,
-                      projectId -> {
-                        try {
-                          return jiraStatusAggregationService.getProjectJiraStatusSummary(
-                              userId, projectId);
-                        } catch (Exception e) {
-                          log.error("프로젝트 JIRA 상태 조회 실패: projectId={}", projectId, e);
-                          return List.<JiraStatusSummaryDto>of();
-                        }
-                      }));
-
-      int totalSummaries = batchResult.values().stream().mapToInt(List::size).sum();
-
-      log.info(
-          "배치 프로젝트 JIRA 상태 요약 조회 완료: 프로젝트 수={}, 총 요약 개수={}", projectIds.size(), totalSummaries);
-
-      return ResponseEntity.ok(batchResult);
-
-    } catch (Exception e) {
-      log.error("배치 프로젝트 JIRA 상태 요약 조회 실패", e);
-      return ResponseEntity.internalServerError().build();
+    if (projectIds == null || projectIds.isEmpty()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Project ID list is required");
     }
+
+    if (projectIds.size() > 20) {
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "A maximum of 20 projects can be queried at once");
+    }
+
+    // 병렬 스트림을 사용한 배치 처리
+    Map<String, List<JiraStatusSummaryDto>> batchResult =
+        projectIds.parallelStream()
+            .collect(
+                java.util.stream.Collectors.toMap(
+                    projectId -> projectId,
+                    projectId -> {
+                      // 프로젝트 하나의 조회 실패(외부 JIRA 호출 포함)는 빈 목록으로 흡수한다.
+                      // 일부 프로젝트가 실패해도 나머지 프로젝트 결과는 화면에 보여야 한다.
+                      try {
+                        return jiraStatusAggregationService.getProjectJiraStatusSummary(
+                            userId, projectId);
+                      } catch (Exception e) {
+                        log.error("프로젝트 JIRA 상태 조회 실패: projectId={}", projectId, e);
+                        return List.<JiraStatusSummaryDto>of();
+                      }
+                    }));
+
+    int totalSummaries = batchResult.values().stream().mapToInt(List::size).sum();
+
+    log.info("배치 프로젝트 JIRA 상태 요약 조회 완료: 프로젝트 수={}, 총 요약 개수={}", projectIds.size(), totalSummaries);
+
+    return ResponseEntity.ok(batchResult);
   }
 
   /**
@@ -217,35 +197,27 @@ public class JiraStatusController {
     @ApiResponse(responseCode = "200", description = "JIRA 상태 통계 조회 성공"),
     @ApiResponse(responseCode = "500", description = "서버 내부 오류")
   })
-  public ResponseEntity<?> getJiraStatusStatistics(
+  public ResponseEntity<Map<String, Object>> getJiraStatusStatistics(
       @Parameter(hidden = true) java.security.Principal principal,
       @Parameter(description = "프로젝트 ID (선택적)") @RequestParam(required = false) String projectId) {
 
     String userId = resolveUserId(principal);
     log.info("JIRA 상태 통계 조회 요청: 사용자={}, projectId={}", userId, projectId);
 
-    try {
-      List<JiraStatusSummaryDto> summaries;
-
-      if (projectId != null && !projectId.trim().isEmpty()) {
-        summaries =
-            jiraStatusAggregationService.getProjectJiraStatusSummary(userId, projectId.trim());
-      } else {
-        // 전체 프로젝트 통계는 향후 구현
-        log.warn("전체 프로젝트 JIRA 상태 통계는 아직 구현되지 않았습니다");
-        return ResponseEntity.badRequest().body("Project ID is required");
-      }
-
-      // 통계 계산
-      var statistics = calculateJiraStatusStatistics(summaries);
-
-      log.info("JIRA 상태 통계 조회 완료: projectId={}, 통계={}", projectId, statistics);
-      return ResponseEntity.ok(statistics);
-
-    } catch (Exception e) {
-      log.error("JIRA 상태 통계 조회 실패: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
+    if (projectId == null || projectId.trim().isEmpty()) {
+      // 전체 프로젝트 통계는 향후 구현
+      log.warn("전체 프로젝트 JIRA 상태 통계는 아직 구현되지 않았습니다");
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Project ID is required");
     }
+
+    List<JiraStatusSummaryDto> summaries =
+        jiraStatusAggregationService.getProjectJiraStatusSummary(userId, projectId.trim());
+
+    // 통계 계산. 요약이 없을 때와 있을 때 키 집합이 달라 Map 으로 둔다.
+    Map<String, Object> statistics = calculateJiraStatusStatistics(summaries);
+
+    log.info("JIRA 상태 통계 조회 완료: projectId={}, 통계={}", projectId, statistics);
+    return ResponseEntity.ok(statistics);
   }
 
   /**
@@ -261,7 +233,7 @@ public class JiraStatusController {
     @ApiResponse(responseCode = "400", description = "잘못된 요청 파라미터"),
     @ApiResponse(responseCode = "500", description = "서버 내부 오류")
   })
-  public ResponseEntity<?> getBatchJiraIssueSummaries(
+  public ResponseEntity<List<JiraStatusSummaryDto>> getBatchJiraIssueSummaries(
       @Parameter(hidden = true) java.security.Principal principal,
       @RequestBody List<String> jiraIssueKeys) {
 
@@ -272,17 +244,12 @@ public class JiraStatusController {
         jiraIssueKeys != null ? jiraIssueKeys.size() : 0);
 
     if (jiraIssueKeys == null || jiraIssueKeys.isEmpty()) {
-      return ResponseEntity.badRequest().body("JIRA issue key list is required");
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "JIRA issue key list is required");
     }
 
-    try {
-      List<JiraStatusSummaryDto> summaries =
-          jiraStatusAggregationService.getBatchJiraStatusSummary(userId, jiraIssueKeys);
-      return ResponseEntity.ok(summaries);
-    } catch (Exception e) {
-      log.error("배치 JIRA 이슈 상태 조회 실패", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    List<JiraStatusSummaryDto> summaries =
+        jiraStatusAggregationService.getBatchJiraStatusSummary(userId, jiraIssueKeys);
+    return ResponseEntity.ok(summaries);
   }
 
   /**
@@ -313,33 +280,27 @@ public class JiraStatusController {
         jiraIssueKeys != null ? jiraIssueKeys.size() : 0);
 
     if (jiraIssueKeys == null || jiraIssueKeys.isEmpty()) {
-      return ResponseEntity.badRequest().body("JIRA issue key list is required");
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "JIRA issue key list is required");
     }
 
     try {
       int updateCount =
           jiraStatusAggregationService.syncJiraStatusToDatabase(userId, jiraIssueKeys);
-
-      var response = new java.util.HashMap<String, Object>();
-      response.put("success", true);
-      response.put("updatedCount", updateCount);
-      response.put("message", updateCount + "개의 테스트 결과 JIRA 상태가 업데이트되었습니다");
-
-      return ResponseEntity.ok(response);
+      return ResponseEntity.ok(
+          new SyncResult(true, updateCount, updateCount + "개의 테스트 결과 JIRA 상태가 업데이트되었습니다"));
     } catch (IllegalStateException e) {
+      // 프런트(useJiraStatus.js)가 400 본문 문자열 "JIRA_CONFIG_MISSING" 을 그대로 비교해
+      // "JIRA 연결 필요" 안내를 띄운다. 본문 형식을 바꾸면 안내가 사라지므로 평문을 유지한다.
       if ("JIRA_CONFIG_MISSING".equals(e.getMessage())) {
         log.warn("JIRA 설정 없음: 사용자={}", userId);
         return ResponseEntity.badRequest().body("JIRA_CONFIG_MISSING");
       }
-      log.error("JIRA 상태 데이터베이스 동기화 실패", e);
-      return ResponseEntity.internalServerError()
-          .body("An error occurred while synchronizing JIRA status");
-    } catch (Exception e) {
-      log.error("JIRA 상태 데이터베이스 동기화 실패", e);
-      return ResponseEntity.internalServerError()
-          .body("An error occurred while synchronizing JIRA status");
+      throw e;
     }
   }
+
+  /** JIRA 상태 DB 동기화 결과. 필드 이름은 기존 응답 Map 의 키와 같다. */
+  public record SyncResult(boolean success, int updatedCount, String message) {}
 
   /**
    * Principal에서 사용자 ID를 해결
@@ -384,8 +345,7 @@ public class JiraStatusController {
    * @param summaries JIRA 상태 요약 리스트
    * @return 통계 정보
    */
-  private java.util.Map<String, Object> calculateJiraStatusStatistics(
-      List<JiraStatusSummaryDto> summaries) {
+  private Map<String, Object> calculateJiraStatusStatistics(List<JiraStatusSummaryDto> summaries) {
     var statistics = new java.util.HashMap<String, Object>();
 
     if (summaries.isEmpty()) {
