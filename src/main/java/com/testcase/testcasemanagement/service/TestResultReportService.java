@@ -15,6 +15,7 @@ import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.repository.TestExecutionRepository;
 import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.repository.TestResultRepository;
+import com.testcase.testcasemanagement.service.report.JiraStatusSummaryBuilder;
 import com.testcase.testcasemanagement.service.report.ReportListOps;
 import com.testcase.testcasemanagement.service.report.TestResultReportDtoConverter;
 import com.testcase.testcasemanagement.service.report.TestResultStatisticsCalculator;
@@ -45,6 +46,7 @@ public class TestResultReportService {
   private final TestResultReportDtoConverter testResultReportDtoConverter;
   private final TestResultSummaryAggregator testResultSummaryAggregator;
   private final TestResultStatisticsCalculator testResultStatisticsCalculator;
+  private final JiraStatusSummaryBuilder jiraStatusSummaryBuilder;
 
   @Autowired
   public TestResultReportService(
@@ -66,6 +68,8 @@ public class TestResultReportService {
     this.testResultStatisticsCalculator =
         new TestResultStatisticsCalculator(
             testExecutionRepository, testPlanRepository, testResultRepository, testCaseRepository);
+    this.jiraStatusSummaryBuilder =
+        new JiraStatusSummaryBuilder(testExecutionRepository, testResultRepository);
   }
 
   // 1. 프로젝트별 테스트 결과
@@ -331,59 +335,8 @@ public class TestResultReportService {
   @org.springframework.transaction.annotation.Transactional(readOnly = true)
   public List<JiraStatusSummaryDto> getJiraStatusSummary(
       String projectId, List<String> testPlanIds, Boolean activeOnly, boolean refreshCache) {
-    // JIRA 이슈가 연결된 테스트 결과들 조회
-    List<TestResult> resultsWithJira;
-
-    if (testPlanIds != null && !testPlanIds.isEmpty()) {
-      List<TestExecution> executions = testExecutionRepository.findAllByTestPlanIdIn(testPlanIds);
-      resultsWithJira =
-          executions.stream()
-              .flatMap(exec -> exec.getResults().stream())
-              .filter(TestResult::hasJiraIssue)
-              .collect(Collectors.toList());
-    } else if (projectId != null) {
-      List<TestExecution> executions = testExecutionRepository.findByProjectId(projectId);
-      resultsWithJira =
-          executions.stream()
-              .flatMap(exec -> exec.getResults().stream())
-              .filter(TestResult::hasJiraIssue)
-              .collect(Collectors.toList());
-    } else {
-      resultsWithJira =
-          testResultRepository.findAll().stream()
-              .filter(TestResult::hasJiraIssue)
-              .collect(Collectors.toList());
-    }
-
-    // JIRA 이슈 키별로 그룹핑하여 중복 제거
-    Map<String, List<TestResult>> groupedByJiraKey =
-        resultsWithJira.stream().collect(Collectors.groupingBy(TestResult::getJiraIssueKey));
-
-    List<JiraStatusSummaryDto> summaries = new ArrayList<>();
-
-    for (Map.Entry<String, List<TestResult>> entry : groupedByJiraKey.entrySet()) {
-      String jiraKey = entry.getKey();
-      List<TestResult> relatedResults = entry.getValue();
-
-      // 각 JIRA 이슈에 대한 요약 생성
-      JiraStatusSummaryDto summary = createJiraStatusSummary(jiraKey, relatedResults);
-
-      // activeOnly 필터 적용
-      if (activeOnly == null || !activeOnly || summary.isActiveIssue()) {
-        summaries.add(summary);
-      }
-    }
-
-    // 최근 테스트 일시 기준으로 정렬
-    summaries.sort(
-        (a, b) -> {
-          if (a.getLatestTestDate() == null && b.getLatestTestDate() == null) return 0;
-          if (a.getLatestTestDate() == null) return 1;
-          if (b.getLatestTestDate() == null) return -1;
-          return b.getLatestTestDate().compareTo(a.getLatestTestDate());
-        });
-
-    return summaries;
+    return jiraStatusSummaryBuilder.getJiraStatusSummary(
+        projectId, testPlanIds, activeOnly, refreshCache);
   }
 
   /** ICT-190: 테스트 결과 내보내기 (Excel/PDF/CSV) 실제 라이브러리를 사용한 구현 */
@@ -1088,54 +1041,7 @@ public class TestResultReportService {
   /** JIRA 이슈에 대한 요약 정보 생성 */
   private JiraStatusSummaryDto createJiraStatusSummary(
       String jiraKey, List<TestResult> relatedResults) {
-    JiraStatusSummaryDto.JiraStatusSummaryDtoBuilder builder =
-        JiraStatusSummaryDto.builder()
-            .jiraIssueKey(jiraKey)
-            .linkedTestCount((long) relatedResults.size());
-
-    // 테스트 결과 분포 계산 — null result 는 groupingBy 키로 NPE(requireNonNull) → NOT_RUN 정규화
-    Map<String, Long> testResultDistribution =
-        relatedResults.stream()
-            .collect(
-                Collectors.groupingBy(
-                    r -> r.getResult() != null ? r.getResult() : TestResultStatus.NOT_RUN.value(),
-                    Collectors.counting()));
-    builder.testResultDistribution(testResultDistribution);
-
-    // 최신 테스트 정보 — null executedAt 은 비교 시 NPE → nullsFirst(가장 오래된 것으로 취급)
-    TestResult latestResult =
-        relatedResults.stream()
-            .max(
-                Comparator.comparing(
-                    TestResult::getExecutedAt, Comparator.nullsFirst(Comparator.naturalOrder())))
-            .orElse(null);
-
-    if (latestResult != null) {
-      builder
-          .latestTestResult(latestResult.getResult())
-          .latestTestDate(latestResult.getExecutedAt())
-          .latestExecutor(
-              latestResult.getExecutedBy() != null
-                  ? latestResult.getExecutedBy().getUsername()
-                  : null)
-          .syncStatus(
-              latestResult.getJiraSyncStatus() != null
-                  ? latestResult.getJiraSyncStatus().toString()
-                  : null)
-          .lastSyncAt(latestResult.getLastJiraSyncAt())
-          .syncError(latestResult.getJiraSyncError())
-          .jiraIssueUrl(latestResult.getJiraIssueUrl());
-    }
-
-    builder
-        .currentStatus("Open") // Mock data
-        .issueType("Bug") // Mock data
-        .priority("Medium") // Mock data
-        .summary("Mock JIRA Issue Summary"); // Mock data
-
-    builder.createdAt(LocalDateTime.now()).updatedAt(LocalDateTime.now());
-
-    return builder.build();
+    return jiraStatusSummaryBuilder.createJiraStatusSummary(jiraKey, relatedResults);
   }
 
   /** ICT-208: 테스트 결과 상세 조회 (통합 API용) */
