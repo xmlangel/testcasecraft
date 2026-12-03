@@ -529,14 +529,16 @@ public class TestCaseController {
       @RequestParam("format") String format,
       @RequestParam("projectId") String projectId)
       throws IOException {
-    return ResponseEntity.ok(testCaseService.validateImport(file.getInputStream(), format, projectId));
+    return ResponseEntity.ok(
+        testCaseService.validateImport(file.getInputStream(), format, projectId));
   }
 
   // ==================== Export (importable 표준 형식) ====================
 
   @Operation(summary = "CSV 내보내기", description = "프로젝트 테스트케이스를 importable CSV 형식으로 내보냅니다.")
   @GetMapping("/export/csv")
-  public ResponseEntity<byte[]> exportTestCasesCsv(@RequestParam String projectId) throws IOException {
+  public ResponseEntity<byte[]> exportTestCasesCsv(@RequestParam String projectId)
+      throws IOException {
     byte[] data = testCaseService.exportToCsvBytes(projectId);
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(MediaType.parseMediaType("text/csv; charset=UTF-8"));
@@ -546,7 +548,8 @@ public class TestCaseController {
 
   @Operation(summary = "Excel 내보내기", description = "프로젝트 테스트케이스를 importable Excel 형식으로 내보냅니다.")
   @GetMapping("/export/excel")
-  public ResponseEntity<byte[]> exportTestCasesExcel(@RequestParam String projectId) throws IOException {
+  public ResponseEntity<byte[]> exportTestCasesExcel(@RequestParam String projectId)
+      throws IOException {
     byte[] data = testCaseService.exportToExcelBytes(projectId);
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(
@@ -654,7 +657,8 @@ public class TestCaseController {
     return testCases.stream().map(TestCaseMapper::toDto).collect(Collectors.toList());
   }
 
-  private static ResponseEntity<ErrorResponse> error(HttpStatus status, String code, String message) {
+  private static ResponseEntity<ErrorResponse> error(
+      HttpStatus status, String code, String message) {
     return ResponseEntity.status(status)
         .body(new ErrorResponse(code, message, LocalDateTime.now(), null));
   }
@@ -689,7 +693,8 @@ public class TestCaseController {
    */
   @ExceptionHandler(TestCaseService.CsvImportException.class)
   public ResponseEntity<Map<String, Object>> handleCsvImport(TestCaseService.CsvImportException e) {
-    return ResponseEntity.badRequest().body(Map.of("error", e.getMessage(), "details", e.getErrors()));
+    return ResponseEntity.badRequest()
+        .body(Map.of("error", e.getMessage(), "details", e.getErrors()));
   }
 
   /** 표준 형식 CSV·Excel·JSON 가져오기의 성공 응답. */

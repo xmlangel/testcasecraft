@@ -47,8 +47,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 /**
- * ICT-520: TestCaseController·RagController 의 오류 응답이 GlobalExceptionHandler 형식(ErrorResponse)으로 모였는지와 상태
- * 코드가 변경 전과 같은지 확인한다. 스프링 컨텍스트 없이 컨트롤러와 전역 처리기만 올린다.
+ * ICT-520: TestCaseController·RagController 의 오류 응답이 GlobalExceptionHandler 형식(ErrorResponse)으로
+ * 모였는지와 상태 코드가 변경 전과 같은지 확인한다. 스프링 컨텍스트 없이 컨트롤러와 전역 처리기만 올린다.
  */
 public class ControllerErrorResponseTest {
 
@@ -95,7 +95,8 @@ public class ControllerErrorResponseTest {
   @Test
   public void moveValidationFailureReturns400WithErrorResponse() throws Exception {
     when(treeMoveService.move(eq("c1"), any())).thenThrow(new MoveValidationException("bad"));
-    mvc.perform(post("/api/testcases/c1/move").contentType(MediaType.APPLICATION_JSON).content("{}"))
+    mvc.perform(
+            post("/api/testcases/c1/move").contentType(MediaType.APPLICATION_JSON).content("{}"))
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.errorCode").value("MOVE_VALIDATION_FAILED"))
         .andExpect(jsonPath("$.message").value("bad"));
@@ -104,7 +105,8 @@ public class ControllerErrorResponseTest {
   @Test
   public void moveTargetMissingReturns404() throws Exception {
     when(treeMoveService.move(eq("c1"), any())).thenThrow(new MoveNotFoundException("gone"));
-    mvc.perform(post("/api/testcases/c1/move").contentType(MediaType.APPLICATION_JSON).content("{}"))
+    mvc.perform(
+            post("/api/testcases/c1/move").contentType(MediaType.APPLICATION_JSON).content("{}"))
         .andExpect(status().isNotFound())
         .andExpect(jsonPath("$.message").value("gone"));
   }
@@ -186,7 +188,9 @@ public class ControllerErrorResponseTest {
   @Test
   public void batchDeleteEmptyReturns400() throws Exception {
     mvc.perform(
-            post("/api/testcases/batch/delete").contentType(MediaType.APPLICATION_JSON).content("[]"))
+            post("/api/testcases/batch/delete")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("[]"))
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.message").value("The list of IDs to delete is empty."));
   }
@@ -255,7 +259,8 @@ public class ControllerErrorResponseTest {
     when(testCaseService.importFromStandardExcel(any(InputStream.class), eq("p1")))
         .thenReturn(List.of());
     MockMultipartFile file = new MockMultipartFile("file", "a.xlsx", "application/x", new byte[1]);
-    mvc.perform(multipart("/api/testcases/import/excel-standard").file(file).param("projectId", "p1"))
+    mvc.perform(
+            multipart("/api/testcases/import/excel-standard").file(file).param("projectId", "p1"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.importedCount").value(0))
         .andExpect(jsonPath("$.items").isArray());
