@@ -8,8 +8,10 @@ import static org.mockito.Mockito.when;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.expectThrows;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.testcase.testcasemanagement.dto.ErrorResponse;
 import com.testcase.testcasemanagement.model.User;
 import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.CustomUserDetailsService;
@@ -17,7 +19,6 @@ import com.testcase.testcasemanagement.service.EmailVerificationService;
 import com.testcase.testcasemanagement.service.RefreshTokenService;
 import com.testcase.testcasemanagement.service.UserManagementService;
 import com.testcase.testcasemanagement.util.JwtTokenUtil;
-import java.util.Map;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
@@ -92,14 +93,18 @@ public class AuthControllerReservedUsernameTest {
   }
 
   @Test(dataProvider = "reservedUsernames")
-  @SuppressWarnings("unchecked")
   public void registerRejectsReservedUsername(String username) {
-    ResponseEntity<?> response = controller.registerUser(registerRequest(username));
+    // ICT-520: 오류는 예외로 던지고 컨트롤러의 처리기가 ErrorResponse 로 바꾼다. 상태 코드·문구·칸 이름은 이전과 같다.
+    AuthController.AuthApiException thrown =
+        expectThrows(
+            AuthController.AuthApiException.class,
+            () -> controller.registerUser(registerRequest(username)));
+    ResponseEntity<ErrorResponse> response = controller.handleAuthApi(thrown);
 
     assertEquals(response.getStatusCode(), HttpStatus.BAD_REQUEST);
-    Map<String, Object> body = (Map<String, Object>) response.getBody();
-    assertEquals(body.get("field"), "username");
-    assertEquals(body.get("message"), "This username is reserved and cannot be used.");
+    ErrorResponse body = response.getBody();
+    assertEquals(body.getDetails().get("field"), "username");
+    assertEquals(body.getMessage(), "This username is reserved and cannot be used.");
     verify(userRepository, never()).save(any(User.class));
   }
 
