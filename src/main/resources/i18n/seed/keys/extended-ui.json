@@ -1,0 +1,604 @@
+{
+  "entries": [
+    {
+      "key": "common.buttons.import",
+      "category": "common",
+      "description": "가져오기 버튼",
+      "defaultValue": "가져오기"
+    },
+    {
+      "key": "common.buttons.add",
+      "category": "common",
+      "description": "추가 버튼",
+      "defaultValue": "추가"
+    },
+    {
+      "key": "common.table.actions",
+      "category": "common",
+      "description": "테이블 작업 헤더",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "common.default",
+      "category": "common",
+      "description": "기본 상태 표시",
+      "defaultValue": "기본"
+    },
+    {
+      "key": "common.active",
+      "category": "common",
+      "description": "활성 상태 표시",
+      "defaultValue": "활성"
+    },
+    {
+      "key": "common.inactive",
+      "category": "common",
+      "description": "비활성 상태 표시",
+      "defaultValue": "비활성"
+    },
+    {
+      "key": "common.search.keyword",
+      "category": "common",
+      "description": "키워드 검색 라벨",
+      "defaultValue": "키워드 검색"
+    },
+    {
+      "key": "common.loading",
+      "category": "common",
+      "description": "로딩 메시지",
+      "defaultValue": "로딩 중..."
+    },
+    {
+      "key": "common.buttons.refresh",
+      "category": "common",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "common.unauthorized.title",
+      "category": "common",
+      "description": "권한 없음 제목",
+      "defaultValue": "권한 없음"
+    },
+    {
+      "key": "common.unauthorized.message",
+      "category": "common",
+      "description": "권한 없음 메시지",
+      "defaultValue": "이 페이지에 접근할 권한이 없습니다"
+    },
+    {
+      "key": "common.all",
+      "category": "common",
+      "description": "전체 선택",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "common.status",
+      "category": "common",
+      "description": "상태",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "common.buttons.edit",
+      "category": "common",
+      "description": "수정 버튼",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "common.buttons.delete",
+      "category": "common",
+      "description": "삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "category": "common",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "common.buttons.create",
+      "category": "common",
+      "description": "생성 버튼",
+      "defaultValue": "생성"
+    },
+    {
+      "key": "header.nav.dashboard",
+      "category": "header",
+      "description": "대시보드 메뉴",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "header.nav.organizationManagement",
+      "category": "header",
+      "description": "조직 관리 메뉴",
+      "defaultValue": "조직 관리"
+    },
+    {
+      "key": "header.nav.userManagement",
+      "category": "header",
+      "description": "사용자 관리 메뉴",
+      "defaultValue": "사용자 관리"
+    },
+    {
+      "key": "header.nav.mailSettings",
+      "category": "header",
+      "description": "메일 설정 메뉴",
+      "defaultValue": "메일 설정"
+    },
+    {
+      "key": "header.nav.translationManagement",
+      "category": "header",
+      "description": "번역 관리 메뉴",
+      "defaultValue": "번역 관리"
+    },
+    {
+      "key": "header.nav.managementMenu",
+      "category": "header",
+      "description": "관리 메뉴 그룹",
+      "defaultValue": "관리 메뉴"
+    },
+    {
+      "key": "header.nav.projectSelection",
+      "category": "header",
+      "description": "프로젝트 선택 메뉴",
+      "defaultValue": "프로젝트 선택"
+    },
+    {
+      "key": "header.userMenu.profile",
+      "category": "header",
+      "description": "프로필 메뉴",
+      "defaultValue": "프로필"
+    },
+    {
+      "key": "header.userMenu.logout",
+      "category": "header",
+      "description": "로그아웃 메뉴",
+      "defaultValue": "로그아웃"
+    },
+    {
+      "key": "testResult.form.title",
+      "category": "testResult",
+      "description": "테스트 결과 폼 제목",
+      "defaultValue": "테스트 결과 입력"
+    },
+    {
+      "key": "testResult.pieChart.title",
+      "category": "testResult",
+      "description": "파이차트 제목",
+      "defaultValue": "테스트 결과 파이차트"
+    },
+    {
+      "key": "testResult.pieChart.loading",
+      "category": "testResult",
+      "description": "차트 로딩",
+      "defaultValue": "차트 로딩 중..."
+    },
+    {
+      "key": "testResult.pieChart.noData",
+      "category": "testResult",
+      "description": "차트 데이터 없음",
+      "defaultValue": "차트 데이터 없음"
+    },
+    {
+      "key": "testResult.pieChart.count",
+      "category": "testResult",
+      "description": "개수",
+      "defaultValue": "개수"
+    },
+    {
+      "key": "testResult.pieChart.percentage",
+      "category": "testResult",
+      "description": "비율",
+      "defaultValue": "비율"
+    },
+    {
+      "key": "testResult.pieChart.totalTestCases",
+      "category": "testResult",
+      "description": "총 테스트 케이스",
+      "defaultValue": "총 테스트 케이스"
+    },
+    {
+      "key": "testResult.statistics.noData",
+      "category": "testResult",
+      "description": "통계 데이터 없음",
+      "defaultValue": "통계 데이터 없음"
+    },
+    {
+      "key": "testResult.error.testCaseLoadFailed",
+      "category": "testResult",
+      "description": "테스트케이스 로드 실패",
+      "defaultValue": "테스트 케이스 로드 실패"
+    },
+    {
+      "key": "testResult.error.saveFailed",
+      "category": "testResult",
+      "description": "저장 실패",
+      "defaultValue": "저장 실패"
+    },
+    {
+      "key": "testResult.error.resultRequired",
+      "category": "testResult",
+      "description": "결과 필수",
+      "defaultValue": "테스트 결과는 필수입니다"
+    },
+    {
+      "key": "testResult.form.preCondition",
+      "category": "testResult",
+      "description": "사전 조건",
+      "defaultValue": "사전 조건"
+    },
+    {
+      "key": "testResult.form.testSteps",
+      "category": "testResult",
+      "description": "테스트 단계",
+      "defaultValue": "테스트 단계"
+    },
+    {
+      "key": "testResult.form.expectedResult",
+      "category": "testResult",
+      "description": "예상 결과",
+      "defaultValue": "예상 결과"
+    },
+    {
+      "key": "testResult.form.notesLimitError",
+      "category": "testResult",
+      "description": "노트 길이 제한 에러",
+      "defaultValue": "비고는 10,000자 이내로 입력해주세요"
+    },
+    {
+      "key": "testResult.form.notesHelp",
+      "category": "testResult",
+      "description": "노트 도움말",
+      "defaultValue": "테스트 실행 시 특이사항이나 추가 정보를 입력하세요"
+    },
+    {
+      "key": "testResult.form.fileAttachment",
+      "category": "testResult",
+      "description": "파일 첨부",
+      "defaultValue": "파일 첨부"
+    },
+    {
+      "key": "testResult.form.fileUploading",
+      "category": "testResult",
+      "description": "파일 업로드 중",
+      "defaultValue": "파일 업로드 중..."
+    },
+    {
+      "key": "testResult.form.fileSelect",
+      "category": "testResult",
+      "description": "파일 선택",
+      "defaultValue": "파일 선택"
+    },
+    {
+      "key": "testResult.form.jiraIntegration",
+      "category": "testResult",
+      "description": "JIRA 연동",
+      "defaultValue": "JIRA 연동"
+    },
+    {
+      "key": "testResult.form.jiraComment",
+      "category": "testResult",
+      "description": "JIRA 코멘트",
+      "defaultValue": "JIRA 코멘트"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "category": "organization",
+      "description": "조직 대시보드 제목",
+      "defaultValue": "조직 대시보드"
+    },
+    {
+      "key": "organization.management.title",
+      "category": "organization",
+      "description": "조직 관리 제목",
+      "defaultValue": "조직 관리"
+    },
+    {
+      "key": "organization.dialog.edit.title",
+      "category": "organization",
+      "description": "조직 수정 제목",
+      "defaultValue": "조직 수정"
+    },
+    {
+      "key": "organization.dialog.create.title",
+      "category": "organization",
+      "description": "조직 생성 제목",
+      "defaultValue": "조직 생성"
+    },
+    {
+      "key": "organization.form.name",
+      "category": "organization",
+      "description": "조직명",
+      "defaultValue": "조직명"
+    },
+    {
+      "key": "organization.dialog.delete.title",
+      "category": "organization",
+      "description": "조직 삭제 제목",
+      "defaultValue": "조직 삭제"
+    },
+    {
+      "key": "organization.dialog.delete.message",
+      "category": "organization",
+      "description": "조직 삭제 메시지",
+      "defaultValue": "조직을 삭제하시겠습니까?"
+    },
+    {
+      "key": "organization.dialog.invite.title",
+      "category": "organization",
+      "description": "멤버 초대 제목",
+      "defaultValue": "멤버 초대"
+    },
+    {
+      "key": "organization.dialog.createProject.title",
+      "category": "organization",
+      "description": "프로젝트 생성 제목",
+      "defaultValue": "프로젝트 생성"
+    },
+    {
+      "key": "organization.form.nameRequired",
+      "category": "organization",
+      "description": "조직명 필수",
+      "defaultValue": "조직명은 필수입니다"
+    },
+    {
+      "key": "organization.buttons.createNew",
+      "category": "organization",
+      "description": "새 조직 생성 버튼",
+      "defaultValue": "새 조직 만들기"
+    },
+    {
+      "key": "organization.buttons.firstOrganization",
+      "category": "organization",
+      "description": "첫 조직 생성 버튼",
+      "defaultValue": "첫 번째 조직 만들기"
+    },
+    {
+      "key": "organization.buttons.view",
+      "category": "organization",
+      "description": "보기 버튼",
+      "defaultValue": "보기"
+    },
+    {
+      "key": "organization.dialog.delete.warning",
+      "category": "organization",
+      "description": "삭제 경고",
+      "defaultValue": "이 작업은 되돌릴 수 없습니다"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers",
+      "category": "organization",
+      "description": "전체 사용자 수",
+      "defaultValue": "전체 사용자 수"
+    },
+    {
+      "key": "dashboard.title",
+      "category": "dashboard",
+      "description": "대시보드 제목",
+      "defaultValue": "대시보드"
+    },
+    {
+      "key": "dashboard.noData.message",
+      "category": "dashboard",
+      "description": "데이터 없음 메시지",
+      "defaultValue": "표시할 데이터가 없습니다"
+    },
+    {
+      "key": "dashboard.error.retry",
+      "category": "dashboard",
+      "description": "다시 시도",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "dashboard.error.goToLogin",
+      "category": "dashboard",
+      "description": "로그인으로 이동",
+      "defaultValue": "로그인으로 이동"
+    },
+    {
+      "key": "dashboard.error.details",
+      "category": "dashboard",
+      "description": "상세 정보",
+      "defaultValue": "상세 정보"
+    },
+    {
+      "key": "project.form.name",
+      "category": "project",
+      "description": "프로젝트명",
+      "defaultValue": "프로젝트명"
+    },
+    {
+      "key": "project.form.description",
+      "category": "project",
+      "description": "프로젝트 설명",
+      "defaultValue": "프로젝트 설명"
+    },
+    {
+      "key": "testCase.form.priority",
+      "category": "testCase",
+      "description": "우선순위",
+      "defaultValue": "우선순위"
+    },
+    {
+      "key": "testCase.priority.high",
+      "category": "testCase",
+      "description": "높은 우선순위",
+      "defaultValue": "높음"
+    },
+    {
+      "key": "testCase.priority.medium",
+      "category": "testCase",
+      "description": "보통 우선순위",
+      "defaultValue": "보통"
+    },
+    {
+      "key": "testCase.priority.low",
+      "category": "testCase",
+      "description": "낮은 우선순위",
+      "defaultValue": "낮음"
+    },
+    {
+      "key": "testCaseResult.page.title",
+      "category": "testCase",
+      "description": "테스트케이스 결과 제목",
+      "defaultValue": "테스트 케이스 결과"
+    },
+    {
+      "key": "testExecution.status.notStarted",
+      "category": "testExecution",
+      "description": "시작안됨 상태",
+      "defaultValue": "시작 안됨"
+    },
+    {
+      "key": "testExecution.status.inProgress",
+      "category": "testExecution",
+      "description": "진행중 상태",
+      "defaultValue": "진행중"
+    },
+    {
+      "key": "testExecution.status.completed",
+      "category": "testExecution",
+      "description": "완료 상태",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "testExecution.list.title",
+      "category": "testExecution",
+      "description": "테스트 실행 목록 제목",
+      "defaultValue": "테스트 실행 목록"
+    },
+    {
+      "key": "testExecution.list.delete.title",
+      "category": "testExecution",
+      "description": "테스트 실행 삭제 제목",
+      "defaultValue": "테스트 실행 삭제"
+    },
+    {
+      "key": "junit.placeholder.executionName",
+      "category": "junit",
+      "description": "실행명 플레이스홀더",
+      "defaultValue": "실행 이름을 입력하세요"
+    },
+    {
+      "key": "junit.dashboard.title",
+      "category": "junit",
+      "description": "JUnit 대시보드 제목",
+      "defaultValue": "JUnit 대시보드"
+    },
+    {
+      "key": "junit.table.status",
+      "category": "junit",
+      "description": "JUnit 테이블 상태",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "junit.upload.dialog.title",
+      "category": "junit",
+      "description": "JUnit 업로드 제목",
+      "defaultValue": "JUnit 결과 업로드"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "category": "junit",
+      "description": "JUnit 로드 실패",
+      "defaultValue": "JUnit 결과 로드 실패"
+    },
+    {
+      "key": "junit.stats.error",
+      "category": "junit",
+      "description": "JUnit 에러",
+      "defaultValue": "에러"
+    },
+    {
+      "key": "junit.stats.errorTests",
+      "category": "junit",
+      "description": "JUnit 에러 테스트",
+      "defaultValue": "에러 테스트"
+    },
+    {
+      "key": "junit.stats.successRate",
+      "category": "junit",
+      "description": "JUnit 성공률",
+      "defaultValue": "성공률"
+    },
+    {
+      "key": "junit.stats.failed",
+      "category": "junit",
+      "description": "JUnit 실패",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "validation.languageDialog.codeRequired",
+      "category": "validation",
+      "description": "언어 코드 필수 검증",
+      "defaultValue": "언어 코드는 필수입니다"
+    },
+    {
+      "key": "validation.languageDialog.codeFormat",
+      "category": "validation",
+      "description": "언어 코드 형식 검증",
+      "defaultValue": "언어 코드는 2-3자의 소문자여야 합니다"
+    },
+    {
+      "key": "validation.languageDialog.nameRequired",
+      "category": "validation",
+      "description": "언어명 필수 검증",
+      "defaultValue": "언어명은 필수입니다"
+    },
+    {
+      "key": "validation.languageDialog.nativeNameRequired",
+      "category": "validation",
+      "description": "원어명 필수 검증",
+      "defaultValue": "원어명은 필수입니다"
+    },
+    {
+      "key": "validation.languageDialog.sortOrderMin",
+      "category": "validation",
+      "description": "정렬 순서 최소값 검증",
+      "defaultValue": "정렬 순서는 0 이상이어야 합니다"
+    },
+    {
+      "key": "validation.keyDialog.keyNameRequired",
+      "category": "validation",
+      "description": "키 이름 필수 검증",
+      "defaultValue": "키 이름은 필수입니다"
+    },
+    {
+      "key": "validation.keyDialog.categoryRequired",
+      "category": "validation",
+      "description": "카테고리 필수 검증",
+      "defaultValue": "카테고리를 선택해주세요"
+    },
+    {
+      "key": "validation.keyDialog.descriptionRequired",
+      "category": "validation",
+      "description": "설명 필수 검증",
+      "defaultValue": "설명은 필수입니다"
+    },
+    {
+      "key": "validation.keyDialog.defaultValueRequired",
+      "category": "validation",
+      "description": "기본값 필수 검증",
+      "defaultValue": "기본값은 필수입니다"
+    },
+    {
+      "key": "validation.translationDialog.keyRequired",
+      "category": "validation",
+      "description": "번역 키 필수 검증",
+      "defaultValue": "번역 키를 선택해주세요"
+    },
+    {
+      "key": "validation.translationDialog.languageRequired",
+      "category": "validation",
+      "description": "언어 필수 검증",
+      "defaultValue": "언어를 선택해주세요"
+    },
+    {
+      "key": "validation.translationDialog.valueRequired",
+      "category": "validation",
+      "description": "번역값 필수 검증",
+      "defaultValue": "번역값은 필수입니다"
+    }
+  ]
+}

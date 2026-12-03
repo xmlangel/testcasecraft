@@ -1,0 +1,2072 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": false,
+  "entries": [
+    {
+      "key": "admin.globalDoc.jobHistoryFailed",
+      "value": "Failed to load job history."
+    },
+    {
+      "key": "admin.globalDoc.message.fetchFailed",
+      "value": "Failed to load common documents."
+    },
+    {
+      "key": "admin.globalDoc.summary.fetchFailed",
+      "value": "Failed to fetch analysis results."
+    },
+    {
+      "key": "admin.globalDoc.summary.notReady",
+      "value": "Summary is not available yet."
+    },
+    {
+      "key": "admin.llmConfig.tab.globalDocuments",
+      "value": "RAG Common Documents"
+    },
+    {
+      "key": "admin.llmConfig.tab.system",
+      "value": "System Settings"
+    },
+    {
+      "key": "admin.llmTemplate.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "admin.llmTemplate.chunkBatchSize",
+      "value": "Batch Size"
+    },
+    {
+      "key": "admin.llmTemplate.chunkBatchSizeHelper",
+      "value": "Number of chunks to process at once"
+    },
+    {
+      "key": "admin.llmTemplate.description",
+      "value": "Default settings used for RAG document analysis. Shared by the UI and the backend scheduler."
+    },
+    {
+      "key": "admin.llmTemplate.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "admin.llmTemplate.lastModified",
+      "value": "Last modified: {0}"
+    },
+    {
+      "key": "admin.llmTemplate.maxTokens",
+      "value": "Max Tokens"
+    },
+    {
+      "key": "admin.llmTemplate.message.updateFailed",
+      "value": "Failed to update LLM template"
+    },
+    {
+      "key": "admin.llmTemplate.message.updated",
+      "value": "LLM analysis template has been updated"
+    },
+    {
+      "key": "admin.llmTemplate.pauseAfterBatch",
+      "value": "Pause after each batch"
+    },
+    {
+      "key": "admin.llmTemplate.promptTemplate",
+      "value": "Prompt Template"
+    },
+    {
+      "key": "admin.llmTemplate.promptTemplateHelper",
+      "value": "Use the {chunk_text} placeholder"
+    },
+    {
+      "key": "admin.llmTemplate.save",
+      "value": "Save"
+    },
+    {
+      "key": "admin.llmTemplate.temperature",
+      "value": "Temperature"
+    },
+    {
+      "key": "admin.llmTemplate.title",
+      "value": "🤖 Default LLM Chunk Analysis Template"
+    },
+    {
+      "key": "admin.systemSettings.fetchError",
+      "value": "Failed to load settings."
+    },
+    {
+      "key": "admin.systemSettings.ragTitle",
+      "value": "RAG System Settings"
+    },
+    {
+      "key": "admin.systemSettings.ragToggleDesc",
+      "value": "Turning this off disables RAG features and LLM calls across the entire system. Use it when the RAG system is unstable or under maintenance."
+    },
+    {
+      "key": "admin.systemSettings.ragToggleTitle",
+      "value": "RAG Feature Status"
+    },
+    {
+      "key": "admin.systemSettings.vectorWriteTitle",
+      "value": "Vector Indexing"
+    },
+    {
+      "key": "admin.systemSettings.vectorWriteDesc",
+      "value": "Turning this off stops only the creation of new vectors. Document upload, analysis, embedding generation, and test case and conversation indexing are halted, while querying already-indexed material keeps working. Use it to cap embedding cost or pause indexing."
+    },
+    {
+      "key": "admin.systemSettings.vectorWriteRagOff",
+      "value": "RAG features are off, so this setting has no effect. Both querying and indexing are stopped."
+    },
+    {
+      "key": "admin.systemSettings.vectorWriteOffNotice",
+      "value": "Test cases added or changed while indexing is stopped will not appear in search results. Turning it back on does not catch up on those changes, so documents have to be analyzed again if needed."
+    },
+    {
+      "key": "admin.systemSettings.vectorWriteToggleDescription",
+      "value": "Vector indexing toggle"
+    },
+    {
+      "key": "admin.systemSettings.saveError",
+      "value": "Failed to save settings."
+    },
+    {
+      "key": "admin.systemSettings.saveSuccess",
+      "value": "System settings saved successfully."
+    },
+    {
+      "key": "attachments.button.preview",
+      "value": "Preview"
+    },
+    {
+      "key": "attachments.error.previewError",
+      "value": "Unable to generate preview."
+    },
+    {
+      "key": "autoSave.error",
+      "value": "Auto-save failed."
+    },
+    {
+      "key": "common.add",
+      "value": "Add"
+    },
+    {
+      "key": "common.backToProjects",
+      "value": "Back to Projects"
+    },
+    {
+      "key": "common.boolean.no",
+      "value": "No"
+    },
+    {
+      "key": "common.boolean.yes",
+      "value": "Yes"
+    },
+    {
+      "key": "common.button.back",
+      "value": "Back"
+    },
+    {
+      "key": "common.button.next",
+      "value": "Next"
+    },
+    {
+      "key": "common.button.previous",
+      "value": "Previous"
+    },
+    {
+      "key": "common.button.search",
+      "value": "Search"
+    },
+    {
+      "key": "common.confirmDelete",
+      "value": "Are you sure you want to delete?"
+    },
+    {
+      "key": "common.content",
+      "value": "Content"
+    },
+    {
+      "key": "common.copied",
+      "value": "Copied!"
+    },
+    {
+      "key": "common.copy",
+      "value": "Copy"
+    },
+    {
+      "key": "common.description",
+      "value": "Bug Description"
+    },
+    {
+      "key": "common.disabled",
+      "value": "Disabled"
+    },
+    {
+      "key": "common.duration",
+      "value": "Duration"
+    },
+    {
+      "key": "common.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "common.errors.invalidIssueKey",
+      "value": "Invalid issue key."
+    },
+    {
+      "key": "common.errors.noAssociatedExecution",
+      "value": "No associated test execution found."
+    },
+    {
+      "key": "common.errors.noDataFound",
+      "value": "No data found."
+    },
+    {
+      "key": "common.errors.noExecutionForIssue",
+      "value": "No recent test results linked to this issue."
+    },
+    {
+      "key": "common.errors.serverError",
+      "value": "An error occurred while communicating with the server."
+    },
+    {
+      "key": "common.exitFullscreen",
+      "value": "Exit Fullscreen"
+    },
+    {
+      "key": "common.expectedResult",
+      "value": "Expected Result"
+    },
+    {
+      "key": "common.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "common.fullscreen",
+      "value": "Fullscreen"
+    },
+    {
+      "key": "common.hide",
+      "value": "Hide"
+    },
+    {
+      "key": "common.hideAll",
+      "value": "Hide All"
+    },
+    {
+      "key": "common.loadingMore",
+      "value": "Loading more..."
+    },
+    {
+      "key": "common.name",
+      "value": "Name"
+    },
+    {
+      "key": "common.next",
+      "value": "Next"
+    },
+    {
+      "key": "common.noMoreData",
+      "value": "All data has been loaded."
+    },
+    {
+      "key": "common.pagination.rowsPerPage",
+      "value": "Rows per page:"
+    },
+    {
+      "key": "common.previous",
+      "value": "Previous"
+    },
+    {
+      "key": "common.processing",
+      "value": "Processing..."
+    },
+    {
+      "key": "common.redirecting.failed",
+      "value": "Connection failed"
+    },
+    {
+      "key": "common.redirecting.processing",
+      "value": "Looking up related data..."
+    },
+    {
+      "key": "common.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "header.nav.globalDashboard",
+      "value": "All Projects Dashboard"
+    },
+    {
+      "key": "testPlan.workspace.detailHintPlan",
+      "value": "Select a plan to open its details here."
+    },
+    {
+      "key": "common.reset",
+      "value": "Default"
+    },
+    {
+      "key": "common.saveError",
+      "value": "An error occurred while saving."
+    },
+    {
+      "key": "common.saveSuccess",
+      "value": "Saved successfully."
+    },
+    {
+      "key": "common.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "common.search",
+      "value": "Search"
+    },
+    {
+      "key": "common.showAll",
+      "value": "Show All"
+    },
+    {
+      "key": "common.steps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "common.testcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "common.title",
+      "value": "Title"
+    },
+    {
+      "key": "common.type",
+      "value": "Type"
+    },
+    {
+      "key": "common.update",
+      "value": "Update"
+    },
+    {
+      "key": "exploratory.charter.dialog.missionPlaceholder",
+      "value": "Write the charter content in Markdown."
+    },
+    {
+      "key": "exploratory.charter.empty",
+      "value": "No charters registered."
+    },
+    {
+      "key": "exploratory.charter.error.checkFields",
+      "value": "Please check the required fields."
+    },
+    {
+      "key": "exploratory.charter.error.missionRequired",
+      "value": "Content is required."
+    },
+    {
+      "key": "exploratory.charter.error.titleRequired",
+      "value": "Charter name is required."
+    },
+    {
+      "key": "exploratory.charter.examples.login.goal",
+      "value": "- Goal: Verify login stability for regular/special users"
+    },
+    {
+      "key": "exploratory.charter.examples.login.notes",
+      "value": "- Watch out for: token validity, localization, network latency"
+    },
+    {
+      "key": "exploratory.charter.examples.login.resources",
+      "value": "- Resources: test accounts, Postman, developer tools"
+    },
+    {
+      "key": "exploratory.charter.examples.templateTitle",
+      "value": "Example (Login feature)"
+    },
+    {
+      "key": "exploratory.charter.guide.formula",
+      "value": "What (Target) + with which Resources + what Information to find"
+    },
+    {
+      "key": "exploratory.charter.guide.show",
+      "value": "Show Writing Guide"
+    },
+    {
+      "key": "exploratory.charter.guide.title",
+      "value": "Charter Template"
+    },
+    {
+      "key": "exploratory.charter.principles.focus",
+      "value": "One mission at a time: stay focused during the session"
+    },
+    {
+      "key": "exploratory.charter.principles.riskBased",
+      "value": "Risk-based approach: concentrate on high-risk areas"
+    },
+    {
+      "key": "exploratory.charter.principles.specificity",
+      "value": "Right level of detail: enough to guide the testing direction"
+    },
+    {
+      "key": "exploratory.charter.principles.title",
+      "value": "Charter Design Principles"
+    },
+    {
+      "key": "exploratory.debrief.action.finalSubmit",
+      "value": "SUBMIT FOR REVIEW"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.achievement",
+      "value": "Charter Achievement"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.nextCharter",
+      "value": "Follow-up Actions / Next Charter Suggestions"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.summary",
+      "value": "Overall Session Evaluation"
+    },
+    {
+      "key": "exploratory.debrief.section.artifacts",
+      "value": "Artifacts & Evidence"
+    },
+    {
+      "key": "exploratory.debrief.section.bugs",
+      "value": "Bugs Found"
+    },
+    {
+      "key": "exploratory.debrief.section.notes",
+      "value": "Testing Notes"
+    },
+    {
+      "key": "exploratory.debrief.section.tests",
+      "value": "Structured Tests"
+    },
+    {
+      "key": "exploratory.detail.empty",
+      "value": "Select a session to view details"
+    },
+    {
+      "key": "exploratory.editor.btn.backToList",
+      "value": "Back to List"
+    },
+    {
+      "key": "exploratory.editor.btn.submit",
+      "value": "Submit"
+    },
+    {
+      "key": "exploratory.editor.bugs.empty",
+      "value": "No bugs found."
+    },
+    {
+      "key": "exploratory.editor.bugs.title",
+      "value": "FOUND BUGS / DEFECTS"
+    },
+    {
+      "key": "exploratory.editor.notes.empty",
+      "value": "No notes yet. Click the add button to start recording."
+    },
+    {
+      "key": "exploratory.editor.section.sessionConfig",
+      "value": "SESSION CONFIGURATION"
+    },
+    {
+      "key": "exploratory.editor.section.timeDistribution",
+      "value": "Test Activity Allocation"
+    },
+    {
+      "key": "exploratory.editor.tab.basic",
+      "value": "Basic Info"
+    },
+    {
+      "key": "exploratory.editor.tab.recording",
+      "value": "Session Recording"
+    },
+    {
+      "key": "exploratory.editor.tests.empty",
+      "value": "No tests registered."
+    },
+    {
+      "key": "exploratory.editor.tests.title",
+      "value": "STRUCTURED TESTS"
+    },
+    {
+      "key": "exploratory.editor.timer.currentStatus",
+      "value": "Session Status"
+    },
+    {
+      "key": "exploratory.editor.timer.progress",
+      "value": "TIME ALLOCATION VISUALIZER"
+    },
+    {
+      "key": "exploratory.session.approveSuccess",
+      "value": "Session approved."
+    },
+    {
+      "key": "exploratory.session.btn.createNew",
+      "value": "Start New Session"
+    },
+    {
+      "key": "exploratory.session.countUnit",
+      "value": "session(s) found."
+    },
+    {
+      "key": "exploratory.session.empty",
+      "value": "No sessions match the criteria."
+    },
+    {
+      "key": "exploratory.session.rejectSuccess",
+      "value": "Revision request completed."
+    },
+    {
+      "key": "exploratory.session.saveFirst",
+      "value": "Save the session before uploading files."
+    },
+    {
+      "key": "exploratory.session.submitSuccess",
+      "value": "Session submitted."
+    },
+    {
+      "key": "google.config.email.hint",
+      "value": "Email to share with:"
+    },
+    {
+      "key": "jira.issue.open",
+      "value": "Open in JIRA"
+    },
+    {
+      "key": "jira.linker.alreadyLinked",
+      "value": "Already linked"
+    },
+    {
+      "key": "jira.linker.connectionError",
+      "value": "Unable to check JIRA connection status."
+    },
+    {
+      "key": "jira.linker.createIssue",
+      "value": "Create Issue"
+    },
+    {
+      "key": "jira.linker.detailsError",
+      "value": "Unable to load issue details."
+    },
+    {
+      "key": "jira.linker.enterSearchQuery",
+      "value": "Enter a search query."
+    },
+    {
+      "key": "jira.linker.issueNotFound",
+      "value": "The issue does not exist and cannot be searched."
+    },
+    {
+      "key": "jira.linker.link",
+      "value": "Link"
+    },
+    {
+      "key": "jira.linker.linkedIssues",
+      "value": "Linked JIRA Issues"
+    },
+    {
+      "key": "jira.linker.noConfig",
+      "value": "JIRA is not configured or the connection failed."
+    },
+    {
+      "key": "jira.linker.noConfigWarning",
+      "value": "Complete the JIRA configuration first to use JIRA issue linking."
+    },
+    {
+      "key": "jira.linker.noResults",
+      "value": "No search results."
+    },
+    {
+      "key": "jira.linker.openInJira",
+      "value": "Open in JIRA"
+    },
+    {
+      "key": "jira.linker.placeholder",
+      "value": "Enter an issue key, title, or JIRA URL (e.g., TEST-123)"
+    },
+    {
+      "key": "jira.linker.recentIssues",
+      "value": "Recently Searched Issues"
+    },
+    {
+      "key": "jira.linker.searchAndLink",
+      "value": "Search & Link JIRA Issues"
+    },
+    {
+      "key": "jira.linker.searchResults",
+      "value": "Search Results"
+    },
+    {
+      "key": "jira.linker.unlink",
+      "value": "Unlink"
+    },
+    {
+      "key": "junit.list.previousExecution",
+      "value": "Previous Execution"
+    },
+    {
+      "key": "login.error.failed",
+      "value": "Login failed."
+    },
+    {
+      "key": "login.error.general",
+      "value": "An error occurred during login."
+    },
+    {
+      "key": "organization.error.selectMember",
+      "value": "Select a member to transfer."
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "profile.tabs.theme",
+      "value": "Theme"
+    },
+    {
+      "key": "profile.theme.description",
+      "value": "Choose the overall design style of the application."
+    },
+    {
+      "key": "profile.theme.glass.desc",
+      "value": "A modern style with rich gradients and blur effects."
+    },
+    {
+      "key": "profile.theme.glass.title",
+      "value": "Modern Glass (Current)"
+    },
+    {
+      "key": "profile.theme.m3.desc",
+      "value": "A clean, structured style following Google's latest guidelines."
+    },
+    {
+      "key": "profile.theme.m3.title",
+      "value": "Material 3 (Design System)"
+    },
+    {
+      "key": "profile.theme.mode.desc",
+      "value": "Adjust the overall screen brightness."
+    },
+    {
+      "key": "profile.theme.mode.title",
+      "value": "Display Mode"
+    },
+    {
+      "key": "profile.theme.systemLabel",
+      "value": "Design System"
+    },
+    {
+      "key": "profile.theme.title",
+      "value": "Design System Settings"
+    },
+    {
+      "key": "project.buttons.forceDelete",
+      "value": "Force Delete"
+    },
+    {
+      "key": "project.buttons.transfer",
+      "value": "Transfer"
+    },
+    {
+      "key": "project.dialog.deleteTitle",
+      "value": "Confirm Project Deletion"
+    },
+    {
+      "key": "project.dialog.deleteWarningMessage1",
+      "value": "This action cannot be undone."
+    },
+    {
+      "key": "project.dialog.deleteWarningMessage2",
+      "value": "All test cases and data in the project will also be deleted."
+    },
+    {
+      "key": "project.form.codeRequired",
+      "value": "Enter the project code."
+    },
+    {
+      "key": "project.form.convertToIndependent",
+      "value": "Convert to Independent Project"
+    },
+    {
+      "key": "project.form.nameRequired",
+      "value": "Enter the project name."
+    },
+    {
+      "key": "project.form.targetOrganization",
+      "value": "Target Organization"
+    },
+    {
+      "key": "project.members.more",
+      "value": "and {count} more"
+    },
+    {
+      "key": "project.members.noMembers",
+      "value": "No members"
+    },
+    {
+      "key": "project.members.title",
+      "value": "Project Members"
+    },
+    {
+      "key": "project.menu.forceDelete",
+      "value": "Force Delete"
+    },
+    {
+      "key": "project.menu.transfer",
+      "value": "Transfer to Organization"
+    },
+    {
+      "key": "project.messages.addOrganizationProjectsHint",
+      "value": "Add a project to the organization or create a new organization project."
+    },
+    {
+      "key": "project.messages.noOrganizationProjects",
+      "value": "No organization projects"
+    },
+    {
+      "key": "project.messages.noProjectsInOrganization",
+      "value": "This organization has no projects yet."
+    },
+    {
+      "key": "project.types.independent",
+      "value": "Independent Project"
+    },
+    {
+      "key": "rag.analysis.chunkNumber.header",
+      "value": "Chunk #"
+    },
+    {
+      "key": "rag.analysis.costHeader",
+      "value": "Cost"
+    },
+    {
+      "key": "rag.chat.conversationThreadLabel",
+      "value": "Conversation thread: {title}"
+    },
+    {
+      "key": "rag.chat.conversationThreadTooltip",
+      "value": "Referenced conversation thread"
+    },
+    {
+      "key": "rag.chat.documentFallback",
+      "value": "Document {index}"
+    },
+    {
+      "key": "rag.chat.documentTooltip",
+      "value": "View document details"
+    },
+    {
+      "key": "rag.chat.generatedTestCases",
+      "value": "Generated Test Cases ({count})"
+    },
+    {
+      "key": "rag.chat.hideJson",
+      "value": "Hide Raw JSON"
+    },
+    {
+      "key": "rag.chat.jsonHidden",
+      "value": "Test case data detected."
+    },
+    {
+      "key": "rag.chat.showJson",
+      "value": "Show Raw JSON"
+    },
+    {
+      "key": "rag.chat.stopStreaming",
+      "value": "Stop Streaming"
+    },
+    {
+      "key": "rag.chat.send",
+      "value": "Send"
+    },
+    {
+      "key": "rag.chat.testCaseDocumentLabel",
+      "value": "Test case: {name}"
+    },
+    {
+      "key": "rag.chat.testCaseDocumentTooltip",
+      "value": "Open test case details in a new tab"
+    },
+    {
+      "key": "rag.chat.threadDeleteConfirm",
+      "value": "Delete this thread? All conversation history will be removed."
+    },
+    {
+      "key": "rag.chunk.preview.chunkNumber",
+      "value": "Chunk #{number}"
+    },
+    {
+      "key": "rag.chunk.preview.conversationThread",
+      "value": "Conversation Thread"
+    },
+    {
+      "key": "rag.chunk.preview.copy",
+      "value": "Copy"
+    },
+    {
+      "key": "rag.chunk.preview.similarity",
+      "value": "Similarity: {score}%"
+    },
+    {
+      "key": "rag.chunk.preview.title",
+      "value": "Chunk Details"
+    },
+    {
+      "key": "rag.chunk.preview.typeConversation",
+      "value": "Conversation"
+    },
+    {
+      "key": "rag.chunk.preview.typeDocument",
+      "value": "Document"
+    },
+    {
+      "key": "rag.chunk.preview.typeTestCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "rag.chunk.preview.viewDocument",
+      "value": "View Full Document"
+    },
+    {
+      "key": "rag.document.analyze",
+      "value": "Analyze Document"
+    },
+    {
+      "key": "rag.document.completedAt",
+      "value": "Completed At"
+    },
+    {
+      "key": "rag.document.cost",
+      "value": "Cost (USD)"
+    },
+    {
+      "key": "rag.document.error",
+      "value": "Error"
+    },
+    {
+      "key": "rag.document.errorPresent",
+      "value": "Has Errors"
+    },
+    {
+      "key": "rag.document.generateEmbedding",
+      "value": "Generate Embedding"
+    },
+    {
+      "key": "rag.document.jobHistory",
+      "value": "Job History"
+    },
+    {
+      "key": "rag.document.jobHistoryEmpty",
+      "value": "No job history for this document."
+    },
+    {
+      "key": "rag.document.jobId",
+      "value": "Job ID"
+    },
+    {
+      "key": "rag.document.list.loading",
+      "value": "Loading"
+    },
+    {
+      "key": "rag.document.list.parserAuto",
+      "value": "Auto Select"
+    },
+    {
+      "key": "rag.document.list.parserUnknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "rag.document.llmAnalysis",
+      "value": "LLM Analysis"
+    },
+    {
+      "key": "rag.document.llmModel",
+      "value": "LLM Model"
+    },
+    {
+      "key": "rag.document.llmProvider",
+      "value": "LLM Provider"
+    },
+    {
+      "key": "rag.document.pausedAt",
+      "value": "Paused At"
+    },
+    {
+      "key": "rag.document.preview",
+      "value": "PDF Preview"
+    },
+    {
+      "key": "rag.document.startedAt",
+      "value": "Started At"
+    },
+    {
+      "key": "rag.document.status",
+      "value": "Status"
+    },
+    {
+      "key": "rag.document.summary",
+      "value": "View LLM Analysis Summary"
+    },
+    {
+      "key": "rag.document.summary.analyzedChunks",
+      "value": "Analyzed: {0}"
+    },
+    {
+      "key": "rag.document.summary.progress",
+      "value": "Progress: {0}%"
+    },
+    {
+      "key": "rag.document.summary.totalChunks",
+      "value": "{0} chunks total"
+    },
+    {
+      "key": "rag.document.summaryProgress",
+      "value": "Progress"
+    },
+    {
+      "key": "rag.document.tokens",
+      "value": "Tokens"
+    },
+    {
+      "key": "rag.llmAnalysis.title",
+      "value": "LLM Chunk Analysis"
+    },
+    {
+      "key": "rag.testcase.bulkAddButton",
+      "value": "Bulk Add via Spreadsheet"
+    },
+    {
+      "key": "rag.testcase.spreadsheet.dialog.subtitle",
+      "value": "Edit and save {count} test cases in the spreadsheet."
+    },
+    {
+      "key": "rag.testcase.spreadsheet.dialog.title",
+      "value": "Bulk Add AI-Generated Test Cases"
+    },
+    {
+      "key": "testCase.export.noData",
+      "value": "No data to export."
+    },
+    {
+      "key": "testCase.export.pdfError",
+      "value": "An error occurred while downloading the PDF: {message}"
+    },
+    {
+      "key": "testCase.export.pdfSuccess",
+      "value": "PDF file downloaded: {filename}"
+    },
+    {
+      "key": "testCase.form.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testCase.priority.label",
+      "value": "Priority"
+    },
+    {
+      "key": "testCaseResult.page.loadingData",
+      "value": "Loading test case information..."
+    },
+    {
+      "key": "testExecution.actions.copyResultLink",
+      "value": "Copy Result Entry Link"
+    },
+    {
+      "key": "testExecution.actions.linkCopied",
+      "value": "Result entry link copied to clipboard."
+    },
+    {
+      "key": "testExecution.bulk.dialog.jiraHelp",
+      "value": "Separate multiple issue keys with commas (,)."
+    },
+    {
+      "key": "testExecution.filter.executionDate",
+      "value": "Execution Date"
+    },
+    {
+      "key": "testExecution.filter.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testExecution.filter.notes.placeholder",
+      "value": "Search notes"
+    },
+    {
+      "key": "testExecution.filter.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testExecution.filter.tags.placeholder",
+      "value": "Select or type tags"
+    },
+    {
+      "key": "testcase.tree.filter.placeholderAll",
+      "value": "Search name, ID, or tag"
+    },
+    {
+      "key": "testPlan.workspace.backToPlan",
+      "value": "Back to plan"
+    },
+    {
+      "key": "testPlan.workspace.runsInTree",
+      "value": "Runs for this plan are listed in the tree on the left."
+    },
+    {
+      "key": "testPlan.workspace.collapseList",
+      "value": "Collapse list"
+    },
+    {
+      "key": "testPlan.workspace.expandList",
+      "value": "Expand list"
+    },
+    {
+      "key": "testPlan.workspace.collapseRuns",
+      "value": "Collapse runs"
+    },
+    {
+      "key": "testPlan.workspace.expandRuns",
+      "value": "Expand runs"
+    },
+    {
+      "key": "testPlan.workspace.executions",
+      "value": "Runs in this plan"
+    },
+    {
+      "key": "testPlan.workspace.newExecution",
+      "value": "New run"
+    },
+    {
+      "key": "testPlan.workspace.newPlan",
+      "value": "New plan"
+    },
+    {
+      "key": "testPlan.workspace.filter",
+      "value": "Find by name"
+    },
+    {
+      "key": "testPlan.workspace.filterExecution",
+      "value": "Find a run by name"
+    },
+    {
+      "key": "testPlan.workspace.emptyExecutions",
+      "value": "No runs yet."
+    },
+    {
+      "key": "testPlan.workspace.loadMore",
+      "value": "Load more"
+    },
+    {
+      "key": "testPlan.workspace.empty",
+      "value": "Nothing here yet."
+    },
+    {
+      "key": "testPlan.workspace.selectPlan",
+      "value": "Pick a test plan on the left to see its runs here."
+    },
+    {
+      "key": "testPlan.workspace.noExecution",
+      "value": "No runs yet. Start one with New run."
+    },
+    {
+      "key": "testPlan.workspace.planInfo",
+      "value": "Linked plan"
+    },
+    {
+      "key": "testPlan.workspace.caseCount",
+      "value": "{count} test cases"
+    },
+    {
+      "key": "testPlan.workspace.selectExecution",
+      "value": "Pick a run on the left to see its linked plan here."
+    },
+    {
+      "key": "testPlan.workspace.detailHint",
+      "value": "Pick a plan to open it here. Picking a run switches this pane to the run detail."
+    },
+    {
+      "key": "testPlan.workspace.detailHintExecution",
+      "value": "Pick a run to open its detail here."
+    },
+    {
+      "key": "testPlan.workspace.executionsFailed",
+      "value": "Could not load the run list."
+    },
+    {
+      "key": "projectNav.project.select",
+      "value": "Select project"
+    },
+    {
+      "key": "projectNav.project.openList",
+      "value": "Open project list"
+    },
+    {
+      "key": "profile.nav.title",
+      "value": "Menu layout"
+    },
+    {
+      "key": "profile.nav.description",
+      "value": "Choose how you move between areas inside a project, such as dashboard, test cases and test plans."
+    },
+    {
+      "key": "profile.nav.tabs.title",
+      "value": "Current layout — horizontal tabs"
+    },
+    {
+      "key": "profile.nav.tabs.desc",
+      "value": "Areas are laid out horizontally under the project name. This is the existing layout and the default."
+    },
+    {
+      "key": "profile.nav.sidebar.title",
+      "value": "New layout — left menu"
+    },
+    {
+      "key": "profile.nav.sidebar.desc",
+      "value": "Areas are stacked on the left. Names stay readable as areas grow, and the menu collapses to icons."
+    },
+    {
+      "key": "profile.nav.sidebar.name",
+      "value": "Left menu (default)"
+    },
+    {
+      "key": "profile.nav.sidebar.summary",
+      "value": "Areas are stacked on the left. Names stay readable as areas grow, and the menu collapses to icons."
+    },
+    {
+      "key": "profile.nav.tabs.name",
+      "value": "Horizontal tabs"
+    },
+    {
+      "key": "profile.nav.tabs.summary",
+      "value": "Areas are laid out horizontally under the project name. Names get truncated as areas grow."
+    },
+    {
+      "key": "projectNav.mode.switchToTabs",
+      "value": "Switch to horizontal tabs"
+    },
+    {
+      "key": "projectNav.mode.switchToSidebar",
+      "value": "Switch to left menu"
+    },
+    {
+      "key": "projectNav.sidebar.aria",
+      "value": "Project areas"
+    },
+    {
+      "key": "projectNav.sidebar.collapse",
+      "value": "Collapse sidebar"
+    },
+    {
+      "key": "projectNav.sidebar.expand",
+      "value": "Expand sidebar"
+    },
+    {
+      "key": "projectNav.sidebar.open",
+      "value": "Open area menu"
+    },
+    {
+      "key": "header.nav.menu",
+      "value": "Menu"
+    },
+    {
+      "key": "profile.density.title",
+      "value": "Screen density"
+    },
+    {
+      "key": "profile.density.description",
+      "value": "Choose the size and spacing of inputs, buttons, and tabs. Compact is selected by default."
+    },
+    {
+      "key": "profile.density.compact.name",
+      "value": "Compact"
+    },
+    {
+      "key": "profile.density.compact.summary",
+      "value": "Lower inputs and tabs, and button labels keep their case. Lists and details fit on one screen."
+    },
+    {
+      "key": "profile.density.comfortable.name",
+      "value": "Default"
+    },
+    {
+      "key": "profile.density.comfortable.summary",
+      "value": "Larger inputs and buttons with wider spacing. Same as the previous screen."
+    },
+    {
+      "key": "testcase.tree.checkAll.all",
+      "value": "Select all"
+    },
+    {
+      "key": "testcase.tree.checkAll.filtered",
+      "value": "Select all search results (selections outside the search are kept)"
+    },
+    {
+      "key": "testExecution.list.noMoreExecutions",
+      "value": "All data has been loaded."
+    },
+    {
+      "key": "testExecution.prevResults.currentExecution",
+      "value": "Current Execution"
+    },
+    {
+      "key": "testExecution.prevResults.notesView.label",
+      "value": "Notes view format"
+    },
+    {
+      "key": "testExecution.prevResults.notesView.markdown",
+      "value": "Markdown"
+    },
+    {
+      "key": "testExecution.prevResults.notesView.text",
+      "value": "Text"
+    },
+    {
+      "key": "testExecution.scroll.hint",
+      "value": "Scroll for more"
+    },
+    {
+      "key": "testExecution.sections.filters",
+      "value": "Filters"
+    },
+    {
+      "key": "testExecution.sections.list",
+      "value": "Test Execution List"
+    },
+    {
+      "key": "testExecution.sections.caseList",
+      "value": "Test Case Execution List"
+    },
+    {
+      "key": "testExecution.summary.cases",
+      "value": "case(s)"
+    },
+    {
+      "key": "testExecution.summary.total",
+      "value": "Total"
+    },
+    {
+      "key": "testExecution.table.id",
+      "value": "ID"
+    },
+    {
+      "key": "testExecution.table.totalCount",
+      "value": "Total: {count}"
+    },
+    {
+      "key": "testPlan.linkAutomated.searchPlaceholder",
+      "value": "Search by execution name or file name"
+    },
+    {
+      "key": "testPlan.linkAutomated.title",
+      "value": "Link Automated Tests"
+    },
+    {
+      "key": "testResult.button.jiraStatusLoading",
+      "value": "Checking JIRA status..."
+    },
+    {
+      "key": "testResult.caseAttachments.title",
+      "value": "Test Case Attachments"
+    },
+    {
+      "key": "testResult.caseDetails.expandAll",
+      "value": "Expand All"
+    },
+    {
+      "key": "testResult.caseDetails.expandAllTooltip",
+      "value": "Show full step content without vertical scrolling."
+    },
+    {
+      "key": "testResult.caseDetails.wrap",
+      "value": "Wrap Lines"
+    },
+    {
+      "key": "testResult.caseDetails.wrapTooltip",
+      "value": "Auto word wrap — view without horizontal scrolling on small screens."
+    },
+    {
+      "key": "testResult.qaSummary.title",
+      "value": "QA Summary"
+    },
+    {
+      "key": "testResult.qaSummary.write",
+      "value": "Write Summary"
+    },
+    {
+      "key": "testResult.qaSummary.placeholder",
+      "value": "Write the QA summary for this execution in Markdown."
+    },
+    {
+      "key": "testResult.qaSummary.empty",
+      "value": "No QA summary yet. It will be printed above the detailed list in the PDF export.",
+      "updateExisting": true
+    },
+    {
+      "key": "testResult.qaSummary.updatedBy",
+      "value": "Updated by {user} on {date}"
+    },
+    {
+      "key": "testResult.qaSummary.saveError",
+      "value": "Failed to save the QA summary."
+    },
+    {
+      "key": "testResult.qaSummary.editSection",
+      "value": "Edit this part"
+    },
+    {
+      "key": "testResult.qaSummary.editAll",
+      "value": "Edit all"
+    },
+    {
+      "key": "testResult.qaSummary.preamble",
+      "value": "Intro"
+    },
+    {
+      "key": "testResult.qaSummary.conflict",
+      "value": "The QA summary changed elsewhere while you were editing. Copy your text, refresh, then save again."
+    },
+    {
+      "key": "testResult.export.pdf.qaSummaryTitle",
+      "value": "💬 QA Summary"
+    },
+    {
+      "key": "testResult.export.pdf.qaSummaryBy",
+      "value": "By"
+    },
+    {
+      "key": "testResult.export.option.includeQaSummary",
+      "value": "Include QA summary"
+    },
+    {
+      "key": "testResult.export.attachmentsAvailable",
+      "value": "Has attachments"
+    },
+    {
+      "key": "testResult.export.error.noData",
+      "value": "No data to export."
+    },
+    {
+      "key": "testResult.export.pdf.detailTitle",
+      "value": "🔍 Detailed Test Result List"
+    },
+    {
+      "key": "testResult.export.pdf.generatedAt",
+      "value": "Generated At"
+    },
+    {
+      "key": "testResult.export.pdf.project",
+      "value": "Project"
+    },
+    {
+      "key": "testResult.export.pdf.summary.executionRate",
+      "value": "Execution Rate"
+    },
+    {
+      "key": "testResult.export.pdf.summary.jiraLinked",
+      "value": "JIRA Linked"
+    },
+    {
+      "key": "testResult.export.pdf.summary.noPeriod",
+      "value": "No period information"
+    },
+    {
+      "key": "testResult.export.pdf.summary.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "testResult.export.pdf.summary.total",
+      "value": "Total Tests"
+    },
+    {
+      "key": "testResult.export.pdf.summaryTitle",
+      "value": "📝 Test Execution Summary"
+    },
+    {
+      "key": "testResult.filter.executionView",
+      "value": "By Execution"
+    },
+    {
+      "key": "testResult.filter.folderView",
+      "value": "By Folder"
+    },
+    {
+      "key": "testResult.filteredCases.col.action",
+      "value": "Go"
+    },
+    {
+      "key": "testResult.filteredCases.col.folder",
+      "value": "Folder Path"
+    },
+    {
+      "key": "testResult.filteredCases.col.testCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResult.filteredCases.col.testPlan",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testResult.filteredCases.count",
+      "value": "{count} item(s)"
+    },
+    {
+      "key": "testResult.filteredCases.goToExecutionAll",
+      "value": "Go to Execution Page"
+    },
+    {
+      "key": "testResult.filteredCases.loadError",
+      "value": "An error occurred while loading the case list."
+    },
+    {
+      "key": "testResult.filteredCases.noFail",
+      "value": "No failed cases."
+    },
+    {
+      "key": "testResult.filteredCases.noNotRun",
+      "value": "No not-run cases."
+    },
+    {
+      "key": "testResult.filteredCases.unnamed",
+      "value": "(Unnamed)"
+    },
+    {
+      "key": "testResult.folder.depthView",
+      "value": "Folder Tree (Depth View)"
+    },
+    {
+      "key": "testResult.folder.detailStats",
+      "value": "Detailed Stats (Selected Folder)"
+    },
+    {
+      "key": "testResult.folder.executionCount",
+      "value": "Executions"
+    },
+    {
+      "key": "testResult.folder.name",
+      "value": "Folder Name"
+    },
+    {
+      "key": "testResult.folder.root",
+      "value": "All"
+    },
+    {
+      "key": "testResult.folder.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "testResult.folder.total",
+      "value": "Total"
+    },
+    {
+      "key": "testResult.folder.totalCases",
+      "value": "Total Cases"
+    },
+    {
+      "key": "testResult.folder.totalSuccessRate",
+      "value": "Overall Success Rate"
+    },
+    {
+      "key": "testResult.form.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testResult.form.tagsPlaceholder",
+      "value": "Type a tag and press Enter"
+    },
+    {
+      "key": "testResult.helper.tags",
+      "value": "You can enter multiple tags"
+    },
+    {
+      "key": "testResult.jiraDialog.caseCount",
+      "value": "{count} case(s)"
+    },
+    {
+      "key": "testResult.jiraDialog.col.folder",
+      "value": "Folder Path"
+    },
+    {
+      "key": "testResult.jiraDialog.col.jiraKey",
+      "value": "JIRA Issue"
+    },
+    {
+      "key": "testResult.jiraDialog.col.result",
+      "value": "Result"
+    },
+    {
+      "key": "testResult.jiraDialog.col.testCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResult.jiraDialog.count",
+      "value": "{count} item(s)"
+    },
+    {
+      "key": "testResult.jiraDialog.deduplicatedNote",
+      "value": "* Deduplicated by JIRA issue key"
+    },
+    {
+      "key": "testResult.jiraDialog.empty",
+      "value": "No linked JIRA issues."
+    },
+    {
+      "key": "testResult.jiraDialog.loadError",
+      "value": "An error occurred while loading the JIRA list."
+    },
+    {
+      "key": "testResult.jiraDialog.openJira",
+      "value": "Open in JIRA"
+    },
+    {
+      "key": "testResult.jiraDialog.title",
+      "value": "Linked JIRA Issues"
+    },
+    {
+      "key": "testResult.message.noChange",
+      "value": "Nothing was saved because there are no changes."
+    },
+    {
+      "key": "testResult.status.loading",
+      "value": "Loading..."
+    },
+    {
+      "key": "testResult.tooltip.jiraNotConfigured",
+      "value": "JIRA configuration required"
+    },
+    {
+      "key": "testResult.tooltip.noJiraTargets",
+      "value": "No linked JIRA IDs"
+    },
+    {
+      "key": "testResult.tooltip.noTestTechnique",
+      "value": "No test technique"
+    },
+    {
+      "key": "testResultDashboard.chart.executionComparison",
+      "value": "Results by Execution"
+    },
+    {
+      "key": "testResultDashboard.chart.folderComparison",
+      "value": "Results by Folder"
+    },
+    {
+      "key": "testcase.advancedGrid.features.edit",
+      "value": "Double-click to edit a cell, Enter to finish and move to the next row, Tab to move to the next cell."
+    },
+    {
+      "key": "testcase.advancedGrid.tips.multiline",
+      "value": "Use the standard input mode if you need multi-line input."
+    },
+    {
+      "key": "testcase.advancedGrid.tips.title",
+      "value": "Tips:"
+    },
+    {
+      "key": "testcase.ai.autoLabel",
+      "value": "Auto"
+    },
+    {
+      "key": "testcase.ai.autoMode.off",
+      "value": "Auto-generate OFF - click the button to generate manually"
+    },
+    {
+      "key": "testcase.ai.autoMode.on",
+      "value": "Auto-generate ON - Name/Description are generated automatically as you type steps"
+    },
+    {
+      "key": "testcase.ai.error.failed",
+      "value": "AI generation failed."
+    },
+    {
+      "key": "testcase.ai.error.noSteps",
+      "value": "Enter at least one step for AI generation."
+    },
+    {
+      "key": "testcase.ai.generateTooltip",
+      "value": "Auto-generate Name/Description with AI"
+    },
+    {
+      "key": "testcase.ai.generating",
+      "value": "Generating with AI..."
+    },
+    {
+      "key": "testcase.ai.manualLabel",
+      "value": "Manual"
+    },
+    {
+      "key": "testcase.autoSave.error",
+      "value": "Auto-save failed"
+    },
+    {
+      "key": "testcase.autoSave.saved",
+      "value": "Saved"
+    },
+    {
+      "key": "testcase.autoSave.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "testcase.column.createdBy",
+      "value": "Created By"
+    },
+    {
+      "key": "testcase.column.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.column.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.column.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testcase.column.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.column.steps",
+      "value": "Steps"
+    },
+    {
+      "key": "testcase.column.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.column.updatedBy",
+      "value": "Updated By"
+    },
+    {
+      "key": "testcase.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.dialog.delete.folderWarning",
+      "value": "Deleting a folder also deletes all test cases inside it."
+    },
+    {
+      "key": "testcase.expectedResults",
+      "value": "Expected Results (Overall)"
+    },
+    {
+      "key": "testcase.field.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.field.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testcase.field.name",
+      "value": "Test Case Name"
+    },
+    {
+      "key": "testcase.field.preCondition",
+      "value": "Preconditions"
+    },
+    {
+      "key": "testcase.field.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.field.steps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testcase.field.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.form.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.form.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "testcase.form.button.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "testcase.form.button.update",
+      "value": "Update"
+    },
+    {
+      "key": "testcase.form.fieldVisibility",
+      "value": "Select Visible Fields"
+    },
+    {
+      "key": "testcase.form.readOnly",
+      "value": "Read Only"
+    },
+    {
+      "key": "testcase.form.reorder",
+      "value": "Order"
+    },
+    {
+      "key": "testcase.helper.enterContent",
+      "value": "Enter content."
+    },
+    {
+      "key": "testcase.helper.folderTags",
+      "value": "Tags added to a folder propagate to all test cases inside it (automatic)"
+    },
+    {
+      "key": "testcase.inlineImage.altLabel",
+      "value": "Alt Text"
+    },
+    {
+      "key": "testcase.inlineImage.description",
+      "value": "Image embedded in the content"
+    },
+    {
+      "key": "testcase.inlineImage.dialogTitle",
+      "value": "Clipboard Image Options"
+    },
+    {
+      "key": "testcase.inlineImage.helper",
+      "value": "The image is uploaded to storage and embedded with a public token URL."
+    },
+    {
+      "key": "testcase.inlineImage.insert",
+      "value": "Insert"
+    },
+    {
+      "key": "testcase.inlineImage.previewUnavailable",
+      "value": "Loading preview..."
+    },
+    {
+      "key": "testcase.inlineImage.saveRequired",
+      "value": "Save the test case before pasting images."
+    },
+    {
+      "key": "testcase.inlineImage.unit",
+      "value": "Unit"
+    },
+    {
+      "key": "testcase.inlineImage.uploadFailed",
+      "value": "Image upload failed."
+    },
+    {
+      "key": "testcase.inlineImage.uploadingProgress",
+      "value": "Uploading clipboard image..."
+    },
+    {
+      "key": "testcase.inlineImage.urlMissing",
+      "value": "Failed to generate the image URL."
+    },
+    {
+      "key": "testcase.inlineImage.width",
+      "value": "Width"
+    },
+    {
+      "key": "testcase.inlineImage.widthHelper",
+      "value": "Leave blank for 100%."
+    },
+    {
+      "key": "testcase.io.export.google.label",
+      "value": "2. Google Sheets Settings"
+    },
+    {
+      "key": "testcase.message.confirmDiscard",
+      "value": "You have unsaved content. Add a new case anyway? Existing content will be lost."
+    },
+    {
+      "key": "testcase.message.selectTreeItem",
+      "value": "Select an item in the tree on the left to view its details."
+    },
+    {
+      "key": "testcase.metadata",
+      "value": "Metadata"
+    },
+    {
+      "key": "testcase.noSteps",
+      "value": "No steps."
+    },
+    {
+      "key": "testcase.postCondition",
+      "value": "Postconditions"
+    },
+    {
+      "key": "testcase.preCondition",
+      "value": "Preconditions"
+    },
+    {
+      "key": "testcase.rag.checking.label",
+      "value": "Checking status..."
+    },
+    {
+      "key": "testcase.rag.checking.tooltip",
+      "value": "Checking RAG registration status..."
+    },
+    {
+      "key": "testcase.rag.notVectorized.label",
+      "value": "Not in RAG"
+    },
+    {
+      "key": "testcase.rag.notVectorized.tooltip",
+      "value": "This test case is not registered in the RAG system yet. Registering it enables similar test case search."
+    },
+    {
+      "key": "testcase.rag.register",
+      "value": "Register to RAG"
+    },
+    {
+      "key": "testcase.rag.register.tooltip",
+      "value": "Registering to the RAG system enables similar test case search and AI recommendations."
+    },
+    {
+      "key": "testcase.rag.registering",
+      "value": "Registering..."
+    },
+    {
+      "key": "testcase.rag.vectorized.label",
+      "value": "Registered in RAG"
+    },
+    {
+      "key": "testcase.rag.vectorized.tooltip",
+      "value": "This test case is registered in the RAG system and used for similarity search."
+    },
+    {
+      "key": "testcase.spreadsheet.button.addRow",
+      "value": "Add Row"
+    },
+    {
+      "key": "testcase.spreadsheet.button.deleteRows",
+      "value": "Delete Selected"
+    },
+    {
+      "key": "testcase.spreadsheet.delete.description",
+      "value": "Delete {count} item(s)? Deleted items cannot be recovered."
+    },
+    {
+      "key": "testcase.spreadsheet.notification.stepChanged",
+      "value": "Step count changed to {count}."
+    },
+    {
+      "key": "testcase.spreadsheet.status.batchEdit",
+      "value": "Bulk Edit"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.successTitle",
+      "value": "Validation Passed"
+    },
+    {
+      "key": "testcase.step.action",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.step.expected",
+      "value": "Expected Result"
+    },
+    {
+      "key": "testcase.step.number",
+      "value": "No."
+    },
+    {
+      "key": "testcase.steps",
+      "value": "Step Details"
+    },
+    {
+      "key": "testcase.tree.action.addTestCase",
+      "value": "Add Test Case"
+    },
+    {
+      "key": "testcase.tree.action.cancelOrder",
+      "value": "Cancel Reordering"
+    },
+    {
+      "key": "testcase.tree.action.deleteSelected",
+      "value": "Delete ({count})"
+    },
+    {
+      "key": "testcase.tree.action.editOrder",
+      "value": "Reorder"
+    },
+    {
+      "key": "testcase.tree.action.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testcase.tree.action.saveOrder",
+      "value": "Save Order"
+    },
+    {
+      "key": "testcase.tree.count.folder",
+      "value": "Folder: {count}"
+    },
+    {
+      "key": "testcase.tree.count.testcase",
+      "value": "TC: {count}"
+    },
+    {
+      "key": "testcase.tree.dialog.deleting",
+      "value": "Deleting..."
+    },
+    {
+      "key": "testcase.tree.dialog.deletingMessage",
+      "value": "Deleting items including children and attachments. Please wait."
+    },
+    {
+      "key": "testcase.tree.error.moveFailed",
+      "value": "Move failed."
+    },
+    {
+      "key": "theme.dark",
+      "value": "Dark Mode"
+    },
+    {
+      "key": "theme.light",
+      "value": "Light Mode"
+    },
+    {
+      "key": "userList.action.sendVerificationEmail",
+      "value": "Send Verification Email"
+    },
+    {
+      "key": "userList.email.error",
+      "value": "An error occurred while sending the email."
+    },
+    {
+      "key": "userList.email.failed",
+      "value": "Failed to send the email."
+    },
+    {
+      "key": "userList.email.notVerified",
+      "value": "Not Verified"
+    },
+    {
+      "key": "userList.email.sent",
+      "value": "Verification email sent."
+    },
+    {
+      "key": "userList.email.sending",
+      "value": "Sending the verification email..."
+    },
+    {
+      "key": "profile.email.sending",
+      "value": "Sending the verification email..."
+    },
+    {
+      "key": "mailSend.result.sent",
+      "value": "Verification email sent. Please check your inbox."
+    },
+    {
+      "key": "mailSend.result.unknown",
+      "value": "The send result could not be confirmed yet. Check your inbox shortly, and try again if the email does not arrive."
+    },
+    {
+      "key": "mailSend.error.connectFailed",
+      "value": "Could not connect to the mail server, so the verification email was not sent. Ask the administrator to check the mail server host and port."
+    },
+    {
+      "key": "mailSend.error.authFailed",
+      "value": "Mail server login failed, so the verification email was not sent. Ask the administrator to check the mail account settings."
+    },
+    {
+      "key": "mailSend.error.timeout",
+      "value": "The mail server did not respond, so the verification email was not sent. Please try again later."
+    },
+    {
+      "key": "mailSend.error.rejected",
+      "value": "Too many emails are being sent, so the verification email was not sent. Please try again later."
+    },
+    {
+      "key": "mailSend.error.failed",
+      "value": "Failed to send the verification email. Please try again later."
+    },
+    {
+      "key": "userList.email.verified",
+      "value": "Verified"
+    },
+    {
+      "key": "userList.table.emailVerified",
+      "value": "Email Verified"
+    },
+    {
+      "key": "validation.password.mismatch",
+      "value": "Passwords do not match."
+    },
+    {
+      "key": "validation.required.all",
+      "value": "Please fill in all fields."
+    },
+    {
+      "key": "testcase.message.confirmTagCleanup",
+      "value": "Delete the tags [{tags}] inherited from the previous folder?\nChoose 'Yes' to remove them or 'No' to keep them."
+    },
+    {
+      "key": "testExecution.status.cancelled",
+      "value": "Cancelled"
+    },
+    {
+      "key": "testExecution.status.aborted",
+      "value": "Aborted"
+    },
+    {
+      "key": "exploratory.charter.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "exploratory.charter.status.archived",
+      "value": "Archived"
+    },
+    {
+      "key": "testcase.spreadsheet.button.importExport",
+      "value": "Import/Export"
+    },
+    {
+      "key": "header.aria.userMenu",
+      "value": "User menu"
+    },
+    {
+      "key": "header.theme.switchToLight",
+      "value": "Switch to light theme"
+    },
+    {
+      "key": "header.theme.switchToDark",
+      "value": "Switch to dark theme"
+    },
+    {
+      "key": "project.card.moreActions",
+      "value": "Project menu"
+    },
+    {
+      "key": "project.card.moreActionsFor",
+      "value": "Menu for project {name}"
+    },
+    {
+      "key": "testcase.tree.button.add",
+      "value": "Add"
+    },
+    {
+      "key": "testcase.tree.node.moreActions",
+      "value": "Actions"
+    },
+    {
+      "key": "testcase.tree.node.moreActionsFor",
+      "value": "Actions for {name}"
+    },
+    {
+      "key": "testcase.tree.node.expand",
+      "value": "Expand {name}"
+    },
+    {
+      "key": "testcase.tree.node.collapse",
+      "value": "Collapse {name}"
+    },
+    {
+      "key": "testcase.tree.node.moveUp",
+      "value": "Move up"
+    },
+    {
+      "key": "testcase.tree.node.moveDown",
+      "value": "Move down"
+    },
+    {
+      "key": "testcase.crossProject.button.title",
+      "value": "Move or copy selected items to another project"
+    }
+  ]
+}

@@ -1,0 +1,1774 @@
+{
+  "entries": [
+    {
+      "key": "rag.manager.noProject",
+      "category": "rag",
+      "description": "프로젝트 미선택 메시지",
+      "defaultValue": "프로젝트를 먼저 선택해주세요."
+    },
+    {
+      "key": "rag.upload.title",
+      "category": "rag",
+      "description": "문서 업로드 제목",
+      "defaultValue": "문서 업로드"
+    },
+    {
+      "key": "rag.upload.description",
+      "category": "rag",
+      "description": "문서 업로드 설명",
+      "defaultValue": "PDF, DOCX, DOC, TXT 파일을 업로드하여 RAG 시스템에 등록할 수 있습니다. (최대 50MB)"
+    },
+    {
+      "key": "rag.upload.dragAndDrop",
+      "category": "rag",
+      "description": "드래그 앤 드롭 안내",
+      "defaultValue": "파일을 이곳에 드래그하거나 클릭하여 선택하세요"
+    },
+    {
+      "key": "rag.upload.selectFiles",
+      "category": "rag",
+      "description": "파일 선택 버튼",
+      "defaultValue": "파일 선택"
+    },
+    {
+      "key": "rag.upload.selectedFiles",
+      "category": "rag",
+      "description": "선택된 파일 레이블",
+      "defaultValue": "선택된 파일"
+    },
+    {
+      "key": "rag.upload.uploading",
+      "category": "rag",
+      "description": "업로드 중 상태",
+      "defaultValue": "업로드 중"
+    },
+    {
+      "key": "rag.upload.upload",
+      "category": "rag",
+      "description": "업로드 버튼",
+      "defaultValue": "업로드"
+    },
+    {
+      "key": "rag.upload.error.unsupportedFileType",
+      "category": "rag",
+      "description": "지원하지 않는 파일 형식 에러",
+      "defaultValue": "지원하지 않는 파일 형식입니다. (PDF, DOCX, DOC, TXT만 가능)"
+    },
+    {
+      "key": "rag.upload.error.fileTooLarge",
+      "category": "rag",
+      "description": "파일 크기 초과 에러",
+      "defaultValue": "파일 크기가 너무 큽니다. (최대 {maxSize}MB)"
+    },
+    {
+      "key": "rag.upload.error.noFilesSelected",
+      "category": "rag",
+      "description": "파일 미선택 에러",
+      "defaultValue": "업로드할 파일을 선택해주세요."
+    },
+    {
+      "key": "rag.upload.parser.label",
+      "category": "rag",
+      "description": "파서 선택 라벨",
+      "defaultValue": "문서 분석 파서"
+    },
+    {
+      "key": "rag.upload.parser.pypdf2.description",
+      "category": "rag",
+      "description": "pypdf2 파서 설명",
+      "defaultValue": "기본 로컬 파서"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf.description",
+      "category": "rag",
+      "description": "pymupdf 파서 설명",
+      "defaultValue": "다양한 기능을 갖춘 빠른 로컬 파서"
+    },
+    {
+      "key": "rag.upload.parser.pymupdf4llm.description",
+      "category": "rag",
+      "description": "pymupdf4llm 파서 설명",
+      "defaultValue": "LLM 최적화 마크다운 추출"
+    },
+    {
+      "key": "rag.upload.parser.upstage.description",
+      "category": "rag",
+      "description": "upstage 파서 설명",
+      "defaultValue": "고급 레이아웃 분석이 가능한 클라우드 API (upstage_api_key 필요)"
+    },
+    {
+      "key": "rag.document.status.pending",
+      "category": "rag",
+      "description": "문서 상태 대기 중",
+      "defaultValue": "대기 중"
+    },
+    {
+      "key": "rag.document.status.analyzing",
+      "category": "rag",
+      "description": "문서 상태 분석 중",
+      "defaultValue": "분석 중"
+    },
+    {
+      "key": "rag.document.status.completed",
+      "category": "rag",
+      "description": "문서 상태 완료",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "rag.document.status.failed",
+      "category": "rag",
+      "description": "문서 상태 실패",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "rag.document.empty",
+      "category": "rag",
+      "description": "문서 없음 메시지",
+      "defaultValue": "업로드된 문서가 없습니다"
+    },
+    {
+      "key": "rag.document.emptyDescription",
+      "category": "rag",
+      "description": "문서 없음 설명",
+      "defaultValue": "상단의 업로드 영역을 사용하여 문서를 등록하세요"
+    },
+    {
+      "key": "rag.document.list.title",
+      "category": "rag",
+      "description": "문서 목록 제목",
+      "defaultValue": "업로드된 문서"
+    },
+    {
+      "key": "rag.document.list.fileName",
+      "category": "rag",
+      "description": "파일명 컬럼",
+      "defaultValue": "파일명"
+    },
+    {
+      "key": "rag.document.list.fileSize",
+      "category": "rag",
+      "description": "파일 크기 컬럼",
+      "defaultValue": "크기"
+    },
+    {
+      "key": "rag.document.list.status",
+      "category": "rag",
+      "description": "상태 컬럼",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "rag.document.list.chunks",
+      "category": "rag",
+      "description": "청크 수 컬럼",
+      "defaultValue": "청크 수"
+    },
+    {
+      "key": "rag.document.list.uploadDate",
+      "category": "rag",
+      "description": "업로드 일시 컬럼",
+      "defaultValue": "업로드 일시"
+    },
+    {
+      "key": "rag.document.list.actions",
+      "category": "rag",
+      "description": "작업 컬럼",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "rag.document.download",
+      "category": "rag",
+      "description": "문서 다운로드 버튼",
+      "defaultValue": "문서 다운로드"
+    },
+    {
+      "key": "rag.document.delete",
+      "category": "rag",
+      "description": "문서 삭제 버튼",
+      "defaultValue": "문서 삭제"
+    },
+    {
+      "key": "rag.document.deleteDialog.title",
+      "category": "rag",
+      "description": "문서 삭제 확인 다이얼로그 제목",
+      "defaultValue": "문서 삭제 확인"
+    },
+    {
+      "key": "rag.document.deleteDialog.message",
+      "category": "rag",
+      "description": "문서 삭제 확인 메시지",
+      "defaultValue": "이 문서를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "rag.document.pagination.rowsPerPage",
+      "category": "rag",
+      "description": "페이지당 행 수 라벨",
+      "defaultValue": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.document.viewChunks",
+      "category": "rag",
+      "description": "청크 보기 버튼",
+      "defaultValue": "청크 보기"
+    },
+    {
+      "key": "rag.document.list.llmSummaryStatus",
+      "category": "rag",
+      "description": "LLM 요약 상태 컬럼",
+      "defaultValue": "LLM 요약 상태"
+    },
+    {
+      "key": "rag.document.list.summaryProgress",
+      "category": "rag",
+      "description": "요약 진행률 컬럼",
+      "defaultValue": "요약 진행율"
+    },
+    {
+      "key": "rag.document.list.analyzedChunks",
+      "category": "rag",
+      "description": "분석 청크 컬럼",
+      "defaultValue": "분석 청크"
+    },
+    {
+      "key": "rag.document.list.parser",
+      "category": "rag",
+      "description": "파서 컬럼",
+      "defaultValue": "파서"
+    },
+    {
+      "key": "rag.document.list.embeddingStatus",
+      "category": "rag",
+      "description": "임베딩 상태 컬럼",
+      "defaultValue": "임베딩"
+    },
+    {
+      "key": "rag.document.embedding.pending",
+      "category": "rag",
+      "description": "임베딩 대기중",
+      "defaultValue": "대기 중"
+    },
+    {
+      "key": "rag.document.embedding.generating",
+      "category": "rag",
+      "description": "임베딩 생성중",
+      "defaultValue": "생성 중"
+    },
+    {
+      "key": "rag.document.embedding.completed",
+      "category": "rag",
+      "description": "임베딩 완료",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "rag.document.embedding.failed",
+      "category": "rag",
+      "description": "임베딩 실패",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "rag.llmAnalysis.status.notStartedMessage",
+      "category": "rag",
+      "description": "LLM 분석 미실행 안내 메시지",
+      "defaultValue": "아직 LLM 분석이 실행되지 않았습니다. 문서 목록에서 LLM 분석을 시작해주세요."
+    },
+    {
+      "key": "rag.llmAnalysis.status.errorMessage",
+      "category": "rag",
+      "description": "LLM 분석 중 오류 발생 메시지",
+      "defaultValue": "분석 중 오류가 발생했습니다."
+    },
+    {
+      "key": "rag.llmAnalysis.status.processingPausedMessage",
+      "category": "rag",
+      "description": "LLM 분석 진행/일시정지 중 메시지",
+      "defaultValue": "LLM 분석이 진행 중입니다. 현재까지 분석된 {analyzedChunks}개 청크의 결과를 확인할 수 있습니다."
+    },
+    {
+      "key": "rag.document.list.regularDocuments",
+      "category": "rag",
+      "description": "업로드된 문서 섹션 제목",
+      "defaultValue": "업로드된 문서"
+    },
+    {
+      "key": "rag.document.list.testCaseDocuments",
+      "category": "rag",
+      "description": "테스트케이스 문서 섹션 제목",
+      "defaultValue": "테스트케이스 문서"
+    },
+    {
+      "key": "rag.document.list.uploadButton",
+      "category": "rag",
+      "description": "문서 업로드 버튼",
+      "defaultValue": "문서 업로드"
+    },
+    {
+      "key": "rag.similar.title",
+      "category": "rag",
+      "description": "유사 검색 제목",
+      "defaultValue": "유사 검색"
+    },
+    {
+      "key": "rag.similar.description",
+      "category": "rag",
+      "description": "유사 검색 설명",
+      "defaultValue": "키워드나 설명을 입력하면 RAG 시스템이 유사한 테스트 케이스 또는 문서를 찾아줍니다."
+    },
+    {
+      "key": "rag.similar.searchQuery",
+      "category": "rag",
+      "description": "검색어 입력 라벨",
+      "defaultValue": "검색어"
+    },
+    {
+      "key": "rag.similar.searchPlaceholder",
+      "category": "rag",
+      "description": "검색어 플레이스홀더",
+      "defaultValue": "예: 로그인 기능 테스트, 회원가입 유효성 검사"
+    },
+    {
+      "key": "rag.similar.search",
+      "category": "rag",
+      "description": "검색 버튼",
+      "defaultValue": "검색"
+    },
+    {
+      "key": "rag.similar.searching",
+      "category": "rag",
+      "description": "검색 중 상태",
+      "defaultValue": "검색 중..."
+    },
+    {
+      "key": "rag.similar.noResults",
+      "category": "rag",
+      "description": "검색 결과 없음 메시지",
+      "defaultValue": "검색 결과가 없습니다. 다른 키워드로 시도해보세요."
+    },
+    {
+      "key": "rag.similar.resultsCount",
+      "category": "rag",
+      "description": "검색 결과 개수",
+      "defaultValue": "검색 결과 ({count}개)"
+    },
+    {
+      "key": "rag.similar.testCaseResults",
+      "category": "rag",
+      "description": "테스트케이스 검색 결과 섹션 제목",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "rag.similar.documentResults",
+      "category": "rag",
+      "description": "문서 검색 결과 섹션 제목",
+      "defaultValue": "문서"
+    },
+    {
+      "key": "rag.similar.metadata",
+      "category": "rag",
+      "description": "문서 메타데이터",
+      "defaultValue": "문서 ID: {documentId} | 청크 순서: {chunkIndex}"
+    },
+    {
+      "key": "rag.similar.copy",
+      "category": "rag",
+      "description": "복사 버튼",
+      "defaultValue": "복사"
+    },
+    {
+      "key": "rag.similar.addTestCase",
+      "category": "rag",
+      "description": "테스트케이스로 추가 버튼",
+      "defaultValue": "테스트케이스로 추가"
+    },
+    {
+      "key": "rag.similar.unknownDocument",
+      "category": "rag",
+      "description": "알 수 없는 문서",
+      "defaultValue": "알 수 없음"
+    },
+    {
+      "key": "rag.similar.testCaseTitle",
+      "category": "rag",
+      "description": "테스트케이스 제목 템플릿",
+      "defaultValue": "테스트케이스 - {fileName}"
+    },
+    {
+      "key": "rag.similar.sourceTestcase",
+      "category": "rag",
+      "description": "출처 타입: 테스트케이스",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "rag.similar.sourceDocument",
+      "category": "rag",
+      "description": "문서 소스 타입",
+      "defaultValue": "문서"
+    },
+    {
+      "key": "rag.similar.noHighSimilarityResults",
+      "category": "rag",
+      "description": "81% 이상 유사도 없음 메시지",
+      "defaultValue": "81% 이상의 유사도를 가진 문서가 없습니다. 아래에서 유사도가 낮은 결과를 확인하세요."
+    },
+    {
+      "key": "rag.similar.lowSimilarityCollapsed",
+      "category": "rag",
+      "description": "유사도 낮음 결과 접힘",
+      "defaultValue": "유사도 낮음 (클릭하여 보기)"
+    },
+    {
+      "key": "rag.similar.advancedSettings",
+      "category": "rag",
+      "description": "고급 검색 설정 제목",
+      "defaultValue": "고급 검색 설정"
+    },
+    {
+      "key": "rag.similar.advancedSettings.enabled",
+      "category": "rag",
+      "description": "고급 검색 활성화 상태",
+      "defaultValue": "활성화"
+    },
+    {
+      "key": "rag.similar.advancedSettings.disabled",
+      "category": "rag",
+      "description": "고급 검색 비활성화 상태",
+      "defaultValue": "비활성화"
+    },
+    {
+      "key": "rag.similar.advancedSettings.use",
+      "category": "rag",
+      "description": "고급 검색 사용 토글",
+      "defaultValue": "고급 검색 사용"
+    },
+    {
+      "key": "rag.similar.searchMethod",
+      "category": "rag",
+      "description": "검색 방법 선택 라벨",
+      "defaultValue": "검색 방법"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector",
+      "category": "rag",
+      "description": "벡터 검색 방법명",
+      "defaultValue": "벡터 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.description",
+      "category": "rag",
+      "description": "벡터 검색 설명",
+      "defaultValue": "의미적 유사도 기반 (순수 벡터)"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25",
+      "category": "rag",
+      "description": "BM25 검색 방법명",
+      "defaultValue": "BM25 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.description",
+      "category": "rag",
+      "description": "BM25 검색 설명",
+      "defaultValue": "키워드 기반 (정확한 단어 매칭)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid",
+      "category": "rag",
+      "description": "하이브리드 검색 방법명",
+      "defaultValue": "하이브리드 검색"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.description",
+      "category": "rag",
+      "description": "하이브리드 검색 설명",
+      "defaultValue": "벡터 + BM25 결합 (RRF)"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank",
+      "category": "rag",
+      "description": "하이브리드 + Reranker 방법명",
+      "defaultValue": "하이브리드 + Reranker ⭐"
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.description",
+      "category": "rag",
+      "description": "하이브리드 + Reranker 설명",
+      "defaultValue": "최고 품질 (권장) - 느림"
+    },
+    {
+      "key": "rag.similar.weightAdjustment",
+      "category": "rag",
+      "description": "검색 가중치 조정 제목",
+      "defaultValue": "검색 가중치 조정"
+    },
+    {
+      "key": "rag.similar.vectorWeight",
+      "category": "rag",
+      "description": "벡터 검색 가중치 라벨",
+      "defaultValue": "벡터 검색: {weight}%"
+    },
+    {
+      "key": "rag.similar.bm25Weight",
+      "category": "rag",
+      "description": "BM25 검색 가중치 라벨",
+      "defaultValue": "BM25 검색: {weight}%"
+    },
+    {
+      "key": "rag.similar.recommendedSettings",
+      "category": "rag",
+      "description": "추천 설정 안내",
+      "defaultValue": "추천 설정: 벡터 60% + BM25 40% (한국어 최적화)"
+    },
+    {
+      "key": "rag.similar.searchMethod.vector.info",
+      "category": "rag",
+      "description": "벡터 검색 정보",
+      "defaultValue": "📊 의미적 유사도를 기반으로 검색합니다. 비슷한 의미를 가진 문서를 찾습니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.bm25.info",
+      "category": "rag",
+      "description": "BM25 검색 정보",
+      "defaultValue": "🔍 키워드 기반 검색입니다. 정확한 단어 매칭에 강합니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybrid.info",
+      "category": "rag",
+      "description": "하이브리드 검색 정보",
+      "defaultValue": "⚡ 벡터와 BM25를 결합하여 균형잡힌 검색 결과를 제공합니다."
+    },
+    {
+      "key": "rag.similar.searchMethod.hybridRerank.info",
+      "category": "rag",
+      "description": "하이브리드 + Reranker 정보",
+      "defaultValue": "⭐ 하이브리드 검색 후 Reranker로 재순위를 매겨 최고 품질의 결과를 제공합니다. (처리 시간: 약 2-3배)"
+    },
+    {
+      "key": "projectHeader.tabs.ragDocuments",
+      "category": "rag",
+      "description": "RAG 문서 탭",
+      "defaultValue": "RAG 문서"
+    },
+    {
+      "key": "rag.chat.title",
+      "category": "rag",
+      "description": "AI 질의응답 제목",
+      "defaultValue": "AI 질의응답"
+    },
+    {
+      "key": "rag.chat.exitFullScreen",
+      "category": "rag",
+      "description": "전체화면 종료",
+      "defaultValue": "전체화면 종료"
+    },
+    {
+      "key": "rag.chat.enterFullScreen",
+      "category": "rag",
+      "description": "전체화면 보기",
+      "defaultValue": "전체화면 보기"
+    },
+    {
+      "key": "rag.chat.retry",
+      "category": "rag",
+      "description": "재시도",
+      "defaultValue": "재시도"
+    },
+    {
+      "key": "rag.chat.clear",
+      "category": "rag",
+      "description": "대화 초기화",
+      "defaultValue": "대화 초기화"
+    },
+    {
+      "key": "rag.chat.persistToggle",
+      "category": "rag",
+      "description": "대화 자동 저장 토글",
+      "defaultValue": "대화 자동 저장"
+    },
+    {
+      "key": "rag.state.disabled.title",
+      "category": "rag",
+      "description": "AI 기능 중지 안내 제목",
+      "defaultValue": "AI 기능이 중지되어 있습니다"
+    },
+    {
+      "key": "rag.state.disabled.desc",
+      "category": "rag",
+      "description": "AI 기능 중지 설명",
+      "defaultValue": "관리자가 AI 기능을 껐습니다. 장애가 아니며, 관리자 설정에서 다시 켜면 그대로 돌아옵니다."
+    },
+    {
+      "key": "rag.state.queryOnly.title",
+      "category": "rag",
+      "description": "색인 중지 안내 제목",
+      "defaultValue": "새 자료 등록이 중지되어 있습니다"
+    },
+    {
+      "key": "rag.state.queryOnly.desc",
+      "category": "rag",
+      "description": "색인 중지 설명",
+      "defaultValue": "관리자가 색인을 멈췄습니다. 이미 등록된 자료로 질문하고 검색하는 것은 그대로 됩니다."
+    },
+    {
+      "key": "rag.state.queryOnly.note",
+      "category": "rag",
+      "description": "색인 중지 주의",
+      "defaultValue": "멈춘 동안 추가하거나 수정한 테스트케이스는 검색 결과에 나오지 않습니다."
+    },
+    {
+      "key": "rag.state.available",
+      "category": "rag",
+      "description": "가능 표시",
+      "defaultValue": "{name} 가능"
+    },
+    {
+      "key": "rag.state.unavailable",
+      "category": "rag",
+      "description": "불가 표시",
+      "defaultValue": "{name} 불가"
+    },
+    {
+      "key": "rag.state.item.chat",
+      "category": "rag",
+      "description": "항목 질문",
+      "defaultValue": "질문·대화"
+    },
+    {
+      "key": "rag.state.item.search",
+      "category": "rag",
+      "description": "항목 검색",
+      "defaultValue": "문서 검색"
+    },
+    {
+      "key": "rag.state.item.browse",
+      "category": "rag",
+      "description": "항목 조회",
+      "defaultValue": "문서 목록·내려받기"
+    },
+    {
+      "key": "rag.state.item.upload",
+      "category": "rag",
+      "description": "항목 등록",
+      "defaultValue": "문서 등록·분석"
+    },
+    {
+      "key": "rag.state.item.index",
+      "category": "rag",
+      "description": "항목 색인",
+      "defaultValue": "테스트케이스 색인"
+    },
+    {
+      "key": "rag.document.error.vectorWriteDisabled",
+      "category": "rag",
+      "description": "벡터 색인 중지 안내",
+      "defaultValue": "벡터 색인이 중지되어 있어 이 작업을 할 수 없습니다. 이미 색인된 자료로 질문하는 것은 그대로 됩니다. 관리자 설정에서 다시 켤 수 있습니다."
+    },
+    {
+      "key": "rag.chat.useRagSearch",
+      "category": "rag",
+      "description": "RAG 문서 우선 검색 토글",
+      "defaultValue": "RAG 문서 우선 검색"
+    },
+    {
+      "key": "rag.chat.error.unknownCause",
+      "category": "rag",
+      "description": "실패 원인 미전달",
+      "defaultValue": "응답을 만들지 못했습니다. 원인이 전달되지 않아 서버 로그를 확인해야 합니다."
+    },
+    {
+      "key": "rag.chat.error.gatewayTimeout",
+      "category": "rag",
+      "description": "앞단 프록시 시간 초과",
+      "defaultValue": "응답이 제한 시간 안에 오지 않아 연결이 끊겼습니다. 서버는 아직 처리하고 있을 수 있습니다. 질문을 짧게 나누거나 잠시 후 다시 시도해 주세요."
+    },
+    {
+      "key": "rag.chat.error.unauthorized",
+      "category": "rag",
+      "description": "인증 만료",
+      "defaultValue": "인증이 만료되었거나 권한이 없습니다. 다시 로그인한 뒤 시도해 주세요."
+    },
+    {
+      "key": "rag.chat.error.serverError",
+      "category": "rag",
+      "description": "서버 오류",
+      "defaultValue": "서버에서 요청을 처리하지 못했습니다. 잠시 후 다시 시도하고, 계속되면 서버 로그를 확인해야 합니다."
+    },
+    {
+      "key": "rag.chat.error.networkFailed",
+      "category": "rag",
+      "description": "연결 실패",
+      "defaultValue": "서버에 연결하지 못했습니다. 네트워크 상태를 확인해 주세요."
+    },
+    {
+      "key": "rag.chat.threadSelectLabel",
+      "category": "rag",
+      "description": "스레드 선택 라벨",
+      "defaultValue": "저장된 스레드"
+    },
+    {
+      "key": "rag.chat.threadAutoOption",
+      "category": "rag",
+      "description": "자동 생성 옵션",
+      "defaultValue": "새 스레드 자동 생성"
+    },
+    {
+      "key": "rag.chat.untitledThread",
+      "category": "rag",
+      "description": "제목 없는 스레드",
+      "defaultValue": "제목 없는 스레드"
+    },
+    {
+      "key": "rag.chat.refreshThreads",
+      "category": "rag",
+      "description": "스레드 새로 고침",
+      "defaultValue": "스레드 새로 고침"
+    },
+    {
+      "key": "rag.chat.deleteThread",
+      "category": "rag",
+      "description": "스레드 삭제",
+      "defaultValue": "스레드 삭제"
+    },
+    {
+      "key": "rag.chat.createThread",
+      "category": "rag",
+      "description": "새 스레드 생성",
+      "defaultValue": "새 스레드"
+    },
+    {
+      "key": "rag.chat.manageThreadsAction",
+      "category": "rag",
+      "description": "스레드 관리 액션",
+      "defaultValue": "스레드 관리"
+    },
+    {
+      "key": "rag.chat.categorySelectLabel",
+      "category": "rag",
+      "description": "카테고리 선택 라벨",
+      "defaultValue": "카테고리"
+    },
+    {
+      "key": "rag.chat.empty",
+      "category": "rag",
+      "description": "채팅 빈 화면 메시지",
+      "defaultValue": "문서에 대해 질문해보세요."
+    },
+    {
+      "key": "rag.chat.placeholder",
+      "category": "rag",
+      "description": "메시지 입력 플레이스홀더",
+      "defaultValue": "메시지를 입력하세요..."
+    },
+    {
+      "key": "rag.chat.hint",
+      "category": "rag",
+      "description": "입력 힌트",
+      "defaultValue": "Shift + Enter: 줄바꿈 | Enter: 전송"
+    },
+    {
+      "key": "rag.chat.deleteThreadConfirm",
+      "category": "rag",
+      "description": "스레드 삭제 확인 메시지",
+      "defaultValue": "현재 스레드를 삭제하시겠습니까? 대화 내용이 모두 삭제됩니다."
+    },
+    {
+      "key": "rag.chat.threadTitleLabel",
+      "category": "rag",
+      "description": "스레드 제목 라벨",
+      "defaultValue": "제목"
+    },
+    {
+      "key": "rag.chat.threadDescriptionLabel",
+      "category": "rag",
+      "description": "스레드 설명 라벨",
+      "defaultValue": "설명 (선택)"
+    },
+    {
+      "key": "rag.chat.threadCreateAction",
+      "category": "rag",
+      "description": "생성 버튼",
+      "defaultValue": "생성"
+    },
+    {
+      "key": "rag.chat.editResponse",
+      "category": "rag",
+      "description": "응답 편집",
+      "defaultValue": "응답 편집"
+    },
+    {
+      "key": "rag.chat.editPlaceholder",
+      "category": "rag",
+      "description": "편집 플레이스홀더",
+      "defaultValue": "수정할 답변 내용을 입력하세요."
+    },
+    {
+      "key": "rag.chat.deleteMessageTitle",
+      "category": "rag",
+      "description": "메시지 삭제 제목",
+      "defaultValue": "응답 삭제"
+    },
+    {
+      "key": "rag.chat.deleteMessageConfirm",
+      "category": "rag",
+      "description": "메시지 삭제 확인",
+      "defaultValue": "이 응답을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다."
+    },
+    {
+      "key": "rag.chat.threadTitleRequired",
+      "category": "rag",
+      "description": "제목 필수 입력 메시지",
+      "defaultValue": "스레드 제목을 입력해주세요."
+    },
+    {
+      "key": "rag.chat.threadCreateFailed",
+      "category": "rag",
+      "description": "스레드 생성 실패 메시지",
+      "defaultValue": "스레드를 생성하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadDeleteFailed",
+      "category": "rag",
+      "description": "스레드 삭제 실패 메시지",
+      "defaultValue": "스레드를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.editFailed",
+      "category": "rag",
+      "description": "메시지 편집 실패 메시지",
+      "defaultValue": "메시지를 수정하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.messageDeleteFailed",
+      "category": "rag",
+      "description": "메시지 삭제 실패 메시지",
+      "defaultValue": "메시지를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.manageThreads",
+      "category": "rag",
+      "description": "스레드 관리 다이얼로그 제목",
+      "defaultValue": "대화 스레드 관리"
+    },
+    {
+      "key": "rag.chat.threadListLabel",
+      "category": "rag",
+      "description": "스레드 목록 라벨",
+      "defaultValue": "스레드 목록"
+    },
+    {
+      "key": "rag.chat.threadEmpty",
+      "category": "rag",
+      "description": "스레드 없음 메시지",
+      "defaultValue": "저장된 스레드가 없습니다."
+    },
+    {
+      "key": "rag.chat.threadDetailsLabel",
+      "category": "rag",
+      "description": "스레드 상세 라벨",
+      "defaultValue": "스레드 상세"
+    },
+    {
+      "key": "rag.chat.refresh",
+      "category": "rag",
+      "description": "새로 고침",
+      "defaultValue": "새로 고침"
+    },
+    {
+      "key": "rag.chat.threadNotFound",
+      "category": "rag",
+      "description": "스레드 찾을 수 없음",
+      "defaultValue": "선택한 스레드를 찾을 수 없습니다."
+    },
+    {
+      "key": "rag.chat.threadLoadError",
+      "category": "rag",
+      "description": "스레드 로드 실패",
+      "defaultValue": "스레드를 불러오지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadUpdateError",
+      "category": "rag",
+      "description": "스레드 수정 실패",
+      "defaultValue": "스레드를 수정하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadDeleteError",
+      "category": "rag",
+      "description": "스레드 삭제 실패",
+      "defaultValue": "스레드를 삭제하지 못했습니다."
+    },
+    {
+      "key": "rag.chat.threadArchivedLabel",
+      "category": "rag",
+      "description": "보관 처리 라벨",
+      "defaultValue": "보관 처리"
+    },
+    {
+      "key": "rag.chat.threadMessagesLabel",
+      "category": "rag",
+      "description": "대화 내용 라벨",
+      "defaultValue": "대화 내용"
+    },
+    {
+      "key": "rag.chat.threadMessagesEmpty",
+      "category": "rag",
+      "description": "대화 메시지 없음",
+      "defaultValue": "대화 메시지가 없습니다."
+    },
+    {
+      "key": "rag.chat.roleAssistant",
+      "category": "rag",
+      "description": "어시스턴트 역할",
+      "defaultValue": "어시스턴트"
+    },
+    {
+      "key": "rag.chat.roleUser",
+      "category": "rag",
+      "description": "사용자 역할",
+      "defaultValue": "사용자"
+    },
+    {
+      "key": "rag.chat.threadDeleteAction",
+      "category": "rag",
+      "description": "삭제 액션",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "rag.chat.threadSaveAction",
+      "category": "rag",
+      "description": "저장 액션",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "rag.chat.llmNotConfigured",
+      "category": "rag",
+      "description": "LLM 미설정 제목",
+      "defaultValue": "기본 LLM 설정이 필요합니다"
+    },
+    {
+      "key": "rag.chat.llmNotConfiguredMessage",
+      "category": "rag",
+      "description": "LLM 미설정 안내 메시지",
+      "defaultValue": "AI 질의응답 기능을 사용하려면 관리자가 LLM(Language Model)을 기본값으로 설정해야 합니다. 관리자에게 문의해주세요."
+    },
+    {
+      "key": "rag.chat.recheckLlm",
+      "category": "rag",
+      "description": "LLM 재확인 버튼",
+      "defaultValue": "다시 확인"
+    },
+    {
+      "key": "rag.chat.checkingLlm",
+      "category": "rag",
+      "description": "LLM 확인 중 메시지",
+      "defaultValue": "LLM 설정 확인 중..."
+    },
+    {
+      "key": "rag.chat.generatingAnswer",
+      "category": "rag",
+      "description": "AI 답변 생성 중 메시지",
+      "defaultValue": "AI가 답변을 생성하고 있습니다..."
+    },
+    {
+      "key": "rag.chunks.dialog.title",
+      "category": "rag",
+      "description": "문서 청크 보기 다이얼로그 제목",
+      "defaultValue": "문서 청크 보기"
+    },
+    {
+      "key": "rag.chunks.showMore",
+      "category": "rag",
+      "description": "청크 더보기 버튼",
+      "defaultValue": "더보기"
+    },
+    {
+      "key": "rag.chunks.showLess",
+      "category": "rag",
+      "description": "청크 간략히 버튼",
+      "defaultValue": "간략히"
+    },
+    {
+      "key": "rag.chunks.summaryLoadFailed",
+      "category": "rag",
+      "description": "LLM 요약 로드 실패 메시지",
+      "defaultValue": "LLM 요약을 불러오지 못했습니다."
+    },
+    {
+      "key": "rag.chunks.empty",
+      "category": "rag",
+      "description": "청크 없음 메시지",
+      "defaultValue": "청크가 없습니다. 문서를 먼저 분석해주세요."
+    },
+    {
+      "key": "rag.chunks.filteredMode",
+      "category": "rag",
+      "description": "필터 모드 레이블",
+      "defaultValue": "AI가 참조한 청크만 표시"
+    },
+    {
+      "key": "rag.chunks.loaded",
+      "category": "rag",
+      "description": "로드된 청크 수 레이블",
+      "defaultValue": "로드됨"
+    },
+    {
+      "key": "rag.chunks.scrollForMore",
+      "category": "rag",
+      "description": "스크롤 안내 메시지",
+      "defaultValue": "스크롤하여 더 보기"
+    },
+    {
+      "key": "rag.chunks.viewLlmSummary",
+      "category": "rag",
+      "description": "LLM 분석 요약 보기 툴팁",
+      "defaultValue": "LLM 분석 요약 보기"
+    },
+    {
+      "key": "rag.chunks.metadata",
+      "category": "rag",
+      "description": "메타데이터 레이블",
+      "defaultValue": "메타데이터"
+    },
+    {
+      "key": "rag.chunks.loadingMore",
+      "category": "rag",
+      "description": "추가 청크 로딩 중 메시지",
+      "defaultValue": "추가 청크 로딩 중..."
+    },
+    {
+      "key": "rag.chunks.allLoaded",
+      "category": "rag",
+      "description": "모든 청크 로드 완료 메시지",
+      "defaultValue": "모든 청크를 불러왔습니다"
+    },
+    {
+      "key": "rag.chunks.viewCombinedSummary",
+      "category": "rag",
+      "description": "LLM 분석 요약 보기 버튼 툴팁",
+      "defaultValue": "LLM 분석 요약 보기"
+    },
+    {
+      "key": "rag.chunks.documentSummaryTitle",
+      "category": "rag",
+      "description": "LLM 분석 요약 다이얼로그 제목",
+      "defaultValue": "LLM 분석 요약"
+    },
+    {
+      "key": "rag.chunks.noLlmSummary",
+      "category": "rag",
+      "description": "LLM 분석 요약 없음 메시지",
+      "defaultValue": "아직 확인할 수 있는 LLM 분석 요약이 없습니다."
+    },
+    {
+      "key": "rag.chunks.loadingLlmSummary",
+      "category": "rag",
+      "description": "LLM 분석 요약 로딩 중 메시지",
+      "defaultValue": "LLM 분석 요약을 불러오는 중입니다..."
+    },
+    {
+      "key": "rag.chunks.chunkLabel",
+      "category": "rag",
+      "description": "청크 레이블",
+      "defaultValue": "청크"
+    },
+    {
+      "key": "rag.chunks.llmSummaryTitle",
+      "category": "rag",
+      "description": "LLM 분석 요약 제목",
+      "defaultValue": "LLM 분석 요약"
+    },
+    {
+      "key": "rag.chunks.originalText",
+      "category": "rag",
+      "description": "원본 텍스트 레이블",
+      "defaultValue": "원본 텍스트"
+    },
+    {
+      "key": "rag.chunks.llmAnalysis",
+      "category": "rag",
+      "description": "LLM 분석 결과 레이블",
+      "defaultValue": "LLM 분석 결과"
+    },
+    {
+      "key": "rag.chunks.summaryNotReady",
+      "category": "rag",
+      "description": "요약 준비 안됨 메시지",
+      "defaultValue": "아직 요약을 확인할 수 없습니다."
+    },
+    {
+      "key": "rag.preview.loading",
+      "category": "rag",
+      "description": "PDF 로딩 중 메시지",
+      "defaultValue": "PDF를 불러오는 중..."
+    },
+    {
+      "key": "rag.preview.pdfOnly",
+      "category": "rag",
+      "description": "PDF만 미리보기 가능 메시지",
+      "defaultValue": "PDF 파일만 미리보기가 가능합니다"
+    },
+    {
+      "key": "rag.preview.error",
+      "category": "rag",
+      "description": "미리보기 오류 메시지",
+      "defaultValue": "미리보기를 불러올 수 없습니다"
+    },
+    {
+      "key": "rag.document.global.promoteAction",
+      "category": "rag",
+      "description": "공통 문서로 승격 액션",
+      "defaultValue": "공통 문서로 승격"
+    },
+    {
+      "key": "rag.document.global.promoteTitle",
+      "category": "rag",
+      "description": "공통 문서 승격 제목",
+      "defaultValue": "공통 문서로 승격"
+    },
+    {
+      "key": "rag.document.global.promoteDescription",
+      "category": "rag",
+      "description": "공통 문서 승격 설명",
+      "defaultValue": "이 문서를 모든 프로젝트에서 사용할 수 있는 공통 문서로 승격하시겠습니까?"
+    },
+    {
+      "key": "rag.document.global.promoteReason",
+      "category": "rag",
+      "description": "승격 사유 입력",
+      "defaultValue": "승격 사유"
+    },
+    {
+      "key": "rag.document.global.promoteSuccess",
+      "category": "rag",
+      "description": "승격 성공 메시지",
+      "defaultValue": "공통 문서로 승격되었습니다"
+    },
+    {
+      "key": "rag.document.global.requestDescription",
+      "category": "rag",
+      "description": "공통 문서 등록 요청 설명",
+      "defaultValue": "이 문서를 모든 프로젝트에서 사용할 수 있는 공통 문서로 등록을 요청하시겠습니까?"
+    },
+    {
+      "key": "rag.document.global.requestMessage",
+      "category": "rag",
+      "description": "공통 문서 등록 요청 메시지 입력",
+      "defaultValue": "요청 메시지"
+    },
+    {
+      "key": "rag.analysis.defaultOnlyInfo",
+      "category": "rag",
+      "description": "기본 문서만 사용 정보",
+      "defaultValue": "현재 기본으로 설정된 문서만 사용됩니다"
+    },
+    {
+      "key": "admin.globalDoc.requests.approveNote",
+      "category": "rag",
+      "description": "승인 노트 입력",
+      "defaultValue": "승인 노트"
+    },
+    {
+      "key": "admin.globalDoc.requests.approved",
+      "category": "rag",
+      "description": "승인 완료 메시지",
+      "defaultValue": "요청이 승인되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.requests.approveFailed",
+      "category": "rag",
+      "description": "승인 실패 메시지",
+      "defaultValue": "승인에 실패했습니다"
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectNote",
+      "category": "rag",
+      "description": "거부 노트 입력",
+      "defaultValue": "거부 사유"
+    },
+    {
+      "key": "admin.globalDoc.requests.rejected",
+      "category": "rag",
+      "description": "거부 완료 메시지",
+      "defaultValue": "요청이 거부되었습니다"
+    },
+    {
+      "key": "admin.globalDoc.requests.rejectFailed",
+      "category": "rag",
+      "description": "거부 실패 메시지",
+      "defaultValue": "거부에 실패했습니다"
+    },
+    {
+      "key": "rag.analysis.llmConfig",
+      "category": "rag",
+      "description": "LLM 설정 제목",
+      "defaultValue": "LLM 설정"
+    },
+    {
+      "key": "rag.analysis.noActiveConfigs",
+      "category": "rag",
+      "description": "활성화된 LLM 설정 없음 메시지",
+      "defaultValue": "활성화된 LLM 설정이 없습니다. LLM 설정 페이지에서 설정을 추가하고 활성화하세요."
+    },
+    {
+      "key": "rag.analysis.selectConfig",
+      "category": "rag",
+      "description": "LLM 설정 선택 라벨",
+      "defaultValue": "LLM 설정 선택"
+    },
+    {
+      "key": "rag.analysis.defaultBadge",
+      "category": "rag",
+      "description": "기본 배지",
+      "defaultValue": "[기본]"
+    },
+    {
+      "key": "rag.analysis.selectedConfigInfo",
+      "category": "rag",
+      "description": "선택된 설정 정보 제목",
+      "defaultValue": "선택된 설정 정보"
+    },
+    {
+      "key": "rag.analysis.provider",
+      "category": "rag",
+      "description": "제공자 라벨",
+      "defaultValue": "제공자:"
+    },
+    {
+      "key": "rag.analysis.model",
+      "category": "rag",
+      "description": "모델 라벨",
+      "defaultValue": "모델:"
+    },
+    {
+      "key": "rag.analysis.apiUrl",
+      "category": "rag",
+      "description": "API URL 라벨",
+      "defaultValue": "API URL:"
+    },
+    {
+      "key": "rag.analysis.defaultValue",
+      "category": "rag",
+      "description": "기본값 텍스트",
+      "defaultValue": "기본값"
+    },
+    {
+      "key": "rag.analysis.apiKey",
+      "category": "rag",
+      "description": "API 키 라벨",
+      "defaultValue": "API 키 (선택)"
+    },
+    {
+      "key": "rag.analysis.apiKeyHelper",
+      "category": "rag",
+      "description": "API 키 도움말",
+      "defaultValue": "비워두면 선택한 LLM 설정에 저장된 API 키 사용"
+    },
+    {
+      "key": "rag.analysis.promptTemplate",
+      "category": "rag",
+      "description": "프롬프트 템플릿 라벨",
+      "defaultValue": "프롬프트 템플릿"
+    },
+    {
+      "key": "rag.analysis.promptTemplateHelper",
+      "category": "rag",
+      "description": "프롬프트 템플릿 도움말",
+      "defaultValue": "{chunk_text} 플레이스홀더를 사용하세요"
+    },
+    {
+      "key": "rag.analysis.maxTokens",
+      "category": "rag",
+      "description": "최대 토큰 라벨",
+      "defaultValue": "최대 토큰"
+    },
+    {
+      "key": "rag.analysis.temperature",
+      "category": "rag",
+      "description": "온도 라벨",
+      "defaultValue": "온도"
+    },
+    {
+      "key": "rag.analysis.batchSize",
+      "category": "rag",
+      "description": "배치 크기 라벨",
+      "defaultValue": "배치 크기 (청크 개수)"
+    },
+    {
+      "key": "rag.analysis.batchSizeHelper",
+      "category": "rag",
+      "description": "배치 크기 도움말",
+      "defaultValue": "한 번에 처리할 청크 개수"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatch",
+      "category": "rag",
+      "description": "배치마다 일시정지 라벨",
+      "defaultValue": "배치마다 일시정지"
+    },
+    {
+      "key": "rag.analysis.pauseAfterBatchTooltip",
+      "category": "rag",
+      "description": "배치마다 일시정지 툴팁",
+      "defaultValue": "배치마다 일시정지하고 사용자 확인을 기다립니다"
+    },
+    {
+      "key": "rag.analysis.continueTooltip",
+      "category": "rag",
+      "description": "계속 분석 툴팁",
+      "defaultValue": "모든 청크를 중단 없이 계속 분석합니다"
+    },
+    {
+      "key": "rag.analysis.progress",
+      "category": "rag",
+      "description": "진행 상황 제목",
+      "defaultValue": "진행 상황"
+    },
+    {
+      "key": "rag.analysis.processing",
+      "category": "rag",
+      "description": "처리 중 텍스트",
+      "defaultValue": "처리 중:"
+    },
+    {
+      "key": "rag.analysis.chunkNumber",
+      "category": "rag",
+      "description": "청크 번호 템플릿",
+      "defaultValue": "{number}번 청크"
+    },
+    {
+      "key": "rag.analysis.completed",
+      "category": "rag",
+      "description": "완료 텍스트",
+      "defaultValue": "완료: {count}개"
+    },
+    {
+      "key": "rag.analysis.total",
+      "category": "rag",
+      "description": "전체 텍스트",
+      "defaultValue": "/ 전체 {count} 청크"
+    },
+    {
+      "key": "rag.analysis.cost",
+      "category": "rag",
+      "description": "비용 라벨",
+      "defaultValue": "비용:"
+    },
+    {
+      "key": "rag.analysis.results",
+      "category": "rag",
+      "description": "분석 결과 제목",
+      "defaultValue": "분석 결과"
+    },
+    {
+      "key": "rag.analysis.originalText",
+      "category": "rag",
+      "description": "원본 텍스트 컬럼",
+      "defaultValue": "원본 텍스트"
+    },
+    {
+      "key": "rag.analysis.llmResponse",
+      "category": "rag",
+      "description": "LLM 응답 컬럼",
+      "defaultValue": "LLM 응답"
+    },
+    {
+      "key": "rag.analysis.tokens",
+      "category": "rag",
+      "description": "토큰 컬럼",
+      "defaultValue": "토큰"
+    },
+    {
+      "key": "rag.analysis.estimateCost",
+      "category": "rag",
+      "description": "비용 추정 버튼",
+      "defaultValue": "비용 추정"
+    },
+    {
+      "key": "rag.analysis.stop",
+      "category": "rag",
+      "description": "중단 버튼",
+      "defaultValue": "중단"
+    },
+    {
+      "key": "rag.analysis.resume",
+      "category": "rag",
+      "description": "재개 버튼",
+      "defaultValue": "재개"
+    },
+    {
+      "key": "rag.analysis.pause",
+      "category": "rag",
+      "description": "일시정지 버튼",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.analysis.costWarning.title",
+      "category": "rag",
+      "description": "비용 경고 다이얼로그 제목",
+      "defaultValue": "LLM 분석 비용 예상"
+    },
+    {
+      "key": "rag.analysis.costWarning.highCostAlert",
+      "category": "rag",
+      "description": "비용 경고 메시지",
+      "defaultValue": "이 작업은 비용이 많이 발생할 수 있습니다. 계속하시겠습니까?"
+    },
+    {
+      "key": "rag.analysis.costWarning.modelSection",
+      "category": "rag",
+      "description": "LLM 모델 섹션 제목",
+      "defaultValue": "LLM 모델"
+    },
+    {
+      "key": "rag.analysis.costWarning.targetSection",
+      "category": "rag",
+      "description": "분석 대상 섹션 제목",
+      "defaultValue": "분석 대상"
+    },
+    {
+      "key": "rag.analysis.costWarning.chunkCount",
+      "category": "rag",
+      "description": "청크 수 라벨",
+      "defaultValue": "총 {count} 개 청크"
+    },
+    {
+      "key": "rag.analysis.costWarning.tokenUsageSection",
+      "category": "rag",
+      "description": "토큰 사용량 섹션 제목",
+      "defaultValue": "예상 토큰 사용량"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputTokens",
+      "category": "rag",
+      "description": "입력 토큰 라벨",
+      "defaultValue": "입력 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputTokens",
+      "category": "rag",
+      "description": "출력 토큰 라벨",
+      "defaultValue": "출력 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalTokens",
+      "category": "rag",
+      "description": "총 토큰 라벨",
+      "defaultValue": "총 토큰"
+    },
+    {
+      "key": "rag.analysis.costWarning.costSection",
+      "category": "rag",
+      "description": "비용 섹션 제목",
+      "defaultValue": "예상 비용 (USD)"
+    },
+    {
+      "key": "rag.analysis.costWarning.inputCost",
+      "category": "rag",
+      "description": "입력 비용 라벨",
+      "defaultValue": "입력 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.outputCost",
+      "category": "rag",
+      "description": "출력 비용 라벨",
+      "defaultValue": "출력 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.totalCost",
+      "category": "rag",
+      "description": "총 예상 비용 라벨",
+      "defaultValue": "총 예상 비용"
+    },
+    {
+      "key": "rag.analysis.costWarning.costPerChunk",
+      "category": "rag",
+      "description": "청크당 비용 라벨",
+      "defaultValue": "(청크당 약 ${cost})"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceSection",
+      "category": "rag",
+      "description": "가격표 섹션 제목",
+      "defaultValue": "모델 가격표 (1K 토큰 기준)"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceInput",
+      "category": "rag",
+      "description": "가격표 입력 라벨",
+      "defaultValue": "입력"
+    },
+    {
+      "key": "rag.analysis.costWarning.priceOutput",
+      "category": "rag",
+      "description": "가격표 출력 라벨",
+      "defaultValue": "출력"
+    },
+    {
+      "key": "rag.analysis.costWarning.confirm",
+      "category": "rag",
+      "description": "비용 경고 확인 버튼",
+      "defaultValue": "확인 및 분석 시작"
+    },
+    {
+      "key": "rag.analysis.costWarning.starting",
+      "category": "rag",
+      "description": "비용 경고 로딩 텍스트",
+      "defaultValue": "시작 중..."
+    },
+    {
+      "key": "rag.analysis.error.costEstimate",
+      "category": "rag",
+      "description": "비용 추정 실패 메시지",
+      "defaultValue": "비용 추정에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.statusCheck",
+      "category": "rag",
+      "description": "상태 확인 실패 메시지",
+      "defaultValue": "분석 상태 확인에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.startAnalysis",
+      "category": "rag",
+      "description": "분석 시작 실패 메시지",
+      "defaultValue": "LLM 분석 시작에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.resume",
+      "category": "rag",
+      "description": "재개 실패 메시지",
+      "defaultValue": "분석 재개에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.restart",
+      "category": "rag",
+      "description": "재시작 실패 메시지",
+      "defaultValue": "분석 재시작에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.pause",
+      "category": "rag",
+      "description": "일시정지 실패 메시지",
+      "defaultValue": "일시정지에 실패했습니다."
+    },
+    {
+      "key": "rag.analysis.error.cancel",
+      "category": "rag",
+      "description": "취소 실패 메시지",
+      "defaultValue": "취소에 실패했습니다."
+    },
+    {
+      "key": "rag.document.summary.title",
+      "category": "rag",
+      "description": "LLM 분석 요약 다이얼로그 제목 템플릿",
+      "defaultValue": "LLM 분석 요약 - {documentName}"
+    },
+    {
+      "key": "rag.document.summary.fetchFailed",
+      "category": "rag",
+      "description": "분석 결과 조회 실패 메시지",
+      "defaultValue": "분석 결과 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.summary.noData",
+      "category": "rag",
+      "description": "표시할 결과 없음 메시지",
+      "defaultValue": "표시할 결과가 없습니다."
+    },
+    {
+      "key": "rag.document.list.refreshButton",
+      "category": "rag",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "rag.document.summary.totalChunksLabel",
+      "category": "rag",
+      "description": "총 청크 수 레이블",
+      "defaultValue": "총 {count}개 청크"
+    },
+    {
+      "key": "rag.document.summary.analyzedChunksLabel",
+      "category": "rag",
+      "description": "분석 완료 레이블",
+      "defaultValue": "분석 완료: {count}개"
+    },
+    {
+      "key": "rag.document.summary.progressLabel",
+      "category": "rag",
+      "description": "진행률 레이블",
+      "defaultValue": "진행률: {progress}%"
+    },
+    {
+      "key": "rag.document.summary.resultsSummary",
+      "category": "rag",
+      "description": "LLM 분석 결과 요약 제목",
+      "defaultValue": "LLM 분석 결과 요약"
+    },
+    {
+      "key": "rag.document.jobHistory.title",
+      "category": "rag",
+      "description": "작업 이력 다이얼로그 제목",
+      "defaultValue": "작업 이력 - {fileName}"
+    },
+    {
+      "key": "rag.document.jobHistory.jobId",
+      "category": "rag",
+      "description": "작업 ID 컬럼",
+      "defaultValue": "작업 ID"
+    },
+    {
+      "key": "rag.document.jobHistory.llmProvider",
+      "category": "rag",
+      "description": "LLM 제공자 컬럼",
+      "defaultValue": "LLM 제공자"
+    },
+    {
+      "key": "rag.document.jobHistory.llmModel",
+      "category": "rag",
+      "description": "LLM 모델 컬럼",
+      "defaultValue": "LLM 모델"
+    },
+    {
+      "key": "rag.document.jobHistory.status",
+      "category": "rag",
+      "description": "상태 컬럼",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "rag.document.jobHistory.progress",
+      "category": "rag",
+      "description": "진행률 컬럼",
+      "defaultValue": "진행률"
+    },
+    {
+      "key": "rag.document.jobHistory.chunks",
+      "category": "rag",
+      "description": "청크 컬럼",
+      "defaultValue": "청크"
+    },
+    {
+      "key": "rag.document.jobHistory.cost",
+      "category": "rag",
+      "description": "비용 컬럼",
+      "defaultValue": "비용 (USD)"
+    },
+    {
+      "key": "rag.document.jobHistory.tokens",
+      "category": "rag",
+      "description": "토큰 컬럼",
+      "defaultValue": "토큰"
+    },
+    {
+      "key": "rag.document.jobHistory.startTime",
+      "category": "rag",
+      "description": "시작 시각 컬럼",
+      "defaultValue": "시작 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.completedTime",
+      "category": "rag",
+      "description": "완료 시각 컬럼",
+      "defaultValue": "완료 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.pausedTime",
+      "category": "rag",
+      "description": "일시정지 시각 컬럼",
+      "defaultValue": "일시정지 시각"
+    },
+    {
+      "key": "rag.document.jobHistory.errorMessage",
+      "category": "rag",
+      "description": "에러 메시지 컬럼",
+      "defaultValue": "에러 메시지"
+    },
+    {
+      "key": "rag.document.jobHistory.hasError",
+      "category": "rag",
+      "description": "에러 있음 레이블",
+      "defaultValue": "에러 있음"
+    },
+    {
+      "key": "rag.document.jobHistory.empty",
+      "category": "rag",
+      "description": "작업 이력 없음 메시지",
+      "defaultValue": "이 문서에 대한 작업 이력이 없습니다."
+    },
+    {
+      "key": "rag.document.alert.pauseUnavailable",
+      "category": "rag",
+      "description": "일시정지 불가 경고",
+      "defaultValue": "진행 중인 작업만 일시정지할 수 있습니다."
+    },
+    {
+      "key": "rag.document.alert.resumeUnavailable",
+      "category": "rag",
+      "description": "재개 불가 경고",
+      "defaultValue": "일시정지된 작업만 재개할 수 있습니다."
+    },
+    {
+      "key": "rag.document.alert.statusLoading",
+      "category": "rag",
+      "description": "상태 로딩 중 메시지",
+      "defaultValue": "작업 상태를 불러오는 중입니다. 잠시 후 다시 시도해주세요."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessing",
+      "category": "rag",
+      "description": "이미 진행중 메시지",
+      "defaultValue": "이미 분석이 진행 중입니다."
+    },
+    {
+      "key": "rag.document.alert.alreadyProcessingWithProgress",
+      "category": "rag",
+      "description": "이미 진행중 메시지 (진행률 포함)",
+      "defaultValue": "이미 분석이 진행 중입니다. (진행율: {progress})"
+    },
+    {
+      "key": "rag.document.global.requestTitle",
+      "category": "rag",
+      "description": "공통 문서 등록 요청 제목",
+      "defaultValue": "공통 문서 등록 요청"
+    },
+    {
+      "key": "rag.document.global.requestAction",
+      "category": "rag",
+      "description": "공통 문서 등록 요청 액션",
+      "defaultValue": "공통 문서 등록 요청"
+    },
+    {
+      "key": "rag.document.global.requestSubmitted",
+      "category": "rag",
+      "description": "공통 문서 등록 요청 전송됨",
+      "defaultValue": "관리자에게 공통 문서 등록 요청이 전송되었습니다."
+    },
+    {
+      "key": "admin.globalDoc.title",
+      "category": "rag",
+      "description": "공통 문서 관리 제목",
+      "defaultValue": "🌐 공통 RAG 문서 관리"
+    },
+    {
+      "key": "admin.globalDoc.description",
+      "category": "rag",
+      "description": "공통 문서 관리 설명",
+      "defaultValue": "모든 프로젝트에서 자동으로 참조되는 글로벌 지식 베이스를 관리합니다. (관리자 전용)"
+    },
+    {
+      "key": "admin.globalDoc.uploadFile",
+      "category": "rag",
+      "description": "파일 업로드 버튼",
+      "defaultValue": "파일 업로드"
+    },
+    {
+      "key": "admin.globalDoc.noDocuments",
+      "category": "rag",
+      "description": "문서 없음 메시지",
+      "defaultValue": "아직 공통 문서가 없습니다. 첫 번째 문서를 업로드해보세요!"
+    },
+    {
+      "key": "admin.globalDoc.message.confirmDelete",
+      "category": "rag",
+      "description": "공통 문서 삭제 확인 메시지",
+      "defaultValue": "공통 문서 \"{0}\"을 삭제하시겠습니까?"
+    }
+  ]
+}

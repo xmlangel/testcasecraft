@@ -1,0 +1,292 @@
+{
+  "entries": [
+    {
+      "key": "scheduler.title",
+      "category": "scheduler",
+      "description": "스케줄러 관리 페이지 제목",
+      "defaultValue": "스케줄러 관리"
+    },
+    {
+      "key": "scheduler.description",
+      "category": "scheduler",
+      "description": "스케줄러 관리 페이지 설명",
+      "defaultValue": "백그라운드 작업의 실행 시간을 동적으로 관리합니다. Cron 표현식을 변경하면 서버 재시작 없이 즉시 반영됩니다."
+    },
+    {
+      "key": "scheduler.currentTime",
+      "category": "scheduler",
+      "description": "현재 시간 라벨",
+      "defaultValue": "현재 시간 ({timezone})"
+    },
+    {
+      "key": "scheduler.refresh",
+      "category": "scheduler",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "scheduler.status.changed",
+      "category": "scheduler",
+      "description": "스케줄 상태 변경 성공 메시지",
+      "defaultValue": "스케줄 상태가 변경되었습니다."
+    },
+    {
+      "key": "scheduler.task.executed",
+      "category": "scheduler",
+      "description": "작업 실행 성공 메시지",
+      "defaultValue": "작업이 실행되었습니다."
+    },
+    {
+      "key": "scheduler.confirm.execute",
+      "category": "scheduler",
+      "description": "즉시 실행 확인 메시지",
+      "defaultValue": "\"{taskName}\" 작업을 즉시 실행하시겠습니까?"
+    },
+    {
+      "key": "scheduler.column.taskName",
+      "category": "scheduler",
+      "description": "작업 이름 컬럼",
+      "defaultValue": "작업 이름"
+    },
+    {
+      "key": "scheduler.column.scheduleExpression",
+      "category": "scheduler",
+      "description": "스케줄 표현식 컬럼",
+      "defaultValue": "스케줄 표현식"
+    },
+    {
+      "key": "scheduler.column.type",
+      "category": "scheduler",
+      "description": "타입 컬럼",
+      "defaultValue": "타입"
+    },
+    {
+      "key": "scheduler.column.nextExecution",
+      "category": "scheduler",
+      "description": "다음 실행 컬럼",
+      "defaultValue": "다음 실행"
+    },
+    {
+      "key": "scheduler.column.lastExecution",
+      "category": "scheduler",
+      "description": "마지막 실행 컬럼",
+      "defaultValue": "마지막 실행"
+    },
+    {
+      "key": "scheduler.column.status",
+      "category": "scheduler",
+      "description": "상태 컬럼",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "scheduler.column.enabled",
+      "category": "scheduler",
+      "description": "활성화 컬럼",
+      "defaultValue": "활성화"
+    },
+    {
+      "key": "scheduler.column.actions",
+      "category": "scheduler",
+      "description": "작업 컬럼",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "scheduler.time.seconds",
+      "category": "scheduler",
+      "description": "초 단위",
+      "defaultValue": "{seconds}초"
+    },
+    {
+      "key": "scheduler.time.minutes",
+      "category": "scheduler",
+      "description": "분 단위",
+      "defaultValue": "{minutes}분"
+    },
+    {
+      "key": "scheduler.time.hours",
+      "category": "scheduler",
+      "description": "시간 단위",
+      "defaultValue": "{hours}시간"
+    },
+    {
+      "key": "scheduler.time.days",
+      "category": "scheduler",
+      "description": "일 단위",
+      "defaultValue": "{days}일"
+    },
+    {
+      "key": "scheduler.tooltip.edit",
+      "category": "scheduler",
+      "description": "편집 툴팁",
+      "defaultValue": "편집"
+    },
+    {
+      "key": "scheduler.tooltip.execute",
+      "category": "scheduler",
+      "description": "즉시 실행 툴팁",
+      "defaultValue": "즉시 실행"
+    },
+    {
+      "key": "scheduler.tooltip.autoScheduleBlocked",
+      "category": "scheduler",
+      "description": "자동 실행 차단 안내 툴팁",
+      "defaultValue": "자동 실행하지 않는 작업입니다. 필요할 때 즉시 실행으로 돌리세요."
+    },
+    {
+      "key": "scheduler.dialog.title",
+      "category": "scheduler",
+      "description": "스케줄 설정 다이얼로그 제목",
+      "defaultValue": "스케줄 설정 편집"
+    },
+    {
+      "key": "scheduler.dialog.taskKey",
+      "category": "scheduler",
+      "description": "작업 키 라벨",
+      "defaultValue": "작업 키:"
+    },
+    {
+      "key": "scheduler.dialog.scheduleType",
+      "category": "scheduler",
+      "description": "스케줄 타입 라벨",
+      "defaultValue": "스케줄 타입:"
+    },
+    {
+      "key": "scheduler.dialog.description",
+      "category": "scheduler",
+      "description": "설명 라벨",
+      "defaultValue": "설명:"
+    },
+    {
+      "key": "scheduler.dialog.cronExpression",
+      "category": "scheduler",
+      "description": "Cron 표현식 필드 라벨",
+      "defaultValue": "Cron 표현식"
+    },
+    {
+      "key": "scheduler.dialog.cronHelper",
+      "category": "scheduler",
+      "description": "Cron 표현식 도움말",
+      "defaultValue": "형식: 초 분 시 일 월 요일 (예: 0 0 1 * * *)"
+    },
+    {
+      "key": "scheduler.dialog.cronExamples",
+      "category": "scheduler",
+      "description": "Cron 표현식 예시 제목",
+      "defaultValue": "Cron 표현식 예시"
+    },
+    {
+      "key": "scheduler.dialog.fixedRate",
+      "category": "scheduler",
+      "description": "Fixed Rate 필드 라벨",
+      "defaultValue": "Fixed Rate (밀리초)"
+    },
+    {
+      "key": "scheduler.dialog.fixedDelay",
+      "category": "scheduler",
+      "description": "Fixed Delay 필드 라벨",
+      "defaultValue": "Fixed Delay (밀리초)"
+    },
+    {
+      "key": "scheduler.dialog.currentValue",
+      "category": "scheduler",
+      "description": "현재 값 표시",
+      "defaultValue": "현재 값: {value}"
+    },
+    {
+      "key": "scheduler.dialog.enabled",
+      "category": "scheduler",
+      "description": "활성화 스위치 라벨",
+      "defaultValue": "활성화"
+    },
+    {
+      "key": "scheduler.dialog.nextExecution",
+      "category": "scheduler",
+      "description": "다음 실행 예정 메시지",
+      "defaultValue": "다음 실행 예정: {time}"
+    },
+    {
+      "key": "scheduler.dialog.cancel",
+      "category": "scheduler",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "scheduler.dialog.save",
+      "category": "scheduler",
+      "description": "저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "scheduler.dialog.updated",
+      "category": "scheduler",
+      "description": "설정 업데이트 성공 메시지",
+      "defaultValue": "스케줄 설정이 업데이트되었습니다."
+    },
+    {
+      "key": "scheduler.cron.every5min",
+      "category": "scheduler",
+      "description": "매 5분마다 Cron 예시",
+      "defaultValue": "매 5분마다"
+    },
+    {
+      "key": "scheduler.cron.everyHour",
+      "category": "scheduler",
+      "description": "매 시간 정각 Cron 예시",
+      "defaultValue": "매 시간 정각"
+    },
+    {
+      "key": "scheduler.cron.midnight",
+      "category": "scheduler",
+      "description": "매일 자정 Cron 예시",
+      "defaultValue": "매일 자정"
+    },
+    {
+      "key": "scheduler.cron.daily1am",
+      "category": "scheduler",
+      "description": "매일 새벽 1시 Cron 예시",
+      "defaultValue": "매일 새벽 1시"
+    },
+    {
+      "key": "scheduler.cron.weekdays9am",
+      "category": "scheduler",
+      "description": "평일 오전 9시 Cron 예시",
+      "defaultValue": "평일 오전 9시"
+    },
+    {
+      "key": "scheduler.cron.monday9am",
+      "category": "scheduler",
+      "description": "매주 월요일 오전 9시 Cron 예시",
+      "defaultValue": "매주 월요일 오전 9시"
+    },
+    {
+      "key": "scheduler.error.cronRequired",
+      "category": "scheduler",
+      "description": "Cron 표현식 필수 에러",
+      "defaultValue": "Cron 표현식을 입력하세요"
+    },
+    {
+      "key": "scheduler.error.cronFormat",
+      "category": "scheduler",
+      "description": "Cron 표현식 형식 에러",
+      "defaultValue": "Cron 표현식은 6개 필드여야 합니다 (초 분 시 일 월 요일)"
+    },
+    {
+      "key": "scheduler.error.fixedRatePositive",
+      "category": "scheduler",
+      "description": "Fixed Rate 양수 에러",
+      "defaultValue": "Fixed Rate 값은 0보다 커야 합니다"
+    },
+    {
+      "key": "scheduler.error.fixedDelayPositive",
+      "category": "scheduler",
+      "description": "Fixed Delay 양수 에러",
+      "defaultValue": "Fixed Delay 값은 0보다 커야 합니다"
+    },
+    {
+      "key": "scheduler.error.updateFailed",
+      "category": "scheduler",
+      "description": "설정 업데이트 실패 에러",
+      "defaultValue": "스케줄 설정 업데이트에 실패했습니다."
+    }
+  ]
+}

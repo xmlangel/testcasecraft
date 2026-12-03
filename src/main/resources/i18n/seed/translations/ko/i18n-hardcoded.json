@@ -1,0 +1,3346 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": false,
+  "entries": [
+    {
+      "key": "admin.llmConfig.apiKeyPlaceholder",
+      "value": "(변경하지 않으려면 비워두세요)"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOllama",
+      "value": "Docker 환경: http://host.docker.internal:11434 | 로컬: http://localhost:11434"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenai",
+      "value": "기본 URL: https://api.openai.com"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenrouter",
+      "value": "기본 URL: https://openrouter.ai"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenwebui",
+      "value": "Docker 환경: http://host.docker.internal:3000 | 로컬: http://localhost:3000"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperPerplexity",
+      "value": "기본 URL: https://api.perplexity.ai"
+    },
+    {
+      "key": "admin.llmConfig.connected",
+      "value": "연결됨"
+    },
+    {
+      "key": "admin.llmConfig.connectionFailed",
+      "value": "연결 실패"
+    },
+    {
+      "key": "admin.llmConfig.defaultConfigCurrent",
+      "value": "현재 기본 설정"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOllama",
+      "value": "예시: qwen2.5-coder:7b, llama3.1:8b, mistral:7b, deepseek-coder:6.7b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenai",
+      "value": "예시: gpt-4, gpt-3.5-turbo, gpt-4-turbo"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenrouter",
+      "value": "예시: anthropic/claude-3.5-sonnet, openai/gpt-4, google/gemini-pro"
+    },
+    {
+      "key": "admin.llmConfig.models.helper",
+      "value": "목록은 무료 모델입니다. 유료 모델은 슬러그를 직접 입력하세요 (예: anthropic/claude-sonnet-5)."
+    },
+    {
+      "key": "admin.llmConfig.models.loadButton",
+      "value": "무료 모델 목록 불러오기"
+    },
+    {
+      "key": "admin.llmConfig.models.probeButton",
+      "value": "가용성 확인"
+    },
+    {
+      "key": "admin.llmConfig.models.probeTooltip",
+      "value": "각 모델에 최소 요청을 보내 지금 쓸 수 있는지 확인합니다. 무료 한도를 조금 사용하며 20초 정도 걸립니다."
+    },
+    {
+      "key": "admin.llmConfig.models.needApiKey",
+      "value": "먼저 API Key 를 입력해 주세요. 저장된 설정을 수정하는 경우에는 키를 다시 입력하지 않아도 됩니다."
+    },
+    {
+      "key": "admin.llmConfig.models.loaded",
+      "value": "무료 모델 {count}개를 불러왔습니다. 지금 쓸 수 있는지는 '가용성 확인' 을 눌러 보세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probed",
+      "value": "확인 {total}개 중 {available}개를 지금 쓸 수 있습니다. 회색 항목은 고를 수 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.available",
+      "value": "사용 가능"
+    },
+    {
+      "key": "admin.llmConfig.models.rateLimited",
+      "value": "한도 소진"
+    },
+    {
+      "key": "admin.llmConfig.models.unavailable",
+      "value": "사용 불가"
+    },
+    {
+      "key": "admin.llmConfig.models.loading",
+      "value": "불러오는 중…"
+    },
+    {
+      "key": "admin.llmConfig.models.emptyList",
+      "value": "'무료 모델 목록 불러오기' 를 먼저 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.noMatch",
+      "value": "일치하는 모델이 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimit",
+      "value": "계정의 일일 무료 요청 한도를 다 썼습니다. 다른 무료 모델로 바꿔도 해결되지 않습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitBadge",
+      "value": "계정 한도"
+    },
+    {
+      "key": "common.error.showDetail",
+      "value": "자세히"
+    },
+    {
+      "key": "common.error.hideDetail",
+      "value": "접기"
+    },
+    {
+      "key": "common.error.copyDetail",
+      "value": "전문 복사"
+    },
+    {
+      "key": "common.error.copied",
+      "value": "복사했습니다"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneButton",
+      "value": "이 모델 확인"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneTooltip",
+      "value": "지금 고른 모델에만 최소 요청을 보냅니다. 무료 한도 1건을 사용합니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllButton",
+      "value": "전수 확인 ({count}건)"
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllTooltip",
+      "value": "목록의 모든 모델을 확인합니다. 모델 수만큼 무료 한도를 사용하므로 누르기 전에 다시 묻습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirm",
+      "value": "모델 {count}개를 확인합니다. OpenRouter 무료 일일 한도를 그만큼 사용합니다(실측 한도 50건). 계속하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.models.needModel",
+      "value": "확인할 모델을 먼저 고르거나 입력해 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.allChecked",
+      "value": "이미 전부 확인했습니다. 다시 확인하려면 '판정 초기화' 를 누르세요."
+    },
+    {
+      "key": "admin.llmConfig.models.resetVerdicts",
+      "value": "판정 초기화"
+    },
+    {
+      "key": "admin.llmConfig.models.verdictsReset",
+      "value": "판정을 지웠습니다. 다시 확인할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.requestsSent",
+      "value": "이번에 요청 {count}건을 보냈습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.skippedByLimit",
+      "value": "한 번에 {limit}개까지만 확인합니다. {skipped}개는 확인하지 않았으니 버튼을 다시 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeProgress",
+      "value": "확인 중 {done} / {total}"
+    },
+    {
+      "key": "admin.llmConfig.analysisModel",
+      "value": "분석용 모델 (선택)"
+    },
+    {
+      "key": "admin.llmConfig.analysisModelHelper",
+      "value": "질문 의도를 파악하고 조회 결과를 정리할 때 쓰는 모델입니다. 비우면 위 모델을 씁니다. 이 일은 정해진 형식으로 답하는 작업이라 값싸고 빠른 모델이 알맞습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeTimeout",
+      "value": "확인이 너무 오래 걸립니다. 잠시 뒤 버튼을 다시 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeJobMissing",
+      "value": "확인 작업을 찾을 수 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeFailed",
+      "value": "가용성 확인에 실패했습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeStartFailed",
+      "value": "확인 작업을 시작하지 못했습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitDetail",
+      "value": "하루 {limit}건 중 {remaining}건 남음. {reset} 에 초기화됩니다."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHint",
+      "value": "무료 모델 {count}개를 불러왔습니다. 쓸 모델을 고른 뒤 '이 모델 확인' 을 누르세요. 전수 확인은 한도를 모델 수만큼 사용합니다."
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperNvidia",
+      "value": "기본 URL: https://integrate.api.nvidia.com"
+    },
+    {
+      "key": "admin.llmConfig.models.helperNvidia",
+      "value": "목록에는 계정에서 제공하지 않는 모델도 섞여 있습니다. '전수 확인' 으로 쓸 수 있는 것만 남기세요."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHintProbeFirst",
+      "value": "모델 {count}개를 불러왔습니다. 이 목록에는 계정에서 제공하지 않는 모델도 섞여 있으므로 '전수 확인' 을 먼저 누르세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirmNoQuota",
+      "value": "모델 {count}개를 확인합니다. 1분 정도 걸립니다. 계속하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.models.autoSelected",
+      "value": "모델을 {model} 로 채웠습니다. 다른 모델로 바꿀 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenwebui",
+      "value": "예시: llama3.1, granite3.1-dense:8b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperPerplexity",
+      "value": "예시: llama-3.1-sonar-large-128k-online, llama-3.1-sonar-small-128k-online"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefaultTooltip",
+      "value": "기본 설정으로 지정"
+    },
+    {
+      "key": "admin.llmConfig.status.connected",
+      "value": "연결 성공"
+    },
+    {
+      "key": "admin.llmConfig.template.description",
+      "value": "AI에게 테스트케이스 생성을 요청할 때 이 템플릿을 참고합니다",
+      "updateExisting": true
+    },
+    {
+      "key": "admin.systemSettings.ragToggleDescription",
+      "value": "RAG(AI) 기능 활성화 토글"
+    },
+    {
+      "key": "chat.source.chunk",
+      "value": " - 청크 #{number}"
+    },
+    {
+      "key": "chat.source.citation",
+      "value": "[출처{sourceNum}] {baseName}{chunkInfo}"
+    },
+    {
+      "key": "common.details",
+      "value": "상세 정보"
+    },
+    {
+      "key": "common.export",
+      "value": "내보내기"
+    },
+    {
+      "key": "common.notSpecified",
+      "value": "미지정"
+    },
+    {
+      "key": "common.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "common.selectLanguage",
+      "value": "언어 선택"
+    },
+    {
+      "key": "common.unknown",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "common.unknownError",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "common.unspecified",
+      "value": "미지정"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeComparison",
+      "value": "실행자별 비교"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeLimitWarning",
+      "value": " (최대 10개까지 선택 가능)"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeStats",
+      "value": "{cases}건 (완료율 {rate}%)"
+    },
+    {
+      "key": "comparisonFilterPanel.authError",
+      "value": "인증이 필요합니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "comparisonFilterPanel.autoApplyNote",
+      "value": "필터 설정이 자동으로 차트에 적용됩니다."
+    },
+    {
+      "key": "comparisonFilterPanel.criterion",
+      "value": "비교 기준"
+    },
+    {
+      "key": "comparisonFilterPanel.itemsSelected",
+      "value": "{count}개 항목이 선택됨"
+    },
+    {
+      "key": "comparisonFilterPanel.loadError",
+      "value": "필터 데이터를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.loadingOptions",
+      "value": "필터 옵션을 불러오는 중..."
+    },
+    {
+      "key": "comparisonFilterPanel.networkError",
+      "value": "네트워크 연결을 확인해주세요."
+    },
+    {
+      "key": "comparisonFilterPanel.noProject",
+      "value": "프로젝트가 선택되지 않았습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.notFoundError",
+      "value": "프로젝트 데이터를 찾을 수 없습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.overallTrend",
+      "value": "전체 추이"
+    },
+    {
+      "key": "comparisonFilterPanel.planComparison",
+      "value": "플랜별 비교"
+    },
+    {
+      "key": "comparisonFilterPanel.planLimitWarning",
+      "value": " (최대 5개까지 선택 가능)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssignee",
+      "value": "비교할 실행자"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssigneePrompt",
+      "value": "비교할 실행자를 선택해주세요 (최대 10개)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectPlanPrompt",
+      "value": "비교할 테스트 플랜을 선택해주세요 (최대 5개)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectTestPlan",
+      "value": "비교할 테스트 플랜"
+    },
+    {
+      "key": "comparisonFilterPanel.title",
+      "value": "비교 분석 필터"
+    },
+    {
+      "key": "deleteConfirmationDialog.description",
+      "value": "다음 항목들을 삭제하시겠습니까?"
+    },
+    {
+      "key": "deleteConfirmationDialog.noItems",
+      "value": "선택된 항목이 없습니다."
+    },
+    {
+      "key": "deleteConfirmationDialog.title",
+      "value": "삭제 확인"
+    },
+    {
+      "key": "emailVerification.message.invalidLink",
+      "value": "유효하지 않은 인증 링크입니다."
+    },
+    {
+      "key": "emailVerification.message.processingError",
+      "value": "인증 처리 중 오류가 발생했습니다."
+    },
+    {
+      "key": "emailVerification.message.resendInfo",
+      "value": "재발송 기능은 로그인 후 프로필 설정에서 이용 가능합니다."
+    },
+    {
+      "key": "emailVerification.status.alreadyUsed",
+      "value": "이미 사용됨"
+    },
+    {
+      "key": "emailVerification.status.completed",
+      "value": "인증 완료!"
+    },
+    {
+      "key": "emailVerification.status.linkExpired",
+      "value": "링크 만료"
+    },
+    {
+      "key": "emailVerification.status.processing",
+      "value": "이메일 인증 처리 중..."
+    },
+    {
+      "key": "emailVerification.status.verificationFailed",
+      "value": "인증 실패"
+    },
+    {
+      "key": "exploratory.artifacts.empty",
+      "value": "업로드된 산출물이 없습니다."
+    },
+    {
+      "key": "exploratory.bugs.empty",
+      "value": "발견된 상세 버그가 없습니다."
+    },
+    {
+      "key": "exploratory.charter.createError",
+      "value": "차터 생성에 실패했습니다."
+    },
+    {
+      "key": "exploratory.charter.editError",
+      "value": "차터 수정에 실패했습니다."
+    },
+    {
+      "key": "exploratory.charter.guide.example",
+      "value": "\"{Target}\"를 대상으로, \"{Resources}\"를 사용해, \"{Information}\"를 찾는다."
+    },
+    {
+      "key": "exploratory.charter.networkError",
+      "value": "차터 저장 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.charter.noProjectInfo",
+      "value": "프로젝트 정보가 없어 차터를 저장할 수 없습니다."
+    },
+    {
+      "key": "exploratory.charterList.loadError",
+      "value": "차터 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.charterList.networkError",
+      "value": "차터 목록을 불러오는 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.checklist.q1",
+      "value": "차터 범위 내에서 탐색이 이루어졌는가?"
+    },
+    {
+      "key": "exploratory.checklist.q2",
+      "value": "수행 중 발견된 모든 리스크가 기록되었는가?"
+    },
+    {
+      "key": "exploratory.checklist.q3",
+      "value": "버그 재현을 위한 정보 및 증적이 충분한가?"
+    },
+    {
+      "key": "exploratory.checklist.q4",
+      "value": "다음 단계에 대한 제안이 포함되었는가?"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.nextCharterPlaceholder",
+      "value": "추가 조사가 필요한 영역이나 다음 테스팅 목표를 제안해 주세요."
+    },
+    {
+      "key": "exploratory.debrief.evaluation.summaryPlaceholder",
+      "value": "차터 달성 여부, 발견된 품질 위험 및 테스팅 총평을 요약해 주세요."
+    },
+    {
+      "key": "exploratory.debrief.leadCommentPlaceholder",
+      "value": "리뷰 의견을 입력해 주세요..."
+    },
+    {
+      "key": "exploratory.file.deleteError",
+      "value": "파일 삭제에 실패했습니다."
+    },
+    {
+      "key": "exploratory.file.descriptionError",
+      "value": "파일 설명 수정에 실패했습니다."
+    },
+    {
+      "key": "exploratory.file.uploadError",
+      "value": "파일 업로드에 실패했습니다."
+    },
+    {
+      "key": "exploratory.noData",
+      "value": "기록된 데이터 없음"
+    },
+    {
+      "key": "exploratory.notes.empty",
+      "value": "기록된 세션 노트가 없습니다."
+    },
+    {
+      "key": "exploratory.session.actionError",
+      "value": "세션 {action} 요청에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.amendmentError",
+      "value": "보완 요청에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.approveError",
+      "value": "세션 승인에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.deleteError",
+      "value": "세션 삭제에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.deleteErrorOccurred",
+      "value": "세션 삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.session.mustSaveFirst",
+      "value": "세션을 먼저 저장해야 합니다."
+    },
+    {
+      "key": "exploratory.session.noId",
+      "value": "세션 ID가 없습니다."
+    },
+    {
+      "key": "exploratory.session.saveError",
+      "value": "세션 저장에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.submitError",
+      "value": "세션 제출에 실패했습니다."
+    },
+    {
+      "key": "exploratory.sessionInfo.loadError",
+      "value": "세션 정보를 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.sessionList.loadError",
+      "value": "세션 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.sessionList.networkError",
+      "value": "세션 목록을 불러오는 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.testData.empty",
+      "value": "기록된 테스트 데이터가 없습니다."
+    },
+    {
+      "key": "exploratory.tests.empty",
+      "value": "수행된 구조화된 테스트가 없습니다."
+    },
+    {
+      "key": "exploratorySessionEditorTab.addDescription",
+      "value": "설명 추가..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.coverageScope",
+      "value": "커버리지 범위"
+    },
+    {
+      "key": "exploratorySessionEditorTab.environmentActivityDetails",
+      "value": "환경/설정/활동 상세"
+    },
+    {
+      "key": "exploratorySessionEditorTab.flowScenario",
+      "value": "수행 흐름 / 시나리오"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataLabel",
+      "value": "테스트 데이터"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataPlaceholder",
+      "value": "사용한 테스트 데이터 정보..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.testOracleExpectedResult",
+      "value": "테스트 오라클 / 기대 결과"
+    },
+    {
+      "key": "export.column.defectsAndTickets",
+      "value": "결함 및 티켓 링크"
+    },
+    {
+      "key": "export.export.error",
+      "value": "내보내기 오류:"
+    },
+    {
+      "key": "export.font.setupError",
+      "value": "⚠️ 나눔고딕 폰트 설정 중 오류가 발생했습니다."
+    },
+    {
+      "key": "globalDocumentManager.chunk",
+      "value": "청크"
+    },
+    {
+      "key": "globalDocumentManager.ragDisabled",
+      "value": "시스템 관리자에 의해 RAG 기능이 임시 비활성화되어 있습니다."
+    },
+    {
+      "key": "google.delete.error",
+      "value": "삭제 실패:"
+    },
+    {
+      "key": "google.settings.loadError",
+      "value": "설정 로딩 실패:"
+    },
+    {
+      "key": "google.settings.saveError",
+      "value": "설정 저장 실패:"
+    },
+    {
+      "key": "hierarchical.status.caseCount",
+      "value": "{count}건"
+    },
+    {
+      "key": "hierarchical.status.executing",
+      "value": "실행"
+    },
+    {
+      "key": "hierarchical.status.passRate",
+      "value": "{passRate}% 통과"
+    },
+    {
+      "key": "jira.action.openInJira",
+      "value": "JIRA에서 열기"
+    },
+    {
+      "key": "jira.active",
+      "value": "활성"
+    },
+    {
+      "key": "jira.addNewConfig",
+      "value": "새 설정 추가"
+    },
+    {
+      "key": "jira.autoRefresh",
+      "value": "자동 새로고침"
+    },
+    {
+      "key": "jira.config.error.authExpired",
+      "value": "🔑 인증 만료"
+    },
+    {
+      "key": "jira.config.error.checkFields",
+      "value": "모든 필드를 올바르게 입력했는지 확인해주세요."
+    },
+    {
+      "key": "jira.config.error.detailLabel",
+      "value": "📋 상세 정보: "
+    },
+    {
+      "key": "jira.config.error.encryptionConfigContact",
+      "value": "관리자에게 문의하여 JIRA_ENCRYPTION_KEY 환경변수를 설정하도록 요청하세요."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigInvalid",
+      "value": "서버에서 JIRA 암호화 키가 올바르게 설정되지 않았습니다."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigIssue",
+      "value": "🔐 암호화 키 설정 문제"
+    },
+    {
+      "key": "jira.config.error.encryptionError",
+      "value": "🔐 JIRA 암호화 설정 오류"
+    },
+    {
+      "key": "jira.config.error.encryptionNotSet",
+      "value": "서버에서 JIRA 암호화 키가 설정되지 않았습니다."
+    },
+    {
+      "key": "jira.config.error.encryptionSetupRequired",
+      "value": "관리자에게 JIRA_ENCRYPTION_KEY 환경변수 설정을 요청하세요."
+    },
+    {
+      "key": "jira.config.error.invalidInput",
+      "value": "📝 입력 데이터 오류"
+    },
+    {
+      "key": "jira.config.error.invalidInputDetail",
+      "value": "입력한 정보에 문제가 있습니다."
+    },
+    {
+      "key": "jira.config.error.loginAgain",
+      "value": "다시 로그인해주세요."
+    },
+    {
+      "key": "jira.config.error.retryOrContact",
+      "value": "잠시 후 다시 시도하거나 관리자에게 문의하세요."
+    },
+    {
+      "key": "jira.config.error.saveFailed",
+      "value": "저장 실패"
+    },
+    {
+      "key": "jira.config.error.serverError",
+      "value": "🚨 서버 오류"
+    },
+    {
+      "key": "jira.config.error.serverErrorOccurred",
+      "value": "서버에서 오류가 발생했습니다."
+    },
+    {
+      "key": "jira.config.error.sessionExpired",
+      "value": "로그인 세션이 만료되었습니다."
+    },
+    {
+      "key": "jira.config.error.solutionLabel",
+      "value": "💡 해결 방법: "
+    },
+    {
+      "key": "jira.configDeleteConfirm",
+      "value": "이 JIRA 설정을 삭제하시겠습니까?"
+    },
+    {
+      "key": "jira.configDeleteError",
+      "value": "설정 삭제에 실패했습니다."
+    },
+    {
+      "key": "jira.configList",
+      "value": "JIRA 설정 목록 ({count}개)"
+    },
+    {
+      "key": "jira.configListDescription",
+      "value": "모든 JIRA 설정을 관리할 수 있습니다"
+    },
+    {
+      "key": "jira.configLoadError",
+      "value": "JIRA 설정을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "jira.configRefreshError",
+      "value": "설정 목록 새로고침에 실패했습니다."
+    },
+    {
+      "key": "jira.connected",
+      "value": "연결됨"
+    },
+    {
+      "key": "jira.connectionFailed",
+      "value": "연결 실패"
+    },
+    {
+      "key": "jira.connectionRefreshError",
+      "value": "연결 상태 새로고침에 실패했습니다."
+    },
+    {
+      "key": "jira.connectionStatus.title",
+      "value": "현재 JIRA 연결 상태"
+    },
+    {
+      "key": "jira.connectionVerified",
+      "value": "연결 확인됨"
+    },
+    {
+      "key": "jira.data.refreshError",
+      "value": "JIRA 데이터 새로고침 실패:"
+    },
+    {
+      "key": "jira.deleteConfig",
+      "value": "설정 삭제"
+    },
+    {
+      "key": "jira.editConfig",
+      "value": "설정 수정"
+    },
+    {
+      "key": "jira.issueList",
+      "value": "JIRA 이슈 목록"
+    },
+    {
+      "key": "jira.linker.issueExists",
+      "value": "이슈가 존재합니다"
+    },
+    {
+      "key": "jira.linker.validationError",
+      "value": "이슈 검증 중 오류가 발생했습니다"
+    },
+    {
+      "key": "jira.management.title",
+      "value": "JIRA 설정 관리"
+    },
+    {
+      "key": "jira.noConfig",
+      "value": "JIRA 설정이 없습니다"
+    },
+    {
+      "key": "jira.refreshAll",
+      "value": "전체 새로고침"
+    },
+    {
+      "key": "jira.refreshStatus",
+      "value": "연결 상태 새로고침"
+    },
+    {
+      "key": "jira.statistics",
+      "value": "통계 및 분석"
+    },
+    {
+      "key": "jira.statusChecking",
+      "value": "상태 확인 중..."
+    },
+    {
+      "key": "junit.editor.userDefinedDescription",
+      "value": "사용자 정의 설명"
+    },
+    {
+      "key": "junit.error.deleteFailed",
+      "value": "삭제 실패: {errorMsg}"
+    },
+    {
+      "key": "junit.error.fileTooLarge",
+      "value": "파일 크기가 너무 큽니다. ({current} / 최대 {max})"
+    },
+    {
+      "key": "junit.error.noProjectSelected",
+      "value": "프로젝트가 선택되지 않았습니다."
+    },
+    {
+      "key": "junit.error.uploadFailed",
+      "value": "파일 업로드 실패: {errorMsg}"
+    },
+    {
+      "key": "junit.notes.label",
+      "value": "노트 {count}개"
+    },
+    {
+      "key": "junit.processing.calculating",
+      "value": "계산 중..."
+    },
+    {
+      "key": "junit.processing.completionMessage",
+      "value": "파일 처리가 성공적으로 완료되었습니다. 테스트 결과를 확인할 수 있습니다."
+    },
+    {
+      "key": "junit.processing.continueBackground",
+      "value": "백그라운드에서 계속"
+    },
+    {
+      "key": "junit.processing.errorFetchingProgress",
+      "value": "진행률을 가져올 수 없습니다."
+    },
+    {
+      "key": "junit.processing.estimatedTime",
+      "value": "예상 처리 시간"
+    },
+    {
+      "key": "junit.processing.failureMessage",
+      "value": "파일 처리 중 오류가 발생했습니다. 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "key": "junit.processing.fileId",
+      "value": "파일 ID"
+    },
+    {
+      "key": "junit.processing.lastUpdated",
+      "value": "마지막 업데이트"
+    },
+    {
+      "key": "junit.processing.loadingProgress",
+      "value": "진행률 정보를 불러오는 중..."
+    },
+    {
+      "key": "junit.processing.overallProgress",
+      "value": "전체 진행률"
+    },
+    {
+      "key": "junit.processing.parsingProgress",
+      "value": "테스트 스위트 파싱: {current}/{total}"
+    },
+    {
+      "key": "junit.processing.status",
+      "value": "상태"
+    },
+    {
+      "key": "junit.processing.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "junit.processing.status.failed",
+      "value": "실패"
+    },
+    {
+      "key": "junit.processing.status.processing",
+      "value": "처리 중"
+    },
+    {
+      "key": "junit.processing.step.completed",
+      "value": "처리 완료"
+    },
+    {
+      "key": "junit.processing.step.loading",
+      "value": "파일 로딩"
+    },
+    {
+      "key": "junit.processing.step.parsing",
+      "value": "XML 파싱"
+    },
+    {
+      "key": "junit.processing.step.preparing",
+      "value": "준비 중..."
+    },
+    {
+      "key": "junit.processing.step.saving",
+      "value": "데이터 저장"
+    },
+    {
+      "key": "junit.processing.step.validating",
+      "value": "데이터 검증"
+    },
+    {
+      "key": "junit.processing.steps",
+      "value": "처리 단계"
+    },
+    {
+      "key": "junit.processing.title",
+      "value": "대용량 파일 처리 진행 상황"
+    },
+    {
+      "key": "junit.version.autoBackup",
+      "value": "자동 백업"
+    },
+    {
+      "key": "junit.version.backupCreateDialog",
+      "value": "백업 생성"
+    },
+    {
+      "key": "junit.version.backupCreated",
+      "value": "백업이 생성되었습니다."
+    },
+    {
+      "key": "junit.version.backupFiles",
+      "value": "백업 파일"
+    },
+    {
+      "key": "junit.version.backupInfo",
+      "value": "백업은 버전과 별도로 관리되며, 시스템 장애 시 데이터 복구에 사용됩니다. 정기적인 백업을 통해 데이터 손실을 방지할 수 있습니다."
+    },
+    {
+      "key": "junit.version.backupRecommended",
+      "value": "백업 권장"
+    },
+    {
+      "key": "junit.version.backupTab",
+      "value": "백업 관리"
+    },
+    {
+      "key": "junit.version.backupVersionLabel",
+      "value": "백업할 버전"
+    },
+    {
+      "key": "junit.version.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "junit.version.close",
+      "value": "닫기"
+    },
+    {
+      "key": "junit.version.compare",
+      "value": "버전 비교"
+    },
+    {
+      "key": "junit.version.compareBtn",
+      "value": "비교"
+    },
+    {
+      "key": "junit.version.compareDialog",
+      "value": "버전 비교"
+    },
+    {
+      "key": "junit.version.comparisonResult",
+      "value": "비교 결과"
+    },
+    {
+      "key": "junit.version.compression",
+      "value": "압축"
+    },
+    {
+      "key": "junit.version.createBackup",
+      "value": "백업 생성"
+    },
+    {
+      "key": "junit.version.createBackupBtn",
+      "value": "백업 생성"
+    },
+    {
+      "key": "junit.version.created",
+      "value": "새 버전이 생성되었습니다."
+    },
+    {
+      "key": "junit.version.createdDate",
+      "value": "생성일"
+    },
+    {
+      "key": "junit.version.disabled",
+      "value": "비활성화"
+    },
+    {
+      "key": "junit.version.enabled",
+      "value": "활성화"
+    },
+    {
+      "key": "junit.version.files",
+      "value": "버전 파일"
+    },
+    {
+      "key": "junit.version.firstVersion",
+      "value": "첫 번째 버전"
+    },
+    {
+      "key": "junit.version.historyTab",
+      "value": "버전 히스토리"
+    },
+    {
+      "key": "junit.version.latestVersion",
+      "value": "최신 버전"
+    },
+    {
+      "key": "junit.version.management",
+      "value": "버전 관리"
+    },
+    {
+      "key": "junit.version.manualCreate",
+      "value": "수동 버전 생성"
+    },
+    {
+      "key": "junit.version.newVersion",
+      "value": "새 버전 생성"
+    },
+    {
+      "key": "junit.version.noDescription",
+      "value": "설명 없음"
+    },
+    {
+      "key": "junit.version.noStoragePermission",
+      "value": "스토리지 통계를 조회할 권한이 없습니다. (관리자 권한 필요)"
+    },
+    {
+      "key": "junit.version.noVersions",
+      "value": "아직 생성된 버전이 없습니다. 새 버전을 생성해보세요."
+    },
+    {
+      "key": "junit.version.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "junit.version.restoreBtn",
+      "value": "복원"
+    },
+    {
+      "key": "junit.version.restoreConfirm",
+      "value": "버전 {versionNumber}을 복원하시겠습니까?"
+    },
+    {
+      "key": "junit.version.restoreDialog",
+      "value": "버전 복원"
+    },
+    {
+      "key": "junit.version.restorePath",
+      "value": "복원 경로"
+    },
+    {
+      "key": "junit.version.restoreTooltip",
+      "value": "복원"
+    },
+    {
+      "key": "junit.version.restored",
+      "value": "버전 {versionNumber}이 성공적으로 복원되었습니다."
+    },
+    {
+      "key": "junit.version.restoredWithWarning",
+      "value": "버전 {versionNumber}이 복원되었지만 체크섬 검증에 실패했습니다."
+    },
+    {
+      "key": "junit.version.secondVersion",
+      "value": "두 번째 버전"
+    },
+    {
+      "key": "junit.version.settings",
+      "value": "설정 상태"
+    },
+    {
+      "key": "junit.version.sizeDiff",
+      "value": "크기 차이"
+    },
+    {
+      "key": "junit.version.statsTab",
+      "value": "스토리지 통계"
+    },
+    {
+      "key": "junit.version.suggestions",
+      "value": "최적화 제안"
+    },
+    {
+      "key": "junit.version.timeDiff",
+      "value": "시간 차이"
+    },
+    {
+      "key": "junit.version.totalUsage",
+      "value": "총 사용량"
+    },
+    {
+      "key": "junit.version.versionNumber",
+      "value": "버전"
+    },
+    {
+      "key": "mail.button.refreshSettings",
+      "value": "설정 새로고침"
+    },
+    {
+      "key": "org.error.accessDenied",
+      "value": "조직 접근 권한 없음"
+    },
+    {
+      "key": "org.error.accessDeniedDescription",
+      "value": "현재 사용자는 어떤 조직에도 속해있지 않습니다. 시스템 관리자에게 문의하여 조직 멤버로 추가되거나 새 조직을 생성하세요."
+    },
+    {
+      "key": "preset.all.desc",
+      "value": "모든 테스트 결과 표시"
+    },
+    {
+      "key": "preset.all.name",
+      "value": "전체 결과"
+    },
+    {
+      "key": "preset.apply",
+      "value": "적용"
+    },
+    {
+      "key": "preset.cannotDeleteDefault",
+      "value": "기본 프리셋은 삭제할 수 없습니다."
+    },
+    {
+      "key": "preset.defaultLabel",
+      "value": "기본"
+    },
+    {
+      "key": "preset.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "preset.editDialog.confirm",
+      "value": "수정"
+    },
+    {
+      "key": "preset.editDialog.title",
+      "value": "프리셋 이름 수정"
+    },
+    {
+      "key": "preset.editName",
+      "value": "이름 수정"
+    },
+    {
+      "key": "preset.failedOnly.desc",
+      "value": "실패한 테스트케이스만 표시",
+      "updateExisting": true
+    },
+    {
+      "key": "preset.failedOnly.name",
+      "value": "실패 케이스만"
+    },
+    {
+      "key": "preset.loadError",
+      "value": "프리셋을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "preset.nameDuplicate",
+      "value": "이미 존재하는 프리셋 이름입니다."
+    },
+    {
+      "key": "preset.nameLabel",
+      "value": "프리셋 이름"
+    },
+    {
+      "key": "preset.nameRequired",
+      "value": "프리셋 이름을 입력해주세요."
+    },
+    {
+      "key": "preset.recent7days.desc",
+      "value": "최근 7일간의 테스트 결과"
+    },
+    {
+      "key": "preset.recent7days.name",
+      "value": "최근 7일"
+    },
+    {
+      "key": "preset.saveCurrentFilter",
+      "value": "현재 필터 저장"
+    },
+    {
+      "key": "preset.saveDialog.hint",
+      "value": "현재 설정된 필터 조건이 프리셋으로 저장됩니다."
+    },
+    {
+      "key": "preset.saveDialog.title",
+      "value": "필터 프리셋 저장"
+    },
+    {
+      "key": "preset.saveError",
+      "value": "프리셋 저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "preset.title",
+      "value": "필터 프리셋"
+    },
+    {
+      "key": "preset.userDefined",
+      "value": "사용자 정의 프리셋"
+    },
+    {
+      "key": "preset.withJira.desc",
+      "value": "JIRA 이슈가 연결된 테스트케이스",
+      "updateExisting": true
+    },
+    {
+      "key": "preset.withJira.name",
+      "value": "JIRA 연동"
+    },
+    {
+      "key": "projectManager.memberLoadError",
+      "value": "멤버 목록 조회 실패"
+    },
+    {
+      "key": "rag.analysis.defaultPrompt",
+      "value": "다음 텍스트를 요약하세요:\n\n{chunk_text}"
+    },
+    {
+      "key": "rag.analysis.error.selectConfig",
+      "value": "LLM 설정을 먼저 선택하고 필수 항목을 입력해주세요."
+    },
+    {
+      "key": "rag.analysisJobList.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "rag.analysisJobList.cancelConfirm",
+      "value": "분석을 취소하시겠습니까? 지금까지의 결과는 보존됩니다."
+    },
+    {
+      "key": "rag.analysisJobList.displayedRows",
+      "value": "{from}-{to} / 전체 {count}개"
+    },
+    {
+      "key": "rag.analysisJobList.filter.all",
+      "value": "전체"
+    },
+    {
+      "key": "rag.analysisJobList.loadFailed",
+      "value": "작업 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "rag.analysisJobList.noJobs",
+      "value": "분석 작업이 없습니다."
+    },
+    {
+      "key": "rag.analysisJobList.pause",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.analysisJobList.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "rag.analysisJobList.resume",
+      "value": "재개"
+    },
+    {
+      "key": "rag.analysisJobList.rowsPerPage",
+      "value": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.analysisJobList.status.cancelled",
+      "value": "취소됨"
+    },
+    {
+      "key": "rag.analysisJobList.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "rag.analysisJobList.status.failed",
+      "value": "실패"
+    },
+    {
+      "key": "rag.analysisJobList.status.paused",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.analysisJobList.status.processing",
+      "value": "진행중"
+    },
+    {
+      "key": "rag.analysisJobList.statusFilter",
+      "value": "상태 필터"
+    },
+    {
+      "key": "rag.analysisJobList.title",
+      "value": "LLM 분석 작업 목록"
+    },
+    {
+      "key": "rag.analysisJobList.viewDetails",
+      "value": "상세보기"
+    },
+    {
+      "key": "rag.analysisSummaryManager.loadError",
+      "value": "요약 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noAnalysisResults",
+      "value": "분석 결과가 없습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResults",
+      "value": "분석이 완료되었지만 결과가 없습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResultsError",
+      "value": "분석이 완료되었지만 결과 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.batch.actualCost",
+      "value": "실제 사용 비용"
+    },
+    {
+      "key": "rag.batch.buttonContinue",
+      "value": "계속"
+    },
+    {
+      "key": "rag.batch.buttonPause",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.batch.buttonStop",
+      "value": "중단"
+    },
+    {
+      "key": "rag.batch.chunksRemaining",
+      "value": "{remainingChunks} 개 청크 남음"
+    },
+    {
+      "key": "rag.batch.continue",
+      "value": "계속"
+    },
+    {
+      "key": "rag.batch.continueDesc",
+      "value": "다음 배치 처리"
+    },
+    {
+      "key": "rag.batch.info",
+      "value": "배치 단위 처리가 완료되었습니다. 계속 진행하면 다음 배치가 처리됩니다."
+    },
+    {
+      "key": "rag.batch.pause",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.batch.pauseDesc",
+      "value": "나중에 재개 가능"
+    },
+    {
+      "key": "rag.batch.processed",
+      "value": "{processedChunks} / {totalChunks} 청크 처리 완료"
+    },
+    {
+      "key": "rag.batch.processing",
+      "value": "처리 중..."
+    },
+    {
+      "key": "rag.batch.progress",
+      "value": "진행 상황"
+    },
+    {
+      "key": "rag.batch.remainingWork",
+      "value": "남은 작업"
+    },
+    {
+      "key": "rag.batch.stop",
+      "value": "중단"
+    },
+    {
+      "key": "rag.batch.stopDesc",
+      "value": "분석 완전 종료 (지금까지 결과는 보존)"
+    },
+    {
+      "key": "rag.batch.title",
+      "value": "배치 처리 완료 - 계속하시겠습니까?"
+    },
+    {
+      "key": "rag.batch.tokensUsed",
+      "value": "사용된 토큰"
+    },
+    {
+      "key": "rag.batch.totalCost",
+      "value": "누적 비용"
+    },
+    {
+      "key": "rag.document.action.download",
+      "value": "다운로드"
+    },
+    {
+      "key": "rag.document.action.preview",
+      "value": "미리보기"
+    },
+    {
+      "key": "rag.document.chunk.loadError",
+      "value": "청크 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.chunk.loadMoreError",
+      "value": "추가 청크 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.file.downloadError",
+      "value": "파일 다운로드에 실패했습니다."
+    },
+    {
+      "key": "rag.document.global.promoteFailed",
+      "value": "공통 문서 이동에 실패했습니다."
+    },
+    {
+      "key": "rag.document.global.requestFailed",
+      "value": "공통 문서 등록 요청에 실패했습니다."
+    },
+    {
+      "key": "rag.document.pdf.loadError",
+      "value": "PDF를 불러올 수 없습니다."
+    },
+    {
+      "key": "rag.manager.disabled",
+      "value": "RAG (AI 문서) 기능이 시스템 관리자에 의해 임시 비활성화되었습니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.chunks",
+      "value": "청크"
+    },
+    {
+      "key": "rag.resumeAnalysis.description",
+      "value": "이 문서에 대한 LLM 분석이 이미 진행 중이거나 일시정지되어 있습니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.paused",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.resumeAnalysis.processing",
+      "value": "진행 중"
+    },
+    {
+      "key": "rag.resumeAnalysis.progress",
+      "value": "분석 진행률"
+    },
+    {
+      "key": "rag.resumeAnalysis.question",
+      "value": "어떻게 하시겠습니까?"
+    },
+    {
+      "key": "rag.resumeAnalysis.restart",
+      "value": "처음부터 시작"
+    },
+    {
+      "key": "rag.resumeAnalysis.restartDescription",
+      "value": "기존 진행 내역을 모두 삭제하고 1번 청크부터 다시 분석합니다. (이미 분석된 {count}개 청크의 비용이 다시 발생합니다)"
+    },
+    {
+      "key": "rag.resumeAnalysis.resume",
+      "value": "이어서 하기"
+    },
+    {
+      "key": "rag.resumeAnalysis.resumeDescription",
+      "value": "기존 진행 내역을 유지하고 {nextChunk}번 청크부터 계속 분석합니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.status",
+      "value": "진행 상태:"
+    },
+    {
+      "key": "rag.resumeAnalysis.title",
+      "value": "기존 분석 진행 내역 발견"
+    },
+    {
+      "key": "rag.similar.disabled",
+      "value": "RAG (AI 문서) 기능이 시스템 관리자에 의해 임시 비활성화되었습니다."
+    },
+    {
+      "key": "rag.similar.searchFailed",
+      "value": "검색에 실패했습니다."
+    },
+    {
+      "key": "rag.summary.dialog.analysisResults",
+      "value": "LLM 분석 결과 요약"
+    },
+    {
+      "key": "rag.summary.dialog.analyzedChunks",
+      "value": "분석 완료: {count}개"
+    },
+    {
+      "key": "rag.summary.dialog.errorMessage",
+      "value": "분석 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "rag.summary.dialog.notStartedMessage",
+      "value": "아직 LLM 분석이 실행되지 않았습니다. 문서 목록에서 LLM 분석을 시작해주세요."
+    },
+    {
+      "key": "rag.summary.dialog.processingMessage",
+      "value": "LLM 분석이 진행 중입니다. 잠시 후 다시 확인해주세요."
+    },
+    {
+      "key": "rag.summary.dialog.title",
+      "value": "LLM 분석 요약 - {name}"
+    },
+    {
+      "key": "rag.summary.dialog.totalChunks",
+      "value": "총 {count}개 청크"
+    },
+    {
+      "key": "rag.summary.dialog.uploadDate",
+      "value": "업로드: {date}"
+    },
+    {
+      "key": "rag.summary.empty",
+      "value": "LLM 분석이 완료된 문서가 없습니다."
+    },
+    {
+      "key": "rag.summary.emptyDescription",
+      "value": "문서를 업로드하고 LLM 분석을 실행해주세요."
+    },
+    {
+      "key": "rag.summary.loading",
+      "value": "요약 목록을 불러오는 중..."
+    },
+    {
+      "key": "rag.summary.pagination.rowsPerPage",
+      "value": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.summary.status.cancelled",
+      "value": "취소됨"
+    },
+    {
+      "key": "rag.summary.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "rag.summary.status.error",
+      "value": "실패"
+    },
+    {
+      "key": "rag.summary.status.notStarted",
+      "value": "미분석"
+    },
+    {
+      "key": "rag.summary.status.paused",
+      "value": "일시정지"
+    },
+    {
+      "key": "rag.summary.status.processing",
+      "value": "진행 중"
+    },
+    {
+      "key": "rag.summary.status.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "rag.summary.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "rag.summary.table.chunks",
+      "value": "청크 수"
+    },
+    {
+      "key": "rag.summary.table.fileName",
+      "value": "문서명"
+    },
+    {
+      "key": "rag.summary.table.progress",
+      "value": "진행률"
+    },
+    {
+      "key": "rag.summary.table.status",
+      "value": "상태"
+    },
+    {
+      "key": "rag.summary.table.uploadDate",
+      "value": "업로드 일시"
+    },
+    {
+      "key": "rag.summary.title",
+      "value": "분석 요약 관리 ({count}개 문서)"
+    },
+    {
+      "key": "rag.summary.tooltip.exitFullscreen",
+      "value": "전체화면 종료"
+    },
+    {
+      "key": "rag.summary.tooltip.fullscreen",
+      "value": "전체화면"
+    },
+    {
+      "key": "rag.summary.tooltip.startAnalysis",
+      "value": "LLM 분석 시작"
+    },
+    {
+      "key": "rag.summary.tooltip.viewSummary",
+      "value": "요약 보기"
+    },
+    {
+      "key": "rag.summaryEdit.addBtn",
+      "value": "추가"
+    },
+    {
+      "key": "rag.summaryEdit.cancelBtn",
+      "value": "취소"
+    },
+    {
+      "key": "rag.summaryEdit.contentField",
+      "value": "요약 내용"
+    },
+    {
+      "key": "rag.summaryEdit.contentPlaceholder",
+      "value": "분석 결과를 요약하여 작성해주세요..."
+    },
+    {
+      "key": "rag.summaryEdit.contentRequired",
+      "value": "요약 내용을 입력해주세요."
+    },
+    {
+      "key": "rag.summaryEdit.editTitle",
+      "value": "요약 편집"
+    },
+    {
+      "key": "rag.summaryEdit.newTagField",
+      "value": "새 태그"
+    },
+    {
+      "key": "rag.summaryEdit.newTitle",
+      "value": "새 요약 작성"
+    },
+    {
+      "key": "rag.summaryEdit.noTags",
+      "value": "태그가 없습니다"
+    },
+    {
+      "key": "rag.summaryEdit.private",
+      "value": "비공개"
+    },
+    {
+      "key": "rag.summaryEdit.privateDesc",
+      "value": "나만 이 요약을 볼 수 있습니다"
+    },
+    {
+      "key": "rag.summaryEdit.public",
+      "value": "공개"
+    },
+    {
+      "key": "rag.summaryEdit.publicDesc",
+      "value": "모든 사용자가 이 요약을 볼 수 있습니다"
+    },
+    {
+      "key": "rag.summaryEdit.saveBtn",
+      "value": "저장"
+    },
+    {
+      "key": "rag.summaryEdit.saveFailed",
+      "value": "요약 저장에 실패했습니다."
+    },
+    {
+      "key": "rag.summaryEdit.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "rag.summaryEdit.tagExists",
+      "value": "이미 추가된 태그입니다."
+    },
+    {
+      "key": "rag.summaryEdit.tagPlaceholder",
+      "value": "태그 입력 후 Enter 또는 추가 버튼"
+    },
+    {
+      "key": "rag.summaryEdit.tagsLabel",
+      "value": "태그"
+    },
+    {
+      "key": "rag.summaryEdit.titleField",
+      "value": "제목"
+    },
+    {
+      "key": "rag.summaryEdit.titleRequired",
+      "value": "제목을 입력해주세요."
+    },
+    {
+      "key": "rag.upload.error.uploadFailed",
+      "value": "문서 업로드에 실패했습니다."
+    },
+    {
+      "key": "ragChatInterface.sendError",
+      "value": "메시지 전송에 실패했습니다."
+    },
+    {
+      "key": "rateLimitDialog.retryCountdown",
+      "value": "재시도 ({countdown}초) / Retry ({countdown}s)"
+    },
+    {
+      "key": "rateLimitDialog.retryNow",
+      "value": "지금 재시도 / Retry now"
+    },
+    {
+      "key": "rateLimitDialog.title",
+      "value": "🚨 요청 제한 초과 / Request Limit Exceeded"
+    },
+    {
+      "key": "rateLimitDialog.tooManyRequests",
+      "value": "동일 IP에서 1초에 60번 이상 요청이 발생했습니다."
+    },
+    {
+      "key": "scheduler.activeStatus",
+      "value": "활성 상태"
+    },
+    {
+      "key": "scheduler.detailsTitle",
+      "value": "스케줄 상세 정보"
+    },
+    {
+      "key": "scheduler.lastUpdated",
+      "value": "최근 업데이트: {time}"
+    },
+    {
+      "key": "scheduler.loadFailed",
+      "value": "스케줄러 정보를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "scheduler.normalOperation",
+      "value": "정상 동작"
+    },
+    {
+      "key": "scheduler.timezone",
+      "value": "서버 시간대"
+    },
+    {
+      "key": "scheduler.totalTasks",
+      "value": "총 스케줄 작업"
+    },
+    {
+      "key": "systemDashboard.independentProject",
+      "value": "독립 프로젝트"
+    },
+    {
+      "key": "testExecution.error.loadFailed",
+      "value": "실행 정보를 불러오지 못했습니다."
+    },
+    {
+      "key": "testExecution.error.saveSuccessBut",
+      "value": "저장은 성공했으나"
+    },
+    {
+      "key": "testExecution.error.startFailed",
+      "value": "실행 시작 중 오류"
+    },
+    {
+      "key": "testExecution.error.status",
+      "value": "상태"
+    },
+    {
+      "key": "testExecution.error.testPlanFetchFailed",
+      "value": "API에서 테스트플랜 조회 실패"
+    },
+    {
+      "key": "testExecution.error.testPlanNotFound",
+      "value": "테스트 플랜을 찾을 수 없습니다"
+    },
+    {
+      "key": "testExecution.error.unknown",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "testExecution.form.fullPageNavError",
+      "value": "전체 화면 네비게이션 실패: projectId, executionId, testCaseId 중 하나가 없습니다"
+    },
+    {
+      "key": "testExecution.prevResults.deleteError",
+      "value": "삭제 실패"
+    },
+    {
+      "key": "testExecution.prevResults.deleteErrorOccurred",
+      "value": "삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testExecution.prevResults.deleteSuccess",
+      "value": "테스트 결과가 삭제되었습니다."
+    },
+    {
+      "key": "testExecution.prevResults.unknownError",
+      "value": "알 수 없는 오류"
+    },
+    {
+      "key": "testExecution.success.immediateStart",
+      "value": "테스트 실행 '{name}'이 성공적으로 저장되고 시작되었습니다. 이제 테스트케이스별 결과를 입력할 수 있습니다.",
+      "updateExisting": true
+    },
+    {
+      "key": "testResult.chart.cases",
+      "value": "건"
+    },
+    {
+      "key": "testResult.detailReport.advancedFilter",
+      "value": "고급 필터"
+    },
+    {
+      "key": "testResult.detailReport.advancedSearchOptions",
+      "value": "복합 검색 옵션"
+    },
+    {
+      "key": "testResult.detailReport.avgExecutionTime",
+      "value": "평균 실행시간"
+    },
+    {
+      "key": "testResult.detailReport.cachedItems",
+      "value": "캐시된 항목: {size}/10"
+    },
+    {
+      "key": "testResult.detailReport.caseSensitive",
+      "value": "대소문자 구분"
+    },
+    {
+      "key": "testResult.detailReport.clearCache",
+      "value": "캐시 초기화"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutedAt",
+      "value": "실행 일시"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutor",
+      "value": "실행자"
+    },
+    {
+      "key": "testResult.detailReport.columnFolderPath",
+      "value": "폴더 경로"
+    },
+    {
+      "key": "testResult.detailReport.columnNotes",
+      "value": "비고"
+    },
+    {
+      "key": "testResult.detailReport.columnResult",
+      "value": "결과"
+    },
+    {
+      "key": "testResult.detailReport.columnTestCase",
+      "value": "테스트케이스",
+      "updateExisting": true
+    },
+    {
+      "key": "testResult.detailReport.custom",
+      "value": "사용자 정의"
+    },
+    {
+      "key": "testResult.detailReport.dateRange",
+      "value": "날짜 범위"
+    },
+    {
+      "key": "testResult.detailReport.endDate",
+      "value": "종료 날짜"
+    },
+    {
+      "key": "testResult.detailReport.exactMatch",
+      "value": "완전 일치"
+    },
+    {
+      "key": "testResult.detailReport.excludeTerms",
+      "value": "제외할 검색어"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsHelper",
+      "value": "이 단어들이 포함된 결과는 제외됩니다"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsPlaceholder",
+      "value": "쉼표로 구분하여 입력"
+    },
+    {
+      "key": "testResult.detailReport.executionRate",
+      "value": "실행률"
+    },
+    {
+      "key": "testResult.detailReport.filterApplied",
+      "value": "필터 적용됨"
+    },
+    {
+      "key": "testResult.detailReport.hasJiraIssue",
+      "value": "JIRA 이슈 연결됨"
+    },
+    {
+      "key": "testResult.detailReport.hasNotes",
+      "value": "비고 있음"
+    },
+    {
+      "key": "testResult.detailReport.lazyLoading",
+      "value": "지연 로딩"
+    },
+    {
+      "key": "testResult.detailReport.minutesUnit",
+      "value": "분"
+    },
+    {
+      "key": "testResult.detailReport.noResults",
+      "value": "조건에 맞는 테스트 결과가 없습니다"
+    },
+    {
+      "key": "testResult.detailReport.passRate",
+      "value": "통과율"
+    },
+    {
+      "key": "testResult.detailReport.performanceOptimization",
+      "value": "성능 최적화"
+    },
+    {
+      "key": "testResult.detailReport.recentDays",
+      "value": "최근 7일 이내"
+    },
+    {
+      "key": "testResult.detailReport.resetFilter",
+      "value": "필터 초기화"
+    },
+    {
+      "key": "testResult.detailReport.resultLabel",
+      "value": "테스트 결과"
+    },
+    {
+      "key": "testResult.detailReport.searchLabel",
+      "value": "통합 검색"
+    },
+    {
+      "key": "testResult.detailReport.startDate",
+      "value": "시작 날짜"
+    },
+    {
+      "key": "testResult.detailReport.thisMonth",
+      "value": "이번 달"
+    },
+    {
+      "key": "testResult.detailReport.thisWeek",
+      "value": "이번 주"
+    },
+    {
+      "key": "testResult.detailReport.title",
+      "value": "상세 리포트"
+    },
+    {
+      "key": "testResult.detailReport.today",
+      "value": "오늘"
+    },
+    {
+      "key": "testResult.detailReport.totalTestCases",
+      "value": "총 테스트케이스",
+      "updateExisting": true
+    },
+    {
+      "key": "testResult.detailReport.useRegex",
+      "value": "정규표현식 사용"
+    },
+    {
+      "key": "testResult.detailReport.virtualScrolling",
+      "value": "가상 스크롤링"
+    },
+    {
+      "key": "testResult.error.fileUploadError",
+      "value": "파일 업로드 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testResult.error.uploadErrorDetail",
+      "value": "파일 업로드 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testResult.error.uploadFailed",
+      "value": "파일 업로드 실패: {filename}"
+    },
+    {
+      "key": "testResult.export.pdf.summary.executedValue",
+      "value": "{count}건 실행됨"
+    },
+    {
+      "key": "testResult.export.pdf.summary.jiraLinkedValue",
+      "value": "{count}건"
+    },
+    {
+      "key": "testResult.export.pdf.summary.passValue",
+      "value": "{count}건 통과됨"
+    },
+    {
+      "key": "testResult.export.pdf.summary.totalValue",
+      "value": "{count}건"
+    },
+    {
+      "key": "testResult.form.detectedIssues",
+      "value": "감지된 이슈:"
+    },
+    {
+      "key": "testResult.form.jiraCommentTooltip",
+      "value": "JIRA 이슈에 테스트 결과 코멘트 추가"
+    },
+    {
+      "key": "testResult.header.saveError",
+      "value": "자동 저장 실패"
+    },
+    {
+      "key": "testResult.header.saveFailed",
+      "value": "자동 저장 실패"
+    },
+    {
+      "key": "testResult.header.saved",
+      "value": "저장됨"
+    },
+    {
+      "key": "testResult.header.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "testResult.pieChart.totalCaseCountWithCount",
+      "value": "{label}: {count}건"
+    },
+    {
+      "key": "testResultDashboard.chart.executionCount",
+      "value": "{count}개 실행"
+    },
+    {
+      "key": "testResultEdit.permissions.active",
+      "value": "활성"
+    },
+    {
+      "key": "testResultEdit.permissions.apply",
+      "value": "적용"
+    },
+    {
+      "key": "testResultEdit.permissions.applyFailed",
+      "value": "편집본 적용 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.approve",
+      "value": "승인"
+    },
+    {
+      "key": "testResultEdit.permissions.approveFailed",
+      "value": "편집본 승인 처리 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.loadFailed",
+      "value": "권한 데이터 로드 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.myEdits",
+      "value": "내 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.myEditsTab",
+      "value": "내 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.noMyEdits",
+      "value": "생성한 편집본이 없습니다."
+    },
+    {
+      "key": "testResultEdit.permissions.noPendingEdits",
+      "value": "승인 대기 중인 편집본이 없습니다."
+    },
+    {
+      "key": "testResultEdit.permissions.pendingApprovals",
+      "value": "승인 대기 중인 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.pendingTab",
+      "value": "승인 대기"
+    },
+    {
+      "key": "testResultEdit.permissions.reject",
+      "value": "거부"
+    },
+    {
+      "key": "testResultEdit.permissions.statistics",
+      "value": "편집 통계"
+    },
+    {
+      "key": "testResultEdit.permissions.statisticsTab",
+      "value": "통계"
+    },
+    {
+      "key": "testResultEdit.permissions.testCase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "testResultEdit.permissions.title",
+      "value": "편집 권한 관리"
+    },
+    {
+      "key": "testResultEdit.statistics.applied",
+      "value": "적용됨"
+    },
+    {
+      "key": "testResultEdit.statistics.approvalRate",
+      "value": "승인율"
+    },
+    {
+      "key": "testResultEdit.statistics.approved",
+      "value": "승인됨: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.detailed",
+      "value": "상세 통계"
+    },
+    {
+      "key": "testResultEdit.statistics.draft",
+      "value": "임시저장: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.pending",
+      "value": "승인 대기"
+    },
+    {
+      "key": "testResultEdit.statistics.rejected",
+      "value": "거부됨: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.reverted",
+      "value": "되돌림: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.totalEdits",
+      "value": "전체 편집본"
+    },
+    {
+      "key": "testResultEditDialog.activeEditExists",
+      "value": "활성 편집본({name})이 존재합니다."
+    },
+    {
+      "key": "testResultEditDialog.add",
+      "value": "추가"
+    },
+    {
+      "key": "testResultEditDialog.addTag",
+      "value": "태그 추가"
+    },
+    {
+      "key": "testResultEditDialog.apply",
+      "value": "적용"
+    },
+    {
+      "key": "testResultEditDialog.approve",
+      "value": "승인"
+    },
+    {
+      "key": "testResultEditDialog.blocked",
+      "value": "차단됨 (BLOCKED)"
+    },
+    {
+      "key": "testResultEditDialog.editContent",
+      "value": "편집 내용"
+    },
+    {
+      "key": "testResultEditDialog.editHistory",
+      "value": "편집 이력"
+    },
+    {
+      "key": "testResultEditDialog.editHistoryToggle",
+      "value": "편집 이력 {action}"
+    },
+    {
+      "key": "testResultEditDialog.editReasonLabel",
+      "value": "편집 이유"
+    },
+    {
+      "key": "testResultEditDialog.editReasonPlaceholder",
+      "value": "편집하는 이유를 입력해주세요..."
+    },
+    {
+      "key": "testResultEditDialog.editReasonRequired",
+      "value": "편집 이유는 필수입니다"
+    },
+    {
+      "key": "testResultEditDialog.fail",
+      "value": "실패 (FAIL)"
+    },
+    {
+      "key": "testResultEditDialog.jiraId",
+      "value": "JIRA ID"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueExists",
+      "value": "이슈가 존재합니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueInvalid",
+      "value": "존재하지 않는 JIRA 이슈입니다: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKey",
+      "value": "JIRA 이슈 키"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyExample",
+      "value": "예: PRJ-123"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyHelper",
+      "value": "JIRA 이슈 키를 입력하면 존재 여부를 확인합니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFound",
+      "value": "이슈를 찾을 수 없습니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueUrl",
+      "value": "JIRA 이슈 URL"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationError",
+      "value": "이슈 검증 중 오류가 발생했습니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationFailed",
+      "value": "JIRA 이슈 검증 실패: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.noEditHistory",
+      "value": "편집 이력이 없습니다."
+    },
+    {
+      "key": "testResultEditDialog.noEditPermission",
+      "value": "현재 편집 권한이 없습니다."
+    },
+    {
+      "key": "testResultEditDialog.none",
+      "value": "없음"
+    },
+    {
+      "key": "testResultEditDialog.noneAlt",
+      "value": "없음"
+    },
+    {
+      "key": "testResultEditDialog.notRun",
+      "value": "실행 안됨 (NOT_RUN)"
+    },
+    {
+      "key": "testResultEditDialog.notes",
+      "value": "비고"
+    },
+    {
+      "key": "testResultEditDialog.notesLabel",
+      "value": "비고"
+    },
+    {
+      "key": "testResultEditDialog.originalData",
+      "value": "원본 데이터"
+    },
+    {
+      "key": "testResultEditDialog.pass",
+      "value": "통과 (PASS)"
+    },
+    {
+      "key": "testResultEditDialog.reject",
+      "value": "거부"
+    },
+    {
+      "key": "testResultEditDialog.requestApproval",
+      "value": "승인 요청"
+    },
+    {
+      "key": "testResultEditDialog.requestApprovalDescription",
+      "value": "승인 요청하면 관리자의 승인 후 적용됩니다"
+    },
+    {
+      "key": "testResultEditDialog.result",
+      "value": "결과"
+    },
+    {
+      "key": "testResultEditDialog.revert",
+      "value": "되돌리기"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraft",
+      "value": "임시저장"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraftDescription",
+      "value": "임시저장하면 나중에 계속 편집할 수 있습니다"
+    },
+    {
+      "key": "testResultEditDialog.testCaseName",
+      "value": "테스트케이스명"
+    },
+    {
+      "key": "testResultEditDialog.testCaseNameLabel",
+      "value": "테스트케이스명"
+    },
+    {
+      "key": "testResultEditDialog.testResultLabel",
+      "value": "테스트 결과"
+    },
+    {
+      "key": "testResultEditDialog.title",
+      "value": "테스트 결과 편집"
+    },
+    {
+      "key": "testResultEditDialog.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "testcase.details.executedAt",
+      "value": "실행 일시"
+    },
+    {
+      "key": "testcase.details.executor",
+      "value": "실행자"
+    },
+    {
+      "key": "testcase.details.folderPath",
+      "value": "폴더 경로"
+    },
+    {
+      "key": "testcase.details.result",
+      "value": "실행 결과"
+    },
+    {
+      "key": "testcase.details.title",
+      "value": "테스트케이스 상세 정보",
+      "updateExisting": true
+    },
+    {
+      "key": "testcase.dragMultiple",
+      "value": "{name} 외 {count}개"
+    },
+    {
+      "key": "testcase.dragToMove",
+      "value": "드래그해서 위치 이동"
+    },
+    {
+      "key": "testcase.filter.activeFilters",
+      "value": "활성 필터:"
+    },
+    {
+      "key": "testcase.filter.allOption",
+      "value": "전체"
+    },
+    {
+      "key": "testcase.filter.createdDateFrom",
+      "value": "생성일 시작"
+    },
+    {
+      "key": "testcase.filter.createdDateTo",
+      "value": "생성일 종료"
+    },
+    {
+      "key": "testcase.filter.hasResults",
+      "value": "실행 결과 있음"
+    },
+    {
+      "key": "testcase.filter.hasSteps",
+      "value": "테스트 단계 있음"
+    },
+    {
+      "key": "testcase.filter.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "testcase.filter.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "testcase.filter.priority.medium",
+      "value": "보통"
+    },
+    {
+      "key": "testcase.filter.priorityChip",
+      "value": "우선순위: {label}"
+    },
+    {
+      "key": "testcase.filter.priorityLabel",
+      "value": "우선순위"
+    },
+    {
+      "key": "testcase.filter.projectLabel",
+      "value": "프로젝트"
+    },
+    {
+      "key": "testcase.filter.projectsChip",
+      "value": "프로젝트: {count}개"
+    },
+    {
+      "key": "testcase.filter.resetButton",
+      "value": "필터 초기화"
+    },
+    {
+      "key": "testcase.filter.status.fail",
+      "value": "실패"
+    },
+    {
+      "key": "testcase.filter.status.pass",
+      "value": "통과"
+    },
+    {
+      "key": "testcase.filter.status.pending",
+      "value": "대기"
+    },
+    {
+      "key": "testcase.filter.status.skip",
+      "value": "건너뜀"
+    },
+    {
+      "key": "testcase.filter.statusLabel",
+      "value": "실행 상태"
+    },
+    {
+      "key": "testcase.filter.tagLabel",
+      "value": "태그"
+    },
+    {
+      "key": "testcase.filter.tagPlaceholder",
+      "value": "태그를 선택하세요..."
+    },
+    {
+      "key": "testcase.filter.tagsChip",
+      "value": "태그: {count}개"
+    },
+    {
+      "key": "testcase.filter.type.folder",
+      "value": "폴더"
+    },
+    {
+      "key": "testcase.filter.type.systemFolder",
+      "value": "시스템 폴더"
+    },
+    {
+      "key": "testcase.filter.type.testcase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "testcase.filter.typeChip",
+      "value": "유형: {label}"
+    },
+    {
+      "key": "testcase.filter.typeLabel",
+      "value": "유형"
+    },
+    {
+      "key": "testcase.filter.updatedDateFrom",
+      "value": "수정일 시작"
+    },
+    {
+      "key": "testcase.filter.updatedDateTo",
+      "value": "수정일 종료"
+    },
+    {
+      "key": "testcase.message.confirmTagCleanup",
+      "value": "이전 폴더의 태그 [{tags}]를 삭제하시겠습니까?\n'예'를 선택하면 해당 태그가 삭제되고, '아니오'를 선택하면 유지됩니다."
+    },
+    {
+      "key": "testcase.noParent",
+      "value": "상위없음"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSavePartialFailure",
+      "value": "⚠️ 배치 저장 부분 실패:\n✅ 성공: {success}개\n❌ 실패: {failure}개"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSaveSuccess",
+      "value": "✅ 배치 저장 완료: 폴더 {folders}개, 테스트케이스 {testcases}개"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "value": "항목 삭제 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteRowsTooltip",
+      "value": "{count}개 행 삭제"
+    },
+    {
+      "key": "testcase.spreadsheet.errorsTitle",
+      "value": "🚨 해결이 필요한 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.excelExportError",
+      "value": "Excel 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.folderAdded",
+      "value": "폴더 \"{folderName}\"이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.folderNameFormat",
+      "value": "{name} 폴더"
+    },
+    {
+      "key": "testcase.spreadsheet.insertAboveTooltip",
+      "value": "{row}번 행 위에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.insertBelowTooltip",
+      "value": "{row}번 행 아래에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.loadingData",
+      "value": "테스트케이스 데이터를 불러오고 있습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.noValidItemsToDelete",
+      "value": "삭제할 유효한 항목이 없습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "value": "PDF 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.refreshError",
+      "value": "새로고침 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.refreshSuccess",
+      "value": "최신 데이터로 새로고침되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.renderError",
+      "value": "스프레드시트 렌더링 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedAbove",
+      "value": "{rowNum}번 행 위에 {count}개 새 행이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBelow",
+      "value": "{rowNum}번 행 아래에 {count}개 새 행이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBottom",
+      "value": "{count}개 행이 맨 아래에 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsDeleted",
+      "value": "{count}개 행이 삭제되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.saveError",
+      "value": "저장 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirst",
+      "value": "행을 먼저 선택해주세요."
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirstTooltip",
+      "value": "행을 먼저 선택하세요"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowToDelete",
+      "value": "삭제할 행을 선택해주세요."
+    },
+    {
+      "key": "testcase.spreadsheet.stepCountChanged",
+      "value": "스텝 수가 {count}개로 변경되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "value": "검증 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailedTitle",
+      "value": "⚠️ 데이터 검증 실패"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailure",
+      "value": "검증 완료: {errors}개 오류, {warnings}개 경고 발견"
+    },
+    {
+      "key": "testcase.spreadsheet.validationSuccess",
+      "value": "검증 완료: 모든 데이터가 유효합니다 ({rows}개 행)"
+    },
+    {
+      "key": "testcase.tree.error.conflictingPositions",
+      "value": "beforeId와 afterId는 동시에 지정할 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.closeButton",
+      "value": "닫기"
+    },
+    {
+      "key": "testcaseAttachments.deleteConfirm",
+      "value": "이 파일을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testcaseAttachments.deleteInlineConfirm",
+      "value": "이 이미지는 테스트케이스 본문에 삽입되어 있습니다. 삭제하면 본문에서 이미지가 표시되지 않습니다. 삭제하시겠습니까?"
+    },
+    {
+      "key": "testcaseAttachments.deleteError",
+      "value": "파일 삭제에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.deleteTooltip",
+      "value": "삭제"
+    },
+    {
+      "key": "testcaseAttachments.descriptionLabel",
+      "value": "파일 설명 (선택사항)"
+    },
+    {
+      "key": "testcaseAttachments.descriptionPlaceholder",
+      "value": "이 파일에 대한 간단한 설명을 입력하세요"
+    },
+    {
+      "key": "testcaseAttachments.downloadError",
+      "value": "파일 다운로드에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.staleError",
+      "value": "첨부파일을 찾을 수 없습니다. 삭제된 것 같아 목록을 새로고침했습니다."
+    },
+    {
+      "key": "testcaseAttachments.downloadToPreview",
+      "value": "파일을 다운로드하여 확인해주세요."
+    },
+    {
+      "key": "testcaseAttachments.downloadTooltip",
+      "value": "다운로드"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "value": "첨부파일 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.imageLoadError",
+      "value": "이미지를 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.loadingFile",
+      "value": "파일을 불러오는 중..."
+    },
+    {
+      "key": "testcaseAttachments.noFiles",
+      "value": "첨부된 파일이 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.pdfLoadError",
+      "value": "PDF를 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.previewDownloadButton",
+      "value": "다운로드"
+    },
+    {
+      "key": "testcaseAttachments.previewTooltip",
+      "value": "미리보기"
+    },
+    {
+      "key": "testcaseAttachments.selectedFile",
+      "value": "선택한 파일"
+    },
+    {
+      "key": "testcaseAttachments.tableAction",
+      "value": "작업"
+    },
+    {
+      "key": "testcaseAttachments.tableFileName",
+      "value": "파일명"
+    },
+    {
+      "key": "testcaseAttachments.tableSize",
+      "value": "크기"
+    },
+    {
+      "key": "testcaseAttachments.tableType",
+      "value": "종류"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadTime",
+      "value": "업로드 일시"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadedBy",
+      "value": "업로드자"
+    },
+    {
+      "key": "testcaseAttachments.textFileLoadError",
+      "value": "텍스트 파일을 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.title",
+      "value": "첨부파일"
+    },
+    {
+      "key": "testcaseAttachments.unsupportedFormat",
+      "value": "미리보기를 지원하지 않는 파일 형식입니다"
+    },
+    {
+      "key": "testcaseAttachments.uploadButton",
+      "value": "파일 업로드"
+    },
+    {
+      "key": "testcaseAttachments.uploadDialogTitle",
+      "value": "파일 업로드"
+    },
+    {
+      "key": "testcaseAttachments.uploadError",
+      "value": "파일 업로드에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.uploading",
+      "value": "업로드 중..."
+    },
+    {
+      "key": "testcaseAttachments.uploadingButton",
+      "value": "업로드 중..."
+    },
+    {
+      "key": "testresult.notExecuted",
+      "value": "미실행"
+    },
+    {
+      "key": "translation.cacheRefreshError",
+      "value": "캐시 초기화 실패: {error}"
+    },
+    {
+      "key": "translation.cacheRefreshSuccess",
+      "value": "캐시가 성공적으로 초기화되었습니다"
+    },
+    {
+      "key": "translation.categoryLabel",
+      "value": "카테고리: {category}"
+    },
+    {
+      "key": "translation.categoryLoadError",
+      "value": "카테고리 목록 로드 실패:"
+    },
+    {
+      "key": "translation.completeness",
+      "value": "완성도"
+    },
+    {
+      "key": "translation.csvExportError",
+      "value": "CSV 내보내기 실패: {error}"
+    },
+    {
+      "key": "translation.csvExportSuccess",
+      "value": "CSV 파일이 성공적으로 다운로드되었습니다"
+    },
+    {
+      "key": "translation.csvFileRequired",
+      "value": "CSV 파일을 선택해주세요"
+    },
+    {
+      "key": "translation.csvImportError",
+      "value": "CSV 가져오기 실패: {error}"
+    },
+    {
+      "key": "translation.csvImportErrorDetails",
+      "value": "오류 세부사항:"
+    },
+    {
+      "key": "translation.csvImportMoreErrors",
+      "value": "그 외 {count}개 오류"
+    },
+    {
+      "key": "translation.keyCreateError",
+      "value": "번역 키 생성 실패: {error}"
+    },
+    {
+      "key": "translation.keyCreateSuccess",
+      "value": "번역 키가 성공적으로 생성되었습니다"
+    },
+    {
+      "key": "translation.keyDeleteConfirm",
+      "value": "정말로 이 번역 키를 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.keyDeleteError",
+      "value": "번역 키 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.keyDeleteSuccess",
+      "value": "번역 키가 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.keyLoadError",
+      "value": "번역 키 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.keyUpdateError",
+      "value": "번역 키 업데이트 실패: {error}"
+    },
+    {
+      "key": "translation.keyUpdateSuccess",
+      "value": "번역 키가 성공적으로 업데이트되었습니다"
+    },
+    {
+      "key": "translation.languageCreateError",
+      "value": "언어 생성 실패: {error}"
+    },
+    {
+      "key": "translation.languageCreateSuccess",
+      "value": "언어가 성공적으로 생성되었습니다"
+    },
+    {
+      "key": "translation.languageDeleteConfirm",
+      "value": "정말로 이 언어를 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.languageDeleteError",
+      "value": "언어 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.languageDeleteSuccess",
+      "value": "언어가 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.languageLoadError",
+      "value": "언어 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.languageUpdateError",
+      "value": "언어 업데이트 실패: {error}"
+    },
+    {
+      "key": "translation.languageUpdateSuccess",
+      "value": "언어가 성공적으로 업데이트되었습니다"
+    },
+    {
+      "key": "translation.statisticsLoadError",
+      "value": "통계를 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.translationDeleteConfirm",
+      "value": "정말로 이 번역을 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.translationDeleteError",
+      "value": "번역 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.translationDeleteSuccess",
+      "value": "번역이 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.translationLoadError",
+      "value": "번역 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.translationSaveError",
+      "value": "번역 저장 실패: {error}"
+    },
+    {
+      "key": "translation.translationSaveSuccess",
+      "value": "번역이 성공적으로 저장되었습니다"
+    },
+    {
+      "key": "tree.orphan.description",
+      "value": "상위 폴더가 삭제되거나 접근할 수 없어 길을 잃은 항목들입니다."
+    },
+    {
+      "key": "tree.orphan.name",
+      "value": "[미할당 항목]"
+    },
+    {
+      "key": "trend.analysisType.byExecutor",
+      "value": "실행자별"
+    },
+    {
+      "key": "trend.analysisType.byTestPlan",
+      "value": "테스트플랜별"
+    },
+    {
+      "key": "trend.analysisType.timeline",
+      "value": "시간별 추이"
+    },
+    {
+      "key": "trend.common.notSpecified",
+      "value": "미지정"
+    },
+    {
+      "key": "trend.dateFormat.yearMonth",
+      "value": "yyyy년 MM월"
+    },
+    {
+      "key": "trend.filter.period",
+      "value": "기간"
+    },
+    {
+      "key": "trend.filter.unit",
+      "value": "단위"
+    },
+    {
+      "key": "trend.grouping.daily",
+      "value": "일별"
+    },
+    {
+      "key": "trend.grouping.monthly",
+      "value": "월별"
+    },
+    {
+      "key": "trend.grouping.weekly",
+      "value": "주별"
+    },
+    {
+      "key": "trend.period.last30days",
+      "value": "최근 30일"
+    },
+    {
+      "key": "trend.period.last7days",
+      "value": "최근 7일"
+    },
+    {
+      "key": "trend.period.last90days",
+      "value": "최근 90일"
+    },
+    {
+      "key": "trend.plan.default",
+      "value": "기본 플랜"
+    },
+    {
+      "key": "trend.trendData.refreshError",
+      "value": "트렌드 데이터 새로고침 실패:"
+    },
+    {
+      "key": "versionComparison.changeType",
+      "value": "변경 유형"
+    },
+    {
+      "key": "versionComparison.changesCount",
+      "value": "{count}개 변경"
+    },
+    {
+      "key": "versionComparison.closeButton",
+      "value": "닫기"
+    },
+    {
+      "key": "versionComparison.comparing",
+      "value": "버전을 비교하고 있습니다..."
+    },
+    {
+      "key": "versionComparison.description",
+      "value": "설명:"
+    },
+    {
+      "key": "versionComparison.expectedResults",
+      "value": "예상 결과:"
+    },
+    {
+      "key": "versionComparison.fetchError",
+      "value": "버전 비교 데이터 조회에 실패했습니다."
+    },
+    {
+      "key": "versionComparison.fieldChanges",
+      "value": "필드 변경"
+    },
+    {
+      "key": "versionComparison.fieldDescription",
+      "value": "설명"
+    },
+    {
+      "key": "versionComparison.fieldExpectedResults",
+      "value": "예상 결과"
+    },
+    {
+      "key": "versionComparison.fieldName",
+      "value": "테스트 이름"
+    },
+    {
+      "key": "versionComparison.fieldPreCondition",
+      "value": "사전 조건"
+    },
+    {
+      "key": "versionComparison.fieldPriority",
+      "value": "우선순위"
+    },
+    {
+      "key": "versionComparison.identicalVersions",
+      "value": "두 버전이 동일합니다"
+    },
+    {
+      "key": "versionComparison.name",
+      "value": "이름:"
+    },
+    {
+      "key": "versionComparison.noChanges",
+      "value": "변경 사항 없음"
+    },
+    {
+      "key": "versionComparison.noDifferences",
+      "value": "선택한 버전들 간에 차이점이 없습니다."
+    },
+    {
+      "key": "versionComparison.preCondition",
+      "value": "사전 조건:"
+    },
+    {
+      "key": "versionComparison.priority",
+      "value": "우선순위:"
+    },
+    {
+      "key": "versionComparison.showDetails",
+      "value": "상세 내용 보기"
+    },
+    {
+      "key": "versionComparison.stepChanges",
+      "value": "스텝 변경"
+    },
+    {
+      "key": "versionComparison.summary",
+      "value": "변경 사항 요약"
+    },
+    {
+      "key": "versionComparison.testSteps",
+      "value": "테스트 스텝:"
+    },
+    {
+      "key": "versionComparison.testStepsChanges",
+      "value": "테스트 스텝"
+    },
+    {
+      "key": "versionComparison.title",
+      "value": "버전 비교"
+    },
+    {
+      "key": "versionComparison.totalChanges",
+      "value": "총 {count}개 변경"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFoundAgain",
+      "value": "이슈를 찾을 수 없습니다"
+    },
+    {
+      "key": "testResult.chart.countWithPct",
+      "value": "{count}건 ({pct}%)"
+    },
+    {
+      "key": "testResult.chart.totalCount",
+      "value": "총 {count}건"
+    },
+    {
+      "key": "testResult.chart.countOnly",
+      "value": "{count}건"
+    },
+    {
+      "key": "rag.chat.defaultConfigSuffix",
+      "value": "(기본)"
+    },
+    {
+      "key": "rag.chat.modelDefault",
+      "value": "설정의 기본 모델"
+    },
+    {
+      "key": "header.userMenu.manual",
+      "value": "사용자 매뉴얼"
+    },
+    {
+      "key": "login.manualLink",
+      "value": "사용자 매뉴얼"
+    },
+    {
+      "key": "manual.viewer.title",
+      "value": "사용자 매뉴얼"
+    },
+    {
+      "key": "manual.viewer.loading",
+      "value": "매뉴얼 로딩 중..."
+    },
+    {
+      "key": "manual.viewer.error",
+      "value": "매뉴얼을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+    },
+    {
+      "key": "manual.viewer.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "manual.viewer.print",
+      "value": "인쇄"
+    },
+    {
+      "key": "manual.viewer.relatedGuides",
+      "value": "관련 가이드"
+    },
+    {
+      "key": "manual.viewer.backToManual",
+      "value": "매뉴얼로 돌아가기"
+    },
+    {
+      "key": "manual.viewer.guideError",
+      "value": "가이드 문서를 불러오지 못했습니다."
+    },
+    {
+      "key": "manual.viewer.intro",
+      "value": "소개"
+    },
+    {
+      "key": "rag.chat.relatedDocuments",
+      "value": "참고 문서:"
+    },
+    {
+      "key": "rag.chat.similarity",
+      "value": "유사도: {percent}%"
+    },
+    {
+      "key": "testResult.barChart.title",
+      "value": "테스트 결과 비교"
+    },
+    {
+      "key": "testCaseResult.error.executionLoad",
+      "value": "테스트 실행 정보를 불러올 수 없습니다."
+    },
+    {
+      "key": "testCaseResult.error.caseLoad",
+      "value": "테스트케이스 정보를 불러올 수 없습니다."
+    },
+    {
+      "key": "junit.version.compressed",
+      "value": "압축됨"
+    },
+    {
+      "key": "testResult.qaSummary.loadError",
+      "value": "QA 총평용 실행 정보 로드 실패:"
+    },
+    {
+      "key": "testResult.qaSummary.saveFailed",
+      "value": "QA 총평 저장 실패:"
+    },
+    {
+      "key": "testResult.error.filteredResultsLoad",
+      "value": "필터링된 테스트 결과를 불러올 수 없습니다"
+    },
+    {
+      "key": "testResult.error.resultsLoad",
+      "value": "테스트 결과를 불러올 수 없습니다"
+    },
+    {
+      "key": "testResult.error.jiraConfig",
+      "value": "JIRA 설정을 불러올 수 없습니다:"
+    },
+    {
+      "key": "testResult.defaultValue.root",
+      "value": "루트"
+    },
+    {
+      "key": "testResult.label.editVersion",
+      "value": "편집본"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "value": "첨부파일 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "value": "항목 삭제 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "value": "검증 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "value": "PDF 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testCase.export.noData",
+      "value": "내보낼 데이터가 없습니다."
+    },
+    {
+      "key": "testCase.export.csvSuccess",
+      "value": "CSV 파일이 다운로드되었습니다: {filename}"
+    },
+    {
+      "key": "testCase.export.csvError",
+      "value": "CSV 다운로드 중 오류가 발생했습니다: {message}"
+    },
+    {
+      "key": "testCase.export.excelSuccess",
+      "value": "Excel 파일이 다운로드되었습니다: {filename}"
+    },
+    {
+      "key": "testCase.export.excelError",
+      "value": "Excel 다운로드 중 오류가 발생했습니다: {message}"
+    },
+    {
+      "key": "error.networkError",
+      "value": "네트워크 연결을 확인해주세요."
+    },
+    {
+      "key": "error.authRequired",
+      "value": "로그인이 필요하거나 권한이 없습니다."
+    },
+    {
+      "key": "error.validationError",
+      "value": "입력한 정보를 확인해주세요."
+    },
+    {
+      "key": "error.serverError",
+      "value": "서버에서 문제가 발생했습니다. 잠시 후 다시 시도해주세요."
+    },
+    {
+      "key": "error.unknownError",
+      "value": "알 수 없는 오류가 발생했습니다."
+    },
+    {
+      "key": "error.sessionExpired",
+      "value": "세션이 만료되었습니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "error.renderingError",
+      "value": "화면을 표시하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "time.justNow",
+      "value": "방금 전"
+    },
+    {
+      "key": "time.minutesAgo",
+      "value": "{n}분 전"
+    },
+    {
+      "key": "time.hoursAgo",
+      "value": "{n}시간 전"
+    },
+    {
+      "key": "time.daysAgo",
+      "value": "{n}일 전"
+    },
+    {
+      "key": "time.zeroSeconds",
+      "value": "0초"
+    },
+    {
+      "key": "time.daysAndHours",
+      "value": "{days}일 {hours}시간"
+    },
+    {
+      "key": "time.daysOnly",
+      "value": "{days}일"
+    },
+    {
+      "key": "time.hoursAndMinutes",
+      "value": "{hours}시간 {minutes}분"
+    },
+    {
+      "key": "time.hoursOnly",
+      "value": "{hours}시간"
+    },
+    {
+      "key": "time.minutesAndSeconds",
+      "value": "{minutes}분 {seconds}초"
+    },
+    {
+      "key": "time.minutesOnly",
+      "value": "{minutes}분"
+    },
+    {
+      "key": "time.secondsOnly",
+      "value": "{seconds}초"
+    },
+    {
+      "key": "validation.password.required",
+      "value": "비밀번호를 입력해주세요."
+    },
+    {
+      "key": "validation.password.minLength",
+      "value": "비밀번호는 8자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.password.lowercase",
+      "value": "소문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.uppercase",
+      "value": "대문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.number",
+      "value": "숫자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.special",
+      "value": "특수문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.username.required",
+      "value": "사용자명을 입력해주세요."
+    },
+    {
+      "key": "validation.username.minLength",
+      "value": "사용자명은 3자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.username.maxLength",
+      "value": "사용자명은 20자 이하여야 합니다."
+    },
+    {
+      "key": "validation.username.invalidChars",
+      "value": "사용자명은 영문, 숫자, 언더스코어, 하이픈만 사용할 수 있습니다."
+    },
+    {
+      "key": "validation.required.message",
+      "value": "{fieldName}는 필수 입력 항목입니다."
+    },
+    {
+      "key": "validation.length.notString",
+      "value": "{fieldName}는 문자열이어야 합니다."
+    },
+    {
+      "key": "validation.length.tooShort",
+      "value": "{fieldName}는 {minLength}자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.length.tooLong",
+      "value": "{fieldName}는 {maxLength}자 이하여야 합니다."
+    },
+    {
+      "key": "validation.number.notValid",
+      "value": "{fieldName}는 유효한 숫자여야 합니다."
+    },
+    {
+      "key": "validation.number.tooSmall",
+      "value": "{fieldName}는 {min} 이상이어야 합니다."
+    },
+    {
+      "key": "validation.number.tooLarge",
+      "value": "{fieldName}는 {max} 이하여야 합니다."
+    },
+    {
+      "key": "testcase.form.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testcase.form.deleteConfirm",
+      "value": "이 테스트케이스를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "testcase.form.deleteError",
+      "value": "삭제 중 오류가 발생했습니다."
+    }
+  ]
+}

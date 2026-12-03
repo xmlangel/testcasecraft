@@ -1,0 +1,1407 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "login.title",
+      "value": "Login"
+    },
+    {
+      "key": "login.username",
+      "value": "Username"
+    },
+    {
+      "key": "login.password",
+      "value": "Password"
+    },
+    {
+      "key": "login.button",
+      "value": "Login"
+    },
+    {
+      "key": "login.back",
+      "value": "Back to Login"
+    },
+    {
+      "key": "register.title",
+      "value": "Sign Up"
+    },
+    {
+      "key": "register.confirm_password",
+      "value": "Confirm Password"
+    },
+    {
+      "key": "register.name",
+      "value": "Name"
+    },
+    {
+      "key": "register.email",
+      "value": "Email"
+    },
+    {
+      "key": "register.button",
+      "value": "Sign Up"
+    },
+    {
+      "key": "register.switch",
+      "value": "Sign Up"
+    },
+    {
+      "key": "register.success",
+      "value": "Registration successful. Please log in."
+    },
+    {
+      "key": "register.error.general",
+      "value": "An error occurred during registration."
+    },
+    {
+      "key": "auth.session.expired.title",
+      "value": "Session Expired"
+    },
+    {
+      "key": "auth.session.expired.message",
+      "value": "Your session has expired for security reasons."
+    },
+    {
+      "key": "auth.session.expired.cause",
+      "value": "Reason: {cause}"
+    },
+    {
+      "key": "auth.session.expired.default_help",
+      "value": "Please log in again to continue."
+    },
+    {
+      "key": "auth.session.button.refresh",
+      "value": "Refresh Page"
+    },
+    {
+      "key": "auth.session.button.login",
+      "value": "Go to Login Page"
+    },
+    {
+      "key": "auth.session_expired",
+      "value": "Session has expired. Please log in again."
+    },
+    {
+      "key": "auth.refresh_failed",
+      "value": "Failed to refresh token."
+    },
+    {
+      "key": "auth.no_token",
+      "value": "Authentication token is missing."
+    },
+    {
+      "key": "auth.validation_failed",
+      "value": "Token validation failed."
+    },
+    {
+      "key": "auth.login_invalid",
+      "value": "Invalid username or password."
+    },
+    {
+      "key": "auth.login_failed",
+      "value": "Invalid username or password."
+    },
+    {
+      "key": "auth.register_failed",
+      "value": "Failed to register account."
+    },
+    {
+      "key": "auth.fetch_user_failed",
+      "value": "Failed to fetch user information."
+    },
+    {
+      "key": "profile.update_failed",
+      "value": "Failed to update profile information."
+    },
+    {
+      "key": "error.rate_limit",
+      "value": "Too many requests. Please try again in a moment."
+    },
+    {
+      "key": "demo.admin_name",
+      "value": "Admin"
+    },
+    {
+      "key": "demo.tester_name",
+      "value": "Tester"
+    },
+    {
+      "key": "dashboard.title",
+      "value": "Dashboard"
+    },
+    {
+      "key": "project.dialog.createTitle",
+      "value": "Create New Project"
+    },
+    {
+      "key": "project.dialog.editTitle",
+      "value": "Edit Project"
+    },
+    {
+      "key": "project.form.name",
+      "value": "Project Name"
+    },
+    {
+      "key": "project.form.code",
+      "value": "Project Code"
+    },
+    {
+      "key": "project.form.codePlaceholder",
+      "value": "e.g., PROJ001"
+    },
+    {
+      "key": "project.form.organization",
+      "value": "Organization"
+    },
+    {
+      "key": "project.form.noOrganization",
+      "value": "Independent Project (No Organization)"
+    },
+    {
+      "key": "project.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "project.form.descriptionPlaceholder",
+      "value": "Enter a description for the project..."
+    },
+    {
+      "key": "common.buttons.create",
+      "value": "Create"
+    },
+    {
+      "key": "common.buttons.update",
+      "value": "Update"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "project.dialog.createTitle",
+      "value": "Create New Project"
+    },
+    {
+      "key": "project.dialog.editTitle",
+      "value": "Edit Project"
+    },
+    {
+      "key": "project.form.name",
+      "value": "Project Name"
+    },
+    {
+      "key": "project.form.code",
+      "value": "Project Code"
+    },
+    {
+      "key": "project.form.codePlaceholder",
+      "value": "e.g., PROJ001"
+    },
+    {
+      "key": "project.form.organization",
+      "value": "Organization"
+    },
+    {
+      "key": "project.form.noOrganization",
+      "value": "Independent Project (No Organization)"
+    },
+    {
+      "key": "project.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "project.form.descriptionPlaceholder",
+      "value": "Enter a description for the project..."
+    },
+    {
+      "key": "common.buttons.create",
+      "value": "Create"
+    },
+    {
+      "key": "common.buttons.update",
+      "value": "Update"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "dashboard.lastUpdated",
+      "value": "Last updated: {date}"
+    },
+    {
+      "key": "dashboard.refresh.tooltip",
+      "value": "Refresh dashboard data"
+    },
+    {
+      "key": "dashboard.refresh.button",
+      "value": "Refresh"
+    },
+    {
+      "key": "dashboard.loading.data",
+      "value": "Loading dashboard data..."
+    },
+    {
+      "key": "dashboard.loading.chart",
+      "value": "Loading chart data..."
+    },
+    {
+      "key": "dashboard.error.solution",
+      "value": "Solution: {action}"
+    },
+    {
+      "key": "dashboard.error.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "dashboard.error.goToLogin",
+      "value": "Go to Login"
+    },
+    {
+      "key": "dashboard.error.details",
+      "value": "Details"
+    },
+    {
+      "key": "dashboard.noData.message",
+      "value": "No dashboard data to display."
+    },
+    {
+      "key": "dashboard.noData.chart",
+      "value": "No chart data available."
+    },
+    {
+      "key": "dashboard.noData.noActiveTestRuns",
+      "value": "No active test runs available."
+    },
+    {
+      "key": "dashboard.project.totalTestCases",
+      "value": "Total {count} test cases"
+    },
+    {
+      "key": "dashboard.project.totalFolders",
+      "value": "{count} folders"
+    },
+    {
+      "key": "dashboard.project.members",
+      "value": "{count} members"
+    },
+    {
+      "key": "dashboard.charts.recentTestResults",
+      "value": "Recent Test Results"
+    },
+    {
+      "key": "dashboard.charts.testResultsTrend",
+      "value": "Test Results Trend"
+    },
+    {
+      "key": "dashboard.charts.last15Days",
+      "value": "Last 15 days"
+    },
+    {
+      "key": "dashboard.charts.openTestRunResults",
+      "value": "Open Test Run Results"
+    },
+    {
+      "key": "dashboard.charts.assigneeResults",
+      "value": "Results by Assignee"
+    },
+    {
+      "key": "dashboard.charts.testPlanResults",
+      "value": "Test Plan Results"
+    },
+    {
+      "key": "dashboard.charts.notRunTrend",
+      "value": "Not Run Trend"
+    },
+    {
+      "key": "dashboard.status.pass",
+      "value": "Pass"
+    },
+    {
+      "key": "dashboard.status.fail",
+      "value": "Fail"
+    },
+    {
+      "key": "dashboard.status.blocked",
+      "value": "Blocked"
+    },
+    {
+      "key": "dashboard.status.notrun",
+      "value": "Not Run"
+    },
+    {
+      "key": "dashboard.status.skipped",
+      "value": "Skipped"
+    },
+    {
+      "key": "dashboard.status.complete",
+      "value": "Complete"
+    },
+    {
+      "key": "dashboard.status.failureRate",
+      "value": "Failure rate {rate}%"
+    },
+    {
+      "key": "dashboard.status.completedCount",
+      "value": "{completed}/{total} completed"
+    },
+    {
+      "key": "dashboard.sections.summary",
+      "value": "Project Summary"
+    },
+    {
+      "key": "dashboard.sections.charts",
+      "value": "Test Status & Trends"
+    },
+    {
+      "key": "dashboard.sections.details",
+      "value": "Detailed Analysis"
+    },
+    {
+      "key": "dashboard.messages.selectProject",
+      "value": "Please select a project to view test plan results."
+    },
+    {
+      "key": "project.title",
+      "value": "Project Management"
+    },
+    {
+      "key": "project.tabs.byOrganization",
+      "value": "Projects by Organization"
+    },
+    {
+      "key": "project.tabs.independent",
+      "value": "Independent Projects"
+    },
+    {
+      "key": "project.tabs.all",
+      "value": "All Projects"
+    },
+    {
+      "key": "project.stats.projectCount",
+      "value": "{count} projects"
+    },
+    {
+      "key": "project.stats.totalProjectCount",
+      "value": "Total {count} projects"
+    },
+    {
+      "key": "project.messages.noIndependentProjects",
+      "value": "No independent projects"
+    },
+    {
+      "key": "project.messages.createIndependentProjectHint",
+      "value": "Try creating a personal project that doesn't belong to an organization."
+    },
+    {
+      "key": "project.buttons.openProject",
+      "value": "Open Project"
+    },
+    {
+      "key": "project.buttons.addProject",
+      "value": "Add Project"
+    },
+    {
+      "key": "project.buttons.createProject",
+      "value": "Create Project"
+    },
+    {
+      "key": "project.buttons.createNew",
+      "value": "Create New Project"
+    },
+    {
+      "key": "project.buttons.createIndependent",
+      "value": "Create Independent Project"
+    },
+    {
+      "key": "project.buttons.createFirstIndependent",
+      "value": "Create First Independent Project"
+    },
+    {
+      "key": "project.tooltips.testCaseCount",
+      "value": "Test Case Count"
+    },
+    {
+      "key": "project.tooltips.memberCount",
+      "value": "Member Count"
+    },
+    {
+      "key": "project.tooltips.automationTestCount",
+      "value": "Automation Test Result Count"
+    },
+    {
+      "key": "organization.management.title",
+      "value": "Organization Management"
+    },
+    {
+      "key": "userList.title",
+      "value": "User Management"
+    },
+    {
+      "key": "userList.loading",
+      "value": "Loading user list..."
+    },
+    {
+      "key": "userList.search.placeholder",
+      "value": "Search by name, username, email..."
+    },
+    {
+      "key": "userList.filter.role",
+      "value": "Role"
+    },
+    {
+      "key": "userList.filter.status",
+      "value": "Status"
+    },
+    {
+      "key": "userList.filter.all",
+      "value": "All"
+    },
+    {
+      "key": "userList.filter.active",
+      "value": "Active"
+    },
+    {
+      "key": "userList.filter.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "userList.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "userList.button.export",
+      "value": "Export Data"
+    },
+    {
+      "key": "userList.button.reset",
+      "value": "Reset"
+    },
+    {
+      "key": "userList.stats.totalUsers",
+      "value": "Total Users"
+    },
+    {
+      "key": "userList.stats.activeUsers",
+      "value": "Active Users"
+    },
+    {
+      "key": "userList.stats.inactiveUsers",
+      "value": "Inactive Users"
+    },
+    {
+      "key": "userList.stats.recentRegistrations",
+      "value": "Recent Registrations"
+    },
+    {
+      "key": "userList.table.username",
+      "value": "Username"
+    },
+    {
+      "key": "userList.table.name",
+      "value": "Name"
+    },
+    {
+      "key": "userList.table.email",
+      "value": "Email"
+    },
+    {
+      "key": "userList.table.role",
+      "value": "Role"
+    },
+    {
+      "key": "userList.table.status",
+      "value": "Status"
+    },
+    {
+      "key": "userList.table.createdAt",
+      "value": "Created At"
+    },
+    {
+      "key": "userList.table.lastLogin",
+      "value": "Last Login"
+    },
+    {
+      "key": "userList.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "userList.status.none",
+      "value": "None"
+    },
+    {
+      "key": "userList.action.view",
+      "value": "View Details"
+    },
+    {
+      "key": "userList.action.moreActions",
+      "value": "More Actions"
+    },
+    {
+      "key": "userList.action.activate",
+      "value": "Activate"
+    },
+    {
+      "key": "userList.action.deactivate",
+      "value": "Deactivate"
+    },
+    {
+      "key": "userList.empty.message",
+      "value": "No users match the search criteria."
+    },
+    {
+      "key": "userList.empty.resetButton",
+      "value": "Reset Search Criteria"
+    },
+    {
+      "key": "userList.pagination.rowsPerPage",
+      "value": "Rows per page:"
+    },
+    {
+      "key": "userList.pagination.displayedRows",
+      "value": "{from}-{to} of {count}"
+    },
+    {
+      "key": "userDetail.loading",
+      "value": "Loading user information..."
+    },
+    {
+      "key": "userDetail.title",
+      "value": "User Information"
+    },
+    {
+      "key": "userDetail.notFound",
+      "value": "User information not found."
+    },
+    {
+      "key": "userDetail.editCancel.title",
+      "value": "Cancel Edit"
+    },
+    {
+      "key": "userDetail.editCancel.message",
+      "value": "You have unsaved changes. Do you want to close without saving?"
+    },
+    {
+      "key": "userDetail.validation.required",
+      "value": "Name and email are required fields."
+    },
+    {
+      "key": "userDetail.validation.emailFormat",
+      "value": "Please enter a valid email format."
+    },
+    {
+      "key": "userDetail.error.saveError",
+      "value": "An error occurred while saving."
+    },
+    {
+      "key": "userDetail.section.basicInfo",
+      "value": "Basic Information"
+    },
+    {
+      "key": "userDetail.form.name",
+      "value": "Name"
+    },
+    {
+      "key": "userDetail.form.email",
+      "value": "Email"
+    },
+    {
+      "key": "userDetail.form.role",
+      "value": "Role"
+    },
+    {
+      "key": "userDetail.form.accountActive",
+      "value": "Account Active"
+    },
+    {
+      "key": "userDetail.section.statusInfo",
+      "value": "Status Information"
+    },
+    {
+      "key": "userDetail.status.role",
+      "value": "Role"
+    },
+    {
+      "key": "userDetail.status.account",
+      "value": "Account Status"
+    },
+    {
+      "key": "userDetail.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "userDetail.status.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "userDetail.status.activity",
+      "value": "Activity Status"
+    },
+    {
+      "key": "userDetail.section.timeInfo",
+      "value": "Time Information"
+    },
+    {
+      "key": "userDetail.time.createdAt",
+      "value": "Created At"
+    },
+    {
+      "key": "userDetail.time.updatedAt",
+      "value": "Last Updated"
+    },
+    {
+      "key": "userDetail.time.lastLogin",
+      "value": "Last Login"
+    },
+    {
+      "key": "userDetail.time.daysSinceLogin",
+      "value": "Days Since Login"
+    },
+    {
+      "key": "userDetail.time.days",
+      "value": "days"
+    },
+    {
+      "key": "userDetail.time.none",
+      "value": "None"
+    },
+    {
+      "key": "userDetail.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "userDetail.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "userDetail.tooltip.save",
+      "value": "Save"
+    },
+    {
+      "key": "userDetail.tooltip.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "userDetail.tooltip.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "userDetail.tooltip.passwordChange",
+      "value": "Change Password"
+    },
+    {
+      "key": "userDetail.success.passwordChanged",
+      "value": "Password Change Complete"
+    },
+    {
+      "key": "testcase.form.title.create",
+      "value": "Create Test Case"
+    },
+    {
+      "key": "common.list",
+      "value": "List"
+    },
+    {
+      "key": "common.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.save",
+      "value": "Save"
+    },
+    {
+      "key": "common.link",
+      "value": "Link"
+    },
+    {
+      "key": "common.unlink",
+      "value": "Unlink"
+    },
+    {
+      "key": "common.noResults",
+      "value": "No results found."
+    },
+    {
+      "key": "common.list",
+      "value": "List"
+    },
+    {
+      "key": "common.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.save",
+      "value": "Save"
+    },
+    {
+      "key": "testCaseResult.page.title",
+      "value": "Enter Test Result"
+    },
+    {
+      "key": "common.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "common.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "common.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "common.button.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "common.close",
+      "value": "Close"
+    },
+    {
+      "key": "common.select",
+      "value": "Select"
+    },
+    {
+      "key": "common.buttons.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "common.loading",
+      "value": "Loading..."
+    },
+    {
+      "key": "projectHeader.breadcrumb.projects",
+      "value": "Projects"
+    },
+    {
+      "key": "projectHeader.tabs.dashboard",
+      "value": "Dashboard"
+    },
+    {
+      "key": "projectHeader.tabs.testCases",
+      "value": "Test Cases"
+    },
+    {
+      "key": "projectHeader.tabs.testExecution",
+      "value": "Test Execution"
+    },
+    {
+      "key": "projectHeader.tabs.testResults",
+      "value": "Test Results"
+    },
+    {
+      "key": "projectHeader.tabs.automation",
+      "value": "Test Automation"
+    },
+    {
+      "key": "testResultDashboard.chart.planComparison",
+      "value": "Test Plan Comparison"
+    },
+    {
+      "key": "testResultDashboard.chart.executorComparison",
+      "value": "Executor Comparison"
+    },
+    {
+      "key": "testResultDashboard.summary.title",
+      "value": "Statistics Summary"
+    },
+    {
+      "key": "testResultDashboard.summary.executionRate",
+      "value": "Execution Rate"
+    },
+    {
+      "key": "testResultDashboard.summary.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "testResultDashboard.summary.jiraLinkRate",
+      "value": "JIRA Link Rate"
+    },
+    {
+      "key": "testResultDashboard.summary.lastUpdated",
+      "value": "Last Updated"
+    },
+    {
+      "key": "testResultDashboard.summary.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "testTrendAnalysis.error.comparisonLoadFailed",
+      "value": "Failed to load comparison data."
+    },
+    {
+      "key": "testTrendAnalysis.error.trendLoadFailed",
+      "value": "Failed to load trend data."
+    },
+    {
+      "key": "testTrendAnalysis.loading.trendData",
+      "value": "Loading trend data..."
+    },
+    {
+      "key": "testTrendAnalysis.noData.title",
+      "value": "No trend data available"
+    },
+    {
+      "key": "testTrendAnalysis.noData.description",
+      "value": "No test execution records found for the selected period."
+    },
+    {
+      "key": "testTrendAnalysis.period.label",
+      "value": "Period"
+    },
+    {
+      "key": "testTrendAnalysis.period.last7days",
+      "value": "Last 7 days"
+    },
+    {
+      "key": "testTrendAnalysis.period.last15days",
+      "value": "Last 15 days"
+    },
+    {
+      "key": "testTrendAnalysis.period.last30days",
+      "value": "Last 30 days"
+    },
+    {
+      "key": "testTrendAnalysis.period.last60days",
+      "value": "Last 60 days"
+    },
+    {
+      "key": "testTrendAnalysis.period.last90days",
+      "value": "Last 90 days"
+    },
+    {
+      "key": "testTrendAnalysis.chartType.line",
+      "value": "Line"
+    },
+    {
+      "key": "testTrendAnalysis.chartType.area",
+      "value": "Area"
+    },
+    {
+      "key": "testTrendAnalysis.summary.avgSuccessRate",
+      "value": "Average Success Rate"
+    },
+    {
+      "key": "testTrendAnalysis.summary.avgCompletionRate",
+      "value": "Average Completion Rate"
+    },
+    {
+      "key": "testTrendAnalysis.summary.dataPoints",
+      "value": "Data Points"
+    },
+    {
+      "key": "testTrendAnalysis.summary.successRateChange",
+      "value": "Success Rate Change"
+    },
+    {
+      "key": "testTrendAnalysis.chart.overallTrend",
+      "value": "Test Result Trend"
+    },
+    {
+      "key": "testTrendAnalysis.chart.testPlanComparison",
+      "value": "Test Plan Comparison"
+    },
+    {
+      "key": "testTrendAnalysis.chart.assigneeComparison",
+      "value": "Assignee Comparison"
+    },
+    {
+      "key": "testTrendAnalysis.chart.successAndCompletionRate",
+      "value": "Success and Completion Rate Trend"
+    },
+    {
+      "key": "testTrendAnalysis.chart.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "testTrendAnalysis.chart.completionRate",
+      "value": "Completion Rate"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.overallSuccessRate",
+      "value": "Overall Success Rate"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.plan",
+      "value": "Plan"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.user",
+      "value": "User"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.unit",
+      "value": "cases"
+    },
+    {
+      "key": "testTrendAnalysis.legend.overallSuccessRate",
+      "value": "Overall Success Rate"
+    },
+    {
+      "key": "testTrendAnalysis.legend.plan",
+      "value": "Plan"
+    },
+    {
+      "key": "testTrendAnalysis.legend.user",
+      "value": "User"
+    },
+    {
+      "key": "testTrendAnalysis.prompt.selectTestPlan",
+      "value": "Please select test plans to compare"
+    },
+    {
+      "key": "testTrendAnalysis.prompt.selectAssignee",
+      "value": "Please select assignees to compare"
+    },
+    {
+      "key": "header.nav.dashboard",
+      "value": "Dashboard"
+    },
+    {
+      "key": "header.nav.organizationManagement",
+      "value": "Organization Management"
+    },
+    {
+      "key": "header.nav.userManagement",
+      "value": "User Management"
+    },
+    {
+      "key": "header.nav.mailSettings",
+      "value": "Mail Settings"
+    },
+    {
+      "key": "header.nav.translationManagement",
+      "value": "Translation Management"
+    },
+    {
+      "key": "header.nav.llmConfig",
+      "value": "LLM Settings"
+    },
+    {
+      "key": "header.nav.managementMenu",
+      "value": "Management Menu"
+    },
+    {
+      "key": "common.buttons.import",
+      "value": "Import"
+    },
+    {
+      "key": "common.buttons.add",
+      "value": "Add"
+    },
+    {
+      "key": "common.buttons.save",
+      "value": "Save"
+    },
+    {
+      "key": "common.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "common.default",
+      "value": "Default"
+    },
+    {
+      "key": "common.active",
+      "value": "Active"
+    },
+    {
+      "key": "common.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "common.buttons.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "common.buttons.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "common.search.keyword",
+      "value": "Keyword Search"
+    },
+    {
+      "key": "common.buttons.import",
+      "value": "Import"
+    },
+    {
+      "key": "header.nav.projectSelection",
+      "value": "Project Selection"
+    },
+    {
+      "key": "header.userMenu.profile",
+      "value": "Profile"
+    },
+    {
+      "key": "header.userMenu.logout",
+      "value": "Logout"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "value": "Dashboard"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalOrganizations",
+      "value": "Total Organizations"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalOrganizations.subtitle",
+      "value": "Active Organizations"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalProjects",
+      "value": "Total Projects"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalProjects.subtitle",
+      "value": "All Projects"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalTestCases",
+      "value": "Total Test Cases"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalTestCases.subtitle",
+      "value": "Created Test Cases"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers",
+      "value": "Total Users"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalUsers.subtitle",
+      "value": "Registered Users"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalMembers",
+      "value": "Total Project Memberships"
+    },
+    {
+      "key": "organization.dashboard.metrics.totalMembers.subtitle",
+      "value": "Project Membership Count"
+    },
+    {
+      "key": "organization.dashboard.tabs.organizationStatus",
+      "value": "Organization Status"
+    },
+    {
+      "key": "organization.dashboard.tabs.testStatistics",
+      "value": "Test Statistics"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution",
+      "value": "Project Distribution by Organization"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.projects",
+      "value": "Project Count"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.members",
+      "value": "Member Count"
+    },
+    {
+      "key": "organization.dashboard.charts.organizationList",
+      "value": "Organization List"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDistribution",
+      "value": "Test Result Distribution"
+    },
+    {
+      "key": "organization.dashboard.charts.testResultDetails",
+      "value": "Test Result Details"
+    },
+    {
+      "key": "organization.dashboard.list.projectCount",
+      "value": "Projects: {count}"
+    },
+    {
+      "key": "organization.dashboard.list.memberCount",
+      "value": "Members: {count}"
+    },
+    {
+      "key": "organization.dashboard.testResults.success",
+      "value": "Success"
+    },
+    {
+      "key": "organization.dashboard.testResults.failure",
+      "value": "Failure"
+    },
+    {
+      "key": "organization.dashboard.testResults.blocked",
+      "value": "Blocked"
+    },
+    {
+      "key": "organization.dashboard.testResults.notRun",
+      "value": "Not Run"
+    },
+    {
+      "key": "organization.buttons.createNew",
+      "value": "Create Organization"
+    },
+    {
+      "key": "organization.buttons.view",
+      "value": "View Organization"
+    },
+    {
+      "key": "organization.buttons.edit",
+      "value": "Edit Organization"
+    },
+    {
+      "key": "organization.buttons.invite",
+      "value": "Invite Member"
+    },
+    {
+      "key": "organization.buttons.createProject",
+      "value": "Create Project"
+    },
+    {
+      "key": "organization.buttons.firstOrganization",
+      "value": "Create First Organization"
+    },
+    {
+      "key": "organization.buttons.firstProject",
+      "value": "Create First Project"
+    },
+    {
+      "key": "organization.buttons.inviteMember",
+      "value": "Invite Member"
+    },
+    {
+      "key": "organization.buttons.removeMember",
+      "value": "Remove Member"
+    },
+    {
+      "key": "organization.buttons.backToList",
+      "value": "Back to Organizations"
+    },
+    {
+      "key": "organization.buttons.transferOwnership",
+      "value": "Transfer Ownership"
+    },
+    {
+      "key": "organization.buttons.transfer",
+      "value": "Transfer"
+    },
+    {
+      "key": "organization.messages.noOrganizations",
+      "value": "No organizations available"
+    },
+    {
+      "key": "organization.messages.noProjects",
+      "value": "This organization has no projects yet."
+    },
+    {
+      "key": "organization.messages.createHint",
+      "value": "Create a new organization to manage projects and teams."
+    },
+    {
+      "key": "organization.messages.joinHint",
+      "value": "Contact your system administrator to join an organization."
+    },
+    {
+      "key": "organization.messages.accessDenied",
+      "value": "You don't belong to any organization. Contact your system administrator to be added as a member or create a new organization."
+    },
+    {
+      "key": "organization.messages.canCreateNew",
+      "value": "You cannot access existing organizations, but you can create a new one."
+    },
+    {
+      "key": "organization.messages.noAccessContact",
+      "value": "No available organizations. Contact your system administrator."
+    },
+    {
+      "key": "organization.form.name",
+      "value": "Organization Name"
+    },
+    {
+      "key": "organization.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "organization.form.descriptionPlaceholder",
+      "value": "Enter organization description..."
+    },
+    {
+      "key": "organization.form.nameRequired",
+      "value": "Please enter organization name."
+    },
+    {
+      "key": "organization.form.usernameRequired",
+      "value": "Please enter username."
+    },
+    {
+      "key": "organization.form.username",
+      "value": "Username"
+    },
+    {
+      "key": "organization.form.role",
+      "value": "Role"
+    },
+    {
+      "key": "organization.form.projectCode",
+      "value": "Project Code"
+    },
+    {
+      "key": "organization.form.projectName",
+      "value": "Project Name"
+    },
+    {
+      "key": "organization.form.projectDescription",
+      "value": "Project Description"
+    },
+    {
+      "key": "organization.form.projectCodePlaceholder",
+      "value": "e.g., WEB_APP_TEST"
+    },
+    {
+      "key": "organization.form.projectNamePlaceholder",
+      "value": "e.g., Web Application Test"
+    },
+    {
+      "key": "organization.form.projectDescriptionPlaceholder",
+      "value": "Enter a brief description of the project..."
+    },
+    {
+      "key": "organization.form.projectCodeHelp",
+      "value": "Only letters, numbers, underscores (_), and hyphens (-) allowed"
+    },
+    {
+      "key": "organization.form.namePlaceholder",
+      "value": "Enter organization name..."
+    },
+    {
+      "key": "organization.form.projectCodeRequired",
+      "value": "Please enter project code."
+    },
+    {
+      "key": "organization.form.projectNameRequired",
+      "value": "Please enter project name."
+    },
+    {
+      "key": "organization.dialog.create.title",
+      "value": "Create New Organization"
+    },
+    {
+      "key": "organization.dialog.edit.title",
+      "value": "Edit Organization"
+    },
+    {
+      "key": "organization.dialog.delete.title",
+      "value": "Confirm Organization Deletion"
+    },
+    {
+      "key": "organization.dialog.invite.title",
+      "value": "Invite Member"
+    },
+    {
+      "key": "organization.dialog.createProject.title",
+      "value": "Create Project"
+    },
+    {
+      "key": "organization.dialog.createProject.info",
+      "value": "A new project will be created in the '{organizationName}' organization."
+    },
+    {
+      "key": "organization.dialog.transferOwnership.title",
+      "value": "Transfer Ownership"
+    },
+    {
+      "key": "organization.dialog.transferOwnership.warning",
+      "value": "Do you want to transfer organization ownership to {name}? This action cannot be undone and your role will be changed to administrator."
+    },
+    {
+      "key": "organization.dialog.transferOwnership.newOwner",
+      "value": "New Owner"
+    },
+    {
+      "key": "organization.dialog.delete.message",
+      "value": "Do you really want to delete this organization?"
+    },
+    {
+      "key": "organization.dialog.delete.warning",
+      "value": "This action cannot be undone. All projects and data in this organization will also be deleted."
+    },
+    {
+      "key": "organization.tabs.members",
+      "value": "Members"
+    },
+    {
+      "key": "organization.tabs.projects",
+      "value": "Projects"
+    },
+    {
+      "key": "organization.table.user",
+      "value": "User"
+    },
+    {
+      "key": "organization.table.role",
+      "value": "Role"
+    },
+    {
+      "key": "organization.table.joinDate",
+      "value": "Join Date"
+    },
+    {
+      "key": "organization.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "organization.role.member",
+      "value": "Member"
+    },
+    {
+      "key": "organization.role.admin",
+      "value": "Admin"
+    },
+    {
+      "key": "organization.role.owner",
+      "value": "Owner"
+    },
+    {
+      "key": "organization.project.organizationLabel",
+      "value": "Organization"
+    },
+    {
+      "key": "organization.project.noDescription",
+      "value": "No description"
+    },
+    {
+      "key": "dashboard.source.manual",
+      "value": "Manual Test"
+    },
+    {
+      "key": "dashboard.source.automated",
+      "value": "Automated Test"
+    },
+    {
+      "key": "dashboard.source.total",
+      "value": "Total Aggregate"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "value": "Automated Tests"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "value": "Link Automated Test"
+    },
+    {
+      "key": "testPlan.execution.automated.title",
+      "value": "Linked Automated Tests"
+    },
+    {
+      "key": "testPlan.execution.automated.empty",
+      "value": "No linked automated tests."
+    }
+  ]
+}

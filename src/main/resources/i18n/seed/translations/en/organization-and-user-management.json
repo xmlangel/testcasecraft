@@ -1,0 +1,1655 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "junit.tracelog.noErrorLog",
+      "value": "No error logs for this test case."
+    },
+    {
+      "key": "junit.testbody.noOutput",
+      "value": "No system output for this test case."
+    },
+    {
+      "key": "junit.testbody.fullscreenTitle",
+      "value": "Test Body - {testName}"
+    },
+    {
+      "key": "recentResults.status.notRun",
+      "value": "Not Run"
+    },
+    {
+      "key": "recentResults.status.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "recentResults.message.noResults",
+      "value": "No recent test results."
+    },
+    {
+      "key": "recentResults.title.withCount",
+      "value": "Recent Test Results ({count} items)"
+    },
+    {
+      "key": "recentResults.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "recentResults.label.project",
+      "value": "Project:"
+    },
+    {
+      "key": "recentResults.label.execution",
+      "value": "Execution:"
+    },
+    {
+      "key": "recentResults.label.executor",
+      "value": "Executor:"
+    },
+    {
+      "key": "recentResults.label.notes",
+      "value": "Notes:"
+    },
+    {
+      "key": "recentResults.testcase.fallback",
+      "value": "Test Case {id}"
+    },
+    {
+      "key": "junit.table.recentTestExecutionResults",
+      "value": "Recent Test Execution Results"
+    },
+    {
+      "key": "junit.fallback.noName",
+      "value": "(No Name)"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "value": "Failed to load test results."
+    },
+    {
+      "key": "junit.confirm.deleteResult",
+      "value": "Are you sure you want to delete this test result?"
+    },
+    {
+      "key": "junit.comment.fileNameExtraction",
+      "value": "Extract execution name from file name"
+    },
+    {
+      "key": "junit.status.uploading",
+      "value": "Uploading"
+    },
+    {
+      "key": "junit.status.parsing",
+      "value": "Parsing"
+    },
+    {
+      "key": "junit.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "junit.status.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "junit.placeholder.executionName",
+      "value": "Execution Name (e.g., Sprint 24 Integration Tests)"
+    },
+    {
+      "key": "mail.manager.title",
+      "value": "Mail Settings Management"
+    },
+    {
+      "key": "mail.manager.currentSettings",
+      "value": "Current Mail Settings"
+    },
+    {
+      "key": "mail.manager.subheader",
+      "value": "System email sending configuration status"
+    },
+    {
+      "key": "mail.manager.notConfigured",
+      "value": "Mail settings are not configured. Please add new settings."
+    },
+    {
+      "key": "mail.status.enabled",
+      "value": "Mail Function"
+    },
+    {
+      "key": "mail.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "mail.status.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "mail.status.activatedStatus",
+      "value": "Activated"
+    },
+    {
+      "key": "mail.status.deactivatedStatus",
+      "value": "Deactivated"
+    },
+    {
+      "key": "mail.smtp.server",
+      "value": "SMTP Server"
+    },
+    {
+      "key": "mail.smtp.sender",
+      "value": "Sender"
+    },
+    {
+      "key": "mail.smtp.security",
+      "value": "Security Settings"
+    },
+    {
+      "key": "mail.smtp.auth",
+      "value": "Authentication"
+    },
+    {
+      "key": "mail.smtp.tls",
+      "value": "TLS"
+    },
+    {
+      "key": "mail.smtp.used",
+      "value": "Used"
+    },
+    {
+      "key": "mail.smtp.notUsed",
+      "value": "Not Used"
+    },
+    {
+      "key": "mail.button.newSettings",
+      "value": "New Settings"
+    },
+    {
+      "key": "mail.button.modifySettings",
+      "value": "Modify Settings"
+    },
+    {
+      "key": "mail.button.testSend",
+      "value": "Test Send"
+    },
+    {
+      "key": "mail.button.disable",
+      "value": "Disable"
+    },
+    {
+      "key": "mail.button.detailedMethod",
+      "value": "Detailed Setup Method"
+    },
+    {
+      "key": "mail.guide.title",
+      "value": "Gmail Setup Guide"
+    },
+    {
+      "key": "mail.guide.description",
+      "value": "TestCase Manager only supports Gmail SMTP. Gmail app password setup is required."
+    },
+    {
+      "key": "mail.guide.requirements",
+      "value": "Required Requirements"
+    },
+    {
+      "key": "mail.guide.gmailAccount",
+      "value": "Gmail Account"
+    },
+    {
+      "key": "mail.guide.twoFactorAuth",
+      "value": "2-Factor Authentication Required"
+    },
+    {
+      "key": "mail.guide.appPassword",
+      "value": "Generate App Password"
+    },
+    {
+      "key": "mail.config.title.new",
+      "value": "New Mail Settings"
+    },
+    {
+      "key": "mail.config.title.edit",
+      "value": "Edit Mail Settings"
+    },
+    {
+      "key": "mail.config.gmailInfo",
+      "value": "This system only supports Gmail SMTP. Gmail 2-factor authentication and app password are required."
+    },
+    {
+      "key": "mail.config.enableMail",
+      "value": "Enable Mail Function"
+    },
+    {
+      "key": "mail.config.form.gmailAddress",
+      "value": "Gmail Address"
+    },
+    {
+      "key": "mail.config.form.gmailAddressPlaceholder",
+      "value": "your-email@gmail.com"
+    },
+    {
+      "key": "mail.config.form.gmailAddressHelper",
+      "value": "Example: your-email@gmail.com"
+    },
+    {
+      "key": "mail.config.form.appPassword",
+      "value": "Gmail App Password"
+    },
+    {
+      "key": "mail.config.form.appPasswordPlaceholder",
+      "value": "Gmail App Password"
+    },
+    {
+      "key": "mail.config.form.appPasswordHelper",
+      "value": "16-digit Gmail app password (no spaces)"
+    },
+    {
+      "key": "mail.config.form.senderName",
+      "value": "Sender Name"
+    },
+    {
+      "key": "mail.config.form.senderNamePlaceholder",
+      "value": "TestCase Manager"
+    },
+    {
+      "key": "mail.config.form.senderNameHelper",
+      "value": "Sender name to be displayed in emails"
+    },
+    {
+      "key": "mail.config.form.testRecipient",
+      "value": "Test Mail Recipient (Optional)"
+    },
+    {
+      "key": "mail.config.form.testRecipientPlaceholder",
+      "value": "test@example.com"
+    },
+    {
+      "key": "mail.config.form.testRecipientHelper",
+      "value": "Email address to receive test mail after setup"
+    },
+    {
+      "key": "mail.config.validation.gmailRequired",
+      "value": "Gmail address is required."
+    },
+    {
+      "key": "mail.config.validation.gmailFormat",
+      "value": "Only Gmail addresses are supported. (Must end with @gmail.com)"
+    },
+    {
+      "key": "mail.config.validation.passwordRequired",
+      "value": "Gmail app password is required."
+    },
+    {
+      "key": "mail.config.validation.passwordLength",
+      "value": "App password must be at least 8 characters long."
+    },
+    {
+      "key": "mail.config.validation.senderNameRequired",
+      "value": "Sender name is required."
+    },
+    {
+      "key": "mail.config.fixedSettings",
+      "value": "Gmail Fixed Settings:"
+    },
+    {
+      "key": "mail.config.fixedSettings.smtp",
+      "value": "SMTP Server: smtp.gmail.com:587"
+    },
+    {
+      "key": "mail.config.fixedSettings.tls",
+      "value": "TLS Encryption: Used"
+    },
+    {
+      "key": "mail.config.fixedSettings.auth",
+      "value": "SMTP Authentication: Used"
+    },
+    {
+      "key": "mail.config.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "mail.config.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "mail.config.button.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "mail.guide.dialog.title",
+      "value": "Gmail App Password Setup Guide"
+    },
+    {
+      "key": "mail.guide.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "mail.guide.button.next",
+      "value": "Next"
+    },
+    {
+      "key": "mail.guide.button.previous",
+      "value": "Previous"
+    },
+    {
+      "key": "mail.guide.button.complete",
+      "value": "Complete"
+    },
+    {
+      "key": "mail.guide.button.reset",
+      "value": "View Again"
+    },
+    {
+      "key": "mail.guide.step1.title",
+      "value": "Gmail Account Login"
+    },
+    {
+      "key": "mail.guide.step1.description",
+      "value": "Log in to your Gmail account"
+    },
+    {
+      "key": "mail.guide.step2.title",
+      "value": "Go to Google Account Management"
+    },
+    {
+      "key": "mail.guide.step2.description",
+      "value": "Navigate to Google Account Management page for security settings"
+    },
+    {
+      "key": "mail.guide.step3.title",
+      "value": "Enable 2-Factor Authentication"
+    },
+    {
+      "key": "mail.guide.step3.description",
+      "value": "Enable 2-factor authentication to generate app passwords"
+    },
+    {
+      "key": "mail.guide.step4.title",
+      "value": "Generate App Password"
+    },
+    {
+      "key": "mail.guide.step4.description",
+      "value": "Generate an app password for TestCase Manager"
+    },
+    {
+      "key": "mail.guide.step5.title",
+      "value": "Configure in TestCase Manager"
+    },
+    {
+      "key": "mail.guide.step5.description",
+      "value": "Enter the generated information in TestCase Manager"
+    },
+    {
+      "key": "mail.message.saveSuccess",
+      "value": "Mail settings saved successfully."
+    },
+    {
+      "key": "mail.message.saveError",
+      "value": "Failed to save mail settings."
+    },
+    {
+      "key": "mail.message.loadError",
+      "value": "Failed to load mail settings."
+    },
+    {
+      "key": "mail.message.testSuccess",
+      "value": "Test mail has been sent to {email}."
+    },
+    {
+      "key": "mail.message.testError",
+      "value": "Failed to send test mail."
+    },
+    {
+      "key": "mail.message.disableSuccess",
+      "value": "Mail function has been disabled."
+    },
+    {
+      "key": "mail.message.disableError",
+      "value": "Failed to disable mail settings."
+    },
+    {
+      "key": "mail.message.disableConfirm",
+      "value": "Are you sure you want to disable mail function?"
+    },
+    {
+      "key": "mail.message.testRecipientPrompt",
+      "value": "Enter email address to receive test mail:"
+    },
+    {
+      "key": "mail.message.setupComplete",
+      "value": "All setup is complete! You can now use the mail function in TestCase Manager."
+    },
+    {
+      "key": "mail.troubleshoot.q1",
+      "value": "I can't generate an app password"
+    },
+    {
+      "key": "mail.troubleshoot.a1",
+      "value": "Please check if 2-factor authentication is enabled. You cannot generate an app password without 2-factor authentication."
+    },
+    {
+      "key": "mail.troubleshoot.q2",
+      "value": "Mail sending fails"
+    },
+    {
+      "key": "mail.troubleshoot.a2",
+      "value": "Please verify that you entered the app password correctly. You must enter all 16 digits without spaces."
+    },
+    {
+      "key": "mail.troubleshoot.q3",
+      "value": "Can't I use my regular password?"
+    },
+    {
+      "key": "mail.troubleshoot.a3",
+      "value": "For security reasons, you cannot use your Gmail account's regular password. You must use an app password."
+    },
+    {
+      "key": "mail.troubleshoot.q4",
+      "value": "Can I use G Suite accounts?"
+    },
+    {
+      "key": "mail.troubleshoot.a4",
+      "value": "G Suite/Google Workspace accounts may vary depending on administrator settings. Please check SMTP usage permissions with your administrator."
+    },
+    {
+      "key": "mail.security.warning1",
+      "value": "App passwords have the same permissions as your Gmail account password."
+    },
+    {
+      "key": "mail.security.warning2",
+      "value": "Do not share your app password with others."
+    },
+    {
+      "key": "mail.security.warning3",
+      "value": "Regularly delete unnecessary app passwords."
+    },
+    {
+      "key": "mail.security.warning4",
+      "value": "Delete app passwords immediately if suspicious activity is detected."
+    },
+    {
+      "key": "mail.security.warning5",
+      "value": "Regularly review your Google account security activity."
+    },
+    {
+      "key": "mail.guide.step1.instruction1",
+      "value": "1. Open Gmail ("
+    },
+    {
+      "key": "mail.guide.step1.instruction1.suffix",
+      "value": ") in your web browser."
+    },
+    {
+      "key": "mail.guide.step1.instruction2",
+      "value": "2. Log in with the Gmail account you want to use for email settings."
+    },
+    {
+      "key": "mail.guide.step1.alert.title",
+      "value": "Note:"
+    },
+    {
+      "key": "mail.guide.step1.alert.message",
+      "value": "Only personal Gmail accounts are supported. G Suite/Google Workspace accounts may require additional setup."
+    },
+    {
+      "key": "mail.guide.step2.instruction1",
+      "value": "1. Click your profile icon in the top right corner of Gmail."
+    },
+    {
+      "key": "mail.guide.step2.instruction2",
+      "value": "2. Click the \"Manage your Google Account\" button."
+    },
+    {
+      "key": "mail.guide.step2.instruction3.prefix",
+      "value": "Or directly visit "
+    },
+    {
+      "key": "mail.guide.step2.instruction3.suffix",
+      "value": "."
+    },
+    {
+      "key": "mail.guide.step3.instruction1",
+      "value": "1. Click \"Security\" in the left menu."
+    },
+    {
+      "key": "mail.guide.step3.instruction2",
+      "value": "2. Find the \"2-Step Verification\" section and click \"Get started\"."
+    },
+    {
+      "key": "mail.guide.step3.instruction3",
+      "value": "3. Follow the instructions to register your phone number and complete verification."
+    },
+    {
+      "key": "mail.guide.step3.alert.title",
+      "value": "Required Step:"
+    },
+    {
+      "key": "mail.guide.step3.alert.message",
+      "value": "2-step verification must be enabled to generate app passwords."
+    },
+    {
+      "key": "mail.guide.step4.instruction1",
+      "value": "1. On the \"Security\" page, click \"App passwords\"."
+    },
+    {
+      "key": "mail.guide.step4.instruction2",
+      "value": "2. From the \"Select app\" dropdown, choose \"Mail\"."
+    },
+    {
+      "key": "mail.guide.step4.instruction3",
+      "value": "3. From the \"Select device\" dropdown, choose \"Other (Custom name)\"."
+    },
+    {
+      "key": "mail.guide.step4.instruction4",
+      "value": "4. Enter \"TestCase Manager\" and click \"Generate\"."
+    },
+    {
+      "key": "mail.guide.step4.instruction5",
+      "value": "5. Copy the generated 16-character password."
+    },
+    {
+      "key": "mail.guide.step4.alert.title",
+      "value": "Important:"
+    },
+    {
+      "key": "mail.guide.step4.alert.message",
+      "value": "The generated app password is shown only once. Store it in a safe place."
+    },
+    {
+      "key": "mail.guide.step5.instruction1",
+      "value": "1. Enter the following information in the mail settings dialog:"
+    },
+    {
+      "key": "mail.guide.step5.instruction2",
+      "value": "2. Click the \"Save\" button to complete the setup."
+    },
+    {
+      "key": "mail.guide.step5.instruction3",
+      "value": "3. Use the \"Test Send\" button to verify that the settings are correct."
+    },
+    {
+      "key": "mail.guide.step5.gmail.address",
+      "value": "Gmail Address: your-email@gmail.com"
+    },
+    {
+      "key": "mail.guide.step5.app.password",
+      "value": "App Password: 16-character generated password"
+    },
+    {
+      "key": "mail.guide.step5.sender.name",
+      "value": "Sender Name: TestCase Manager (or desired name)"
+    },
+    {
+      "key": "mail.guide.requirements.header",
+      "value": "📋 Required Prerequisites"
+    },
+    {
+      "key": "mail.guide.requirements.gmail",
+      "value": "Gmail Account (@gmail.com)"
+    },
+    {
+      "key": "mail.guide.requirements.twoFactor",
+      "value": "2-Factor Authentication Enabled"
+    },
+    {
+      "key": "mail.guide.requirements.appPassword",
+      "value": "App Password Generated"
+    },
+    {
+      "key": "mail.guide.requirements.https",
+      "value": "HTTPS Connection"
+    },
+    {
+      "key": "mail.guide.sections.stepGuide",
+      "value": "🔧 Step-by-Step Setup Method"
+    },
+    {
+      "key": "mail.guide.sections.troubleshooting",
+      "value": "🔍 Troubleshooting"
+    },
+    {
+      "key": "mail.guide.sections.security",
+      "value": "🔒 Security Warnings"
+    },
+    {
+      "key": "profile.title",
+      "value": "User Profile"
+    },
+    {
+      "key": "profile.tabs.basicInfo",
+      "value": "Basic Info"
+    },
+    {
+      "key": "profile.tabs.password",
+      "value": "Password"
+    },
+    {
+      "key": "profile.tabs.language",
+      "value": "Language Settings"
+    },
+    {
+      "key": "profile.tabs.googleConfig",
+      "value": "Google Sheets Settings"
+    },
+    {
+      "key": "profile.tabs.jira",
+      "value": "JIRA Settings"
+    },
+    {
+      "key": "profile.form.username",
+      "value": "Username"
+    },
+    {
+      "key": "profile.form.usernameHelper",
+      "value": "Username cannot be changed."
+    },
+    {
+      "key": "profile.form.name",
+      "value": "Name"
+    },
+    {
+      "key": "profile.form.email",
+      "value": "Email"
+    },
+    {
+      "key": "profile.form.role",
+      "value": "Role"
+    },
+    {
+      "key": "role.admin",
+      "value": "System Administrator"
+    },
+    {
+      "key": "role.manager",
+      "value": "Manager"
+    },
+    {
+      "key": "role.tester",
+      "value": "Tester"
+    },
+    {
+      "key": "role.user",
+      "value": "User"
+    },
+    {
+      "key": "profile.validation.allRequired",
+      "value": "Please enter both name and email."
+    },
+    {
+      "key": "profile.success.updated",
+      "value": "Profile updated successfully."
+    },
+    {
+      "key": "profile.error.updateFailed",
+      "value": "Failed to update profile."
+    },
+    {
+      "key": "language.settings.title",
+      "value": "Language Settings"
+    },
+    {
+      "key": "language.settings.description",
+      "value": "Select your preferred language to display the entire application in that language."
+    },
+    {
+      "key": "language.interface",
+      "value": "Interface Language"
+    },
+    {
+      "key": "language.helperText",
+      "value": "Language changes are applied immediately and saved automatically."
+    },
+    {
+      "key": "language.current",
+      "value": "Current Language"
+    },
+    {
+      "key": "language.korean",
+      "value": "Korean"
+    },
+    {
+      "key": "language.english",
+      "value": "English"
+    },
+    {
+      "key": "profile.jira.settings.title",
+      "value": "JIRA Integration Settings"
+    },
+    {
+      "key": "profile.jira.settings.description",
+      "value": "Integrate with JIRA to automatically add test results as comments to issues."
+    },
+    {
+      "key": "profile.jira.button.configure",
+      "value": "Configure Settings"
+    },
+    {
+      "key": "profile.jira.button.delete",
+      "value": "Delete Settings"
+    },
+    {
+      "key": "profile.jira.confirm.delete",
+      "value": "Are you sure you want to delete JIRA settings?"
+    },
+    {
+      "key": "profile.jira.success.saved",
+      "value": "JIRA settings saved successfully."
+    },
+    {
+      "key": "profile.jira.success.deleted",
+      "value": "JIRA settings deleted successfully."
+    },
+    {
+      "key": "profile.jira.error.saveFailed",
+      "value": "Failed to save JIRA settings."
+    },
+    {
+      "key": "profile.jira.error.deleteFailed",
+      "value": "Failed to delete JIRA settings."
+    },
+    {
+      "key": "profile.jira.error.network",
+      "value": "Please check your network connection."
+    },
+    {
+      "key": "profile.jira.error.authentication",
+      "value": "Your session has expired. Please log in again."
+    },
+    {
+      "key": "profile.jira.error.encryption",
+      "value": "Server configuration issue. Please contact administrator."
+    },
+    {
+      "key": "password.requirements.title",
+      "value": "Password Requirements:"
+    },
+    {
+      "key": "password.requirements.length",
+      "value": "8-100 characters long"
+    },
+    {
+      "key": "password.requirements.letter",
+      "value": "Contains letters"
+    },
+    {
+      "key": "password.requirements.digit",
+      "value": "Contains numbers"
+    },
+    {
+      "key": "password.requirements.special",
+      "value": "Contains special characters"
+    },
+    {
+      "key": "password.requirements.combination",
+      "value": "At least 2 combinations"
+    },
+    {
+      "key": "password.success.changed",
+      "value": "Password has been successfully changed."
+    },
+    {
+      "key": "password.error.changeFailed",
+      "value": "An error occurred while changing the password."
+    },
+    {
+      "key": "password.validation.newRequired",
+      "value": "Please enter a new password"
+    },
+    {
+      "key": "password.validation.confirmRequired",
+      "value": "Please enter password confirmation"
+    },
+    {
+      "key": "password.validation.sameAsCurrent",
+      "value": "New password must be different from current password"
+    },
+    {
+      "key": "button.close",
+      "value": "Close"
+    },
+    {
+      "key": "button.save",
+      "value": "Save"
+    },
+    {
+      "key": "user.role.admin",
+      "value": "System Admin"
+    },
+    {
+      "key": "user.role.manager",
+      "value": "Project Manager"
+    },
+    {
+      "key": "user.role.tester",
+      "value": "Tester"
+    },
+    {
+      "key": "user.role.user",
+      "value": "User"
+    },
+    {
+      "key": "user.role.admin.description",
+      "value": "Access to all system functions"
+    },
+    {
+      "key": "user.role.manager.description",
+      "value": "Project management and team leadership"
+    },
+    {
+      "key": "user.role.tester.description",
+      "value": "Test case creation and execution"
+    },
+    {
+      "key": "user.role.user.description",
+      "value": "Basic system usage"
+    },
+    {
+      "key": "user.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "user.status.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "userDetail.password.title",
+      "value": "Change Password (Admin)"
+    },
+    {
+      "key": "userDetail.password.targetUser",
+      "value": "Target User:"
+    },
+    {
+      "key": "userDetail.password.skipCurrent",
+      "value": "Skip current password confirmation (Admin privilege)"
+    },
+    {
+      "key": "userDetail.password.current",
+      "value": "Current Password"
+    },
+    {
+      "key": "userDetail.password.new",
+      "value": "New Password"
+    },
+    {
+      "key": "userDetail.password.confirm",
+      "value": "Confirm New Password"
+    },
+    {
+      "key": "userDetail.password.requirements.title",
+      "value": "Password Requirements:"
+    },
+    {
+      "key": "userDetail.password.requirements.length",
+      "value": "8-100 characters long"
+    },
+    {
+      "key": "userDetail.password.requirements.complexity",
+      "value": "Must include at least 2 of the following: letters, numbers, special characters"
+    },
+    {
+      "key": "userDetail.password.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "userDetail.password.button.changing",
+      "value": "Changing..."
+    },
+    {
+      "key": "userDetail.password.button.change",
+      "value": "Change Password"
+    },
+    {
+      "key": "userDetail.password.validation.minLength",
+      "value": "Must be at least 8 characters long"
+    },
+    {
+      "key": "userDetail.password.validation.maxLength",
+      "value": "Cannot exceed 100 characters"
+    },
+    {
+      "key": "userDetail.password.validation.complexity",
+      "value": "Must include at least 2 of: letters, numbers, special characters"
+    },
+    {
+      "key": "userDetail.password.validation.mismatch",
+      "value": "Does not match the new password"
+    },
+    {
+      "key": "userDetail.password.validation.currentRequired",
+      "value": "Please enter the current password"
+    },
+    {
+      "key": "userDetail.password.validation.newRequired",
+      "value": "Please enter a new password"
+    },
+    {
+      "key": "userDetail.password.validation.confirmRequired",
+      "value": "Please enter the password confirmation"
+    },
+    {
+      "key": "userDetail.password.success",
+      "value": "Password for {userName} has been changed successfully."
+    },
+    {
+      "key": "userDetail.password.error",
+      "value": "An error occurred while changing the password."
+    },
+    {
+      "key": "userDetail.activity.active",
+      "value": "Active Recently"
+    },
+    {
+      "key": "userDetail.activity.recent",
+      "value": "Active within a week"
+    },
+    {
+      "key": "userDetail.activity.moderate",
+      "value": "Active within a month"
+    },
+    {
+      "key": "userDetail.activity.inactive",
+      "value": "Inactive for a long time"
+    },
+    {
+      "key": "userDetail.activity.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "password.validation.minLength",
+      "value": "Must be at least 8 characters long"
+    },
+    {
+      "key": "password.validation.maxLength",
+      "value": "Cannot exceed 100 characters"
+    },
+    {
+      "key": "password.validation.complexity",
+      "value": "Must include at least 2 of: letters, numbers, special characters"
+    },
+    {
+      "key": "password.validation.mismatch",
+      "value": "Does not match the new password"
+    },
+    {
+      "key": "password.validation.currentRequired",
+      "value": "Please enter the current password"
+    },
+    {
+      "key": "password.change.title",
+      "value": "Change Password"
+    },
+    {
+      "key": "password.change.description",
+      "value": "Please change your password regularly for security."
+    },
+    {
+      "key": "password.form.current",
+      "value": "Current Password"
+    },
+    {
+      "key": "password.form.new",
+      "value": "New Password"
+    },
+    {
+      "key": "password.form.confirm",
+      "value": "Confirm New Password"
+    },
+    {
+      "key": "password.placeholder.current",
+      "value": "Enter your current password"
+    },
+    {
+      "key": "password.placeholder.new",
+      "value": "Enter new password (8+ characters)"
+    },
+    {
+      "key": "password.placeholder.confirm",
+      "value": "Re-enter new password"
+    },
+    {
+      "key": "password.button.change",
+      "value": "Change Password"
+    },
+    {
+      "key": "password.button.changing",
+      "value": "Changing..."
+    },
+    {
+      "key": "profile.title",
+      "value": "User Profile"
+    },
+    {
+      "key": "profile.tabs.basicInfo",
+      "value": "Basic Info"
+    },
+    {
+      "key": "profile.tabs.password",
+      "value": "Password"
+    },
+    {
+      "key": "profile.tabs.language",
+      "value": "Language"
+    },
+    {
+      "key": "profile.tabs.jira",
+      "value": "JIRA Settings"
+    },
+    {
+      "key": "profile.form.name",
+      "value": "Name"
+    },
+    {
+      "key": "profile.form.email",
+      "value": "Email"
+    },
+    {
+      "key": "profile.success.updated",
+      "value": "Profile updated successfully."
+    },
+    {
+      "key": "profile.error.updateFailed",
+      "value": "Failed to update profile."
+    },
+    {
+      "key": "button.close",
+      "value": "Close"
+    },
+    {
+      "key": "button.save",
+      "value": "Save"
+    },
+    {
+      "key": "profile.validation.allRequired",
+      "value": "Please enter both name and email."
+    },
+    {
+      "key": "common.unauthorized.title",
+      "value": "Login Required"
+    },
+    {
+      "key": "common.unauthorized.message",
+      "value": "You need to login to access this page."
+    },
+    {
+      "key": "project.messages.noParticipatingProjects",
+      "value": "No participating projects"
+    },
+    {
+      "key": "project.messages.needInvitation",
+      "value": "You need an invitation to participate in projects."
+    },
+    {
+      "key": "project.messages.requestInvitation",
+      "value": "Please request an invitation from the project manager."
+    },
+    {
+      "key": "common.unauthorized.backToProjects",
+      "value": "Back to Project Selection"
+    },
+    {
+      "key": "common.buttons.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "common.actions.view",
+      "value": "View"
+    },
+    {
+      "key": "userDetail.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "userDetail.status.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "userDetail.tooltip.save",
+      "value": "Save"
+    },
+    {
+      "key": "userDetail.tooltip.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "userDetail.tooltip.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "userDetail.tooltip.passwordChange",
+      "value": "Change Password"
+    },
+    {
+      "key": "userDetail.form.name",
+      "value": "Name"
+    },
+    {
+      "key": "userDetail.form.email",
+      "value": "Email"
+    },
+    {
+      "key": "userDetail.form.role",
+      "value": "Role"
+    },
+    {
+      "key": "userDetail.form.accountActive",
+      "value": "Account Active"
+    },
+    {
+      "key": "project.dialog.transferTitle",
+      "value": "Project Organization Transfer"
+    },
+    {
+      "key": "project.dialog.transferDescription",
+      "value": "You can transfer '<strong>{projectName}</strong>' project to another organization or make it an independent project."
+    },
+    {
+      "key": "project.dialog.forceDeleteTitle",
+      "value": "Confirm Force Delete Project"
+    },
+    {
+      "key": "project.dialog.forceDeleteConfirm",
+      "value": "Are you sure you want to force delete '<strong>{projectName}</strong>' project?"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningTitle",
+      "value": "⚠️ Force Delete Warning"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningMessage",
+      "value": "All associated test plans, test cases, and execution history will be deleted together! This action cannot be undone."
+    },
+    {
+      "key": "project.dialog.deleteConfirm",
+      "value": "Are you sure you want to delete '<strong>{projectName}</strong>' project?"
+    },
+    {
+      "key": "project.dialog.deleteWarningMessage",
+      "value": "This action cannot be undone. All test cases and data belonging to this project will also be deleted."
+    },
+    {
+      "key": "mail.guide.dialog.title",
+      "value": "Gmail App Password Setup Guide"
+    },
+    {
+      "key": "mail.guide.requirements.header",
+      "value": "📋 Required Prerequisites"
+    },
+    {
+      "key": "mail.guide.sections.stepGuide",
+      "value": "🔧 Step-by-Step Setup Method"
+    },
+    {
+      "key": "mail.guide.sections.troubleshooting",
+      "value": "🔍 Troubleshooting"
+    },
+    {
+      "key": "mail.guide.sections.security",
+      "value": "🔒 Security Warnings"
+    },
+    {
+      "key": "attachments.button.download",
+      "value": "Download"
+    },
+    {
+      "key": "attachments.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.tree.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testcase.tree.button.saveOrder",
+      "value": "Save Order"
+    },
+    {
+      "key": "testcase.tree.button.editOrder",
+      "value": "Edit Order"
+    },
+    {
+      "key": "testcase.tree.button.showFullTree",
+      "value": "Show cases in tree"
+    },
+    {
+      "key": "testcase.tree.button.folderOnly",
+      "value": "Folders only"
+    },
+    {
+      "key": "testcase.folderList.caseCount",
+      "value": "{count} cases"
+    },
+    {
+      "key": "testcase.folderList.empty",
+      "value": "This folder is empty."
+    },
+    {
+      "key": "testcase.folderList.column.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.folderList.column.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.folderList.column.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testcase.folderList.column.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.folderList.column.expectedResult",
+      "value": "Expected Result"
+    },
+    {
+      "key": "testcase.folderList.editFolder",
+      "value": "Edit Folder Info"
+    },
+    {
+      "key": "testcase.folderList.backToList",
+      "value": "Back to case list"
+    },
+    {
+      "key": "testcase.nav.prev",
+      "value": "Previous case"
+    },
+    {
+      "key": "testcase.nav.next",
+      "value": "Next case"
+    },
+    {
+      "key": "testcase.tree.virtual.allCases",
+      "value": "All Test Cases"
+    },
+    {
+      "key": "testcase.tree.virtual.unfiled",
+      "value": "Unfiled Test Cases"
+    },
+    {
+      "key": "testcase.tree.filter.placeholder",
+      "value": "Filter folders"
+    },
+    {
+      "key": "testcase.tree.filter.clear",
+      "value": "Clear filter"
+    },
+    {
+      "key": "project.tooltips.testCaseCount",
+      "value": "Test Case Count"
+    },
+    {
+      "key": "project.tooltips.memberCount",
+      "value": "Member Count"
+    },
+    {
+      "key": "project.tooltips.automationTestCount",
+      "value": "Automation Test Result Count"
+    },
+    {
+      "key": "testcase.form.stepNumber",
+      "value": "No."
+    },
+    {
+      "key": "testcase.form.step",
+      "value": "Step"
+    },
+    {
+      "key": "testcase.form.stepDescription",
+      "value": "Step Description"
+    },
+    {
+      "key": "recentResults.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "userList.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "userList.button.export",
+      "value": "Export Data"
+    },
+    {
+      "key": "userList.button.reset",
+      "value": "Reset"
+    },
+    {
+      "key": "junit.dashboard.uploadResult",
+      "value": "Upload Result"
+    },
+    {
+      "key": "junit.table.uploadTime",
+      "value": "Upload Time"
+    },
+    {
+      "key": "junit.dashboard.uploading",
+      "value": "Uploading..."
+    },
+    {
+      "key": "junit.dashboard.upload",
+      "value": "Upload"
+    },
+    {
+      "key": "common.button.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "common.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "common.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "organization.form.descriptionPlaceholder",
+      "value": "Enter organization description"
+    },
+    {
+      "key": "junit.placeholder.executionName",
+      "value": "Enter execution name"
+    },
+    {
+      "key": "junit.editor.userDescriptionPlaceholder",
+      "value": "Enter a detailed description for this test case..."
+    },
+    {
+      "key": "testcase.advancedFilter.searchPlaceholder",
+      "value": "Search test case name, description, step content..."
+    },
+    {
+      "key": "preset.name.placeholder",
+      "value": "Example: My Test Cases"
+    },
+    {
+      "key": "common.unauthorized.title",
+      "value": "Unauthorized"
+    },
+    {
+      "key": "common.unauthorized.message",
+      "value": "You do not have permission to access this page"
+    },
+    {
+      "key": "common.loading",
+      "value": "Loading..."
+    },
+    {
+      "key": "common.all",
+      "value": "All"
+    },
+    {
+      "key": "common.status",
+      "value": "Status"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "value": "Organization Dashboard"
+    },
+    {
+      "key": "organization.management.title",
+      "value": "Organization Management"
+    },
+    {
+      "key": "organization.dialog.edit.title",
+      "value": "Edit Organization"
+    },
+    {
+      "key": "organization.dialog.create.title",
+      "value": "Create Organization"
+    },
+    {
+      "key": "timezone.settings.title",
+      "value": "Timezone Settings"
+    },
+    {
+      "key": "timezone.settings.description",
+      "value": "When you set a timezone, all times will be displayed in the selected timezone."
+    },
+    {
+      "key": "timezone.label",
+      "value": "Timezone"
+    },
+    {
+      "key": "timezone.helperText",
+      "value": "The default timezone is UTC. Changes will be applied after clicking the save button."
+    },
+    {
+      "key": "timezone.current",
+      "value": "Current Timezone"
+    },
+    {
+      "key": "timezone.utc",
+      "value": "UTC (UTC+0)"
+    },
+    {
+      "key": "timezone.seoul",
+      "value": "Seoul (UTC+9)"
+    },
+    {
+      "key": "timezone.newYork",
+      "value": "New York (UTC-5/-4)"
+    },
+    {
+      "key": "timezone.losAngeles",
+      "value": "Los Angeles (UTC-8/-7)"
+    },
+    {
+      "key": "timezone.london",
+      "value": "London (UTC+0/+1)"
+    },
+    {
+      "key": "timezone.paris",
+      "value": "Paris (UTC+1/+2)"
+    },
+    {
+      "key": "timezone.tokyo",
+      "value": "Tokyo (UTC+9)"
+    },
+    {
+      "key": "timezone.shanghai",
+      "value": "Shanghai (UTC+8)"
+    },
+    {
+      "key": "timezone.singapore",
+      "value": "Singapore (UTC+8)"
+    },
+    {
+      "key": "timezone.hongKong",
+      "value": "Hong Kong (UTC+8)"
+    },
+    {
+      "key": "timezone.sydney",
+      "value": "Sydney (UTC+10/+11)"
+    },
+    {
+      "key": "organization.dashboard.tabs.performanceMetrics",
+      "value": "Performance Metrics"
+    },
+    {
+      "key": "performance.title",
+      "value": "System Performance Metrics"
+    },
+    {
+      "key": "performance.lastUpdated",
+      "value": "Last Updated: {time}"
+    },
+    {
+      "key": "performance.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "performance.systemResources",
+      "value": "System Resources"
+    },
+    {
+      "key": "performance.cpu",
+      "value": "CPU Usage"
+    },
+    {
+      "key": "performance.memory",
+      "value": "Memory Usage"
+    },
+    {
+      "key": "performance.disk",
+      "value": "Disk Usage"
+    },
+    {
+      "key": "performance.cache",
+      "value": "Cache Performance"
+    },
+    {
+      "key": "performance.cache.project",
+      "value": "Project Cache"
+    },
+    {
+      "key": "performance.cache.testcase",
+      "value": "Test Case Cache"
+    },
+    {
+      "key": "performance.cache.hitRate",
+      "value": "Hit Rate"
+    },
+    {
+      "key": "performance.cache.hit",
+      "value": "Hits"
+    },
+    {
+      "key": "performance.cache.miss",
+      "value": "Misses"
+    },
+    {
+      "key": "performance.application",
+      "value": "Application Performance"
+    },
+    {
+      "key": "performance.avgResponseTime",
+      "value": "Avg Response Time"
+    },
+    {
+      "key": "performance.requestsPerSecond",
+      "value": "Requests/sec"
+    },
+    {
+      "key": "performance.activeConnections",
+      "value": "Active Connections"
+    },
+    {
+      "key": "performance.usage",
+      "value": "Usage Summary"
+    },
+    {
+      "key": "performance.usage.todayVisits",
+      "value": "Today's Visits"
+    },
+    {
+      "key": "performance.usage.uniqueVisitors",
+      "value": "Unique Visitors Today"
+    },
+    {
+      "key": "performance.usage.activeSessions",
+      "value": "Active Sessions"
+    },
+    {
+      "key": "performance.usage.recentMinutes",
+      "value": "Last {minutes} minutes"
+    },
+    {
+      "key": "performance.usage.topPages",
+      "value": "Top Pages"
+    },
+    {
+      "key": "performance.usage.totalAccumulated",
+      "value": "Total {total}"
+    },
+    {
+      "key": "performance.usage.dailySummary",
+      "value": "Daily Visit Summary"
+    },
+    {
+      "key": "performance.usage.uniqueCount",
+      "value": "Unique {count}"
+    },
+    {
+      "key": "performance.error.loadFailed",
+      "value": "Failed to load performance metrics."
+    },
+    {
+      "key": "performance.button.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "profile.version.title",
+      "value": "Version Information"
+    },
+    {
+      "key": "profile.version.backend",
+      "value": "Backend"
+    },
+    {
+      "key": "profile.version.frontend",
+      "value": "Frontend"
+    },
+    {
+      "key": "profile.version.rag",
+      "value": "RAG Service"
+    },
+    {
+      "key": "profile.version.loading",
+      "value": "Loading version information..."
+    },
+    {
+      "key": "profile.version.error",
+      "value": "Unable to load version information."
+    },
+    {
+      "key": "profile.form.emailVerification",
+      "value": "Email Verification Status"
+    },
+    {
+      "key": "profile.email.verified",
+      "value": "Verified"
+    },
+    {
+      "key": "profile.email.notVerified",
+      "value": "Unverified"
+    },
+    {
+      "key": "profile.email.sendButton",
+      "value": "Send Verification Email"
+    },
+    {
+      "key": "profile.email.sent",
+      "value": "Verification email sent. Please check your inbox."
+    },
+    {
+      "key": "profile.email.failed",
+      "value": "Failed to send verification email."
+    },
+    {
+      "key": "profile.email.error",
+      "value": "An error occurred while sending the email."
+    },
+    {
+      "key": "profile.email.helper",
+      "value": "Verify your email to enable notifications and password reset features."
+    },
+    {
+      "key": "profile.refresh.button",
+      "value": "Refresh Status"
+    },
+    {
+      "key": "profile.refresh.success",
+      "value": "User information refreshed successfully."
+    },
+    {
+      "key": "profile.refresh.error",
+      "value": "Failed to refresh user information."
+    }
+  ]
+}

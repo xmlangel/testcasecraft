@@ -1,0 +1,2995 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "organization.error.notFound",
+      "value": "Organization not found."
+    },
+    {
+      "key": "organization.error.idNotProvided",
+      "value": "Organization ID not provided."
+    },
+    {
+      "key": "organization.error.dataLoadFailed",
+      "value": "Failed to load organization data."
+    },
+    {
+      "key": "organization.error.infoLoadFailed",
+      "value": "Failed to load organization information."
+    },
+    {
+      "key": "organization.error.editDialogFailed",
+      "value": "Failed to open edit dialog."
+    },
+    {
+      "key": "organization.error.accessDenied",
+      "value": "Organization Access Denied"
+    },
+    {
+      "key": "organization.error.authRequired",
+      "value": "Authentication Required"
+    },
+    {
+      "key": "organization.error.resourceNotFound",
+      "value": "Resource Not Found"
+    },
+    {
+      "key": "organization.error.general",
+      "value": "Error Occurred"
+    },
+    {
+      "key": "organization.error.authDescription",
+      "value": "Login is required. Please log in again."
+    },
+    {
+      "key": "organization.error.notFoundDescription",
+      "value": "The requested resource could not be found."
+    },
+    {
+      "key": "organization.error.generalDescription",
+      "value": "Contact your system administrator if the problem persists."
+    },
+    {
+      "key": "organization.error.problemOccurred",
+      "value": "A problem occurred"
+    },
+    {
+      "key": "organization.error.occurredAt",
+      "value": "Occurred at: {date}"
+    },
+    {
+      "key": "testcase.tree.selectAll",
+      "value": "Select All"
+    },
+    {
+      "key": "testcase.tree.root",
+      "value": "Root"
+    },
+    {
+      "key": "testcase.tree.title.select",
+      "value": "Select Test Cases"
+    },
+    {
+      "key": "testcase.tree.title.manage",
+      "value": "Test Cases"
+    },
+    {
+      "key": "testcase.tree.message.selectProject",
+      "value": "Please select a project."
+    },
+    {
+      "key": "testcase.tree.message.loading",
+      "value": "Loading..."
+    },
+    {
+      "key": "testcase.tree.message.noTestcases",
+      "value": "No test cases found."
+    },
+    {
+      "key": "testcase.tree.validation.nameRequired",
+      "value": "Please enter a name."
+    },
+    {
+      "key": "testcase.tree.error.renameFailed",
+      "value": "Failed to rename: "
+    },
+    {
+      "key": "testcase.tree.error.deleteFailed",
+      "value": "Error occurred while deleting."
+    },
+    {
+      "key": "testcase.tree.button.batchDelete",
+      "value": "Delete Selected"
+    },
+    {
+      "key": "testcase.tree.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testcase.tree.button.saveOrder",
+      "value": "Save Order"
+    },
+    {
+      "key": "testcase.tree.button.editOrder",
+      "value": "Edit Order"
+    },
+    {
+      "key": "testcase.tree.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.tree.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.tree.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "testcase.tree.action.addFolder",
+      "value": "Add Folder"
+    },
+    {
+      "key": "testcase.tree.action.addTestcase",
+      "value": "Add Test Case"
+    },
+    {
+      "key": "testcase.tree.action.addSubFolder",
+      "value": "Add Sub Folder"
+    },
+    {
+      "key": "testcase.tree.action.addSubTestcase",
+      "value": "Add Sub Test Case"
+    },
+    {
+      "key": "testcase.tree.action.rename",
+      "value": "Rename"
+    },
+    {
+      "key": "testcase.tree.action.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.tree.action.versionHistory",
+      "value": "Version History"
+    },
+    {
+      "key": "testcase.tree.dialog.batchDelete.title",
+      "value": "Delete Selected"
+    },
+    {
+      "key": "testcase.tree.dialog.batchDelete.message",
+      "value": "Delete {count} items (including children)?"
+    },
+    {
+      "key": "testcase.tree.dialog.deleteConfirm.title",
+      "value": "Confirm Delete"
+    },
+    {
+      "key": "testcase.tree.dialog.deleteConfirm.message",
+      "value": "Are you sure you want to delete? (including children)"
+    },
+    {
+      "key": "testcase.tree.dialog.rename.title",
+      "value": "Rename"
+    },
+    {
+      "key": "testcase.tree.dialog.rename.label",
+      "value": "New Name"
+    },
+    {
+      "key": "testcase.tree.dialog.error.title",
+      "value": "Error"
+    },
+    {
+      "key": "testcase.tree.tooltip.open",
+      "value": "Open Test Case Tree"
+    },
+    {
+      "key": "testcase.tree.tooltip.close",
+      "value": "Close Test Case Tree"
+    },
+    {
+      "key": "testcase.tree.count.testcases",
+      "value": "Test Cases: {count}"
+    },
+    {
+      "key": "testcase.tree.count.folders",
+      "value": "Folders: {count}"
+    },
+    {
+      "key": "testcase.tree.count.total",
+      "value": "Total: {count}"
+    },
+    {
+      "key": "testcase.form.title.edit",
+      "value": "Edit Test Case"
+    },
+    {
+      "key": "testcase.form.displayId",
+      "value": "Display ID"
+    },
+    {
+      "key": "testcase.form.displayOrder",
+      "value": "Order"
+    },
+    {
+      "key": "testcase.form.createdBy",
+      "value": "Created By"
+    },
+    {
+      "key": "testcase.form.updatedBy",
+      "value": "Updated By"
+    },
+    {
+      "key": "testcase.form.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.form.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testcase.form.testSteps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testcase.form.stepNumber",
+      "value": "No."
+    },
+    {
+      "key": "testcase.form.step",
+      "value": "Step"
+    },
+    {
+      "key": "testcase.form.expected",
+      "value": "Expected"
+    },
+    {
+      "key": "testcase.form.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testcase.form.postCondition",
+      "value": "Post-condition"
+    },
+    {
+      "key": "testcase.form.isAutomated",
+      "value": "Automation"
+    },
+    {
+      "key": "testcase.form.executionType",
+      "value": "Manual/Automation"
+    },
+    {
+      "key": "testcase.form.testTechnique",
+      "value": "Test Technique"
+    },
+    {
+      "key": "testcase.form.preConditionPlaceholder",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testcase.form.postConditionPlaceholder",
+      "value": "Post-condition"
+    },
+    {
+      "key": "testcase.form.testTechniquePlaceholder",
+      "value": "e.g., Boundary Value Analysis, Decision Table"
+    },
+    {
+      "key": "testcase.executionType.manual",
+      "value": "Manual"
+    },
+    {
+      "key": "testcase.executionType.automation",
+      "value": "Automation"
+    },
+    {
+      "key": "testcase.executionType.hybrid",
+      "value": "Hybrid"
+    },
+    {
+      "key": "testcase.form.stepDescription",
+      "value": "Step description"
+    },
+    {
+      "key": "testcase.form.expectedResult",
+      "value": "Expected result"
+    },
+    {
+      "key": "testcase.form.overallExpectedResults",
+      "value": "Overall Expected Results"
+    },
+    {
+      "key": "testcase.form.folderName",
+      "value": "Folder name"
+    },
+    {
+      "key": "testcase.form.folderDescription",
+      "value": "Folder description"
+    },
+    {
+      "key": "testcase.form.testcaseName",
+      "value": "Test case name"
+    },
+    {
+      "key": "testcase.form.testcaseDescription",
+      "value": "Test case description"
+    },
+    {
+      "key": "testcase.sections.steps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testcase.sections.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testcase.tabs.details",
+      "value": "Details"
+    },
+    {
+      "key": "testcase.tabs.attachments",
+      "value": "Attachments"
+    },
+    {
+      "key": "testcase.tabs.execution",
+      "value": "Executions"
+    },
+    {
+      "key": "testcase.tabs.history",
+      "value": "History"
+    },
+    {
+      "key": "testcase.execution.column.date",
+      "value": "Date"
+    },
+    {
+      "key": "testcase.execution.column.executionName",
+      "value": "Execution"
+    },
+    {
+      "key": "testcase.execution.column.result",
+      "value": "Result"
+    },
+    {
+      "key": "testcase.execution.column.executor",
+      "value": "Executor"
+    },
+    {
+      "key": "testcase.execution.column.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testcase.execution.noData",
+      "value": "No execution history."
+    },
+    {
+      "key": "testcase.helper.description",
+      "value": "Enter description."
+    },
+    {
+      "key": "testcase.helper.preCondition",
+      "value": "Enter pre-conditions."
+    },
+    {
+      "key": "testcase.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "testcase.button.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "testcase.button.addStep",
+      "value": "Add Step"
+    },
+    {
+      "key": "testcase.form.button.add",
+      "value": "Add New Case"
+    },
+    {
+      "key": "testcase.form.button.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testcase.form.button.more",
+      "value": "More"
+    },
+    {
+      "key": "testcase.form.owner",
+      "value": "Owner"
+    },
+    {
+      "key": "testcase.form.linkItems",
+      "value": "Linked items"
+    },
+    {
+      "key": "testcase.form.linkSummary.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.form.linkSummary.rag",
+      "value": "RAG"
+    },
+    {
+      "key": "testcase.form.linkSummary.linkedTestCases",
+      "value": "Linked cases"
+    },
+    {
+      "key": "testcase.form.linkSummary.junit",
+      "value": "JUnit"
+    },
+    {
+      "key": "testcase.form.updatedByShort",
+      "value": "Updated by"
+    },
+    {
+      "key": "testcase.form.identity",
+      "value": "Identifiers"
+    },
+    {
+      "key": "testcase.form.copy",
+      "value": "Copy"
+    },
+    {
+      "key": "testcase.form.copied",
+      "value": "Copied"
+    },
+    {
+      "key": "testcase.message.selectProject",
+      "value": "Please select a project first."
+    },
+    {
+      "key": "testcase.message.selectOrCreate",
+      "value": "Select or create a test case."
+    },
+    {
+      "key": "testcase.message.noSelection",
+      "value": "Please select a folder or test case."
+    },
+    {
+      "key": "testcase.message.addSteps",
+      "value": "Add steps."
+    },
+    {
+      "key": "testcase.message.saved",
+      "value": "Saved successfully."
+    },
+    {
+      "key": "testcase.validation.nameRequired",
+      "value": "Please enter a name."
+    },
+    {
+      "key": "testcase.validation.expectedResultsRequired",
+      "value": "Please enter overall expected results."
+    },
+    {
+      "key": "testcase.error.saveError",
+      "value": "Error occurred while saving."
+    },
+    {
+      "key": "testcase.folder.info.title",
+      "value": "Folder Information"
+    },
+    {
+      "key": "testcase.info.title",
+      "value": "Test Case Information"
+    },
+    {
+      "key": "testcase.form.folder.edit",
+      "value": "Edit Test Folder"
+    },
+    {
+      "key": "testcase.form.folder.create",
+      "value": "Create Test Folder"
+    },
+    {
+      "key": "testcase.version.button.create",
+      "value": "Create Version"
+    },
+    {
+      "key": "testcase.version.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.version.button.creating",
+      "value": "Creating..."
+    },
+    {
+      "key": "testcase.version.current.fetchError",
+      "value": "Failed to get current version:"
+    },
+    {
+      "key": "testcase.version.error.notSaved",
+      "value": "Versions can only be created for saved test cases."
+    },
+    {
+      "key": "testcase.version.error.folderNotAllowed",
+      "value": "Versions cannot be created for folders. Only for actual test cases."
+    },
+    {
+      "key": "testcase.version.error.createFailed",
+      "value": "Failed to create version."
+    },
+    {
+      "key": "testcase.version.error.createError",
+      "value": "Version creation failed:"
+    },
+    {
+      "key": "testcase.version.validation.labelRequired",
+      "value": "Please enter version label."
+    },
+    {
+      "key": "testcase.version.defaultDescription",
+      "value": "Manual version creation"
+    },
+    {
+      "key": "testcase.version.dialog.title",
+      "value": "Manual Version Creation"
+    },
+    {
+      "key": "testcase.version.form.label",
+      "value": "Version Label"
+    },
+    {
+      "key": "testcase.version.form.labelPlaceholder",
+      "value": "e.g., v2.1 with modifications"
+    },
+    {
+      "key": "testcase.version.form.labelHelperText",
+      "value": "Enter a label to identify this version."
+    },
+    {
+      "key": "testcase.version.form.description",
+      "value": "Version Description"
+    },
+    {
+      "key": "testcase.version.form.descriptionPlaceholder",
+      "value": "Describe in detail what changed in this version."
+    },
+    {
+      "key": "testcase.version.form.descriptionHelperText",
+      "value": "Optional. If left blank, it will be set to 'Manual version creation'."
+    },
+    {
+      "key": "testcase.spreadsheet.header.title",
+      "value": "Test Case Spreadsheet"
+    },
+    {
+      "key": "testcase.spreadsheet.status.rows",
+      "value": "{count} rows"
+    },
+    {
+      "key": "testcase.spreadsheet.status.steps",
+      "value": "{count} steps"
+    },
+    {
+      "key": "testcase.spreadsheet.status.changed",
+      "value": "Modified"
+    },
+    {
+      "key": "testcase.spreadsheet.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testcase.spreadsheet.button.addRows",
+      "value": "Add Rows"
+    },
+    {
+      "key": "testcase.spreadsheet.button.addFolder",
+      "value": "Add Folder"
+    },
+    {
+      "key": "testcase.spreadsheet.button.validate",
+      "value": "Validate"
+    },
+    {
+      "key": "testcase.spreadsheet.button.export",
+      "value": "Export"
+    },
+    {
+      "key": "testcase.spreadsheet.button.save",
+      "value": "Batch Save"
+    },
+    {
+      "key": "testcase.spreadsheet.button.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "testcase.spreadsheet.button.stepManagement",
+      "value": "Step Management"
+    },
+    {
+      "key": "testcase.spreadsheet.button.fullscreen",
+      "value": "Fullscreen"
+    },
+    {
+      "key": "testcase.spreadsheet.button.exitFullscreen",
+      "value": "Exit Fullscreen"
+    },
+    {
+      "key": "testcase.spreadsheet.button.expandCells",
+      "value": "Show long cells in full"
+    },
+    {
+      "key": "testcase.spreadsheet.button.collapseCells",
+      "value": "Clamp long cells to 3 lines"
+    },
+    {
+      "key": "testcase.spreadsheet.column.createdBy",
+      "value": "Created By"
+    },
+    {
+      "key": "testcase.spreadsheet.column.updatedBy",
+      "value": "Updated By"
+    },
+    {
+      "key": "testcase.spreadsheet.column.order",
+      "value": "Order"
+    },
+    {
+      "key": "testcase.spreadsheet.column.type",
+      "value": "Type"
+    },
+    {
+      "key": "testcase.spreadsheet.column.parentFolder",
+      "value": "Parent Folder"
+    },
+    {
+      "key": "testcase.spreadsheet.column.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.spreadsheet.column.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.spreadsheet.column.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testcase.spreadsheet.column.postCondition",
+      "value": "Post-condition"
+    },
+    {
+      "key": "testcase.spreadsheet.column.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testcase.spreadsheet.column.isAutomated",
+      "value": "Automation Flag"
+    },
+    {
+      "key": "testcase.spreadsheet.column.executionType",
+      "value": "Manual/Automation"
+    },
+    {
+      "key": "testcase.spreadsheet.column.testTechnique",
+      "value": "Test Technique"
+    },
+    {
+      "key": "testcase.spreadsheet.column.step",
+      "value": "Step {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.column.expected",
+      "value": "Expected {number}"
+    },
+    {
+      "key": "testcase.type.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testcase.type.testcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.title",
+      "value": "Usage:"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.basicUsage",
+      "value": "Click cells to edit directly like Excel. Use Tab/Enter to move to next cell, Ctrl+C/V for copy/paste."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.folderFunction",
+      "value": "Folder function: Click \"Add Folder\" button or type \"📁 FolderName\" in name cell to create a folder."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.stepManagement",
+      "value": "Step management: Click ⚙️ button to adjust the number of steps (max 10)."
+    },
+    {
+      "key": "testcase.advancedGrid.features.title",
+      "value": "Advanced Features:"
+    },
+    {
+      "key": "testcase.advancedGrid.features.lineBreak",
+      "value": "Press Enter within cells for line breaks."
+    },
+    {
+      "key": "testcase.advancedGrid.features.navigation",
+      "value": "Use Tab to move to next cell, Ctrl+C/V for copy/paste."
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.title",
+      "value": "Multi-Selection:"
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.range",
+      "value": "Shift+Click for range selection, Ctrl+Click for individual selection."
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.resize",
+      "value": "Drag to resize cells and auto-fill data."
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.addStep",
+      "value": "Add Step ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.removeStep",
+      "value": "Remove Step ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.settings",
+      "value": "Set step count directly..."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.title",
+      "value": "Set Step Count"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.description",
+      "value": "Set the number of steps for test cases. Existing data will be preserved."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.label",
+      "value": "Step Count"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.helper",
+      "value": "Can be set from 1 to 10."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.title",
+      "value": "Create New Folder"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.description",
+      "value": "Enter the name for the new folder. The folder will be added to the top of the spreadsheet."
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.label",
+      "value": "Folder Name"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.placeholder",
+      "value": "e.g., API Test, UI Test"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.create",
+      "value": "Create"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleAbove",
+      "value": "Add {count} Row(s) Above"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleBelow",
+      "value": "Add {count} Row(s) Below"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleAppend",
+      "value": "Add {count} Row(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.confirm",
+      "value": "Add"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.description",
+      "value": "Enter the number of rows to add (1-100)."
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.label",
+      "value": "Number of Rows"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.helper",
+      "value": "Default is 5 rows."
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csv.title",
+      "value": "Export to CSV"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csv.description",
+      "value": "Spreadsheet compatible format"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excel.title",
+      "value": "Export to Excel"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excel.description",
+      "value": "Microsoft Excel format (.xlsx)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csvRaw.title",
+      "value": "Export to CSV (raw, for import)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csvRaw.description",
+      "value": "Keeps inline images as-is. Use for re-import"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excelRaw.title",
+      "value": "Export to Excel (raw, for import)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excelRaw.description",
+      "value": "Keeps inline images as-is. Use for re-import"
+    },
+    {
+      "key": "export.imagePlaceholder",
+      "value": "Image"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.title",
+      "value": "Data Validation Result"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.titleSuccess",
+      "value": "Data Validation Complete"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.summary",
+      "value": "Validation Summary"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.errors",
+      "value": "Errors to Fix ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warnings",
+      "value": "Recommendations ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.close",
+      "value": "Close"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.gotoError",
+      "value": "Go to Error"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.rows",
+      "value": "{count} row(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.folders",
+      "value": "{count} folder(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.testcases",
+      "value": "{count} test case(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.errorCount",
+      "value": "{count} error(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warningCount",
+      "value": "{count} warning(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.column",
+      "value": "Column"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.row",
+      "value": "Row"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.successMessage",
+      "value": "All data is valid! Ready to save."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.nameRequired",
+      "value": "Row {row}: Name is required."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.duplicateFolder",
+      "value": "Row {row}: Folder name \"{name}\" is duplicated. Folder names must be unique."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.duplicateTestCase",
+      "value": "Row {row}: Test case name \"{name}\" is duplicated in the same folder. Test case names must be unique within the same folder."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.circularReference",
+      "value": "Row {row}: \"{name}\" refers to itself as parent folder."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.missingParentFolder",
+      "value": "Row {row}: Parent folder \"{parent}\" not found."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.invalidType",
+      "value": "Row {row}: Type \"{type}\" is not a standard format. Use 'Folder' or 'Test Case'."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.invalidParentType",
+      "value": "Row {row}: \"{parent}\" is not a folder."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.missingExpectedResult",
+      "value": "Row {row}: Expected result for Step {step} is empty."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.noSteps",
+      "value": "Row {row}: No execution steps defined for test case."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.changeParent",
+      "value": "Specify a different folder as parent or leave the parent folder field empty."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.createParentFolder",
+      "value": "Create the \"{parent}\" folder first or enter the correct folder name/ID."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.addExpectedResult",
+      "value": "Adding expected results for each step improves test clarity."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.addSteps",
+      "value": "Add at least one test step."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.type",
+      "value": "Type"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.parentFolder",
+      "value": "Parent Folder"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.step",
+      "value": "Step {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.expected",
+      "value": "Expected {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.fallback.title",
+      "value": "Enhanced Spreadsheet Mode"
+    },
+    {
+      "key": "testcase.spreadsheet.fallback.description",
+      "value": "All features work normally. Supports cell editing, copy/paste, and bulk save."
+    },
+    {
+      "key": "testcase.spreadsheet.error.title",
+      "value": "Spreadsheet Loading Error"
+    },
+    {
+      "key": "testcase.spreadsheet.error.description",
+      "value": "An error occurred while loading react-datasheet-grid."
+    },
+    {
+      "key": "testcase.spreadsheet.placeholder.columnInput",
+      "value": "Enter {title}..."
+    },
+    {
+      "key": "testcase.spreadsheet.message.saveError",
+      "value": "An error occurred while saving: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.message.refreshSuccess",
+      "value": "Refreshed with latest data."
+    },
+    {
+      "key": "testcase.spreadsheet.message.refreshError",
+      "value": "An error occurred while refreshing: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.message.noChanges",
+      "value": "No changes detected."
+    },
+    {
+      "key": "testcase.spreadsheet.message.batchSaveSuccess",
+      "value": "✅ Batch save completed: {folderCount} folder(s), {testCaseCount} test case(s)"
+    },
+    {
+      "key": "testcase.spreadsheet.message.batchSavePartialFailure",
+      "value": "⚠️ Batch save partial failure:\n✅ Success: {successCount}\n❌ Failed: {failureCount}\n\n"
+    },
+    {
+      "key": "testcase.spreadsheet.message.failureDetails",
+      "value": "Failure details:\n"
+    },
+    {
+      "key": "testcase.spreadsheet.message.moreErrors",
+      "value": "... and {count} more error(s)\n"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.addStep",
+      "value": "Add Step ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.removeStep",
+      "value": "Remove Step ({count})"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.settings",
+      "value": "Set Step Count..."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.title",
+      "value": "Set Step Count"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.description",
+      "value": "Set the number of steps for test cases. Existing data will be preserved."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.label",
+      "value": "Step Count"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.helper",
+      "value": "Can be set from 1 to 10."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "testcase.spreadsheet.footer.info",
+      "value": "* Advanced spreadsheet based on react-datasheet-grid • {count} step(s) • Line break and advanced editing support"
+    },
+    {
+      "key": "testcase.spreadsheet.footer.warning",
+      "value": "⚠️ Changes will be lost if not saved."
+    },
+    {
+      "key": "testPlan.tab.label",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testPlan.list.title",
+      "value": "Test Plan List"
+    },
+    {
+      "key": "testPlan.list.add",
+      "value": "Add Test Plan"
+    },
+    {
+      "key": "testPlan.list.table.name",
+      "value": "Name"
+    },
+    {
+      "key": "testPlan.list.table.description",
+      "value": "Description"
+    },
+    {
+      "key": "testPlan.list.table.testcaseCount",
+      "value": "Test Case Count"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "value": "Automated Tests"
+    },
+    {
+      "key": "testPlan.list.table.createdAt",
+      "value": "Created At"
+    },
+    {
+      "key": "testPlan.list.table.execute",
+      "value": "Execute & Results"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "value": "Link Automated Tests"
+    },
+    {
+      "key": "testPlan.list.table.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testPlan.list.table.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testPlan.list.empty.message",
+      "value": "No test plans found."
+    },
+    {
+      "key": "testPlan.form.title.create",
+      "value": "Create New Test Plan"
+    },
+    {
+      "key": "testPlan.form.title.edit",
+      "value": "Edit Test Plan"
+    },
+    {
+      "key": "testPlan.form.title.view",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testPlan.workspace.executionActions",
+      "value": "Execution actions"
+    },
+    {
+      "key": "testPlan.form.planName",
+      "value": "Plan Name"
+    },
+    {
+      "key": "testPlan.form.description",
+      "value": "Description"
+    },
+    {
+      "key": "testPlan.form.testcaseSelection",
+      "value": "Select Test Cases"
+    },
+    {
+      "key": "testPlan.form.selectedCount",
+      "value": "{count} Selected"
+    },
+    {
+      "key": "testPlan.form.projectSelectFirst",
+      "value": "Please select a project first"
+    },
+    {
+      "key": "testPlan.form.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testPlan.form.button.save",
+      "value": "Save"
+    },
+    {
+      "key": "testPlan.form.button.processing",
+      "value": "Processing..."
+    },
+    {
+      "key": "testPlan.validation.nameRequired",
+      "value": "Test plan name is required"
+    },
+    {
+      "key": "testPlan.validation.testcaseRequired",
+      "value": "At least one test case must be selected"
+    },
+    {
+      "key": "testPlan.error.saveFailed",
+      "value": "Error occurred while saving: "
+    },
+    {
+      "key": "testPlan.execution.dialog.title",
+      "value": "Test Execution - {planName}"
+    },
+    {
+      "key": "testPlan.execution.button.newExecution",
+      "value": "Create New Execution"
+    },
+    {
+      "key": "testPlan.execution.empty.message",
+      "value": "No execution history for this test plan."
+    },
+    {
+      "key": "testPlan.execution.progress",
+      "value": "Progress:"
+    },
+    {
+      "key": "testPlan.execution.action.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testPlan.execution.action.view",
+      "value": "View Fullscreen"
+    },
+    {
+      "key": "testPlan.execution.dialog.close",
+      "value": "Close"
+    },
+    {
+      "key": "testPlan.execution.list.createdAt",
+      "value": "Created: {date}"
+    },
+    {
+      "key": "testPlan.delete.dialog.title",
+      "value": "Delete Test Plan"
+    },
+    {
+      "key": "testPlan.delete.dialog.message",
+      "value": "Are you sure you want to delete this test plan? This action cannot be undone."
+    },
+    {
+      "key": "testPlan.delete.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testPlan.delete.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testPlan.selector.label",
+      "value": "Select Test Plan"
+    },
+    {
+      "key": "testPlan.selector.all",
+      "value": "All"
+    },
+    {
+      "key": "testPlan.selector.caseCount",
+      "value": "{count} cases"
+    },
+    {
+      "key": "testPlan.selector.selected",
+      "value": "Selected Plan: {planName}"
+    },
+    {
+      "key": "testPlan.selector.testcaseCount",
+      "value": "({count} test cases)"
+    },
+    {
+      "key": "testPlan.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "testPlan.status.inProgress",
+      "value": "In Progress"
+    },
+    {
+      "key": "testPlan.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "value": "Automated Tests"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "value": "Link Automated Tests"
+    },
+    {
+      "key": "testPlan.execution.automated.title",
+      "value": "Linked Automated Tests"
+    },
+    {
+      "key": "testPlan.execution.automated.empty",
+      "value": "No linked automated tests."
+    },
+    {
+      "key": "testcase.spreadsheet.status.lineBreakSupport",
+      "value": "Line Break Support"
+    },
+    {
+      "key": "testResult.export.pdf.title",
+      "value": "Test Result Report"
+    },
+    {
+      "key": "testResult.export.pdf.summary.plan",
+      "value": "Plan"
+    },
+    {
+      "key": "testResult.export.pdf.summary.execution",
+      "value": "Execution Name"
+    },
+    {
+      "key": "testcase.advancedGrid.title",
+      "value": "Advanced Spreadsheet"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.title",
+      "value": "Advanced Spreadsheet"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.description",
+      "value": "Advanced spreadsheet mode: Spreadsheet with line break and advanced editing features."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.tooltip",
+      "value": "Advanced Spreadsheet (Line break support, react-datasheet-grid)"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.ariaLabel",
+      "value": "Advanced Spreadsheet Mode"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.status",
+      "value": "🚀 Advanced Spreadsheet - Supports line breaks and multi-selection."
+    },
+    {
+      "key": "attachments.loading",
+      "value": "Loading attachments..."
+    },
+    {
+      "key": "attachments.empty",
+      "value": "No attachments."
+    },
+    {
+      "key": "attachments.title",
+      "value": "Attachments"
+    },
+    {
+      "key": "attachments.button.download",
+      "value": "Download"
+    },
+    {
+      "key": "attachments.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "attachments.delete.title",
+      "value": "Delete Attachment"
+    },
+    {
+      "key": "attachments.delete.message",
+      "value": "Do you want to delete this file?"
+    },
+    {
+      "key": "attachments.delete.warning",
+      "value": "Deleted files cannot be recovered."
+    },
+    {
+      "key": "attachments.error.loadFailed",
+      "value": "Unable to load attachment list."
+    },
+    {
+      "key": "attachments.error.loadError",
+      "value": "An error occurred while loading the attachment list."
+    },
+    {
+      "key": "attachments.error.downloadError",
+      "value": "An error occurred while downloading the file."
+    },
+    {
+      "key": "attachments.error.deleteError",
+      "value": "An error occurred while deleting the file."
+    },
+    {
+      "key": "common.button.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "common.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "common.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.inputMode.title",
+      "value": "Input Mode Selection"
+    },
+    {
+      "key": "testcase.inputMode.form.title",
+      "value": "Individual Form"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.title",
+      "value": "Spreadsheet"
+    },
+    {
+      "key": "testcase.viewMode.title",
+      "value": "Select view mode"
+    },
+    {
+      "key": "testcase.viewMode.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testcase.viewMode.view",
+      "value": "View"
+    },
+    {
+      "key": "testcase.tree.automated",
+      "value": "Automated"
+    },
+    {
+      "key": "testcase.tree.automationFilter.title",
+      "value": "Automation"
+    },
+    {
+      "key": "testcase.tree.automationFilter.all",
+      "value": "All"
+    },
+    {
+      "key": "testcase.tree.automationFilter.automated",
+      "value": "Automated"
+    },
+    {
+      "key": "testcase.tree.automationFilter.manual",
+      "value": "Manual"
+    },
+    {
+      "key": "testcase.tree.hiddenChecked",
+      "value": "{count} selected case(s) outside the filter will also be saved"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.title",
+      "value": "Advanced Spreadsheet"
+    },
+    {
+      "key": "testcase.inputMode.form.description",
+      "value": "Individual Form Mode: You can input test cases one by one in detail."
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.description",
+      "value": "Spreadsheet Mode: You can input multiple test cases at once in bulk."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.description",
+      "value": "Advanced Spreadsheet Mode: A spreadsheet with line breaks and advanced editing features."
+    },
+    {
+      "key": "testcase.inputMode.form.tooltip",
+      "value": "Detailed input with individual form (traditional method)"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.tooltip",
+      "value": "Bulk input with spreadsheet (basic version)"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.tooltip",
+      "value": "Advanced spreadsheet (with line break support, react-datasheet-grid)"
+    },
+    {
+      "key": "testcase.inputMode.form.ariaLabel",
+      "value": "Form Mode"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.ariaLabel",
+      "value": "Spreadsheet Mode"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.ariaLabel",
+      "value": "Advanced Spreadsheet Mode"
+    },
+    {
+      "key": "testcase.inputMode.form.status",
+      "value": "📝 Currently there are {count} test cases."
+    },
+    {
+      "key": "testcase.inputMode.form.features",
+      "value": "• All fields supported • No step limits • Detailed input available"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.status",
+      "value": "📊 Provides an Excel-like editing environment. (Basic version)"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.features",
+      "value": "• 50+ simultaneous editing on one screen • Dynamic management of 1-10 steps • Fast bulk input"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.status",
+      "value": "🚀 Advanced Spreadsheet - Supports line breaks and multi-selection."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.features",
+      "value": "• Line breaks in cells (Enter) • Multi-selection (Shift+Click) • Drag resize • Advanced copy/paste"
+    },
+    {
+      "key": "testcase.inputMode.warning.modeSwitch",
+      "value": "⚠️ Data currently being edited will be preserved when switching modes."
+    },
+    {
+      "key": "common.button.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "common.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "junit.dashboard.title",
+      "value": "Test Result Dashboard"
+    },
+    {
+      "key": "junit.dashboard.subtitle",
+      "value": "{projectName} - Automation Test Result Analysis"
+    },
+    {
+      "key": "junit.dashboard.upload",
+      "value": "Upload"
+    },
+    {
+      "key": "junit.dashboard.uploading",
+      "value": "Uploading..."
+    },
+    {
+      "key": "junit.dashboard.uploadResult",
+      "value": "Upload Test Result"
+    },
+    {
+      "key": "junit.dashboard.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "junit.stats.passed",
+      "value": "Passed"
+    },
+    {
+      "key": "junit.stats.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "junit.stats.error",
+      "value": "Error"
+    },
+    {
+      "key": "junit.stats.skipped",
+      "value": "Skipped"
+    },
+    {
+      "key": "junit.stats.total",
+      "value": "Total"
+    },
+    {
+      "key": "junit.stats.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "junit.stats.passedTests",
+      "value": "Passed Tests"
+    },
+    {
+      "key": "junit.stats.failedTests",
+      "value": "Failed Tests"
+    },
+    {
+      "key": "junit.stats.errorTests",
+      "value": "Error Tests"
+    },
+    {
+      "key": "junit.stats.averageSuccessRate",
+      "value": "Average Success Rate"
+    },
+    {
+      "key": "junit.tab.overview",
+      "value": "Overview"
+    },
+    {
+      "key": "junit.tab.recentResults",
+      "value": "Recent Results"
+    },
+    {
+      "key": "junit.chart.testStatusDistribution",
+      "value": "Test Status Distribution"
+    },
+    {
+      "key": "junit.chart.recentExecutionResults",
+      "value": "Recent Execution Results"
+    },
+    {
+      "key": "junit.table.executionName",
+      "value": "Execution Name"
+    },
+    {
+      "key": "junit.table.fileName",
+      "value": "File Name"
+    },
+    {
+      "key": "junit.table.totalTests",
+      "value": "Total Tests"
+    },
+    {
+      "key": "junit.table.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "junit.table.status",
+      "value": "Status"
+    },
+    {
+      "key": "junit.table.uploadTime",
+      "value": "Upload Time"
+    },
+    {
+      "key": "junit.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "junit.message.selectProject",
+      "value": "Please select a project first."
+    },
+    {
+      "key": "junit.upload.dialog.title",
+      "value": "Upload JUnit XML File"
+    },
+    {
+      "key": "junit.upload.dragDrop",
+      "value": "Drag JUnit XML file or click to select"
+    },
+    {
+      "key": "junit.upload.selectFile",
+      "value": "Select File"
+    },
+    {
+      "key": "junit.upload.maxSize",
+      "value": "Maximum {maxSize} allowed"
+    },
+    {
+      "key": "junit.upload.allowedFormats",
+      "value": "Allowed formats: {formats}"
+    },
+    {
+      "key": "junit.upload.executionInfo",
+      "value": "Test Execution Information"
+    },
+    {
+      "key": "junit.upload.fileSize",
+      "value": "Size: {size}"
+    },
+    {
+      "key": "junit.date.noInfo",
+      "value": "No date information"
+    },
+    {
+      "key": "junit.date.unknown",
+      "value": "Unknown date format"
+    },
+    {
+      "key": "junit.date.invalid",
+      "value": "Invalid date"
+    },
+    {
+      "key": "junit.date.error",
+      "value": "Date processing error"
+    },
+    {
+      "key": "junit.detail.upload",
+      "value": "Upload"
+    },
+    {
+      "key": "junit.detail.unknownUploader",
+      "value": "Unknown"
+    },
+    {
+      "key": "junit.detail.loadingDetail",
+      "value": "Loading test result details..."
+    },
+    {
+      "key": "junit.detail.loadFailedDetail",
+      "value": "Failed to load test result details."
+    },
+    {
+      "key": "junit.detail.notFound",
+      "value": "Test result not found."
+    },
+    {
+      "key": "junit.detail.exportPDF",
+      "value": "Export to PDF"
+    },
+    {
+      "key": "junit.detail.exportingPDF",
+      "value": "Generating PDF..."
+    },
+    {
+      "key": "junit.detail.exportCSV",
+      "value": "Export to CSV"
+    },
+    {
+      "key": "junit.detail.exportingCSV",
+      "value": "Generating CSV..."
+    },
+    {
+      "key": "junit.detail.versionManagement",
+      "value": "Version Management"
+    },
+    {
+      "key": "junit.detail.tab.testCases",
+      "value": "Test Cases"
+    },
+    {
+      "key": "junit.detail.tab.failedTests",
+      "value": "Failed Tests"
+    },
+    {
+      "key": "junit.detail.tab.slowTests",
+      "value": "Slow Tests"
+    },
+    {
+      "key": "junit.detail.backToAutomation",
+      "value": "Back to Automation Tests"
+    },
+    {
+      "key": "junit.detail.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "junit.detail.linkedTestCases",
+      "value": "Linked Test Cases"
+    },
+    {
+      "key": "junit.detail.openLinkedTestCase",
+      "value": "Click to open the linked test case"
+    },
+    {
+      "key": "junit.detail.noDateInfo",
+      "value": "No date information"
+    },
+    {
+      "key": "junit.detail.unknownDateFormat",
+      "value": "Unknown date format"
+    },
+    {
+      "key": "junit.detail.invalidDate",
+      "value": "Invalid date"
+    },
+    {
+      "key": "junit.detail.dateProcessingError",
+      "value": "Date processing error"
+    },
+    {
+      "key": "junit.detail.loadTestCasesFailed",
+      "value": "Failed to load test cases."
+    },
+    {
+      "key": "junit.detail.testSuite",
+      "value": "Test Suite"
+    },
+    {
+      "key": "junit.detail.testCaseSearch",
+      "value": "Search test cases..."
+    },
+    {
+      "key": "junit.detail.testName",
+      "value": "Test Name"
+    },
+    {
+      "key": "junit.detail.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "junit.detail.original",
+      "value": "Original"
+    },
+    {
+      "key": "junit.detail.failedTestCases",
+      "value": "Failed Test Cases"
+    },
+    {
+      "key": "junit.detail.noFailedTests",
+      "value": "No failed test cases!"
+    },
+    {
+      "key": "junit.detail.failureMessagePreview",
+      "value": "Failure message preview:"
+    },
+    {
+      "key": "junit.detail.clickForDetails",
+      "value": "Click the test name for details"
+    },
+    {
+      "key": "junit.detail.slowestTestsTop",
+      "value": "Slowest Test Cases (Top {count})"
+    },
+    {
+      "key": "junit.detail.noExecutionTimeData",
+      "value": "No execution time data available."
+    },
+    {
+      "key": "junit.detail.exportPDFAlert",
+      "value": "Test result not found."
+    },
+    {
+      "key": "junit.detail.exportPDFComplete",
+      "value": "PDF export complete"
+    },
+    {
+      "key": "junit.detail.exportPDFFailed",
+      "value": "PDF export failed"
+    },
+    {
+      "key": "junit.detail.exportPDFError",
+      "value": "An error occurred during PDF export"
+    },
+    {
+      "key": "junit.detail.exportCSVAlert",
+      "value": "No test result to export."
+    },
+    {
+      "key": "junit.detail.exportCSVComplete",
+      "value": "CSV export complete"
+    },
+    {
+      "key": "junit.detail.exportCSVFailed",
+      "value": "CSV export failed"
+    },
+    {
+      "key": "junit.detail.exportCSVError",
+      "value": "An error occurred during CSV export"
+    },
+    {
+      "key": "common.unit.count",
+      "value": ""
+    },
+    {
+      "key": "common.status",
+      "value": "Status"
+    },
+    {
+      "key": "common.all",
+      "value": "All"
+    },
+    {
+      "key": "junit.testcase.selectCase",
+      "value": "Select a test case"
+    },
+    {
+      "key": "junit.testcase.loadingDetail",
+      "value": "Loading test case details..."
+    },
+    {
+      "key": "junit.testcase.errorOccurred",
+      "value": "Error Occurred"
+    },
+    {
+      "key": "junit.testcase.noData",
+      "value": "No Data"
+    },
+    {
+      "key": "junit.testcase.noDetailInfo",
+      "value": "No test case detail information available."
+    },
+    {
+      "key": "junit.testcase.stepAction",
+      "value": "ACTION"
+    },
+    {
+      "key": "junit.testcase.jsonItems",
+      "value": "{n} items"
+    },
+    {
+      "key": "junit.testcase.jsonFields",
+      "value": "{n} fields"
+    },
+    {
+      "key": "junit.testcase.jsonStructured",
+      "value": "Structured"
+    },
+    {
+      "key": "junit.testcase.jsonRaw",
+      "value": "Raw"
+    },
+    {
+      "key": "junit.testcase.attachments",
+      "value": "Attachments"
+    },
+    {
+      "key": "junit.testcase.noAttachments",
+      "value": "No attachments for this case."
+    },
+    {
+      "key": "junit.testcase.downloadAttachment",
+      "value": "Download"
+    },
+    {
+      "key": "junit.testcase.edit",
+      "value": "Edit Test Case"
+    },
+    {
+      "key": "junit.testcase.close",
+      "value": "Close"
+    },
+    {
+      "key": "junit.testcase.previous",
+      "value": "Previous Test Case"
+    },
+    {
+      "key": "junit.testcase.next",
+      "value": "Next Test Case"
+    },
+    {
+      "key": "junit.testcase.previousNotes.alert",
+      "value": "Previous notes exist for this test case (Execution: {execution}, Date: {date})"
+    },
+    {
+      "key": "junit.testcase.previousNotes.copyBtn",
+      "value": "Copy to current notes"
+    },
+    {
+      "key": "rag.testcase.preview.title",
+      "value": "✨ AI Generated Test Case"
+    },
+    {
+      "key": "rag.testcase.addButton",
+      "value": "Add Test Case"
+    },
+    {
+      "key": "rag.testcase.addToProject",
+      "value": "Add to Project"
+    },
+    {
+      "key": "rag.testcase.created",
+      "value": "Created"
+    },
+    {
+      "key": "rag.testcase.creating",
+      "value": "Creating..."
+    },
+    {
+      "key": "rag.testcase.createSuccess",
+      "value": "Test case created successfully!"
+    },
+    {
+      "key": "rag.testcase.createError",
+      "value": "Failed to create test case."
+    },
+    {
+      "key": "rag.testcase.dialog.title",
+      "value": "Add Test Case"
+    },
+    {
+      "key": "testcase.form.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.form.tagsPlaceholder",
+      "value": "Enter tags and press Enter"
+    },
+    {
+      "key": "testcase.helper.tags",
+      "value": "You can enter multiple tags"
+    },
+    {
+      "key": "testcase.form.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "testcase.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "testcase.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "testcase.form.linkedDocuments",
+      "value": "Linked RAG Documents"
+    },
+    {
+      "key": "testcase.form.linkedDocumentsPlaceholder",
+      "value": "Select RAG documents"
+    },
+    {
+      "key": "testcase.helper.linkedDocuments",
+      "value": "AI can reference linked RAG documents"
+    },
+    {
+      "key": "testcase.form.linkedTestCases",
+      "value": "Linked Test Cases"
+    },
+    {
+      "key": "testcase.form.linkedTestCasesPlaceholder",
+      "value": "Select test cases to link"
+    },
+    {
+      "key": "testcase.helper.linkedTestCases",
+      "value": "Link other test cases related to this automated case"
+    },
+    {
+      "key": "testcase.form.linkedByTestCases",
+      "value": "Test Cases Linking This One"
+    },
+    {
+      "key": "testcase.form.linkedJunitCases",
+      "value": "Linked Automation (JUnit) Cases"
+    },
+    {
+      "key": "testcase.form.linkedJunitCasesPlaceholder",
+      "value": "Search and select automated JUnit cases"
+    },
+    {
+      "key": "testcase.helper.linkedJunitCases",
+      "value": "Link the actual JUnit cases that automate this test case (re-link after re-uploading the same XML)"
+    },
+    {
+      "key": "testcase.helper.openLinkedTestCase",
+      "value": "Click to open the linked test case"
+    },
+    {
+      "key": "testcase.helper.openLinkedJunitCase",
+      "value": "Click to open the linked JUnit result"
+    },
+    {
+      "key": "testcase.helper.markdownSupported",
+      "value": "Markdown syntax is supported."
+    },
+    {
+      "key": "junit.sections.statistics",
+      "value": "Statistics Overview"
+    },
+    {
+      "key": "junit.sections.charts",
+      "value": "Chart Analysis"
+    },
+    {
+      "key": "junit.sections.list",
+      "value": "Test Execution List"
+    },
+    {
+      "key": "junit.table.recentTestExecutionResults",
+      "value": "Recent Test Execution Results"
+    },
+    {
+      "key": "junit.dashboard.list.fileName",
+      "value": "File Name"
+    },
+    {
+      "key": "junit.dashboard.list.testPlan",
+      "value": "Test Plan"
+    },
+    {
+      "key": "junit.dashboard.list.executionName",
+      "value": "Execution Name"
+    },
+    {
+      "key": "junit.empty.noResults",
+      "value": "No test results"
+    },
+    {
+      "key": "junit.empty.uploadPrompt",
+      "value": "Upload JUnit XML files to analyze test results."
+    },
+    {
+      "key": "junit.empty.firstUpload",
+      "value": "Upload First Test Result"
+    },
+    {
+      "key": "junit.confirm.deleteResult",
+      "value": "Are you sure you want to delete this test result?"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "value": "Failed to load JUnit results."
+    },
+    {
+      "key": "testcase.versionHistory.title",
+      "value": "Test Case Version History"
+    },
+    {
+      "key": "testcase.versionHistory.error.fetchFailed",
+      "value": "Failed to retrieve version history."
+    },
+    {
+      "key": "testcase.versionHistory.error.fetchError",
+      "value": "Version history retrieval failed:"
+    },
+    {
+      "key": "testcase.versionHistory.error.restoreFailed",
+      "value": "Failed to restore version."
+    },
+    {
+      "key": "testcase.versionHistory.error.restoreError",
+      "value": "Version restoration failed:"
+    },
+    {
+      "key": "testcase.versionHistory.error.viewFailed",
+      "value": "Failed to retrieve version details."
+    },
+    {
+      "key": "testcase.versionHistory.error.viewError",
+      "value": "Version details retrieval failed:"
+    },
+    {
+      "key": "testcase.versionHistory.empty",
+      "value": "No version history available."
+    },
+    {
+      "key": "testcase.versionHistory.changeType.create",
+      "value": "Create"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.update",
+      "value": "Update"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.manualSave",
+      "value": "Manual Save"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.restore",
+      "value": "Restore"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "testcase.versionHistory.current",
+      "value": "Current"
+    },
+    {
+      "key": "testcase.versionHistory.changeSummary.empty",
+      "value": "No changes"
+    },
+    {
+      "key": "testcase.versionHistory.creator.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "testcase.versionHistory.time.unknown",
+      "value": "No time information"
+    },
+    {
+      "key": "testcase.version.summary.initial",
+      "value": "Initial test case created"
+    },
+    {
+      "key": "testcase.version.summary.restored_to",
+      "value": "Restored to version v{version}"
+    },
+    {
+      "key": "testcase.version.summary.steps_updated",
+      "value": "Test steps updated ({count})"
+    },
+    {
+      "key": "testcase.version.field.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testcase.version.label.initial",
+      "value": "Initial Version"
+    },
+    {
+      "key": "testcase.versionHistory.action.view",
+      "value": "View Details"
+    },
+    {
+      "key": "testcase.versionHistory.action.restore",
+      "value": "Restore to this version"
+    },
+    {
+      "key": "testcase.versionHistory.action.compare",
+      "value": "Compare with next version"
+    },
+    {
+      "key": "testcase.versionDetail.title",
+      "value": "Version Details"
+    },
+    {
+      "key": "testcase.versionDetail.section.basic",
+      "value": "Basic Information"
+    },
+    {
+      "key": "testcase.versionDetail.section.steps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testcase.versionDetail.section.version",
+      "value": "Version Information"
+    },
+    {
+      "key": "testcase.versionDetail.field.name",
+      "value": "Name:"
+    },
+    {
+      "key": "testcase.versionDetail.field.description",
+      "value": "Description:"
+    },
+    {
+      "key": "testcase.versionDetail.field.preCondition",
+      "value": "Pre-condition:"
+    },
+    {
+      "key": "testcase.versionDetail.field.expectedResults",
+      "value": "Expected Results:"
+    },
+    {
+      "key": "testcase.versionDetail.field.priority",
+      "value": "Priority:"
+    },
+    {
+      "key": "testcase.versionDetail.field.versionNumber",
+      "value": "Version Number:"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeType",
+      "value": "Change Type:"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeSummary",
+      "value": "Change Summary:"
+    },
+    {
+      "key": "testcase.versionDetail.field.creator",
+      "value": "Creator:"
+    },
+    {
+      "key": "testcase.versionDetail.field.createdAt",
+      "value": "Created At:"
+    },
+    {
+      "key": "testcase.versionDetail.field.none",
+      "value": "None"
+    },
+    {
+      "key": "testcase.versionDetail.step.number",
+      "value": "Step"
+    },
+    {
+      "key": "testcase.versionDetail.step.expectedResult",
+      "value": "Expected Result:"
+    },
+    {
+      "key": "testcase.versionDetail.button.close",
+      "value": "Close"
+    },
+    {
+      "key": "testcase.version.status.current",
+      "value": "Latest Version"
+    },
+    {
+      "key": "testcase.version.status.outdated",
+      "value": "Previous Version"
+    },
+    {
+      "key": "testcase.version.status.draft",
+      "value": "Draft"
+    },
+    {
+      "key": "testcase.version.status.none",
+      "value": "No Version"
+    },
+    {
+      "key": "testcase.version.tooltip.current",
+      "value": "This is the latest version"
+    },
+    {
+      "key": "testcase.version.tooltip.outdated",
+      "value": "A newer version is available"
+    },
+    {
+      "key": "testcase.version.tooltip.draft",
+      "value": "This is a draft version"
+    },
+    {
+      "key": "testcase.version.tooltip.none",
+      "value": "No version has been created"
+    },
+    {
+      "key": "testcase.version.menu.history",
+      "value": "Version History"
+    },
+    {
+      "key": "testcase.version.menu.createNew",
+      "value": "Create New Version"
+    },
+    {
+      "key": "testcase.version.menu.restore",
+      "value": "Restore to this version"
+    },
+    {
+      "key": "testcase.version.menu.restoreDescription",
+      "value": "Set as current version"
+    },
+    {
+      "key": "testcase.version.noChanges",
+      "value": "No changes"
+    },
+    {
+      "key": "testcase.versionDetail.field.name",
+      "value": "Name"
+    },
+    {
+      "key": "testcase.versionDetail.field.description",
+      "value": "Description"
+    },
+    {
+      "key": "testcase.versionDetail.field.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testcase.versionDetail.field.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testcase.versionDetail.field.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.versionDetail.field.versionNumber",
+      "value": "Version Number"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeType",
+      "value": "Change Type"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeSummary",
+      "value": "Change Summary"
+    },
+    {
+      "key": "testcase.versionDetail.field.creator",
+      "value": "Creator"
+    },
+    {
+      "key": "testcase.versionDetail.field.createdAt",
+      "value": "Created At"
+    },
+    {
+      "key": "testcase.versionDetail.field.none",
+      "value": "None"
+    },
+    {
+      "key": "testcase.bulkOps.dialog.title",
+      "value": "Bulk Operations for Test Cases"
+    },
+    {
+      "key": "testcase.bulkOps.dialog.selectedCount",
+      "value": "Selected: {count} item(s)"
+    },
+    {
+      "key": "testcase.bulkOps.dialog.moreItems",
+      "value": "and {count} more"
+    },
+    {
+      "key": "testcase.bulkOps.operation.label",
+      "value": "Operation Type"
+    },
+    {
+      "key": "testcase.bulkOps.operation.update",
+      "value": "Bulk Update Properties"
+    },
+    {
+      "key": "testcase.bulkOps.operation.copy",
+      "value": "Copy"
+    },
+    {
+      "key": "testcase.bulkOps.operation.move",
+      "value": "Move"
+    },
+    {
+      "key": "testcase.bulkOps.operation.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.bulkOps.description.update",
+      "value": "Bulk update properties of selected test cases."
+    },
+    {
+      "key": "testcase.bulkOps.description.delete",
+      "value": "Permanently delete selected test cases. This action cannot be undone."
+    },
+    {
+      "key": "testcase.bulkOps.description.move",
+      "value": "Move selected test cases to another project or folder."
+    },
+    {
+      "key": "testcase.bulkOps.description.copy",
+      "value": "Copy selected test cases to another project or folder."
+    },
+    {
+      "key": "testcase.bulkOps.field.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.bulkOps.field.type",
+      "value": "Type"
+    },
+    {
+      "key": "testcase.bulkOps.field.description",
+      "value": "Description (append to existing)"
+    },
+    {
+      "key": "testcase.bulkOps.field.targetProject",
+      "value": "Target Project"
+    },
+    {
+      "key": "testcase.bulkOps.field.targetFolder",
+      "value": "Target Folder (Optional)"
+    },
+    {
+      "key": "testcase.bulkOps.field.rootFolder",
+      "value": "Root Folder"
+    },
+    {
+      "key": "testcase.bulkOps.option.noChange",
+      "value": "No Change"
+    },
+    {
+      "key": "testcase.bulkOps.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "testcase.bulkOps.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "testcase.bulkOps.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "testcase.bulkOps.type.testcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testcase.bulkOps.type.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testcase.bulkOps.placeholder.description",
+      "value": "This content will be appended to existing descriptions..."
+    },
+    {
+      "key": "testcase.bulkOps.error.selectOperation",
+      "value": "Please select an operation type."
+    },
+    {
+      "key": "testcase.bulkOps.error.selectProject",
+      "value": "Please select a target project."
+    },
+    {
+      "key": "testcase.bulkOps.error.confirmDelete",
+      "value": "Please check delete confirmation."
+    },
+    {
+      "key": "testcase.bulkOps.error.unknownOperation",
+      "value": "Unknown operation type."
+    },
+    {
+      "key": "testcase.bulkOps.error.executionFailed",
+      "value": "An error occurred while executing the operation."
+    },
+    {
+      "key": "testcase.bulkOps.confirm.deleteMessage",
+      "value": "I confirm the permanent deletion of the selected test cases."
+    },
+    {
+      "key": "testcase.bulkOps.status.processing",
+      "value": "Processing..."
+    },
+    {
+      "key": "testcase.bulkOps.button.execute",
+      "value": "Execute"
+    },
+    {
+      "key": "testcase.spreadsheet.button.insertAbove",
+      "value": "Insert Above"
+    },
+    {
+      "key": "testcase.spreadsheet.button.insertBelow",
+      "value": "Insert Below"
+    },
+    {
+      "key": "testcase.spreadsheet.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.spreadsheet.column.priority",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.spreadsheet.column.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.inputMode.title",
+      "value": "Input Mode Selection"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.title",
+      "value": "Usage Guide"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.expand",
+      "value": "Expand"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.collapse",
+      "value": "Collapse"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.basicUsage",
+      "value": "Edit cells like Excel. Use Tab/Enter to move, Ctrl+C/V to copy/paste."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.folderFunction",
+      "value": "Folder feature: Click 'Add Folder' button or enter '📁 FolderName' format in name cell."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.stepManagement",
+      "value": "Step management: Click ⚙️ button to adjust step count (max 10)."
+    },
+    {
+      "key": "testcase.spreadsheet.footer.stepInfo",
+      "value": "* Currently configured with {maxSteps} steps. Expandable up to 10 steps."
+    },
+    {
+      "key": "testcase.spreadsheet.export.pdf.title",
+      "value": "Export to PDF (Detailed)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.pdf.description",
+      "value": "Test result entry screen format (.pdf)"
+    },
+    {
+      "key": "profile.tabs.apiToken",
+      "value": "API Token"
+    },
+    {
+      "key": "profile.apiToken.title",
+      "value": "Service API Token"
+    },
+    {
+      "key": "profile.apiToken.description1",
+      "value": "Service API tokens are used to access this service from external systems (e.g., Jira Forge app)."
+    },
+    {
+      "key": "profile.apiToken.description2",
+      "value": "Tokens are only displayed once upon issuance, so please keep them in a safe place."
+    },
+    {
+      "key": "profile.apiToken.description3",
+      "value": "Up to 10 tokens can be issued per user."
+    },
+    {
+      "key": "profile.apiToken.new.title",
+      "value": "Generate New API Token"
+    },
+    {
+      "key": "profile.apiToken.new.label",
+      "value": "Token Name"
+    },
+    {
+      "key": "profile.apiToken.new.placeholder",
+      "value": "e.g., Jira Integration, CI/CD Pipeline"
+    },
+    {
+      "key": "profile.apiToken.new.button",
+      "value": "Generate"
+    },
+    {
+      "key": "profile.apiToken.list.title",
+      "value": "My API Token List"
+    },
+    {
+      "key": "profile.apiToken.list.refresh",
+      "value": "Refresh List"
+    },
+    {
+      "key": "profile.apiToken.list.empty",
+      "value": "No API tokens issued."
+    },
+    {
+      "key": "profile.apiToken.table.name",
+      "value": "Name"
+    },
+    {
+      "key": "profile.apiToken.table.key",
+      "value": "Key (shown once at creation)"
+    },
+    {
+      "key": "profile.apiToken.table.status",
+      "value": "Status"
+    },
+    {
+      "key": "profile.apiToken.table.expiry",
+      "value": "Expiry Date"
+    },
+    {
+      "key": "profile.apiToken.table.created",
+      "value": "Created At"
+    },
+    {
+      "key": "profile.apiToken.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "profile.apiToken.status.active",
+      "value": "Active"
+    },
+    {
+      "key": "profile.apiToken.status.inactive",
+      "value": "Inactive"
+    },
+    {
+      "key": "profile.apiToken.status.expired",
+      "value": "Expired"
+    },
+    {
+      "key": "profile.apiToken.tooltip.delete",
+      "value": "Delete (Deactivate)"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.title",
+      "value": "API Token Issuance Complete"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.warning",
+      "value": "This token can only be viewed now. Once you close this window, you will not be able to see the full token again. Please save it securely."
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.name",
+      "value": "Token Name: {name}"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.expiry",
+      "value": "Expiry Date: {date}"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.tokenLabel",
+      "value": "Issued Token:"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copyTooltip",
+      "value": "Copy to clipboard"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copiedTooltip",
+      "value": "Copied!"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copyButton",
+      "value": "Copy Full Token"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copySuccess",
+      "value": "Copy successful!"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.close",
+      "value": "OK (Close)"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.title",
+      "value": "Delete API Token"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.warning",
+      "value": "Deleted tokens will immediately cease to function."
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.confirm",
+      "value": "Are you sure you want to deactivate the {name} token?"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.button",
+      "value": "Delete"
+    },
+    {
+      "key": "profile.apiToken.message.loadFailed",
+      "value": "Failed to load API key list."
+    },
+    {
+      "key": "profile.apiToken.message.nameRequired",
+      "value": "Please enter a key name."
+    },
+    {
+      "key": "profile.apiToken.message.generateFailed",
+      "value": "Failed to issue API key."
+    },
+    {
+      "key": "profile.apiToken.message.generateError",
+      "value": "An error occurred while issuing the API key."
+    },
+    {
+      "key": "profile.apiToken.message.deleteSuccess",
+      "value": "API key has been deactivated."
+    },
+    {
+      "key": "profile.apiToken.message.deleteFailed",
+      "value": "Deactivation failed."
+    },
+    {
+      "key": "profile.apiToken.message.deleteError",
+      "value": "An error occurred while deleting the API key."
+    },
+    {
+      "key": "testcase.notes.copy",
+      "value": "Copy Notes"
+    },
+    {
+      "key": "testcase.notes.copy_message",
+      "value": "Notes copied to clipboard."
+    },
+    {
+      "key": "testcase.markdown.bold",
+      "value": "Bold"
+    },
+    {
+      "key": "testcase.markdown.italic",
+      "value": "Italic"
+    },
+    {
+      "key": "testcase.markdown.code",
+      "value": "Code"
+    },
+    {
+      "key": "testcase.markdown.heading",
+      "value": "Heading"
+    },
+    {
+      "key": "testcase.markdown.quote",
+      "value": "Quote"
+    },
+    {
+      "key": "testcase.markdown.bulletList",
+      "value": "Bullet list"
+    },
+    {
+      "key": "testcase.markdown.orderedList",
+      "value": "Numbered list"
+    },
+    {
+      "key": "testcase.markdown.taskList",
+      "value": "Checklist"
+    },
+    {
+      "key": "testcase.markdown.table",
+      "value": "Insert table"
+    },
+    {
+      "key": "testcase.tree.selectedCount",
+      "value": "Selected"
+    },
+    {
+      "key": "testcase.notes.edit",
+      "value": "Edit notes"
+    },
+    {
+      "key": "testcase.notes.viewOnly",
+      "value": "View only"
+    },
+    {
+      "key": "testcase.notes.fullscreen",
+      "value": "Fullscreen"
+    },
+    {
+      "key": "testcase.notes.exitFullscreen",
+      "value": "Exit fullscreen"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.label",
+      "value": "Orientation"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.portrait",
+      "value": "Portrait"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.landscape",
+      "value": "Landscape"
+    },
+    {
+      "key": "testcase.io.title",
+      "value": "TestCase Import / Export"
+    },
+    {
+      "key": "testcase.io.tab.import",
+      "value": "📥 Import"
+    },
+    {
+      "key": "testcase.io.tab.export",
+      "value": "📤 Export"
+    },
+    {
+      "key": "testcase.io.import.format.label",
+      "value": "1. Select Format"
+    },
+    {
+      "key": "testcase.io.import.sample.label",
+      "value": "2. Sample File"
+    },
+    {
+      "key": "testcase.io.import.sample.download",
+      "value": "Download {filename}"
+    },
+    {
+      "key": "testcase.io.import.sample.desc",
+      "value": "Please refer to the sample and upload after entering data"
+    },
+    {
+      "key": "testcase.io.import.upload.label",
+      "value": "3. File Upload"
+    },
+    {
+      "key": "testcase.io.import.dropzone.prompt",
+      "value": "Drag and drop a file here or click to select"
+    },
+    {
+      "key": "testcase.io.import.dropzone.accept",
+      "value": "Supported formats: {formats}"
+    },
+    {
+      "key": "testcase.io.import.validation.label",
+      "value": "4. Data Validation"
+    },
+    {
+      "key": "testcase.io.import.validation.button",
+      "value": "🔍 Validate"
+    },
+    {
+      "key": "testcase.io.import.validation.status",
+      "value": "Validating..."
+    },
+    {
+      "key": "testcase.io.import.success",
+      "value": "✅ Import Complete: {count} test cases have been added."
+    },
+    {
+      "key": "testcase.io.status.importing",
+      "value": "Importing..."
+    },
+    {
+      "key": "testcase.io.button.import",
+      "value": "Execute Import"
+    },
+    {
+      "key": "testcase.io.button.import.count",
+      "value": "Execute Import ({count})"
+    },
+    {
+      "key": "testcase.io.button.reimport",
+      "value": "Import Again"
+    },
+    {
+      "key": "testcase.io.export.format.label",
+      "value": "1. Select Export Format"
+    },
+    {
+      "key": "testcase.io.export.success.google",
+      "value": "Export to Google Sheets Complete!"
+    },
+    {
+      "key": "testcase.io.export.success.file",
+      "value": "File download has started."
+    },
+    {
+      "key": "testcase.io.export.tip",
+      "value": "💡 Exported files are created in an importable format. (Round-trip compatibility)"
+    },
+    {
+      "key": "testcase.io.status.exporting",
+      "value": "Exporting..."
+    },
+    {
+      "key": "testcase.io.button.export",
+      "value": "Export"
+    },
+    {
+      "key": "testcase.io.google.connect.label",
+      "value": "2. Google Sheets Connection"
+    },
+    {
+      "key": "testcase.io.google.url.label",
+      "value": "Google Sheets URL or ID"
+    },
+    {
+      "key": "testcase.io.google.url.placeholder",
+      "value": "https://docs.google.com/spreadsheets/d/..."
+    },
+    {
+      "key": "testcase.io.google.sheet.label",
+      "value": "Sheet Name"
+    },
+    {
+      "key": "testcase.io.google.url.required",
+      "value": "Please enter Google Sheets URL"
+    },
+    {
+      "key": "testcase.io.google.url.required",
+      "value": "Please enter Google Sheets URL"
+    },
+    {
+      "key": "testcase.io.export.format.csv",
+      "value": "CSV (Importable)"
+    },
+    {
+      "key": "testcase.io.export.format.excel",
+      "value": "Excel (Importable)"
+    },
+    {
+      "key": "testcase.io.export.format.json",
+      "value": "JSON (Importable)"
+    },
+    {
+      "key": "testcase.io.validation.totalRows",
+      "value": "Total {count} rows"
+    },
+    {
+      "key": "testcase.io.validation.validRows",
+      "value": "✅ Valid {count} rows"
+    },
+    {
+      "key": "testcase.io.validation.invalidRows",
+      "value": "❌ Invalid {count} rows"
+    },
+    {
+      "key": "testcase.io.validation.errorList",
+      "value": "Error List"
+    },
+    {
+      "key": "testcase.io.validation.preview",
+      "value": "Preview (max 20 rows)"
+    },
+    {
+      "key": "testcase.io.validation.errorMessage",
+      "value": "Error Message"
+    },
+    {
+      "key": "testcase.io.validation.steps",
+      "value": "Steps"
+    },
+    {
+      "key": "testcase.tree.parentFolder",
+      "value": "Parent Folder"
+    },
+    {
+      "key": "common.excel",
+      "value": "Excel (.xlsx)"
+    },
+    {
+      "key": "common.googleSheets",
+      "value": "Google Sheets"
+    },
+    {
+      "key": "common.field",
+      "value": "Field"
+    },
+    {
+      "key": "common.value",
+      "value": "Value"
+    },
+    {
+      "key": "common.emptyValue",
+      "value": "Empty"
+    },
+    {
+      "key": "common.spreadsheet.row",
+      "value": "Row"
+    },
+    {
+      "key": "common.settings",
+      "value": "Go to Settings"
+    },
+    {
+      "key": "testExecution.error.alreadyCompleted",
+      "value": "This test execution is already completed. Result input or modification is not allowed."
+    }
+  ]
+}

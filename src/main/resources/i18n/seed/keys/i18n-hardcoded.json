@@ -1,0 +1,5002 @@
+{
+  "entries": [
+    {
+      "key": "admin.llmConfig.apiKeyPlaceholder",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "(변경하지 않으려면 비워두세요)"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOllama",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "Docker 환경: http://host.docker.internal:11434 | 로컬: http://localhost:11434"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenai",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 URL: https://api.openai.com"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenrouter",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 URL: https://openrouter.ai"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenwebui",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "Docker 환경: http://host.docker.internal:3000 | 로컬: http://localhost:3000"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperPerplexity",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 URL: https://api.perplexity.ai"
+    },
+    {
+      "key": "admin.llmConfig.connected",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결됨"
+    },
+    {
+      "key": "admin.llmConfig.connectionFailed",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 실패"
+    },
+    {
+      "key": "admin.llmConfig.defaultConfigCurrent",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 기본 설정"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOllama",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예시: qwen2.5-coder:7b, llama3.1:8b, mistral:7b, deepseek-coder:6.7b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenai",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예시: gpt-4, gpt-3.5-turbo, gpt-4-turbo"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenrouter",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예시: anthropic/claude-3.5-sonnet, openai/gpt-4, google/gemini-pro"
+    },
+    {
+      "key": "admin.llmConfig.models.helper",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "목록은 무료 모델입니다. 유료 모델은 슬러그를 직접 입력하세요 (예: anthropic/claude-sonnet-5)."
+    },
+    {
+      "key": "admin.llmConfig.models.loadButton",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "무료 모델 목록 불러오기"
+    },
+    {
+      "key": "admin.llmConfig.models.probeButton",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "가용성 확인"
+    },
+    {
+      "key": "admin.llmConfig.models.probeTooltip",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "각 모델에 최소 요청을 보내 지금 쓸 수 있는지 확인합니다. 무료 한도를 조금 사용하며 20초 정도 걸립니다."
+    },
+    {
+      "key": "admin.llmConfig.models.needApiKey",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "먼저 API Key 를 입력해 주세요. 저장된 설정을 수정하는 경우에는 키를 다시 입력하지 않아도 됩니다."
+    },
+    {
+      "key": "admin.llmConfig.models.loaded",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "무료 모델 {count}개를 불러왔습니다. 지금 쓸 수 있는지는 '가용성 확인' 을 눌러 보세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probed",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "확인 {total}개 중 {available}개를 지금 쓸 수 있습니다. 회색 항목은 고를 수 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.available",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "사용 가능"
+    },
+    {
+      "key": "admin.llmConfig.models.rateLimited",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "한도 소진"
+    },
+    {
+      "key": "admin.llmConfig.models.unavailable",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "사용 불가"
+    },
+    {
+      "key": "admin.llmConfig.models.loading",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "불러오는 중…"
+    },
+    {
+      "key": "admin.llmConfig.models.emptyList",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "'무료 모델 목록 불러오기' 를 먼저 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.noMatch",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "일치하는 모델이 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimit",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "계정의 일일 무료 요청 한도를 다 썼습니다. 다른 무료 모델로 바꿔도 해결되지 않습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitBadge",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "계정 한도"
+    },
+    {
+      "key": "common.error.showDetail",
+      "category": "common",
+      "description": "오류 전문 접기 (2026-08-22)",
+      "defaultValue": "자세히"
+    },
+    {
+      "key": "common.error.hideDetail",
+      "category": "common",
+      "description": "오류 전문 접기 (2026-08-22)",
+      "defaultValue": "접기"
+    },
+    {
+      "key": "common.error.copyDetail",
+      "category": "common",
+      "description": "오류 전문 접기 (2026-08-22)",
+      "defaultValue": "전문 복사"
+    },
+    {
+      "key": "common.error.copied",
+      "category": "common",
+      "description": "오류 전문 접기 (2026-08-22)",
+      "defaultValue": "복사했습니다"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneButton",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "이 모델 확인"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneTooltip",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "지금 고른 모델에만 최소 요청을 보냅니다. 무료 한도 1건을 사용합니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllButton",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "전수 확인 ({count}건)"
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllTooltip",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "목록의 모든 모델을 확인합니다. 모델 수만큼 무료 한도를 사용하므로 누르기 전에 다시 묻습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirm",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "모델 {count}개를 확인합니다. OpenRouter 무료 일일 한도를 그만큼 사용합니다(실측 한도 50건). 계속하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.models.needModel",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "확인할 모델을 먼저 고르거나 입력해 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.allChecked",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "이미 전부 확인했습니다. 다시 확인하려면 '판정 초기화' 를 누르세요."
+    },
+    {
+      "key": "admin.llmConfig.models.resetVerdicts",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "판정 초기화"
+    },
+    {
+      "key": "admin.llmConfig.models.verdictsReset",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "판정을 지웠습니다. 다시 확인할 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.requestsSent",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "이번에 요청 {count}건을 보냈습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.skippedByLimit",
+      "category": "admin",
+      "description": "한 회차 확인 상한 안내 (2026-08-23)",
+      "defaultValue": "한 번에 {limit}개까지만 확인합니다. {skipped}개는 확인하지 않았으니 버튼을 다시 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeProgress",
+      "category": "admin",
+      "description": "확인 진행률 (2026-08-23)",
+      "defaultValue": "확인 중 {done} / {total}"
+    },
+    {
+      "key": "admin.llmConfig.analysisModel",
+      "category": "admin",
+      "description": "분석용 모델 분리 (2026-08-23)",
+      "defaultValue": "분석용 모델 (선택)"
+    },
+    {
+      "key": "admin.llmConfig.analysisModelHelper",
+      "category": "admin",
+      "description": "분석용 모델 분리 (2026-08-23)",
+      "defaultValue": "질문 의도를 파악하고 조회 결과를 정리할 때 쓰는 모델입니다. 비우면 위 모델을 씁니다. 이 일은 정해진 형식으로 답하는 작업이라 값싸고 빠른 모델이 알맞습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeTimeout",
+      "category": "admin",
+      "description": "확인 작업 안내 (2026-08-23)",
+      "defaultValue": "확인이 너무 오래 걸립니다. 잠시 뒤 버튼을 다시 눌러 주세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeJobMissing",
+      "category": "admin",
+      "description": "확인 작업 안내 (2026-08-23)",
+      "defaultValue": "확인 작업을 찾을 수 없습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeFailed",
+      "category": "admin",
+      "description": "확인 작업 안내 (2026-08-23)",
+      "defaultValue": "가용성 확인에 실패했습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.probeStartFailed",
+      "category": "admin",
+      "description": "확인 작업 안내 (2026-08-23)",
+      "defaultValue": "확인 작업을 시작하지 못했습니다."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitDetail",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "하루 {limit}건 중 {remaining}건 남음. {reset} 에 초기화됩니다."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHint",
+      "category": "admin",
+      "description": "가용성 확인 한도 절약 (2026-08-22)",
+      "defaultValue": "무료 모델 {count}개를 불러왔습니다. 쓸 모델을 고른 뒤 '이 모델 확인' 을 누르세요. 전수 확인은 한도를 모델 수만큼 사용합니다."
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperNvidia",
+      "category": "admin",
+      "description": "NVIDIA 제공자 추가 (2026-08-23)",
+      "defaultValue": "기본 URL: https://integrate.api.nvidia.com"
+    },
+    {
+      "key": "admin.llmConfig.models.helperNvidia",
+      "category": "admin",
+      "description": "NVIDIA 제공자 추가 (2026-08-23)",
+      "defaultValue": "목록에는 계정에서 제공하지 않는 모델도 섞여 있습니다. '전수 확인' 으로 쓸 수 있는 것만 남기세요."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHintProbeFirst",
+      "category": "admin",
+      "description": "NVIDIA 제공자 추가 (2026-08-23)",
+      "defaultValue": "모델 {count}개를 불러왔습니다. 이 목록에는 계정에서 제공하지 않는 모델도 섞여 있으므로 '전수 확인' 을 먼저 누르세요."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirmNoQuota",
+      "category": "admin",
+      "description": "NVIDIA 제공자 추가 (2026-08-23)",
+      "defaultValue": "모델 {count}개를 확인합니다. 1분 정도 걸립니다. 계속하시겠습니까?"
+    },
+    {
+      "key": "admin.llmConfig.models.autoSelected",
+      "category": "admin",
+      "description": "OpenRouter 무료 모델 목록 (2026-08-22)",
+      "defaultValue": "모델을 {model} 로 채웠습니다. 다른 모델로 바꿀 수 있습니다."
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenwebui",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예시: llama3.1, granite3.1-dense:8b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperPerplexity",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예시: llama-3.1-sonar-large-128k-online, llama-3.1-sonar-small-128k-online"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefaultTooltip",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 설정으로 지정"
+    },
+    {
+      "key": "admin.llmConfig.status.connected",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 성공"
+    },
+    {
+      "key": "admin.llmConfig.template.description",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "AI에게 테스트 케이스 생성을 요청할 때 이 템플릿을 참고합니다"
+    },
+    {
+      "key": "admin.systemSettings.ragToggleDescription",
+      "category": "admin",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "RAG(AI) 기능 활성화 토글"
+    },
+    {
+      "key": "chat.source.chunk",
+      "category": "chat",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": " - 청크 #{number}"
+    },
+    {
+      "key": "chat.source.citation",
+      "category": "chat",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "[출처{sourceNum}] {baseName}{chunkInfo}"
+    },
+    {
+      "key": "common.details",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상세 정보"
+    },
+    {
+      "key": "common.export",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "내보내기"
+    },
+    {
+      "key": "common.notSpecified",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미지정"
+    },
+    {
+      "key": "common.retry",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "common.selectLanguage",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어 선택"
+    },
+    {
+      "key": "common.unknown",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없는 오류"
+    },
+    {
+      "key": "common.unknownError",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없는 오류"
+    },
+    {
+      "key": "common.unspecified",
+      "category": "common",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미지정"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeComparison",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행자별 비교"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeLimitWarning",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": " (최대 10개까지 선택 가능)"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeStats",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{cases}건 (완료율 {rate}%)"
+    },
+    {
+      "key": "comparisonFilterPanel.authError",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "인증이 필요합니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "comparisonFilterPanel.autoApplyNote",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 설정이 자동으로 차트에 적용됩니다."
+    },
+    {
+      "key": "comparisonFilterPanel.criterion",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교 기준"
+    },
+    {
+      "key": "comparisonFilterPanel.itemsSelected",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 항목이 선택됨"
+    },
+    {
+      "key": "comparisonFilterPanel.loadError",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 데이터를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.loadingOptions",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 옵션을 불러오는 중..."
+    },
+    {
+      "key": "comparisonFilterPanel.networkError",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "네트워크 연결을 확인해주세요."
+    },
+    {
+      "key": "comparisonFilterPanel.noProject",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트가 선택되지 않았습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.notFoundError",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트 데이터를 찾을 수 없습니다."
+    },
+    {
+      "key": "comparisonFilterPanel.overallTrend",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 추이"
+    },
+    {
+      "key": "comparisonFilterPanel.planComparison",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "플랜별 비교"
+    },
+    {
+      "key": "comparisonFilterPanel.planLimitWarning",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": " (최대 5개까지 선택 가능)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssignee",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교할 실행자"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssigneePrompt",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교할 실행자를 선택해주세요 (최대 10개)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectPlanPrompt",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교할 테스트 플랜을 선택해주세요 (최대 5개)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectTestPlan",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교할 테스트 플랜"
+    },
+    {
+      "key": "comparisonFilterPanel.title",
+      "category": "comparisonFilterPanel",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교 분석 필터"
+    },
+    {
+      "key": "deleteConfirmationDialog.description",
+      "category": "deleteConfirmationDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다음 항목들을 삭제하시겠습니까?"
+    },
+    {
+      "key": "deleteConfirmationDialog.noItems",
+      "category": "deleteConfirmationDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "선택된 항목이 없습니다."
+    },
+    {
+      "key": "deleteConfirmationDialog.title",
+      "category": "deleteConfirmationDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제 확인"
+    },
+    {
+      "key": "emailVerification.message.invalidLink",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "유효하지 않은 인증 링크입니다."
+    },
+    {
+      "key": "emailVerification.message.processingError",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "인증 처리 중 오류가 발생했습니다."
+    },
+    {
+      "key": "emailVerification.message.resendInfo",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "재발송 기능은 로그인 후 프로필 설정에서 이용 가능합니다."
+    },
+    {
+      "key": "emailVerification.status.alreadyUsed",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이미 사용됨"
+    },
+    {
+      "key": "emailVerification.status.completed",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "인증 완료!"
+    },
+    {
+      "key": "emailVerification.status.linkExpired",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "링크 만료"
+    },
+    {
+      "key": "emailVerification.status.processing",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이메일 인증 처리 중..."
+    },
+    {
+      "key": "emailVerification.status.verificationFailed",
+      "category": "emailVerification",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "인증 실패"
+    },
+    {
+      "key": "exploratory.artifacts.empty",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드된 산출물이 없습니다."
+    },
+    {
+      "key": "exploratory.bugs.empty",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "발견된 상세 버그가 없습니다."
+    },
+    {
+      "key": "exploratory.charter.createError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 생성에 실패했습니다."
+    },
+    {
+      "key": "exploratory.charter.editError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 수정에 실패했습니다."
+    },
+    {
+      "key": "exploratory.charter.guide.example",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "\"{Target}\"를 대상으로, \"{Resources}\"를 사용해, \"{Information}\"를 찾는다."
+    },
+    {
+      "key": "exploratory.charter.networkError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 저장 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.charter.noProjectInfo",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트 정보가 없어 차터를 저장할 수 없습니다."
+    },
+    {
+      "key": "exploratory.charterList.loadError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.charterList.networkError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 목록을 불러오는 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.checklist.q1",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 범위 내에서 탐색이 이루어졌는가?"
+    },
+    {
+      "key": "exploratory.checklist.q2",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수행 중 발견된 모든 리스크가 기록되었는가?"
+    },
+    {
+      "key": "exploratory.checklist.q3",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버그 재현을 위한 정보 및 증적이 충분한가?"
+    },
+    {
+      "key": "exploratory.checklist.q4",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다음 단계에 대한 제안이 포함되었는가?"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.nextCharterPlaceholder",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "추가 조사가 필요한 영역이나 다음 테스팅 목표를 제안해 주세요."
+    },
+    {
+      "key": "exploratory.debrief.evaluation.summaryPlaceholder",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차터 달성 여부, 발견된 품질 위험 및 테스팅 총평을 요약해 주세요."
+    },
+    {
+      "key": "exploratory.debrief.leadCommentPlaceholder",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "리뷰 의견을 입력해 주세요..."
+    },
+    {
+      "key": "exploratory.file.deleteError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 삭제에 실패했습니다."
+    },
+    {
+      "key": "exploratory.file.descriptionError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 설명 수정에 실패했습니다."
+    },
+    {
+      "key": "exploratory.file.uploadError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드에 실패했습니다."
+    },
+    {
+      "key": "exploratory.noData",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기록된 데이터 없음"
+    },
+    {
+      "key": "exploratory.notes.empty",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기록된 세션 노트가 없습니다."
+    },
+    {
+      "key": "exploratory.session.actionError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 {action} 요청에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.amendmentError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "보완 요청에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.approveError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 승인에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.deleteError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 삭제에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.deleteErrorOccurred",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.session.mustSaveFirst",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션을 먼저 저장해야 합니다."
+    },
+    {
+      "key": "exploratory.session.noId",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 ID가 없습니다."
+    },
+    {
+      "key": "exploratory.session.saveError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 저장에 실패했습니다."
+    },
+    {
+      "key": "exploratory.session.submitError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 제출에 실패했습니다."
+    },
+    {
+      "key": "exploratory.sessionInfo.loadError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 정보를 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.sessionList.loadError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "exploratory.sessionList.networkError",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "세션 목록을 불러오는 중 네트워크 오류가 발생했습니다."
+    },
+    {
+      "key": "exploratory.testData.empty",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기록된 테스트 데이터가 없습니다."
+    },
+    {
+      "key": "exploratory.tests.empty",
+      "category": "exploratory",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수행된 구조화된 테스트가 없습니다."
+    },
+    {
+      "key": "exploratorySessionEditorTab.addDescription",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설명 추가..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.coverageScope",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "커버리지 범위"
+    },
+    {
+      "key": "exploratorySessionEditorTab.environmentActivityDetails",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "환경/설정/활동 상세"
+    },
+    {
+      "key": "exploratorySessionEditorTab.flowScenario",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수행 흐름 / 시나리오"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataLabel",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 데이터"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataPlaceholder",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사용한 테스트 데이터 정보..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.testOracleExpectedResult",
+      "category": "exploratorySessionEditorTab",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 오라클 / 기대 결과"
+    },
+    {
+      "key": "export.column.defectsAndTickets",
+      "category": "export",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "결함 및 티켓 링크"
+    },
+    {
+      "key": "export.export.error",
+      "category": "export",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "내보내기 오류:"
+    },
+    {
+      "key": "export.font.setupError",
+      "category": "export",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "⚠️ 나눔고딕 폰트 설정 중 오류가 발생했습니다."
+    },
+    {
+      "key": "globalDocumentManager.chunk",
+      "category": "globalDocumentManager",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "청크"
+    },
+    {
+      "key": "globalDocumentManager.ragDisabled",
+      "category": "globalDocumentManager",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "시스템 관리자에 의해 RAG 기능이 임시 비활성화되어 있습니다."
+    },
+    {
+      "key": "google.delete.error",
+      "category": "google",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제 실패:"
+    },
+    {
+      "key": "google.settings.loadError",
+      "category": "google",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 로딩 실패:"
+    },
+    {
+      "key": "google.settings.saveError",
+      "category": "google",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 저장 실패:"
+    },
+    {
+      "key": "hierarchical.status.caseCount",
+      "category": "hierarchical",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "hierarchical.status.executing",
+      "category": "hierarchical",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행"
+    },
+    {
+      "key": "hierarchical.status.passRate",
+      "category": "hierarchical",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{passRate}% 통과"
+    },
+    {
+      "key": "jira.action.openInJira",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA에서 열기"
+    },
+    {
+      "key": "jira.active",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성"
+    },
+    {
+      "key": "jira.addNewConfig",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새 설정 추가"
+    },
+    {
+      "key": "jira.autoRefresh",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "자동 새로고침"
+    },
+    {
+      "key": "jira.config.error.authExpired",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🔑 인증 만료"
+    },
+    {
+      "key": "jira.config.error.checkFields",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "모든 필드를 올바르게 입력했는지 확인해주세요."
+    },
+    {
+      "key": "jira.config.error.detailLabel",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "📋 상세 정보: "
+    },
+    {
+      "key": "jira.config.error.encryptionConfigContact",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "관리자에게 문의하여 JIRA_ENCRYPTION_KEY 환경변수를 설정하도록 요청하세요."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigInvalid",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "서버에서 JIRA 암호화 키가 올바르게 설정되지 않았습니다."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigIssue",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🔐 암호화 키 설정 문제"
+    },
+    {
+      "key": "jira.config.error.encryptionError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🔐 JIRA 암호화 설정 오류"
+    },
+    {
+      "key": "jira.config.error.encryptionNotSet",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "서버에서 JIRA 암호화 키가 설정되지 않았습니다."
+    },
+    {
+      "key": "jira.config.error.encryptionSetupRequired",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "관리자에게 JIRA_ENCRYPTION_KEY 환경변수 설정을 요청하세요."
+    },
+    {
+      "key": "jira.config.error.invalidInput",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "📝 입력 데이터 오류"
+    },
+    {
+      "key": "jira.config.error.invalidInputDetail",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "입력한 정보에 문제가 있습니다."
+    },
+    {
+      "key": "jira.config.error.loginAgain",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다시 로그인해주세요."
+    },
+    {
+      "key": "jira.config.error.retryOrContact",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "잠시 후 다시 시도하거나 관리자에게 문의하세요."
+    },
+    {
+      "key": "jira.config.error.saveFailed",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장 실패"
+    },
+    {
+      "key": "jira.config.error.serverError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🚨 서버 오류"
+    },
+    {
+      "key": "jira.config.error.serverErrorOccurred",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "서버에서 오류가 발생했습니다."
+    },
+    {
+      "key": "jira.config.error.sessionExpired",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "로그인 세션이 만료되었습니다."
+    },
+    {
+      "key": "jira.config.error.solutionLabel",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "💡 해결 방법: "
+    },
+    {
+      "key": "jira.configDeleteConfirm",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이 JIRA 설정을 삭제하시겠습니까?"
+    },
+    {
+      "key": "jira.configDeleteError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 삭제에 실패했습니다."
+    },
+    {
+      "key": "jira.configList",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 설정 목록 ({count}개)"
+    },
+    {
+      "key": "jira.configListDescription",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "모든 JIRA 설정을 관리할 수 있습니다"
+    },
+    {
+      "key": "jira.configLoadError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 설정을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "jira.configRefreshError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 목록 새로고침에 실패했습니다."
+    },
+    {
+      "key": "jira.connected",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결됨"
+    },
+    {
+      "key": "jira.connectionFailed",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 실패"
+    },
+    {
+      "key": "jira.connectionRefreshError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 상태 새로고침에 실패했습니다."
+    },
+    {
+      "key": "jira.connectionStatus.title",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 JIRA 연결 상태"
+    },
+    {
+      "key": "jira.connectionVerified",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 확인됨"
+    },
+    {
+      "key": "jira.data.refreshError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 데이터 새로고침 실패:"
+    },
+    {
+      "key": "jira.deleteConfig",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 삭제"
+    },
+    {
+      "key": "jira.editConfig",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 수정"
+    },
+    {
+      "key": "jira.issueList",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 목록"
+    },
+    {
+      "key": "jira.linker.issueExists",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈가 존재합니다"
+    },
+    {
+      "key": "jira.linker.validationError",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈 검증 중 오류가 발생했습니다"
+    },
+    {
+      "key": "jira.management.title",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 설정 관리"
+    },
+    {
+      "key": "jira.noConfig",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 설정이 없습니다"
+    },
+    {
+      "key": "jira.refreshAll",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 새로고침"
+    },
+    {
+      "key": "jira.refreshStatus",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "연결 상태 새로고침"
+    },
+    {
+      "key": "jira.statistics",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통계 및 분석"
+    },
+    {
+      "key": "jira.statusChecking",
+      "category": "jira",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상태 확인 중..."
+    },
+    {
+      "key": "junit.editor.userDefinedDescription",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사용자 정의 설명"
+    },
+    {
+      "key": "junit.error.deleteFailed",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제 실패: {errorMsg}"
+    },
+    {
+      "key": "junit.error.fileTooLarge",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 크기가 너무 큽니다. ({current} / 최대 {max})"
+    },
+    {
+      "key": "junit.error.noProjectSelected",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트가 선택되지 않았습니다."
+    },
+    {
+      "key": "junit.error.uploadFailed",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드 실패: {errorMsg}"
+    },
+    {
+      "key": "junit.notes.label",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "노트 {count}개"
+    },
+    {
+      "key": "junit.processing.calculating",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "계산 중..."
+    },
+    {
+      "key": "junit.processing.completionMessage",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 처리가 성공적으로 완료되었습니다. 테스트 결과를 확인할 수 있습니다."
+    },
+    {
+      "key": "junit.processing.continueBackground",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백그라운드에서 계속"
+    },
+    {
+      "key": "junit.processing.errorFetchingProgress",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행률을 가져올 수 없습니다."
+    },
+    {
+      "key": "junit.processing.estimatedTime",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예상 처리 시간"
+    },
+    {
+      "key": "junit.processing.failureMessage",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 처리 중 오류가 발생했습니다. 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "key": "junit.processing.fileId",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 ID"
+    },
+    {
+      "key": "junit.processing.lastUpdated",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "마지막 업데이트"
+    },
+    {
+      "key": "junit.processing.loadingProgress",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행률 정보를 불러오는 중..."
+    },
+    {
+      "key": "junit.processing.overallProgress",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 진행률"
+    },
+    {
+      "key": "junit.processing.parsingProgress",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 스위트 파싱: {current}/{total}"
+    },
+    {
+      "key": "junit.processing.status",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "junit.processing.status.completed",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "junit.processing.status.failed",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "junit.processing.status.processing",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "처리 중"
+    },
+    {
+      "key": "junit.processing.step.completed",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "처리 완료"
+    },
+    {
+      "key": "junit.processing.step.loading",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 로딩"
+    },
+    {
+      "key": "junit.processing.step.parsing",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "XML 파싱"
+    },
+    {
+      "key": "junit.processing.step.preparing",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "준비 중..."
+    },
+    {
+      "key": "junit.processing.step.saving",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "데이터 저장"
+    },
+    {
+      "key": "junit.processing.step.validating",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "데이터 검증"
+    },
+    {
+      "key": "junit.processing.steps",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "처리 단계"
+    },
+    {
+      "key": "junit.processing.title",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "대용량 파일 처리 진행 상황"
+    },
+    {
+      "key": "junit.version.autoBackup",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "자동 백업"
+    },
+    {
+      "key": "junit.version.backupCreateDialog",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 생성"
+    },
+    {
+      "key": "junit.version.backupCreated",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업이 생성되었습니다."
+    },
+    {
+      "key": "junit.version.backupFiles",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 파일"
+    },
+    {
+      "key": "junit.version.backupInfo",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업은 버전과 별도로 관리되며, 시스템 장애 시 데이터 복구에 사용됩니다. 정기적인 백업을 통해 데이터 손실을 방지할 수 있습니다."
+    },
+    {
+      "key": "junit.version.backupRecommended",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 권장"
+    },
+    {
+      "key": "junit.version.backupTab",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 관리"
+    },
+    {
+      "key": "junit.version.backupVersionLabel",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업할 버전"
+    },
+    {
+      "key": "junit.version.cancel",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "junit.version.close",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "junit.version.compare",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 비교"
+    },
+    {
+      "key": "junit.version.compareBtn",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교"
+    },
+    {
+      "key": "junit.version.compareDialog",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 비교"
+    },
+    {
+      "key": "junit.version.comparisonResult",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비교 결과"
+    },
+    {
+      "key": "junit.version.compression",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "압축"
+    },
+    {
+      "key": "junit.version.createBackup",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 생성"
+    },
+    {
+      "key": "junit.version.createBackupBtn",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "백업 생성"
+    },
+    {
+      "key": "junit.version.created",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새 버전이 생성되었습니다."
+    },
+    {
+      "key": "junit.version.createdDate",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "생성일"
+    },
+    {
+      "key": "junit.version.disabled",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비활성화"
+    },
+    {
+      "key": "junit.version.enabled",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성화"
+    },
+    {
+      "key": "junit.version.files",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 파일"
+    },
+    {
+      "key": "junit.version.firstVersion",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "첫 번째 버전"
+    },
+    {
+      "key": "junit.version.historyTab",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 히스토리"
+    },
+    {
+      "key": "junit.version.latestVersion",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최신 버전"
+    },
+    {
+      "key": "junit.version.management",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 관리"
+    },
+    {
+      "key": "junit.version.manualCreate",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수동 버전 생성"
+    },
+    {
+      "key": "junit.version.newVersion",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새 버전 생성"
+    },
+    {
+      "key": "junit.version.noDescription",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설명 없음"
+    },
+    {
+      "key": "junit.version.noStoragePermission",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스토리지 통계를 조회할 권한이 없습니다. (관리자 권한 필요)"
+    },
+    {
+      "key": "junit.version.noVersions",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "아직 생성된 버전이 없습니다. 새 버전을 생성해보세요."
+    },
+    {
+      "key": "junit.version.refresh",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "junit.version.restoreBtn",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "복원"
+    },
+    {
+      "key": "junit.version.restoreConfirm",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 {versionNumber}을 복원하시겠습니까?"
+    },
+    {
+      "key": "junit.version.restoreDialog",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 복원"
+    },
+    {
+      "key": "junit.version.restorePath",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "복원 경로"
+    },
+    {
+      "key": "junit.version.restoreTooltip",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "복원"
+    },
+    {
+      "key": "junit.version.restored",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 {versionNumber}이 성공적으로 복원되었습니다."
+    },
+    {
+      "key": "junit.version.restoredWithWarning",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 {versionNumber}이 복원되었지만 체크섬 검증에 실패했습니다."
+    },
+    {
+      "key": "junit.version.secondVersion",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "두 번째 버전"
+    },
+    {
+      "key": "junit.version.settings",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 상태"
+    },
+    {
+      "key": "junit.version.sizeDiff",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "크기 차이"
+    },
+    {
+      "key": "junit.version.statsTab",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스토리지 통계"
+    },
+    {
+      "key": "junit.version.suggestions",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최적화 제안"
+    },
+    {
+      "key": "junit.version.timeDiff",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "시간 차이"
+    },
+    {
+      "key": "junit.version.totalUsage",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 사용량"
+    },
+    {
+      "key": "junit.version.versionNumber",
+      "category": "junit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전"
+    },
+    {
+      "key": "mail.button.refreshSettings",
+      "category": "mail",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설정 새로고침"
+    },
+    {
+      "key": "org.error.accessDenied",
+      "category": "org",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "조직 접근 권한 없음"
+    },
+    {
+      "key": "org.error.accessDeniedDescription",
+      "category": "org",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 사용자는 어떤 조직에도 속해있지 않습니다. 시스템 관리자에게 문의하여 조직 멤버로 추가되거나 새 조직을 생성하세요."
+    },
+    {
+      "key": "preset.all.desc",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "모든 테스트 결과 표시"
+    },
+    {
+      "key": "preset.all.name",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 결과"
+    },
+    {
+      "key": "preset.apply",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "적용"
+    },
+    {
+      "key": "preset.cannotDeleteDefault",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 프리셋은 삭제할 수 없습니다."
+    },
+    {
+      "key": "preset.defaultLabel",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본"
+    },
+    {
+      "key": "preset.delete",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "preset.editDialog.confirm",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수정"
+    },
+    {
+      "key": "preset.editDialog.title",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프리셋 이름 수정"
+    },
+    {
+      "key": "preset.editName",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이름 수정"
+    },
+    {
+      "key": "preset.failedOnly.desc",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패한 테스트 케이스만 표시"
+    },
+    {
+      "key": "preset.failedOnly.name",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패 케이스만"
+    },
+    {
+      "key": "preset.loadError",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프리셋을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "preset.nameDuplicate",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이미 존재하는 프리셋 이름입니다."
+    },
+    {
+      "key": "preset.nameLabel",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프리셋 이름"
+    },
+    {
+      "key": "preset.nameRequired",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프리셋 이름을 입력해주세요."
+    },
+    {
+      "key": "preset.recent7days.desc",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 7일간의 테스트 결과"
+    },
+    {
+      "key": "preset.recent7days.name",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 7일"
+    },
+    {
+      "key": "preset.saveCurrentFilter",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 필터 저장"
+    },
+    {
+      "key": "preset.saveDialog.hint",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 설정된 필터 조건이 프리셋으로 저장됩니다."
+    },
+    {
+      "key": "preset.saveDialog.title",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 프리셋 저장"
+    },
+    {
+      "key": "preset.saveError",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프리셋 저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "preset.title",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 프리셋"
+    },
+    {
+      "key": "preset.userDefined",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사용자 정의 프리셋"
+    },
+    {
+      "key": "preset.withJira.desc",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈가 연결된 테스트 케이스"
+    },
+    {
+      "key": "preset.withJira.name",
+      "category": "preset",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 연동"
+    },
+    {
+      "key": "projectManager.memberLoadError",
+      "category": "projectManager",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "멤버 목록 조회 실패"
+    },
+    {
+      "key": "rag.analysis.defaultPrompt",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다음 텍스트를 요약하세요:\n\n{chunk_text}"
+    },
+    {
+      "key": "rag.analysis.error.selectConfig",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 설정을 먼저 선택하고 필수 항목을 입력해주세요."
+    },
+    {
+      "key": "rag.analysisJobList.cancel",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "rag.analysisJobList.cancelConfirm",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석을 취소하시겠습니까? 지금까지의 결과는 보존됩니다."
+    },
+    {
+      "key": "rag.analysisJobList.displayedRows",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{from}-{to} / 전체 {count}개"
+    },
+    {
+      "key": "rag.analysisJobList.filter.all",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "rag.analysisJobList.loadFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "작업 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "rag.analysisJobList.noJobs",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 작업이 없습니다."
+    },
+    {
+      "key": "rag.analysisJobList.pause",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.analysisJobList.refresh",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "rag.analysisJobList.resume",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "재개"
+    },
+    {
+      "key": "rag.analysisJobList.rowsPerPage",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.analysisJobList.status.cancelled",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "취소됨"
+    },
+    {
+      "key": "rag.analysisJobList.status.completed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "rag.analysisJobList.status.failed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "rag.analysisJobList.status.paused",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.analysisJobList.status.processing",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행중"
+    },
+    {
+      "key": "rag.analysisJobList.statusFilter",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상태 필터"
+    },
+    {
+      "key": "rag.analysisJobList.title",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석 작업 목록"
+    },
+    {
+      "key": "rag.analysisJobList.viewDetails",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상세보기"
+    },
+    {
+      "key": "rag.analysisSummaryManager.loadError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noAnalysisResults",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 결과가 없습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResults",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석이 완료되었지만 결과가 없습니다."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResultsError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석이 완료되었지만 결과 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.batch.actualCost",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실제 사용 비용"
+    },
+    {
+      "key": "rag.batch.buttonContinue",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "계속"
+    },
+    {
+      "key": "rag.batch.buttonPause",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.batch.buttonStop",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "중단"
+    },
+    {
+      "key": "rag.batch.chunksRemaining",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{remainingChunks} 개 청크 남음"
+    },
+    {
+      "key": "rag.batch.continue",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "계속"
+    },
+    {
+      "key": "rag.batch.continueDesc",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다음 배치 처리"
+    },
+    {
+      "key": "rag.batch.info",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "배치 단위 처리가 완료되었습니다. 계속 진행하면 다음 배치가 처리됩니다."
+    },
+    {
+      "key": "rag.batch.pause",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.batch.pauseDesc",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "나중에 재개 가능"
+    },
+    {
+      "key": "rag.batch.processed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{processedChunks} / {totalChunks} 청크 처리 완료"
+    },
+    {
+      "key": "rag.batch.processing",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "처리 중..."
+    },
+    {
+      "key": "rag.batch.progress",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행 상황"
+    },
+    {
+      "key": "rag.batch.remainingWork",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "남은 작업"
+    },
+    {
+      "key": "rag.batch.stop",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "중단"
+    },
+    {
+      "key": "rag.batch.stopDesc",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 완전 종료 (지금까지 결과는 보존)"
+    },
+    {
+      "key": "rag.batch.title",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "배치 처리 완료 - 계속하시겠습니까?"
+    },
+    {
+      "key": "rag.batch.tokensUsed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사용된 토큰"
+    },
+    {
+      "key": "rag.batch.totalCost",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "누적 비용"
+    },
+    {
+      "key": "rag.document.action.download",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다운로드"
+    },
+    {
+      "key": "rag.document.action.preview",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미리보기"
+    },
+    {
+      "key": "rag.document.chunk.loadError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "청크 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.chunk.loadMoreError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "추가 청크 조회에 실패했습니다."
+    },
+    {
+      "key": "rag.document.file.downloadError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 다운로드에 실패했습니다."
+    },
+    {
+      "key": "rag.document.global.promoteFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "공통 문서 이동에 실패했습니다."
+    },
+    {
+      "key": "rag.document.global.requestFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "공통 문서 등록 요청에 실패했습니다."
+    },
+    {
+      "key": "rag.document.pdf.loadError",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "PDF를 불러올 수 없습니다."
+    },
+    {
+      "key": "rag.manager.disabled",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "RAG (AI 문서) 기능이 시스템 관리자에 의해 임시 비활성화되었습니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.chunks",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "청크"
+    },
+    {
+      "key": "rag.resumeAnalysis.description",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이 문서에 대한 LLM 분석이 이미 진행 중이거나 일시정지되어 있습니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.paused",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.resumeAnalysis.processing",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행 중"
+    },
+    {
+      "key": "rag.resumeAnalysis.progress",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 진행률"
+    },
+    {
+      "key": "rag.resumeAnalysis.question",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "어떻게 하시겠습니까?"
+    },
+    {
+      "key": "rag.resumeAnalysis.restart",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "처음부터 시작"
+    },
+    {
+      "key": "rag.resumeAnalysis.restartDescription",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기존 진행 내역을 모두 삭제하고 1번 청크부터 다시 분석합니다. (이미 분석된 {count}개 청크의 비용이 다시 발생합니다)"
+    },
+    {
+      "key": "rag.resumeAnalysis.resume",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이어서 하기"
+    },
+    {
+      "key": "rag.resumeAnalysis.resumeDescription",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기존 진행 내역을 유지하고 {nextChunk}번 청크부터 계속 분석합니다."
+    },
+    {
+      "key": "rag.resumeAnalysis.status",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행 상태:"
+    },
+    {
+      "key": "rag.resumeAnalysis.title",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기존 분석 진행 내역 발견"
+    },
+    {
+      "key": "rag.similar.disabled",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "RAG (AI 문서) 기능이 시스템 관리자에 의해 임시 비활성화되었습니다."
+    },
+    {
+      "key": "rag.similar.searchFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "검색에 실패했습니다."
+    },
+    {
+      "key": "rag.summary.dialog.analysisResults",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석 결과 요약"
+    },
+    {
+      "key": "rag.summary.dialog.analyzedChunks",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 완료: {count}개"
+    },
+    {
+      "key": "rag.summary.dialog.errorMessage",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "rag.summary.dialog.notStartedMessage",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "아직 LLM 분석이 실행되지 않았습니다. 문서 목록에서 LLM 분석을 시작해주세요."
+    },
+    {
+      "key": "rag.summary.dialog.processingMessage",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석이 진행 중입니다. 잠시 후 다시 확인해주세요."
+    },
+    {
+      "key": "rag.summary.dialog.title",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석 요약 - {name}"
+    },
+    {
+      "key": "rag.summary.dialog.totalChunks",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 {count}개 청크"
+    },
+    {
+      "key": "rag.summary.dialog.uploadDate",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드: {date}"
+    },
+    {
+      "key": "rag.summary.empty",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석이 완료된 문서가 없습니다."
+    },
+    {
+      "key": "rag.summary.emptyDescription",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "문서를 업로드하고 LLM 분석을 실행해주세요."
+    },
+    {
+      "key": "rag.summary.loading",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 목록을 불러오는 중..."
+    },
+    {
+      "key": "rag.summary.pagination.rowsPerPage",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "페이지당 행 수:"
+    },
+    {
+      "key": "rag.summary.status.cancelled",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "취소됨"
+    },
+    {
+      "key": "rag.summary.status.completed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "완료"
+    },
+    {
+      "key": "rag.summary.status.error",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "rag.summary.status.notStarted",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미분석"
+    },
+    {
+      "key": "rag.summary.status.paused",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일시정지"
+    },
+    {
+      "key": "rag.summary.status.processing",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행 중"
+    },
+    {
+      "key": "rag.summary.status.unknown",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없음"
+    },
+    {
+      "key": "rag.summary.table.actions",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "rag.summary.table.chunks",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "청크 수"
+    },
+    {
+      "key": "rag.summary.table.fileName",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "문서명"
+    },
+    {
+      "key": "rag.summary.table.progress",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "진행률"
+    },
+    {
+      "key": "rag.summary.table.status",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "rag.summary.table.uploadDate",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드 일시"
+    },
+    {
+      "key": "rag.summary.title",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 요약 관리 ({count}개 문서)"
+    },
+    {
+      "key": "rag.summary.tooltip.exitFullscreen",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체화면 종료"
+    },
+    {
+      "key": "rag.summary.tooltip.fullscreen",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체화면"
+    },
+    {
+      "key": "rag.summary.tooltip.startAnalysis",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "LLM 분석 시작"
+    },
+    {
+      "key": "rag.summary.tooltip.viewSummary",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 보기"
+    },
+    {
+      "key": "rag.summaryEdit.addBtn",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "추가"
+    },
+    {
+      "key": "rag.summaryEdit.cancelBtn",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "rag.summaryEdit.contentField",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 내용"
+    },
+    {
+      "key": "rag.summaryEdit.contentPlaceholder",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분석 결과를 요약하여 작성해주세요..."
+    },
+    {
+      "key": "rag.summaryEdit.contentRequired",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 내용을 입력해주세요."
+    },
+    {
+      "key": "rag.summaryEdit.editTitle",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 편집"
+    },
+    {
+      "key": "rag.summaryEdit.newTagField",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새 태그"
+    },
+    {
+      "key": "rag.summaryEdit.newTitle",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새 요약 작성"
+    },
+    {
+      "key": "rag.summaryEdit.noTags",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그가 없습니다"
+    },
+    {
+      "key": "rag.summaryEdit.private",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비공개"
+    },
+    {
+      "key": "rag.summaryEdit.privateDesc",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "나만 이 요약을 볼 수 있습니다"
+    },
+    {
+      "key": "rag.summaryEdit.public",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "공개"
+    },
+    {
+      "key": "rag.summaryEdit.publicDesc",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "모든 사용자가 이 요약을 볼 수 있습니다"
+    },
+    {
+      "key": "rag.summaryEdit.saveBtn",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "rag.summaryEdit.saveFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "요약 저장에 실패했습니다."
+    },
+    {
+      "key": "rag.summaryEdit.saving",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장 중..."
+    },
+    {
+      "key": "rag.summaryEdit.tagExists",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이미 추가된 태그입니다."
+    },
+    {
+      "key": "rag.summaryEdit.tagPlaceholder",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그 입력 후 Enter 또는 추가 버튼"
+    },
+    {
+      "key": "rag.summaryEdit.tagsLabel",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "rag.summaryEdit.titleField",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "제목"
+    },
+    {
+      "key": "rag.summaryEdit.titleRequired",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "제목을 입력해주세요."
+    },
+    {
+      "key": "rag.upload.error.uploadFailed",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "문서 업로드에 실패했습니다."
+    },
+    {
+      "key": "ragChatInterface.sendError",
+      "category": "ragChatInterface",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "메시지 전송에 실패했습니다."
+    },
+    {
+      "key": "rateLimitDialog.retryCountdown",
+      "category": "rateLimitDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "재시도 ({countdown}초) / Retry ({countdown}s)"
+    },
+    {
+      "key": "rateLimitDialog.retryNow",
+      "category": "rateLimitDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "지금 재시도 / Retry now"
+    },
+    {
+      "key": "rateLimitDialog.title",
+      "category": "rateLimitDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🚨 요청 제한 초과 / Request Limit Exceeded"
+    },
+    {
+      "key": "rateLimitDialog.tooManyRequests",
+      "category": "rateLimitDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "동일 IP에서 1초에 60번 이상 요청이 발생했습니다."
+    },
+    {
+      "key": "scheduler.activeStatus",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성 상태"
+    },
+    {
+      "key": "scheduler.detailsTitle",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스케줄 상세 정보"
+    },
+    {
+      "key": "scheduler.lastUpdated",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 업데이트: {time}"
+    },
+    {
+      "key": "scheduler.loadFailed",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스케줄러 정보를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "scheduler.normalOperation",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "정상 동작"
+    },
+    {
+      "key": "scheduler.timezone",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "서버 시간대"
+    },
+    {
+      "key": "scheduler.totalTasks",
+      "category": "scheduler",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 스케줄 작업"
+    },
+    {
+      "key": "systemDashboard.independentProject",
+      "category": "systemDashboard",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "독립 프로젝트"
+    },
+    {
+      "key": "testExecution.error.loadFailed",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 정보를 불러오지 못했습니다."
+    },
+    {
+      "key": "testExecution.error.saveSuccessBut",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장은 성공했으나"
+    },
+    {
+      "key": "testExecution.error.startFailed",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 시작 중 오류"
+    },
+    {
+      "key": "testExecution.error.status",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "testExecution.error.testPlanFetchFailed",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "API에서 테스트플랜 조회 실패"
+    },
+    {
+      "key": "testExecution.error.testPlanNotFound",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 플랜을 찾을 수 없습니다"
+    },
+    {
+      "key": "testExecution.error.unknown",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없는 오류"
+    },
+    {
+      "key": "testExecution.form.fullPageNavError",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 화면 네비게이션 실패: projectId, executionId, testCaseId 중 하나가 없습니다"
+    },
+    {
+      "key": "testExecution.prevResults.deleteError",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제 실패"
+    },
+    {
+      "key": "testExecution.prevResults.deleteErrorOccurred",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testExecution.prevResults.deleteSuccess",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 결과가 삭제되었습니다."
+    },
+    {
+      "key": "testExecution.prevResults.unknownError",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없는 오류"
+    },
+    {
+      "key": "testExecution.success.immediateStart",
+      "category": "testExecution",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 실행 '{name}'이 성공적으로 저장되고 시작되었습니다. 이제 테스트 케이스별 결과를 입력할 수 있습니다."
+    },
+    {
+      "key": "testResult.chart.cases",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "건"
+    },
+    {
+      "key": "testResult.detailReport.advancedFilter",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "고급 필터"
+    },
+    {
+      "key": "testResult.detailReport.advancedSearchOptions",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "복합 검색 옵션"
+    },
+    {
+      "key": "testResult.detailReport.avgExecutionTime",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "평균 실행시간"
+    },
+    {
+      "key": "testResult.detailReport.cachedItems",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "캐시된 항목: {size}/10"
+    },
+    {
+      "key": "testResult.detailReport.caseSensitive",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "대소문자 구분"
+    },
+    {
+      "key": "testResult.detailReport.clearCache",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "캐시 초기화"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutedAt",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 일시"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutor",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행자"
+    },
+    {
+      "key": "testResult.detailReport.columnFolderPath",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "폴더 경로"
+    },
+    {
+      "key": "testResult.detailReport.columnNotes",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비고"
+    },
+    {
+      "key": "testResult.detailReport.columnResult",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testResult.detailReport.columnTestCase",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 케이스"
+    },
+    {
+      "key": "testResult.detailReport.custom",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사용자 정의"
+    },
+    {
+      "key": "testResult.detailReport.dateRange",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "날짜 범위"
+    },
+    {
+      "key": "testResult.detailReport.endDate",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "종료 날짜"
+    },
+    {
+      "key": "testResult.detailReport.exactMatch",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "완전 일치"
+    },
+    {
+      "key": "testResult.detailReport.excludeTerms",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "제외할 검색어"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsHelper",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이 단어들이 포함된 결과는 제외됩니다"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsPlaceholder",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "쉼표로 구분하여 입력"
+    },
+    {
+      "key": "testResult.detailReport.executionRate",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행률"
+    },
+    {
+      "key": "testResult.detailReport.filterApplied",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 적용됨"
+    },
+    {
+      "key": "testResult.detailReport.hasJiraIssue",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 연결됨"
+    },
+    {
+      "key": "testResult.detailReport.hasNotes",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비고 있음"
+    },
+    {
+      "key": "testResult.detailReport.lazyLoading",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "지연 로딩"
+    },
+    {
+      "key": "testResult.detailReport.minutesUnit",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "분"
+    },
+    {
+      "key": "testResult.detailReport.noResults",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "조건에 맞는 테스트 결과가 없습니다"
+    },
+    {
+      "key": "testResult.detailReport.passRate",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통과율"
+    },
+    {
+      "key": "testResult.detailReport.performanceOptimization",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "성능 최적화"
+    },
+    {
+      "key": "testResult.detailReport.recentDays",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 7일 이내"
+    },
+    {
+      "key": "testResult.detailReport.resetFilter",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 초기화"
+    },
+    {
+      "key": "testResult.detailReport.resultLabel",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 결과"
+    },
+    {
+      "key": "testResult.detailReport.searchLabel",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통합 검색"
+    },
+    {
+      "key": "testResult.detailReport.startDate",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "시작 날짜"
+    },
+    {
+      "key": "testResult.detailReport.thisMonth",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이번 달"
+    },
+    {
+      "key": "testResult.detailReport.thisWeek",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이번 주"
+    },
+    {
+      "key": "testResult.detailReport.title",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상세 리포트"
+    },
+    {
+      "key": "testResult.detailReport.today",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "오늘"
+    },
+    {
+      "key": "testResult.detailReport.totalTestCases",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 테스트 케이스"
+    },
+    {
+      "key": "testResult.detailReport.useRegex",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "정규표현식 사용"
+    },
+    {
+      "key": "testResult.detailReport.virtualScrolling",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "가상 스크롤링"
+    },
+    {
+      "key": "testResult.error.fileUploadError",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testResult.error.uploadErrorDetail",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testResult.error.uploadFailed",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드 실패: {filename}"
+    },
+    {
+      "key": "testResult.export.pdf.summary.executedValue",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건 실행됨"
+    },
+    {
+      "key": "testResult.export.pdf.summary.jiraLinkedValue",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "testResult.export.pdf.summary.passValue",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건 통과됨"
+    },
+    {
+      "key": "testResult.export.pdf.summary.totalValue",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "testResult.form.detectedIssues",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "감지된 이슈:"
+    },
+    {
+      "key": "testResult.form.jiraCommentTooltip",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈에 테스트 결과 코멘트 추가"
+    },
+    {
+      "key": "testResult.header.saveError",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "자동 저장 실패"
+    },
+    {
+      "key": "testResult.header.saveFailed",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "자동 저장 실패"
+    },
+    {
+      "key": "testResult.header.saved",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장됨"
+    },
+    {
+      "key": "testResult.header.saving",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장 중..."
+    },
+    {
+      "key": "testResult.pieChart.totalCaseCountWithCount",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{label}: {count}건"
+    },
+    {
+      "key": "testResultDashboard.chart.executionCount",
+      "category": "testResultDashboard",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 실행"
+    },
+    {
+      "key": "testResultEdit.permissions.active",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성"
+    },
+    {
+      "key": "testResultEdit.permissions.apply",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "적용"
+    },
+    {
+      "key": "testResultEdit.permissions.applyFailed",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집본 적용 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.approve",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인"
+    },
+    {
+      "key": "testResultEdit.permissions.approveFailed",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집본 승인 처리 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.loadFailed",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "권한 데이터 로드 실패"
+    },
+    {
+      "key": "testResultEdit.permissions.myEdits",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "내 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.myEditsTab",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "내 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.noMyEdits",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "생성한 편집본이 없습니다."
+    },
+    {
+      "key": "testResultEdit.permissions.noPendingEdits",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 대기 중인 편집본이 없습니다."
+    },
+    {
+      "key": "testResultEdit.permissions.pendingApprovals",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 대기 중인 편집본"
+    },
+    {
+      "key": "testResultEdit.permissions.pendingTab",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 대기"
+    },
+    {
+      "key": "testResultEdit.permissions.reject",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "거부"
+    },
+    {
+      "key": "testResultEdit.permissions.statistics",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 통계"
+    },
+    {
+      "key": "testResultEdit.permissions.statisticsTab",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통계"
+    },
+    {
+      "key": "testResultEdit.permissions.testCase",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "testResultEdit.permissions.title",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 권한 관리"
+    },
+    {
+      "key": "testResultEdit.statistics.applied",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "적용됨"
+    },
+    {
+      "key": "testResultEdit.statistics.approvalRate",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인율"
+    },
+    {
+      "key": "testResultEdit.statistics.approved",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인됨: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.detailed",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상세 통계"
+    },
+    {
+      "key": "testResultEdit.statistics.draft",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "임시저장: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.pending",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 대기"
+    },
+    {
+      "key": "testResultEdit.statistics.rejected",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "거부됨: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.reverted",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "되돌림: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.totalEdits",
+      "category": "testResultEdit",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체 편집본"
+    },
+    {
+      "key": "testResultEditDialog.activeEditExists",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성 편집본({name})이 존재합니다."
+    },
+    {
+      "key": "testResultEditDialog.add",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "추가"
+    },
+    {
+      "key": "testResultEditDialog.addTag",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그 추가"
+    },
+    {
+      "key": "testResultEditDialog.apply",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "적용"
+    },
+    {
+      "key": "testResultEditDialog.approve",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인"
+    },
+    {
+      "key": "testResultEditDialog.blocked",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "차단됨 (BLOCKED)"
+    },
+    {
+      "key": "testResultEditDialog.editContent",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 내용"
+    },
+    {
+      "key": "testResultEditDialog.editHistory",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 이력"
+    },
+    {
+      "key": "testResultEditDialog.editHistoryToggle",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 이력 {action}"
+    },
+    {
+      "key": "testResultEditDialog.editReasonLabel",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 이유"
+    },
+    {
+      "key": "testResultEditDialog.editReasonPlaceholder",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집하는 이유를 입력해주세요..."
+    },
+    {
+      "key": "testResultEditDialog.editReasonRequired",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 이유는 필수입니다"
+    },
+    {
+      "key": "testResultEditDialog.fail",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패 (FAIL)"
+    },
+    {
+      "key": "testResultEditDialog.jiraId",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA ID"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueExists",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈가 존재합니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueInvalid",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "존재하지 않는 JIRA 이슈입니다: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKey",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 키"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyExample",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예: PRJ-123"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyHelper",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 키를 입력하면 존재 여부를 확인합니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFound",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈를 찾을 수 없습니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueUrl",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 URL"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationError",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈 검증 중 오류가 발생했습니다"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationFailed",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "JIRA 이슈 검증 실패: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.noEditHistory",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "편집 이력이 없습니다."
+    },
+    {
+      "key": "testResultEditDialog.noEditPermission",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "현재 편집 권한이 없습니다."
+    },
+    {
+      "key": "testResultEditDialog.none",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "없음"
+    },
+    {
+      "key": "testResultEditDialog.noneAlt",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "없음"
+    },
+    {
+      "key": "testResultEditDialog.notRun",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 안됨 (NOT_RUN)"
+    },
+    {
+      "key": "testResultEditDialog.notes",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비고"
+    },
+    {
+      "key": "testResultEditDialog.notesLabel",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "비고"
+    },
+    {
+      "key": "testResultEditDialog.originalData",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "원본 데이터"
+    },
+    {
+      "key": "testResultEditDialog.pass",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통과 (PASS)"
+    },
+    {
+      "key": "testResultEditDialog.reject",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "거부"
+    },
+    {
+      "key": "testResultEditDialog.requestApproval",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 요청"
+    },
+    {
+      "key": "testResultEditDialog.requestApprovalDescription",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "승인 요청하면 관리자의 승인 후 적용됩니다"
+    },
+    {
+      "key": "testResultEditDialog.result",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testResultEditDialog.revert",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "되돌리기"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraft",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "임시저장"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraftDescription",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "임시저장하면 나중에 계속 편집할 수 있습니다"
+    },
+    {
+      "key": "testResultEditDialog.testCaseName",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트케이스명"
+    },
+    {
+      "key": "testResultEditDialog.testCaseNameLabel",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트케이스명"
+    },
+    {
+      "key": "testResultEditDialog.testResultLabel",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 결과"
+    },
+    {
+      "key": "testResultEditDialog.title",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 결과 편집"
+    },
+    {
+      "key": "testResultEditDialog.unknown",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "알 수 없음"
+    },
+    {
+      "key": "testcase.details.executedAt",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 일시"
+    },
+    {
+      "key": "testcase.details.executor",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행자"
+    },
+    {
+      "key": "testcase.details.folderPath",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "폴더 경로"
+    },
+    {
+      "key": "testcase.details.result",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 결과"
+    },
+    {
+      "key": "testcase.details.title",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 케이스 상세 정보"
+    },
+    {
+      "key": "testcase.dragMultiple",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{name} 외 {count}개"
+    },
+    {
+      "key": "testcase.dragToMove",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "드래그해서 위치 이동"
+    },
+    {
+      "key": "testcase.filter.activeFilters",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "활성 필터:"
+    },
+    {
+      "key": "testcase.filter.allOption",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "testcase.filter.createdDateFrom",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "생성일 시작"
+    },
+    {
+      "key": "testcase.filter.createdDateTo",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "생성일 종료"
+    },
+    {
+      "key": "testcase.filter.hasResults",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 결과 있음"
+    },
+    {
+      "key": "testcase.filter.hasSteps",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 단계 있음"
+    },
+    {
+      "key": "testcase.filter.priority.high",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "높음"
+    },
+    {
+      "key": "testcase.filter.priority.low",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "낮음"
+    },
+    {
+      "key": "testcase.filter.priority.medium",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "보통"
+    },
+    {
+      "key": "testcase.filter.priorityChip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "우선순위: {label}"
+    },
+    {
+      "key": "testcase.filter.priorityLabel",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "우선순위"
+    },
+    {
+      "key": "testcase.filter.projectLabel",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트"
+    },
+    {
+      "key": "testcase.filter.projectsChip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "프로젝트: {count}개"
+    },
+    {
+      "key": "testcase.filter.resetButton",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필터 초기화"
+    },
+    {
+      "key": "testcase.filter.status.fail",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "testcase.filter.status.pass",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통과"
+    },
+    {
+      "key": "testcase.filter.status.pending",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "대기"
+    },
+    {
+      "key": "testcase.filter.status.skip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "건너뜀"
+    },
+    {
+      "key": "testcase.filter.statusLabel",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행 상태"
+    },
+    {
+      "key": "testcase.filter.tagLabel",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "testcase.filter.tagPlaceholder",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그를 선택하세요..."
+    },
+    {
+      "key": "testcase.filter.tagsChip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "태그: {count}개"
+    },
+    {
+      "key": "testcase.filter.type.folder",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "폴더"
+    },
+    {
+      "key": "testcase.filter.type.systemFolder",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "시스템 폴더"
+    },
+    {
+      "key": "testcase.filter.type.testcase",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "testcase.filter.typeChip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "유형: {label}"
+    },
+    {
+      "key": "testcase.filter.typeLabel",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "유형"
+    },
+    {
+      "key": "testcase.filter.updatedDateFrom",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수정일 시작"
+    },
+    {
+      "key": "testcase.filter.updatedDateTo",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "수정일 종료"
+    },
+    {
+      "key": "testcase.message.confirmTagCleanup",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이전 폴더의 태그 [{tags}]를 삭제하시겠습니까?\n'예'를 선택하면 해당 태그가 삭제되고, '아니오'를 선택하면 유지됩니다."
+    },
+    {
+      "key": "testcase.noParent",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상위없음"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSavePartialFailure",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "⚠️ 배치 저장 부분 실패:\n✅ 성공: {success}개\n❌ 실패: {failure}개"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSaveSuccess",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "✅ 배치 저장 완료: 폴더 {folders}개, 테스트케이스 {testcases}개"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "항목 삭제 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteRowsTooltip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 행 삭제"
+    },
+    {
+      "key": "testcase.spreadsheet.errorsTitle",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "🚨 해결이 필요한 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.excelExportError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "Excel 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.folderAdded",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "폴더 \"{folderName}\"이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.folderNameFormat",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{name} 폴더"
+    },
+    {
+      "key": "testcase.spreadsheet.insertAboveTooltip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{row}번 행 위에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.insertBelowTooltip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{row}번 행 아래에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.loadingData",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트케이스 데이터를 불러오고 있습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.noValidItemsToDelete",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제할 유효한 항목이 없습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "PDF 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.refreshError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "새로고침 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.refreshSuccess",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최신 데이터로 새로고침되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.renderError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스프레드시트 렌더링 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedAbove",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{rowNum}번 행 위에 {count}개 새 행이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBelow",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{rowNum}번 행 아래에 {count}개 새 행이 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBottom",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 행이 맨 아래에 추가되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowsDeleted",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 행이 삭제되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.saveError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "저장 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirst",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "행을 먼저 선택해주세요."
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirstTooltip",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "행을 먼저 선택하세요"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowToDelete",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제할 행을 선택해주세요."
+    },
+    {
+      "key": "testcase.spreadsheet.stepCountChanged",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스텝 수가 {count}개로 변경되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "검증 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailedTitle",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "⚠️ 데이터 검증 실패"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailure",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "검증 완료: {errors}개 오류, {warnings}개 경고 발견"
+    },
+    {
+      "key": "testcase.spreadsheet.validationSuccess",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "검증 완료: 모든 데이터가 유효합니다 ({rows}개 행)"
+    },
+    {
+      "key": "testcase.tree.error.conflictingPositions",
+      "category": "testcase",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "beforeId와 afterId는 동시에 지정할 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.closeButton",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "testcaseAttachments.deleteConfirm",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이 파일을 삭제하시겠습니까?"
+    },
+    {
+      "key": "testcaseAttachments.deleteInlineConfirm",
+      "category": "testcaseAttachments",
+      "description": "ICT-449 본문 삽입 이미지 삭제 경고",
+      "defaultValue": "이 이미지는 테스트케이스 본문에 삽입되어 있습니다. 삭제하면 본문에서 이미지가 표시되지 않습니다. 삭제하시겠습니까?"
+    },
+    {
+      "key": "testcaseAttachments.deleteError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 삭제에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.deleteTooltip",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testcaseAttachments.descriptionLabel",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 설명 (선택사항)"
+    },
+    {
+      "key": "testcaseAttachments.descriptionPlaceholder",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이 파일에 대한 간단한 설명을 입력하세요"
+    },
+    {
+      "key": "testcaseAttachments.downloadError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 다운로드에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.staleError",
+      "category": "testcaseAttachments",
+      "description": "삭제된 첨부 요청 안내 (2026-07-27)",
+      "defaultValue": "첨부파일을 찾을 수 없습니다. 삭제된 것 같아 목록을 새로고침했습니다."
+    },
+    {
+      "key": "testcaseAttachments.downloadToPreview",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일을 다운로드하여 확인해주세요."
+    },
+    {
+      "key": "testcaseAttachments.downloadTooltip",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다운로드"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "첨부파일 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.imageLoadError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이미지를 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.loadingFile",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일을 불러오는 중..."
+    },
+    {
+      "key": "testcaseAttachments.noFiles",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "첨부된 파일이 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.pdfLoadError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "PDF를 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.previewDownloadButton",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "다운로드"
+    },
+    {
+      "key": "testcaseAttachments.previewTooltip",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미리보기"
+    },
+    {
+      "key": "testcaseAttachments.selectedFile",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "선택한 파일"
+    },
+    {
+      "key": "testcaseAttachments.tableAction",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "작업"
+    },
+    {
+      "key": "testcaseAttachments.tableFileName",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일명"
+    },
+    {
+      "key": "testcaseAttachments.tableSize",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "크기"
+    },
+    {
+      "key": "testcaseAttachments.tableType",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "종류"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadTime",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드 일시"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadedBy",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드자"
+    },
+    {
+      "key": "testcaseAttachments.textFileLoadError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "텍스트 파일을 불러올 수 없습니다."
+    },
+    {
+      "key": "testcaseAttachments.title",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "첨부파일"
+    },
+    {
+      "key": "testcaseAttachments.unsupportedFormat",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미리보기를 지원하지 않는 파일 형식입니다"
+    },
+    {
+      "key": "testcaseAttachments.uploadButton",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드"
+    },
+    {
+      "key": "testcaseAttachments.uploadDialogTitle",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드"
+    },
+    {
+      "key": "testcaseAttachments.uploadError",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "파일 업로드에 실패했습니다."
+    },
+    {
+      "key": "testcaseAttachments.uploading",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드 중..."
+    },
+    {
+      "key": "testcaseAttachments.uploadingButton",
+      "category": "testcaseAttachments",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "업로드 중..."
+    },
+    {
+      "key": "testresult.notExecuted",
+      "category": "testresult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미실행"
+    },
+    {
+      "key": "translation.cacheRefreshError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "캐시 초기화 실패: {error}"
+    },
+    {
+      "key": "translation.cacheRefreshSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "캐시가 성공적으로 초기화되었습니다"
+    },
+    {
+      "key": "translation.categoryLabel",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "카테고리: {category}"
+    },
+    {
+      "key": "translation.categoryLoadError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "카테고리 목록 로드 실패:"
+    },
+    {
+      "key": "translation.completeness",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "완성도"
+    },
+    {
+      "key": "translation.csvExportError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "CSV 내보내기 실패: {error}"
+    },
+    {
+      "key": "translation.csvExportSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "CSV 파일이 성공적으로 다운로드되었습니다"
+    },
+    {
+      "key": "translation.csvFileRequired",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "CSV 파일을 선택해주세요"
+    },
+    {
+      "key": "translation.csvImportError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "CSV 가져오기 실패: {error}"
+    },
+    {
+      "key": "translation.csvImportErrorDetails",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "오류 세부사항:"
+    },
+    {
+      "key": "translation.csvImportMoreErrors",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "그 외 {count}개 오류"
+    },
+    {
+      "key": "translation.keyCreateError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키 생성 실패: {error}"
+    },
+    {
+      "key": "translation.keyCreateSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키가 성공적으로 생성되었습니다"
+    },
+    {
+      "key": "translation.keyDeleteConfirm",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "정말로 이 번역 키를 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.keyDeleteError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.keyDeleteSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키가 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.keyLoadError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.keyUpdateError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키 업데이트 실패: {error}"
+    },
+    {
+      "key": "translation.keyUpdateSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 키가 성공적으로 업데이트되었습니다"
+    },
+    {
+      "key": "translation.languageCreateError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어 생성 실패: {error}"
+    },
+    {
+      "key": "translation.languageCreateSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어가 성공적으로 생성되었습니다"
+    },
+    {
+      "key": "translation.languageDeleteConfirm",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "정말로 이 언어를 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.languageDeleteError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.languageDeleteSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어가 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.languageLoadError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.languageUpdateError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어 업데이트 실패: {error}"
+    },
+    {
+      "key": "translation.languageUpdateSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "언어가 성공적으로 업데이트되었습니다"
+    },
+    {
+      "key": "translation.statisticsLoadError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "통계를 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.translationDeleteConfirm",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "정말로 이 번역을 삭제하시겠습니까?"
+    },
+    {
+      "key": "translation.translationDeleteError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 삭제 실패: {error}"
+    },
+    {
+      "key": "translation.translationDeleteSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역이 성공적으로 삭제되었습니다"
+    },
+    {
+      "key": "translation.translationLoadError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 목록을 로드할 수 없습니다: {error}"
+    },
+    {
+      "key": "translation.translationSaveError",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역 저장 실패: {error}"
+    },
+    {
+      "key": "translation.translationSaveSuccess",
+      "category": "translation",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "번역이 성공적으로 저장되었습니다"
+    },
+    {
+      "key": "tree.orphan.description",
+      "category": "tree",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상위 폴더가 삭제되거나 접근할 수 없어 길을 잃은 항목들입니다."
+    },
+    {
+      "key": "tree.orphan.name",
+      "category": "tree",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "[미할당 항목]"
+    },
+    {
+      "key": "trend.analysisType.byExecutor",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "실행자별"
+    },
+    {
+      "key": "trend.analysisType.byTestPlan",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트플랜별"
+    },
+    {
+      "key": "trend.analysisType.timeline",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "시간별 추이"
+    },
+    {
+      "key": "trend.common.notSpecified",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "미지정"
+    },
+    {
+      "key": "trend.dateFormat.yearMonth",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "yyyy년 MM월"
+    },
+    {
+      "key": "trend.filter.period",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기간"
+    },
+    {
+      "key": "trend.filter.unit",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "단위"
+    },
+    {
+      "key": "trend.grouping.daily",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "일별"
+    },
+    {
+      "key": "trend.grouping.monthly",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "월별"
+    },
+    {
+      "key": "trend.grouping.weekly",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "주별"
+    },
+    {
+      "key": "trend.period.last30days",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 30일"
+    },
+    {
+      "key": "trend.period.last7days",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 7일"
+    },
+    {
+      "key": "trend.period.last90days",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "최근 90일"
+    },
+    {
+      "key": "trend.plan.default",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "기본 플랜"
+    },
+    {
+      "key": "trend.trendData.refreshError",
+      "category": "trend",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "트렌드 데이터 새로고침 실패:"
+    },
+    {
+      "key": "versionComparison.changeType",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "변경 유형"
+    },
+    {
+      "key": "versionComparison.changesCount",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}개 변경"
+    },
+    {
+      "key": "versionComparison.closeButton",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "versionComparison.comparing",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전을 비교하고 있습니다..."
+    },
+    {
+      "key": "versionComparison.description",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설명:"
+    },
+    {
+      "key": "versionComparison.expectedResults",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예상 결과:"
+    },
+    {
+      "key": "versionComparison.fetchError",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 비교 데이터 조회에 실패했습니다."
+    },
+    {
+      "key": "versionComparison.fieldChanges",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "필드 변경"
+    },
+    {
+      "key": "versionComparison.fieldDescription",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "versionComparison.fieldExpectedResults",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "예상 결과"
+    },
+    {
+      "key": "versionComparison.fieldName",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 이름"
+    },
+    {
+      "key": "versionComparison.fieldPreCondition",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사전 조건"
+    },
+    {
+      "key": "versionComparison.fieldPriority",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "우선순위"
+    },
+    {
+      "key": "versionComparison.identicalVersions",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "두 버전이 동일합니다"
+    },
+    {
+      "key": "versionComparison.name",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이름:"
+    },
+    {
+      "key": "versionComparison.noChanges",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "변경 사항 없음"
+    },
+    {
+      "key": "versionComparison.noDifferences",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "선택한 버전들 간에 차이점이 없습니다."
+    },
+    {
+      "key": "versionComparison.preCondition",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "사전 조건:"
+    },
+    {
+      "key": "versionComparison.priority",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "우선순위:"
+    },
+    {
+      "key": "versionComparison.showDetails",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "상세 내용 보기"
+    },
+    {
+      "key": "versionComparison.stepChanges",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "스텝 변경"
+    },
+    {
+      "key": "versionComparison.summary",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "변경 사항 요약"
+    },
+    {
+      "key": "versionComparison.testSteps",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 스텝:"
+    },
+    {
+      "key": "versionComparison.testStepsChanges",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "테스트 스텝"
+    },
+    {
+      "key": "versionComparison.title",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "버전 비교"
+    },
+    {
+      "key": "versionComparison.totalChanges",
+      "category": "versionComparison",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 {count}개 변경"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFoundAgain",
+      "category": "testResultEditDialog",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "이슈를 찾을 수 없습니다"
+    },
+    {
+      "key": "testResult.chart.countWithPct",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건 ({pct}%)"
+    },
+    {
+      "key": "testResult.chart.totalCount",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "총 {count}건"
+    },
+    {
+      "key": "testResult.chart.countOnly",
+      "category": "testResult",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "rag.chat.defaultConfigSuffix",
+      "category": "rag",
+      "description": "i18n 하드코딩 보강 (2026-06-06)",
+      "defaultValue": "(기본)"
+    },
+    {
+      "key": "rag.chat.modelDefault",
+      "category": "rag",
+      "description": "무료 모델 선택기 (2026-08-22)",
+      "defaultValue": "설정의 기본 모델"
+    },
+    {
+      "key": "header.userMenu.manual",
+      "category": "header",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "사용자 매뉴얼"
+    },
+    {
+      "key": "login.manualLink",
+      "category": "login",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "사용자 매뉴얼"
+    },
+    {
+      "key": "manual.viewer.title",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "사용자 매뉴얼"
+    },
+    {
+      "key": "manual.viewer.loading",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "매뉴얼 로딩 중..."
+    },
+    {
+      "key": "manual.viewer.error",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "매뉴얼을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+    },
+    {
+      "key": "manual.viewer.retry",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "manual.viewer.print",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "인쇄"
+    },
+    {
+      "key": "manual.viewer.relatedGuides",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "관련 가이드"
+    },
+    {
+      "key": "manual.viewer.backToManual",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "매뉴얼로 돌아가기"
+    },
+    {
+      "key": "manual.viewer.guideError",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 (2026-06-06)",
+      "defaultValue": "가이드 문서를 불러오지 못했습니다."
+    },
+    {
+      "key": "manual.viewer.intro",
+      "category": "manual",
+      "description": "사용자 매뉴얼 뷰어 소개 라벨",
+      "defaultValue": "소개"
+    },
+    {
+      "key": "rag.chat.relatedDocuments",
+      "category": "rag",
+      "description": "RAG 채팅 참고문서 라벨",
+      "defaultValue": "참고 문서:"
+    },
+    {
+      "key": "rag.chat.similarity",
+      "category": "rag",
+      "description": "RAG 채팅 유사도",
+      "defaultValue": "유사도: {percent}%"
+    },
+    {
+      "key": "testResult.barChart.title",
+      "category": "testResult",
+      "description": "결과 비교 차트 제목",
+      "defaultValue": "테스트 결과 비교"
+    },
+    {
+      "key": "testCaseResult.error.executionLoad",
+      "category": "testResult",
+      "description": "실행정보 로드 실패",
+      "defaultValue": "테스트 실행 정보를 불러올 수 없습니다."
+    },
+    {
+      "key": "testCaseResult.error.caseLoad",
+      "category": "testResult",
+      "description": "케이스정보 로드 실패",
+      "defaultValue": "테스트케이스 정보를 불러올 수 없습니다."
+    },
+    {
+      "key": "junit.version.compressed",
+      "category": "junit",
+      "description": "버전 압축됨 칩",
+      "defaultValue": "압축됨"
+    },
+    {
+      "key": "testResult.qaSummary.loadError",
+      "category": "testResult",
+      "description": "QA총평 실행정보 로드 실패",
+      "defaultValue": "QA 총평용 실행 정보 로드 실패:"
+    },
+    {
+      "key": "testResult.qaSummary.saveFailed",
+      "category": "testResult",
+      "description": "QA총평 저장 실패",
+      "defaultValue": "QA 총평 저장 실패:"
+    },
+    {
+      "key": "testResult.error.filteredResultsLoad",
+      "category": "testResult",
+      "description": "필터 결과 로드 실패",
+      "defaultValue": "필터링된 테스트 결과를 불러올 수 없습니다"
+    },
+    {
+      "key": "testResult.error.resultsLoad",
+      "category": "testResult",
+      "description": "결과 로드 실패",
+      "defaultValue": "테스트 결과를 불러올 수 없습니다"
+    },
+    {
+      "key": "testResult.error.jiraConfig",
+      "category": "testResult",
+      "description": "JIRA 설정 로드 실패",
+      "defaultValue": "JIRA 설정을 불러올 수 없습니다:"
+    },
+    {
+      "key": "testResult.defaultValue.root",
+      "category": "testResult",
+      "description": "루트 폴더 표시",
+      "defaultValue": "루트"
+    },
+    {
+      "key": "testResult.label.editVersion",
+      "category": "testResult",
+      "description": "편집본 라벨",
+      "defaultValue": "편집본"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "category": "testcase",
+      "description": "첨부 목록 로드 실패",
+      "defaultValue": "첨부파일 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "category": "testcase",
+      "description": "스프레드시트 삭제 오류",
+      "defaultValue": "항목 삭제 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "category": "testcase",
+      "description": "스프레드시트 검증 오류",
+      "defaultValue": "검증 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "category": "testcase",
+      "description": "스프레드시트 PDF 오류",
+      "defaultValue": "PDF 내보내기 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testCase.export.noData",
+      "category": "testcase",
+      "description": "내보낼 데이터 없음",
+      "defaultValue": "내보낼 데이터가 없습니다."
+    },
+    {
+      "key": "testCase.export.csvSuccess",
+      "category": "testcase",
+      "description": "CSV 다운로드 성공",
+      "defaultValue": "CSV 파일이 다운로드되었습니다: {filename}"
+    },
+    {
+      "key": "testCase.export.csvError",
+      "category": "testcase",
+      "description": "CSV 다운로드 오류",
+      "defaultValue": "CSV 다운로드 중 오류가 발생했습니다: {message}"
+    },
+    {
+      "key": "testCase.export.excelSuccess",
+      "category": "testcase",
+      "description": "Excel 다운로드 성공",
+      "defaultValue": "Excel 파일이 다운로드되었습니다: {filename}"
+    },
+    {
+      "key": "testCase.export.excelError",
+      "category": "testcase",
+      "description": "Excel 다운로드 오류",
+      "defaultValue": "Excel 다운로드 중 오류가 발생했습니다: {message}"
+    },
+    {
+      "key": "error.networkError",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "네트워크 연결을 확인해주세요."
+    },
+    {
+      "key": "error.authRequired",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "로그인이 필요하거나 권한이 없습니다."
+    },
+    {
+      "key": "error.validationError",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "입력한 정보를 확인해주세요."
+    },
+    {
+      "key": "error.serverError",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "서버에서 문제가 발생했습니다. 잠시 후 다시 시도해주세요."
+    },
+    {
+      "key": "error.unknownError",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "알 수 없는 오류가 발생했습니다."
+    },
+    {
+      "key": "error.sessionExpired",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "세션이 만료되었습니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "error.renderingError",
+      "category": "error",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "화면을 표시하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "time.justNow",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "방금 전"
+    },
+    {
+      "key": "time.minutesAgo",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{n}분 전"
+    },
+    {
+      "key": "time.hoursAgo",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{n}시간 전"
+    },
+    {
+      "key": "time.daysAgo",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{n}일 전"
+    },
+    {
+      "key": "time.zeroSeconds",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "0초"
+    },
+    {
+      "key": "time.daysAndHours",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{days}일 {hours}시간"
+    },
+    {
+      "key": "time.daysOnly",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{days}일"
+    },
+    {
+      "key": "time.hoursAndMinutes",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{hours}시간 {minutes}분"
+    },
+    {
+      "key": "time.hoursOnly",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{hours}시간"
+    },
+    {
+      "key": "time.minutesAndSeconds",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{minutes}분 {seconds}초"
+    },
+    {
+      "key": "time.minutesOnly",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{minutes}분"
+    },
+    {
+      "key": "time.secondsOnly",
+      "category": "time",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{seconds}초"
+    },
+    {
+      "key": "validation.password.required",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "비밀번호를 입력해주세요."
+    },
+    {
+      "key": "validation.password.minLength",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "비밀번호는 8자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.password.lowercase",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "소문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.uppercase",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "대문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.number",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "숫자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.password.special",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "특수문자를 포함해야 합니다."
+    },
+    {
+      "key": "validation.username.required",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "사용자명을 입력해주세요."
+    },
+    {
+      "key": "validation.username.minLength",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "사용자명은 3자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.username.maxLength",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "사용자명은 20자 이하여야 합니다."
+    },
+    {
+      "key": "validation.username.invalidChars",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "사용자명은 영문, 숫자, 언더스코어, 하이픈만 사용할 수 있습니다."
+    },
+    {
+      "key": "validation.required.message",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 필수 입력 항목입니다."
+    },
+    {
+      "key": "validation.length.notString",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 문자열이어야 합니다."
+    },
+    {
+      "key": "validation.length.tooShort",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 {minLength}자 이상이어야 합니다."
+    },
+    {
+      "key": "validation.length.tooLong",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 {maxLength}자 이하여야 합니다."
+    },
+    {
+      "key": "validation.number.notValid",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 유효한 숫자여야 합니다."
+    },
+    {
+      "key": "validation.number.tooSmall",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 {min} 이상이어야 합니다."
+    },
+    {
+      "key": "validation.number.tooLarge",
+      "category": "validation",
+      "description": "util i18n (2026-06-30)",
+      "defaultValue": "{fieldName}는 {max} 이하여야 합니다."
+    },
+    {
+      "key": "testcase.form.button.delete",
+      "category": "testcase",
+      "description": "폼 삭제 버튼",
+      "defaultValue": "삭제"
+    },
+    {
+      "key": "testcase.form.deleteConfirm",
+      "category": "testcase",
+      "description": "폼 삭제 확인",
+      "defaultValue": "이 테스트케이스를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "testcase.form.deleteError",
+      "category": "testcase",
+      "description": "폼 삭제 오류",
+      "defaultValue": "삭제 중 오류가 발생했습니다."
+    }
+  ]
+}

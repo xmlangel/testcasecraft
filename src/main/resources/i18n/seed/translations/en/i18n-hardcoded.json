@@ -1,0 +1,3339 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": false,
+  "entries": [
+    {
+      "key": "admin.llmConfig.apiKeyPlaceholder",
+      "value": "(Leave empty to keep unchanged)"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOllama",
+      "value": "Docker: http://host.docker.internal:11434 | Local: http://localhost:11434"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenai",
+      "value": "Default URL: https://api.openai.com"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenrouter",
+      "value": "Default URL: https://openrouter.ai"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperOpenwebui",
+      "value": "Docker: http://host.docker.internal:3000 | Local: http://localhost:3000"
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperPerplexity",
+      "value": "Default URL: https://api.perplexity.ai"
+    },
+    {
+      "key": "admin.llmConfig.connected",
+      "value": "Connected"
+    },
+    {
+      "key": "admin.llmConfig.connectionFailed",
+      "value": "Connection failed"
+    },
+    {
+      "key": "admin.llmConfig.defaultConfigCurrent",
+      "value": "Current default setting"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOllama",
+      "value": "Examples: qwen2.5-coder:7b, llama3.1:8b, mistral:7b, deepseek-coder:6.7b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenai",
+      "value": "Examples: gpt-4, gpt-3.5-turbo, gpt-4-turbo"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenrouter",
+      "value": "Examples: anthropic/claude-3.5-sonnet, openai/gpt-4, google/gemini-pro"
+    },
+    {
+      "key": "admin.llmConfig.models.helper",
+      "value": "The list shows free models. For paid models, type the slug directly (e.g. anthropic/claude-sonnet-5)."
+    },
+    {
+      "key": "admin.llmConfig.models.loadButton",
+      "value": "Load free models"
+    },
+    {
+      "key": "admin.llmConfig.models.probeButton",
+      "value": "Check availability"
+    },
+    {
+      "key": "admin.llmConfig.models.probeTooltip",
+      "value": "Sends a minimal request to each model to see whether it works right now. Uses a small amount of the free quota and takes about 20 seconds."
+    },
+    {
+      "key": "admin.llmConfig.models.needApiKey",
+      "value": "Enter an API key first. When editing a saved configuration you do not need to retype the key."
+    },
+    {
+      "key": "admin.llmConfig.models.loaded",
+      "value": "Loaded {count} free models. Click 'Check availability' to see which ones work right now."
+    },
+    {
+      "key": "admin.llmConfig.models.probed",
+      "value": "{available} of {total} checked models work right now. Greyed-out entries cannot be selected."
+    },
+    {
+      "key": "admin.llmConfig.models.available",
+      "value": "Available"
+    },
+    {
+      "key": "admin.llmConfig.models.rateLimited",
+      "value": "Quota used up"
+    },
+    {
+      "key": "admin.llmConfig.models.unavailable",
+      "value": "Unavailable"
+    },
+    {
+      "key": "admin.llmConfig.models.loading",
+      "value": "Loading…"
+    },
+    {
+      "key": "admin.llmConfig.models.emptyList",
+      "value": "Click 'Load free models' first."
+    },
+    {
+      "key": "admin.llmConfig.models.noMatch",
+      "value": "No matching model."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimit",
+      "value": "Your account's daily free-request quota is used up. Switching to another free model will not help."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitBadge",
+      "value": "Account quota"
+    },
+    {
+      "key": "common.error.showDetail",
+      "value": "Details"
+    },
+    {
+      "key": "common.error.hideDetail",
+      "value": "Hide"
+    },
+    {
+      "key": "common.error.copyDetail",
+      "value": "Copy full text"
+    },
+    {
+      "key": "common.error.copied",
+      "value": "Copied"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneButton",
+      "value": "Check this model"
+    },
+    {
+      "key": "admin.llmConfig.models.probeOneTooltip",
+      "value": "Sends a minimal request to the selected model only. Uses one request of the free quota."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllButton",
+      "value": "Check all ({count})"
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllTooltip",
+      "value": "Checks every model in the list. It uses one request per model, so you are asked to confirm first."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirm",
+      "value": "About to check {count} models. That uses the same number of requests from the OpenRouter free daily quota (measured limit: 50). Continue?"
+    },
+    {
+      "key": "admin.llmConfig.models.needModel",
+      "value": "Pick or type a model to check first."
+    },
+    {
+      "key": "admin.llmConfig.models.allChecked",
+      "value": "Everything has been checked. Click 'Reset results' to check again."
+    },
+    {
+      "key": "admin.llmConfig.models.resetVerdicts",
+      "value": "Reset results"
+    },
+    {
+      "key": "admin.llmConfig.models.verdictsReset",
+      "value": "Results cleared. You can check again."
+    },
+    {
+      "key": "admin.llmConfig.models.requestsSent",
+      "value": "Sent {count} requests this time."
+    },
+    {
+      "key": "admin.llmConfig.models.skippedByLimit",
+      "value": "Only {limit} models are checked at a time. {skipped} were not checked, so press the button again."
+    },
+    {
+      "key": "admin.llmConfig.models.probeProgress",
+      "value": "Checking {done} / {total}"
+    },
+    {
+      "key": "admin.llmConfig.analysisModel",
+      "value": "Analysis model (optional)"
+    },
+    {
+      "key": "admin.llmConfig.analysisModelHelper",
+      "value": "Used to read the question intent and organise query results. Leave blank to use the model above. This work answers in a fixed format, so a cheap and fast model fits."
+    },
+    {
+      "key": "admin.llmConfig.models.probeTimeout",
+      "value": "Checking is taking too long. Please press the button again in a moment."
+    },
+    {
+      "key": "admin.llmConfig.models.probeJobMissing",
+      "value": "The check job could not be found."
+    },
+    {
+      "key": "admin.llmConfig.models.probeFailed",
+      "value": "Availability check failed."
+    },
+    {
+      "key": "admin.llmConfig.models.probeStartFailed",
+      "value": "Could not start the check job."
+    },
+    {
+      "key": "admin.llmConfig.models.accountLimitDetail",
+      "value": "{remaining} of {limit} daily requests left. Resets at {reset}."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHint",
+      "value": "Loaded {count} free models. Pick the model you will use and click 'Check this model'. Checking all uses one request per model."
+    },
+    {
+      "key": "admin.llmConfig.apiUrlHelperNvidia",
+      "value": "Base URL: https://integrate.api.nvidia.com"
+    },
+    {
+      "key": "admin.llmConfig.models.helperNvidia",
+      "value": "The list includes models your account does not serve. Use 'Check all' to keep only the ones that work."
+    },
+    {
+      "key": "admin.llmConfig.models.loadedHintProbeFirst",
+      "value": "Loaded {count} models. The list includes models your account does not serve, so run 'Check all' first."
+    },
+    {
+      "key": "admin.llmConfig.models.probeAllConfirmNoQuota",
+      "value": "About to check {count} models. It takes about a minute. Continue?"
+    },
+    {
+      "key": "admin.llmConfig.models.autoSelected",
+      "value": "Model set to {model}. You can pick a different one."
+    },
+    {
+      "key": "admin.llmConfig.modelHelperOpenwebui",
+      "value": "Examples: llama3.1, granite3.1-dense:8b"
+    },
+    {
+      "key": "admin.llmConfig.modelHelperPerplexity",
+      "value": "Examples: llama-3.1-sonar-large-128k-online, llama-3.1-sonar-small-128k-online"
+    },
+    {
+      "key": "admin.llmConfig.setAsDefaultTooltip",
+      "value": "Set as default"
+    },
+    {
+      "key": "admin.llmConfig.status.connected",
+      "value": "Connection successful"
+    },
+    {
+      "key": "admin.llmConfig.template.description",
+      "value": "This template is referenced when requesting test case generation from AI"
+    },
+    {
+      "key": "admin.systemSettings.ragToggleDescription",
+      "value": "Toggle RAG (AI) functionality"
+    },
+    {
+      "key": "chat.source.chunk",
+      "value": " - Chunk #{number}"
+    },
+    {
+      "key": "chat.source.citation",
+      "value": "[Source {sourceNum}] {baseName}{chunkInfo}"
+    },
+    {
+      "key": "common.details",
+      "value": "Details"
+    },
+    {
+      "key": "common.export",
+      "value": "Export"
+    },
+    {
+      "key": "common.notSpecified",
+      "value": "Not Specified"
+    },
+    {
+      "key": "common.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "common.selectLanguage",
+      "value": "Select Language"
+    },
+    {
+      "key": "common.unknown",
+      "value": "Unknown error"
+    },
+    {
+      "key": "common.unknownError",
+      "value": "Unknown error"
+    },
+    {
+      "key": "common.unspecified",
+      "value": "Unspecified"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeComparison",
+      "value": "Assignee Comparison"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeLimitWarning",
+      "value": " (max 10 selections)"
+    },
+    {
+      "key": "comparisonFilterPanel.assigneeStats",
+      "value": "{cases} cases (completion rate: {rate}%)"
+    },
+    {
+      "key": "comparisonFilterPanel.authError",
+      "value": "Authentication required. Please log in again"
+    },
+    {
+      "key": "comparisonFilterPanel.autoApplyNote",
+      "value": "Filter settings apply to charts automatically"
+    },
+    {
+      "key": "comparisonFilterPanel.criterion",
+      "value": "Comparison Criteria"
+    },
+    {
+      "key": "comparisonFilterPanel.itemsSelected",
+      "value": "{count} items selected"
+    },
+    {
+      "key": "comparisonFilterPanel.loadError",
+      "value": "Failed to load filter data"
+    },
+    {
+      "key": "comparisonFilterPanel.loadingOptions",
+      "value": "Loading filter options..."
+    },
+    {
+      "key": "comparisonFilterPanel.networkError",
+      "value": "Please check your network connection"
+    },
+    {
+      "key": "comparisonFilterPanel.noProject",
+      "value": "No project selected"
+    },
+    {
+      "key": "comparisonFilterPanel.notFoundError",
+      "value": "Project data not found"
+    },
+    {
+      "key": "comparisonFilterPanel.overallTrend",
+      "value": "Overall Trend"
+    },
+    {
+      "key": "comparisonFilterPanel.planComparison",
+      "value": "Plan Comparison"
+    },
+    {
+      "key": "comparisonFilterPanel.planLimitWarning",
+      "value": " (max 5 selections)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssignee",
+      "value": "Select assignee to compare"
+    },
+    {
+      "key": "comparisonFilterPanel.selectAssigneePrompt",
+      "value": "Select assignees to compare (max 10)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectPlanPrompt",
+      "value": "Select test plans to compare (max 5)"
+    },
+    {
+      "key": "comparisonFilterPanel.selectTestPlan",
+      "value": "Select test plan to compare"
+    },
+    {
+      "key": "comparisonFilterPanel.title",
+      "value": "Comparison Analysis Filter"
+    },
+    {
+      "key": "deleteConfirmationDialog.description",
+      "value": "Delete the following items?"
+    },
+    {
+      "key": "deleteConfirmationDialog.noItems",
+      "value": "No items selected."
+    },
+    {
+      "key": "deleteConfirmationDialog.title",
+      "value": "Confirm Delete"
+    },
+    {
+      "key": "emailVerification.message.invalidLink",
+      "value": "Invalid verification link."
+    },
+    {
+      "key": "emailVerification.message.processingError",
+      "value": "An error occurred during verification processing."
+    },
+    {
+      "key": "emailVerification.message.resendInfo",
+      "value": "Resend functionality is available in profile settings after login."
+    },
+    {
+      "key": "emailVerification.status.alreadyUsed",
+      "value": "Already Used"
+    },
+    {
+      "key": "emailVerification.status.completed",
+      "value": "Verification Complete!"
+    },
+    {
+      "key": "emailVerification.status.linkExpired",
+      "value": "Link Expired"
+    },
+    {
+      "key": "emailVerification.status.processing",
+      "value": "Processing email verification..."
+    },
+    {
+      "key": "emailVerification.status.verificationFailed",
+      "value": "Verification Failed"
+    },
+    {
+      "key": "exploratory.artifacts.empty",
+      "value": "No uploaded artifacts"
+    },
+    {
+      "key": "exploratory.bugs.empty",
+      "value": "No detailed bugs found"
+    },
+    {
+      "key": "exploratory.charter.createError",
+      "value": "Failed to create charter"
+    },
+    {
+      "key": "exploratory.charter.editError",
+      "value": "Failed to edit charter"
+    },
+    {
+      "key": "exploratory.charter.guide.example",
+      "value": "Target \"{Target}\", using \"{Resources}\", to find \"{Information}\"."
+    },
+    {
+      "key": "exploratory.charter.networkError",
+      "value": "Network error occurred while saving charter"
+    },
+    {
+      "key": "exploratory.charter.noProjectInfo",
+      "value": "Cannot save charter without project info"
+    },
+    {
+      "key": "exploratory.charterList.loadError",
+      "value": "Failed to load charter list"
+    },
+    {
+      "key": "exploratory.charterList.networkError",
+      "value": "Network error occurred while loading charter list"
+    },
+    {
+      "key": "exploratory.checklist.q1",
+      "value": "Was exploration conducted within the charter scope?"
+    },
+    {
+      "key": "exploratory.checklist.q2",
+      "value": "Were all discovered risks recorded during execution?"
+    },
+    {
+      "key": "exploratory.checklist.q3",
+      "value": "Are there sufficient details and evidence for bug reproduction?"
+    },
+    {
+      "key": "exploratory.checklist.q4",
+      "value": "Does it include suggestions for next steps?"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.nextCharterPlaceholder",
+      "value": "Suggest areas needing further investigation or next testing objectives"
+    },
+    {
+      "key": "exploratory.debrief.evaluation.summaryPlaceholder",
+      "value": "Summarize charter achievement, quality risks found, and overall testing assessment"
+    },
+    {
+      "key": "exploratory.debrief.leadCommentPlaceholder",
+      "value": "Enter your review feedback..."
+    },
+    {
+      "key": "exploratory.file.deleteError",
+      "value": "Failed to delete file"
+    },
+    {
+      "key": "exploratory.file.descriptionError",
+      "value": "Failed to edit file description"
+    },
+    {
+      "key": "exploratory.file.uploadError",
+      "value": "Failed to upload file"
+    },
+    {
+      "key": "exploratory.noData",
+      "value": "No recorded data"
+    },
+    {
+      "key": "exploratory.notes.empty",
+      "value": "No session notes recorded"
+    },
+    {
+      "key": "exploratory.session.actionError",
+      "value": "Session {action} request failed."
+    },
+    {
+      "key": "exploratory.session.amendmentError",
+      "value": "Failed to request amendment"
+    },
+    {
+      "key": "exploratory.session.approveError",
+      "value": "Failed to approve session"
+    },
+    {
+      "key": "exploratory.session.deleteError",
+      "value": "Failed to delete session"
+    },
+    {
+      "key": "exploratory.session.deleteErrorOccurred",
+      "value": "Error occurred while deleting session"
+    },
+    {
+      "key": "exploratory.session.mustSaveFirst",
+      "value": "Session must be saved first"
+    },
+    {
+      "key": "exploratory.session.noId",
+      "value": "Session ID is missing"
+    },
+    {
+      "key": "exploratory.session.saveError",
+      "value": "Failed to save session"
+    },
+    {
+      "key": "exploratory.session.submitError",
+      "value": "Failed to submit session"
+    },
+    {
+      "key": "exploratory.sessionInfo.loadError",
+      "value": "Failed to load session info"
+    },
+    {
+      "key": "exploratory.sessionList.loadError",
+      "value": "Failed to load session list"
+    },
+    {
+      "key": "exploratory.sessionList.networkError",
+      "value": "Network error occurred while loading session list"
+    },
+    {
+      "key": "exploratory.testData.empty",
+      "value": "No test data recorded"
+    },
+    {
+      "key": "exploratory.tests.empty",
+      "value": "No structured tests performed"
+    },
+    {
+      "key": "exploratorySessionEditorTab.addDescription",
+      "value": "Add description..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.coverageScope",
+      "value": "Coverage Scope"
+    },
+    {
+      "key": "exploratorySessionEditorTab.environmentActivityDetails",
+      "value": "Environment / Activity Details"
+    },
+    {
+      "key": "exploratorySessionEditorTab.flowScenario",
+      "value": "Flow / Scenario"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataLabel",
+      "value": "Test Data"
+    },
+    {
+      "key": "exploratorySessionEditorTab.testDataPlaceholder",
+      "value": "Enter test data information..."
+    },
+    {
+      "key": "exploratorySessionEditorTab.testOracleExpectedResult",
+      "value": "Test Oracle / Expected Result"
+    },
+    {
+      "key": "export.column.defectsAndTickets",
+      "value": "Defects and Linked Tickets"
+    },
+    {
+      "key": "export.export.error",
+      "value": "Export error:"
+    },
+    {
+      "key": "export.font.setupError",
+      "value": "Error setting Noto Sans font"
+    },
+    {
+      "key": "globalDocumentManager.chunk",
+      "value": "Chunk"
+    },
+    {
+      "key": "globalDocumentManager.ragDisabled",
+      "value": "RAG feature is temporarily disabled by system admin."
+    },
+    {
+      "key": "google.delete.error",
+      "value": "Failed to delete:"
+    },
+    {
+      "key": "google.settings.loadError",
+      "value": "Failed to load settings:"
+    },
+    {
+      "key": "google.settings.saveError",
+      "value": "Failed to save settings:"
+    },
+    {
+      "key": "hierarchical.status.caseCount",
+      "value": "{count} cases"
+    },
+    {
+      "key": "hierarchical.status.executing",
+      "value": "Executing"
+    },
+    {
+      "key": "hierarchical.status.passRate",
+      "value": "{passRate}% Passed"
+    },
+    {
+      "key": "jira.action.openInJira",
+      "value": "Open in JIRA"
+    },
+    {
+      "key": "jira.active",
+      "value": "Active"
+    },
+    {
+      "key": "jira.addNewConfig",
+      "value": "Add new configuration"
+    },
+    {
+      "key": "jira.autoRefresh",
+      "value": "Auto refresh"
+    },
+    {
+      "key": "jira.config.error.authExpired",
+      "value": "Authentication Expired"
+    },
+    {
+      "key": "jira.config.error.checkFields",
+      "value": "Please verify that all fields are filled in correctly."
+    },
+    {
+      "key": "jira.config.error.detailLabel",
+      "value": "Details: "
+    },
+    {
+      "key": "jira.config.error.encryptionConfigContact",
+      "value": "Please contact your administrator to configure the JIRA_ENCRYPTION_KEY environment variable."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigInvalid",
+      "value": "JIRA encryption key is not properly configured on the server."
+    },
+    {
+      "key": "jira.config.error.encryptionConfigIssue",
+      "value": "Encryption Key Configuration Issue"
+    },
+    {
+      "key": "jira.config.error.encryptionError",
+      "value": "JIRA Encryption Configuration Error"
+    },
+    {
+      "key": "jira.config.error.encryptionNotSet",
+      "value": "JIRA encryption key is not configured on the server."
+    },
+    {
+      "key": "jira.config.error.encryptionSetupRequired",
+      "value": "Please request your administrator to configure the JIRA_ENCRYPTION_KEY environment variable."
+    },
+    {
+      "key": "jira.config.error.invalidInput",
+      "value": "Invalid Input Data"
+    },
+    {
+      "key": "jira.config.error.invalidInputDetail",
+      "value": "There is a problem with the information you entered."
+    },
+    {
+      "key": "jira.config.error.loginAgain",
+      "value": "Please log in again."
+    },
+    {
+      "key": "jira.config.error.retryOrContact",
+      "value": "Please try again later or contact your administrator."
+    },
+    {
+      "key": "jira.config.error.saveFailed",
+      "value": "Save failed"
+    },
+    {
+      "key": "jira.config.error.serverError",
+      "value": "Server Error"
+    },
+    {
+      "key": "jira.config.error.serverErrorOccurred",
+      "value": "An error occurred on the server."
+    },
+    {
+      "key": "jira.config.error.sessionExpired",
+      "value": "Your login session has expired."
+    },
+    {
+      "key": "jira.config.error.solutionLabel",
+      "value": "Solution: "
+    },
+    {
+      "key": "jira.configDeleteConfirm",
+      "value": "Are you sure you want to delete this JIRA configuration?"
+    },
+    {
+      "key": "jira.configDeleteError",
+      "value": "Failed to delete configuration"
+    },
+    {
+      "key": "jira.configList",
+      "value": "JIRA Configuration List ({count})"
+    },
+    {
+      "key": "jira.configListDescription",
+      "value": "Manage all JIRA configurations"
+    },
+    {
+      "key": "jira.configLoadError",
+      "value": "Failed to load JIRA settings"
+    },
+    {
+      "key": "jira.configRefreshError",
+      "value": "Failed to refresh configuration list"
+    },
+    {
+      "key": "jira.connected",
+      "value": "Connected"
+    },
+    {
+      "key": "jira.connectionFailed",
+      "value": "Connection failed"
+    },
+    {
+      "key": "jira.connectionRefreshError",
+      "value": "Failed to refresh connection status"
+    },
+    {
+      "key": "jira.connectionStatus.title",
+      "value": "Current JIRA Connection Status"
+    },
+    {
+      "key": "jira.connectionVerified",
+      "value": "Connection verified"
+    },
+    {
+      "key": "jira.data.refreshError",
+      "value": "Failed to refresh JIRA data:"
+    },
+    {
+      "key": "jira.deleteConfig",
+      "value": "Delete configuration"
+    },
+    {
+      "key": "jira.editConfig",
+      "value": "Edit configuration"
+    },
+    {
+      "key": "jira.issueList",
+      "value": "JIRA Issue List"
+    },
+    {
+      "key": "jira.linker.issueExists",
+      "value": "Issue exists"
+    },
+    {
+      "key": "jira.linker.validationError",
+      "value": "Error validating issue"
+    },
+    {
+      "key": "jira.management.title",
+      "value": "JIRA Configuration Management"
+    },
+    {
+      "key": "jira.noConfig",
+      "value": "No JIRA configuration"
+    },
+    {
+      "key": "jira.refreshAll",
+      "value": "Refresh all"
+    },
+    {
+      "key": "jira.refreshStatus",
+      "value": "Refresh connection status"
+    },
+    {
+      "key": "jira.statistics",
+      "value": "Statistics and Analysis"
+    },
+    {
+      "key": "jira.statusChecking",
+      "value": "Checking status..."
+    },
+    {
+      "key": "junit.editor.userDefinedDescription",
+      "value": "Custom description"
+    },
+    {
+      "key": "junit.error.deleteFailed",
+      "value": "Deletion failed: {errorMsg}"
+    },
+    {
+      "key": "junit.error.fileTooLarge",
+      "value": "File size too large. ({current} / Max {max})"
+    },
+    {
+      "key": "junit.error.noProjectSelected",
+      "value": "No project selected."
+    },
+    {
+      "key": "junit.error.uploadFailed",
+      "value": "File upload failed: {errorMsg}"
+    },
+    {
+      "key": "junit.notes.label",
+      "value": "Notes ({count})"
+    },
+    {
+      "key": "junit.processing.calculating",
+      "value": "Calculating..."
+    },
+    {
+      "key": "junit.processing.completionMessage",
+      "value": "File processing completed successfully. You can now view the test results."
+    },
+    {
+      "key": "junit.processing.continueBackground",
+      "value": "Continue in background"
+    },
+    {
+      "key": "junit.processing.errorFetchingProgress",
+      "value": "Failed to fetch progress"
+    },
+    {
+      "key": "junit.processing.estimatedTime",
+      "value": "Estimated processing time"
+    },
+    {
+      "key": "junit.processing.failureMessage",
+      "value": "An error occurred during file processing. Please contact the administrator."
+    },
+    {
+      "key": "junit.processing.fileId",
+      "value": "File ID"
+    },
+    {
+      "key": "junit.processing.lastUpdated",
+      "value": "Last updated"
+    },
+    {
+      "key": "junit.processing.loadingProgress",
+      "value": "Loading progress information..."
+    },
+    {
+      "key": "junit.processing.overallProgress",
+      "value": "Overall progress"
+    },
+    {
+      "key": "junit.processing.parsingProgress",
+      "value": "Test suite parsing: {current}/{total}"
+    },
+    {
+      "key": "junit.processing.status",
+      "value": "Status"
+    },
+    {
+      "key": "junit.processing.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "junit.processing.status.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "junit.processing.status.processing",
+      "value": "Processing"
+    },
+    {
+      "key": "junit.processing.step.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "junit.processing.step.loading",
+      "value": "Loading file"
+    },
+    {
+      "key": "junit.processing.step.parsing",
+      "value": "Parsing XML"
+    },
+    {
+      "key": "junit.processing.step.preparing",
+      "value": "Preparing..."
+    },
+    {
+      "key": "junit.processing.step.saving",
+      "value": "Saving data"
+    },
+    {
+      "key": "junit.processing.step.validating",
+      "value": "Validating data"
+    },
+    {
+      "key": "junit.processing.steps",
+      "value": "Processing steps"
+    },
+    {
+      "key": "junit.processing.title",
+      "value": "Large file processing progress"
+    },
+    {
+      "key": "junit.version.autoBackup",
+      "value": "Auto Backup"
+    },
+    {
+      "key": "junit.version.backupCreateDialog",
+      "value": "Create Backup"
+    },
+    {
+      "key": "junit.version.backupCreated",
+      "value": "Backup created."
+    },
+    {
+      "key": "junit.version.backupFiles",
+      "value": "Backup Files"
+    },
+    {
+      "key": "junit.version.backupInfo",
+      "value": "Backups are managed separately from versions and used for data recovery in case of system failure. Regular backups help prevent data loss."
+    },
+    {
+      "key": "junit.version.backupRecommended",
+      "value": "Backup Recommended"
+    },
+    {
+      "key": "junit.version.backupTab",
+      "value": "Backup Management"
+    },
+    {
+      "key": "junit.version.backupVersionLabel",
+      "value": "Version to Backup"
+    },
+    {
+      "key": "junit.version.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "junit.version.close",
+      "value": "Close"
+    },
+    {
+      "key": "junit.version.compare",
+      "value": "Compare Versions"
+    },
+    {
+      "key": "junit.version.compareBtn",
+      "value": "Compare"
+    },
+    {
+      "key": "junit.version.compareDialog",
+      "value": "Compare Versions"
+    },
+    {
+      "key": "junit.version.comparisonResult",
+      "value": "Comparison Result"
+    },
+    {
+      "key": "junit.version.compression",
+      "value": "Compression"
+    },
+    {
+      "key": "junit.version.createBackup",
+      "value": "Create Backup"
+    },
+    {
+      "key": "junit.version.createBackupBtn",
+      "value": "Create Backup"
+    },
+    {
+      "key": "junit.version.created",
+      "value": "New version created."
+    },
+    {
+      "key": "junit.version.createdDate",
+      "value": "Created Date"
+    },
+    {
+      "key": "junit.version.disabled",
+      "value": "Disabled"
+    },
+    {
+      "key": "junit.version.enabled",
+      "value": "Enabled"
+    },
+    {
+      "key": "junit.version.files",
+      "value": "Version Files"
+    },
+    {
+      "key": "junit.version.firstVersion",
+      "value": "First Version"
+    },
+    {
+      "key": "junit.version.historyTab",
+      "value": "Version History"
+    },
+    {
+      "key": "junit.version.latestVersion",
+      "value": "Latest Version"
+    },
+    {
+      "key": "junit.version.management",
+      "value": "Version Management"
+    },
+    {
+      "key": "junit.version.manualCreate",
+      "value": "Manual Version Creation"
+    },
+    {
+      "key": "junit.version.newVersion",
+      "value": "Create New Version"
+    },
+    {
+      "key": "junit.version.noDescription",
+      "value": "No description"
+    },
+    {
+      "key": "junit.version.noStoragePermission",
+      "value": "No permission to view storage statistics. (Admin access required)"
+    },
+    {
+      "key": "junit.version.noVersions",
+      "value": "No versions created yet. Create a new version."
+    },
+    {
+      "key": "junit.version.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "junit.version.restoreBtn",
+      "value": "Restore"
+    },
+    {
+      "key": "junit.version.restoreConfirm",
+      "value": "Restore version {versionNumber}?"
+    },
+    {
+      "key": "junit.version.restoreDialog",
+      "value": "Restore Version"
+    },
+    {
+      "key": "junit.version.restorePath",
+      "value": "Restore Path"
+    },
+    {
+      "key": "junit.version.restoreTooltip",
+      "value": "Restore"
+    },
+    {
+      "key": "junit.version.restored",
+      "value": "Version {versionNumber} successfully restored."
+    },
+    {
+      "key": "junit.version.restoredWithWarning",
+      "value": "Version {versionNumber} restored but checksum validation failed."
+    },
+    {
+      "key": "junit.version.secondVersion",
+      "value": "Second Version"
+    },
+    {
+      "key": "junit.version.settings",
+      "value": "Settings Status"
+    },
+    {
+      "key": "junit.version.sizeDiff",
+      "value": "Size Difference"
+    },
+    {
+      "key": "junit.version.statsTab",
+      "value": "Storage Statistics"
+    },
+    {
+      "key": "junit.version.suggestions",
+      "value": "Optimization Suggestions"
+    },
+    {
+      "key": "junit.version.timeDiff",
+      "value": "Time Difference"
+    },
+    {
+      "key": "junit.version.totalUsage",
+      "value": "Total Usage"
+    },
+    {
+      "key": "junit.version.versionNumber",
+      "value": "Version"
+    },
+    {
+      "key": "mail.button.refreshSettings",
+      "value": "Refresh settings"
+    },
+    {
+      "key": "org.error.accessDenied",
+      "value": "Access Denied"
+    },
+    {
+      "key": "org.error.accessDeniedDescription",
+      "value": "Current user is not a member of any organization. Contact system administrator to be added to an organization or create a new one."
+    },
+    {
+      "key": "preset.all.desc",
+      "value": "Show all test results"
+    },
+    {
+      "key": "preset.all.name",
+      "value": "All Results"
+    },
+    {
+      "key": "preset.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "preset.cannotDeleteDefault",
+      "value": "Cannot delete default presets"
+    },
+    {
+      "key": "preset.defaultLabel",
+      "value": "Default"
+    },
+    {
+      "key": "preset.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "preset.editDialog.confirm",
+      "value": "Update"
+    },
+    {
+      "key": "preset.editDialog.title",
+      "value": "Edit Preset Name"
+    },
+    {
+      "key": "preset.editName",
+      "value": "Edit Name"
+    },
+    {
+      "key": "preset.failedOnly.desc",
+      "value": "Show only failed test cases"
+    },
+    {
+      "key": "preset.failedOnly.name",
+      "value": "Failed Only"
+    },
+    {
+      "key": "preset.loadError",
+      "value": "Failed to load presets"
+    },
+    {
+      "key": "preset.nameDuplicate",
+      "value": "This preset name already exists"
+    },
+    {
+      "key": "preset.nameLabel",
+      "value": "Preset Name"
+    },
+    {
+      "key": "preset.nameRequired",
+      "value": "Please enter a preset name"
+    },
+    {
+      "key": "preset.recent7days.desc",
+      "value": "Test results from the last 7 days"
+    },
+    {
+      "key": "preset.recent7days.name",
+      "value": "Last 7 Days"
+    },
+    {
+      "key": "preset.saveCurrentFilter",
+      "value": "Save Current Filter"
+    },
+    {
+      "key": "preset.saveDialog.hint",
+      "value": "Current filter settings will be saved as a preset."
+    },
+    {
+      "key": "preset.saveDialog.title",
+      "value": "Save Filter Preset"
+    },
+    {
+      "key": "preset.saveError",
+      "value": "Failed to save presets"
+    },
+    {
+      "key": "preset.title",
+      "value": "Filter Presets"
+    },
+    {
+      "key": "preset.userDefined",
+      "value": "Custom Preset"
+    },
+    {
+      "key": "preset.withJira.desc",
+      "value": "Test cases linked to JIRA issues"
+    },
+    {
+      "key": "preset.withJira.name",
+      "value": "With JIRA"
+    },
+    {
+      "key": "projectManager.memberLoadError",
+      "value": "Failed to load members"
+    },
+    {
+      "key": "rag.analysis.defaultPrompt",
+      "value": "Summarize the following text:\n\n{chunk_text}"
+    },
+    {
+      "key": "rag.analysis.error.selectConfig",
+      "value": "Please select an LLM configuration and fill in required fields."
+    },
+    {
+      "key": "rag.analysisJobList.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "rag.analysisJobList.cancelConfirm",
+      "value": "Cancel the analysis? Results collected so far will be preserved."
+    },
+    {
+      "key": "rag.analysisJobList.displayedRows",
+      "value": "{from}-{to} / Total {count}"
+    },
+    {
+      "key": "rag.analysisJobList.filter.all",
+      "value": "All"
+    },
+    {
+      "key": "rag.analysisJobList.loadFailed",
+      "value": "Failed to load the job list"
+    },
+    {
+      "key": "rag.analysisJobList.noJobs",
+      "value": "No analysis jobs"
+    },
+    {
+      "key": "rag.analysisJobList.pause",
+      "value": "Pause"
+    },
+    {
+      "key": "rag.analysisJobList.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "rag.analysisJobList.resume",
+      "value": "Resume"
+    },
+    {
+      "key": "rag.analysisJobList.rowsPerPage",
+      "value": "Rows per page:"
+    },
+    {
+      "key": "rag.analysisJobList.status.cancelled",
+      "value": "Cancelled"
+    },
+    {
+      "key": "rag.analysisJobList.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "rag.analysisJobList.status.failed",
+      "value": "Failed"
+    },
+    {
+      "key": "rag.analysisJobList.status.paused",
+      "value": "Paused"
+    },
+    {
+      "key": "rag.analysisJobList.status.processing",
+      "value": "Processing"
+    },
+    {
+      "key": "rag.analysisJobList.statusFilter",
+      "value": "Status Filter"
+    },
+    {
+      "key": "rag.analysisJobList.title",
+      "value": "LLM Analysis Jobs"
+    },
+    {
+      "key": "rag.analysisJobList.viewDetails",
+      "value": "View Details"
+    },
+    {
+      "key": "rag.analysisSummaryManager.loadError",
+      "value": "Failed to load summary list."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noAnalysisResults",
+      "value": "No analysis results available."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResults",
+      "value": "Analysis completed but no results available."
+    },
+    {
+      "key": "rag.analysisSummaryManager.noResultsError",
+      "value": "Analysis completed but failed to retrieve results."
+    },
+    {
+      "key": "rag.batch.actualCost",
+      "value": "Actual Cost"
+    },
+    {
+      "key": "rag.batch.buttonContinue",
+      "value": "Continue"
+    },
+    {
+      "key": "rag.batch.buttonPause",
+      "value": "Pause"
+    },
+    {
+      "key": "rag.batch.buttonStop",
+      "value": "Stop"
+    },
+    {
+      "key": "rag.batch.chunksRemaining",
+      "value": "{remainingChunks} chunks remaining"
+    },
+    {
+      "key": "rag.batch.continue",
+      "value": "Continue"
+    },
+    {
+      "key": "rag.batch.continueDesc",
+      "value": "Process next batch"
+    },
+    {
+      "key": "rag.batch.info",
+      "value": "Batch processing is complete. Continue to process the next batch."
+    },
+    {
+      "key": "rag.batch.pause",
+      "value": "Pause"
+    },
+    {
+      "key": "rag.batch.pauseDesc",
+      "value": "Can resume later"
+    },
+    {
+      "key": "rag.batch.processed",
+      "value": "{processedChunks} / {totalChunks} chunks processed"
+    },
+    {
+      "key": "rag.batch.processing",
+      "value": "Processing..."
+    },
+    {
+      "key": "rag.batch.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "rag.batch.remainingWork",
+      "value": "Remaining Work"
+    },
+    {
+      "key": "rag.batch.stop",
+      "value": "Stop"
+    },
+    {
+      "key": "rag.batch.stopDesc",
+      "value": "Stop analysis completely (results preserved)"
+    },
+    {
+      "key": "rag.batch.title",
+      "value": "Batch Processing Complete - Continue?"
+    },
+    {
+      "key": "rag.batch.tokensUsed",
+      "value": "Tokens Used"
+    },
+    {
+      "key": "rag.batch.totalCost",
+      "value": "Total Cost"
+    },
+    {
+      "key": "rag.document.action.download",
+      "value": "Download"
+    },
+    {
+      "key": "rag.document.action.preview",
+      "value": "Preview"
+    },
+    {
+      "key": "rag.document.chunk.loadError",
+      "value": "Failed to load chunks"
+    },
+    {
+      "key": "rag.document.chunk.loadMoreError",
+      "value": "Failed to load additional chunks"
+    },
+    {
+      "key": "rag.document.file.downloadError",
+      "value": "Failed to download file"
+    },
+    {
+      "key": "rag.document.global.promoteFailed",
+      "value": "Failed to move document to global collection."
+    },
+    {
+      "key": "rag.document.global.requestFailed",
+      "value": "Failed to submit request for document registration."
+    },
+    {
+      "key": "rag.document.pdf.loadError",
+      "value": "Cannot load PDF"
+    },
+    {
+      "key": "rag.manager.disabled",
+      "value": "RAG (AI Documents) feature is temporarily disabled by system administrator."
+    },
+    {
+      "key": "rag.resumeAnalysis.chunks",
+      "value": "chunks"
+    },
+    {
+      "key": "rag.resumeAnalysis.description",
+      "value": "LLM analysis for this document is already in progress or paused."
+    },
+    {
+      "key": "rag.resumeAnalysis.paused",
+      "value": "Paused"
+    },
+    {
+      "key": "rag.resumeAnalysis.processing",
+      "value": "Processing"
+    },
+    {
+      "key": "rag.resumeAnalysis.progress",
+      "value": "Analysis Progress"
+    },
+    {
+      "key": "rag.resumeAnalysis.question",
+      "value": "What would you like to do?"
+    },
+    {
+      "key": "rag.resumeAnalysis.restart",
+      "value": "Start Over"
+    },
+    {
+      "key": "rag.resumeAnalysis.restartDescription",
+      "value": "Delete all existing progress and restart from chunk 1. (Re-analysis cost for {count} chunks will apply)"
+    },
+    {
+      "key": "rag.resumeAnalysis.resume",
+      "value": "Resume"
+    },
+    {
+      "key": "rag.resumeAnalysis.resumeDescription",
+      "value": "Keep the existing progress and continue analyzing from chunk {nextChunk}."
+    },
+    {
+      "key": "rag.resumeAnalysis.status",
+      "value": "Progress Status:"
+    },
+    {
+      "key": "rag.resumeAnalysis.title",
+      "value": "Previous Analysis Progress Found"
+    },
+    {
+      "key": "rag.similar.disabled",
+      "value": "RAG (AI Document) feature has been temporarily disabled by the system administrator."
+    },
+    {
+      "key": "rag.similar.searchFailed",
+      "value": "Search failed."
+    },
+    {
+      "key": "rag.summary.dialog.analysisResults",
+      "value": "LLM Analysis Results Summary"
+    },
+    {
+      "key": "rag.summary.dialog.analyzedChunks",
+      "value": "Analyzed: {count}"
+    },
+    {
+      "key": "rag.summary.dialog.errorMessage",
+      "value": "An error occurred during analysis: {error}"
+    },
+    {
+      "key": "rag.summary.dialog.notStartedMessage",
+      "value": "LLM analysis has not been started yet. Please start LLM analysis from the document list."
+    },
+    {
+      "key": "rag.summary.dialog.processingMessage",
+      "value": "LLM analysis is in progress. Please check again later."
+    },
+    {
+      "key": "rag.summary.dialog.title",
+      "value": "LLM Analysis Summary - {name}"
+    },
+    {
+      "key": "rag.summary.dialog.totalChunks",
+      "value": "Total {count} chunks"
+    },
+    {
+      "key": "rag.summary.dialog.uploadDate",
+      "value": "Upload: {date}"
+    },
+    {
+      "key": "rag.summary.empty",
+      "value": "No documents with LLM analysis completed."
+    },
+    {
+      "key": "rag.summary.emptyDescription",
+      "value": "Upload documents and run LLM analysis."
+    },
+    {
+      "key": "rag.summary.loading",
+      "value": "Loading summary list..."
+    },
+    {
+      "key": "rag.summary.pagination.rowsPerPage",
+      "value": "Rows per page:"
+    },
+    {
+      "key": "rag.summary.status.cancelled",
+      "value": "Cancelled"
+    },
+    {
+      "key": "rag.summary.status.completed",
+      "value": "Completed"
+    },
+    {
+      "key": "rag.summary.status.error",
+      "value": "Error"
+    },
+    {
+      "key": "rag.summary.status.notStarted",
+      "value": "Not Started"
+    },
+    {
+      "key": "rag.summary.status.paused",
+      "value": "Paused"
+    },
+    {
+      "key": "rag.summary.status.processing",
+      "value": "Processing"
+    },
+    {
+      "key": "rag.summary.status.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "rag.summary.table.actions",
+      "value": "Actions"
+    },
+    {
+      "key": "rag.summary.table.chunks",
+      "value": "Chunks"
+    },
+    {
+      "key": "rag.summary.table.fileName",
+      "value": "Document Name"
+    },
+    {
+      "key": "rag.summary.table.progress",
+      "value": "Progress"
+    },
+    {
+      "key": "rag.summary.table.status",
+      "value": "Status"
+    },
+    {
+      "key": "rag.summary.table.uploadDate",
+      "value": "Upload Date"
+    },
+    {
+      "key": "rag.summary.title",
+      "value": "Analysis Summary Management ({count} documents)"
+    },
+    {
+      "key": "rag.summary.tooltip.exitFullscreen",
+      "value": "Exit Fullscreen"
+    },
+    {
+      "key": "rag.summary.tooltip.fullscreen",
+      "value": "Fullscreen"
+    },
+    {
+      "key": "rag.summary.tooltip.startAnalysis",
+      "value": "Start LLM Analysis"
+    },
+    {
+      "key": "rag.summary.tooltip.viewSummary",
+      "value": "View Summary"
+    },
+    {
+      "key": "rag.summaryEdit.addBtn",
+      "value": "Add"
+    },
+    {
+      "key": "rag.summaryEdit.cancelBtn",
+      "value": "Cancel"
+    },
+    {
+      "key": "rag.summaryEdit.contentField",
+      "value": "Summary Content"
+    },
+    {
+      "key": "rag.summaryEdit.contentPlaceholder",
+      "value": "Write a summary of analysis results..."
+    },
+    {
+      "key": "rag.summaryEdit.contentRequired",
+      "value": "Please enter summary content."
+    },
+    {
+      "key": "rag.summaryEdit.editTitle",
+      "value": "Edit Summary"
+    },
+    {
+      "key": "rag.summaryEdit.newTagField",
+      "value": "New Tag"
+    },
+    {
+      "key": "rag.summaryEdit.newTitle",
+      "value": "Create New Summary"
+    },
+    {
+      "key": "rag.summaryEdit.noTags",
+      "value": "No tags"
+    },
+    {
+      "key": "rag.summaryEdit.private",
+      "value": "Private"
+    },
+    {
+      "key": "rag.summaryEdit.privateDesc",
+      "value": "Only you can view this summary"
+    },
+    {
+      "key": "rag.summaryEdit.public",
+      "value": "Public"
+    },
+    {
+      "key": "rag.summaryEdit.publicDesc",
+      "value": "All users can view this summary"
+    },
+    {
+      "key": "rag.summaryEdit.saveBtn",
+      "value": "Save"
+    },
+    {
+      "key": "rag.summaryEdit.saveFailed",
+      "value": "Failed to save summary."
+    },
+    {
+      "key": "rag.summaryEdit.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "rag.summaryEdit.tagExists",
+      "value": "Tag already added."
+    },
+    {
+      "key": "rag.summaryEdit.tagPlaceholder",
+      "value": "Enter tag and press Enter or click Add"
+    },
+    {
+      "key": "rag.summaryEdit.tagsLabel",
+      "value": "Tags"
+    },
+    {
+      "key": "rag.summaryEdit.titleField",
+      "value": "Title"
+    },
+    {
+      "key": "rag.summaryEdit.titleRequired",
+      "value": "Please enter a title."
+    },
+    {
+      "key": "rag.upload.error.uploadFailed",
+      "value": "Document upload failed."
+    },
+    {
+      "key": "ragChatInterface.sendError",
+      "value": "Failed to send message"
+    },
+    {
+      "key": "rateLimitDialog.retryCountdown",
+      "value": "Retry ({countdown}s)"
+    },
+    {
+      "key": "rateLimitDialog.retryNow",
+      "value": "Retry now"
+    },
+    {
+      "key": "rateLimitDialog.title",
+      "value": "🚨 Request Limit Exceeded"
+    },
+    {
+      "key": "rateLimitDialog.tooManyRequests",
+      "value": "Multiple requests were detected from the same IP within one second."
+    },
+    {
+      "key": "scheduler.activeStatus",
+      "value": "Active Status"
+    },
+    {
+      "key": "scheduler.detailsTitle",
+      "value": "Schedule Details"
+    },
+    {
+      "key": "scheduler.lastUpdated",
+      "value": "Last updated: {time}"
+    },
+    {
+      "key": "scheduler.loadFailed",
+      "value": "Failed to load scheduler information"
+    },
+    {
+      "key": "scheduler.normalOperation",
+      "value": "Normal Operation"
+    },
+    {
+      "key": "scheduler.timezone",
+      "value": "Server Timezone"
+    },
+    {
+      "key": "scheduler.totalTasks",
+      "value": "Total Scheduled Tasks"
+    },
+    {
+      "key": "systemDashboard.independentProject",
+      "value": "Independent Project"
+    },
+    {
+      "key": "testExecution.error.loadFailed",
+      "value": "Failed to load execution information."
+    },
+    {
+      "key": "testExecution.error.saveSuccessBut",
+      "value": "Save successful but"
+    },
+    {
+      "key": "testExecution.error.startFailed",
+      "value": "error starting execution"
+    },
+    {
+      "key": "testExecution.error.status",
+      "value": "Status"
+    },
+    {
+      "key": "testExecution.error.testPlanFetchFailed",
+      "value": "Failed to fetch test plan from API"
+    },
+    {
+      "key": "testExecution.error.testPlanNotFound",
+      "value": "Test plan not found"
+    },
+    {
+      "key": "testExecution.error.unknown",
+      "value": "Unknown error"
+    },
+    {
+      "key": "testExecution.form.fullPageNavError",
+      "value": "Full page navigation failed: projectId, executionId, or testCaseId is missing"
+    },
+    {
+      "key": "testExecution.prevResults.deleteError",
+      "value": "Delete failed"
+    },
+    {
+      "key": "testExecution.prevResults.deleteErrorOccurred",
+      "value": "An error occurred during deletion."
+    },
+    {
+      "key": "testExecution.prevResults.deleteSuccess",
+      "value": "Test result has been deleted."
+    },
+    {
+      "key": "testExecution.prevResults.unknownError",
+      "value": "Unknown error"
+    },
+    {
+      "key": "testExecution.success.immediateStart",
+      "value": "Test execution '{name}' has been successfully saved and started. You can now enter results for each test case."
+    },
+    {
+      "key": "testResult.chart.cases",
+      "value": "cases"
+    },
+    {
+      "key": "testResult.detailReport.advancedFilter",
+      "value": "Advanced Filter"
+    },
+    {
+      "key": "testResult.detailReport.advancedSearchOptions",
+      "value": "Advanced Search Options"
+    },
+    {
+      "key": "testResult.detailReport.avgExecutionTime",
+      "value": "Average Execution Time"
+    },
+    {
+      "key": "testResult.detailReport.cachedItems",
+      "value": "Cached Items: {size}/10"
+    },
+    {
+      "key": "testResult.detailReport.caseSensitive",
+      "value": "Case Sensitive"
+    },
+    {
+      "key": "testResult.detailReport.clearCache",
+      "value": "Clear Cache"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutedAt",
+      "value": "Executed At"
+    },
+    {
+      "key": "testResult.detailReport.columnExecutor",
+      "value": "Executor"
+    },
+    {
+      "key": "testResult.detailReport.columnFolderPath",
+      "value": "Folder Path"
+    },
+    {
+      "key": "testResult.detailReport.columnNotes",
+      "value": "Notes"
+    },
+    {
+      "key": "testResult.detailReport.columnResult",
+      "value": "Result"
+    },
+    {
+      "key": "testResult.detailReport.columnTestCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResult.detailReport.custom",
+      "value": "Custom"
+    },
+    {
+      "key": "testResult.detailReport.dateRange",
+      "value": "Date Range"
+    },
+    {
+      "key": "testResult.detailReport.endDate",
+      "value": "End Date"
+    },
+    {
+      "key": "testResult.detailReport.exactMatch",
+      "value": "Exact Match"
+    },
+    {
+      "key": "testResult.detailReport.excludeTerms",
+      "value": "Exclude Search Terms"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsHelper",
+      "value": "Results containing these words will be excluded"
+    },
+    {
+      "key": "testResult.detailReport.excludeTermsPlaceholder",
+      "value": "Comma-separated input"
+    },
+    {
+      "key": "testResult.detailReport.executionRate",
+      "value": "Execution Rate"
+    },
+    {
+      "key": "testResult.detailReport.filterApplied",
+      "value": "Filter Applied"
+    },
+    {
+      "key": "testResult.detailReport.hasJiraIssue",
+      "value": "JIRA Issue Linked"
+    },
+    {
+      "key": "testResult.detailReport.hasNotes",
+      "value": "Has Notes"
+    },
+    {
+      "key": "testResult.detailReport.lazyLoading",
+      "value": "Lazy Loading"
+    },
+    {
+      "key": "testResult.detailReport.minutesUnit",
+      "value": "min"
+    },
+    {
+      "key": "testResult.detailReport.noResults",
+      "value": "No test results matching the criteria"
+    },
+    {
+      "key": "testResult.detailReport.passRate",
+      "value": "Pass Rate"
+    },
+    {
+      "key": "testResult.detailReport.performanceOptimization",
+      "value": "Performance Optimization"
+    },
+    {
+      "key": "testResult.detailReport.recentDays",
+      "value": "Within Recent 7 Days"
+    },
+    {
+      "key": "testResult.detailReport.resetFilter",
+      "value": "Reset Filter"
+    },
+    {
+      "key": "testResult.detailReport.resultLabel",
+      "value": "Test Result"
+    },
+    {
+      "key": "testResult.detailReport.searchLabel",
+      "value": "Unified Search"
+    },
+    {
+      "key": "testResult.detailReport.startDate",
+      "value": "Start Date"
+    },
+    {
+      "key": "testResult.detailReport.thisMonth",
+      "value": "This Month"
+    },
+    {
+      "key": "testResult.detailReport.thisWeek",
+      "value": "This Week"
+    },
+    {
+      "key": "testResult.detailReport.title",
+      "value": "Detailed Report"
+    },
+    {
+      "key": "testResult.detailReport.today",
+      "value": "Today"
+    },
+    {
+      "key": "testResult.detailReport.totalTestCases",
+      "value": "Total Test Cases"
+    },
+    {
+      "key": "testResult.detailReport.useRegex",
+      "value": "Use Regular Expression"
+    },
+    {
+      "key": "testResult.detailReport.virtualScrolling",
+      "value": "Virtual Scrolling"
+    },
+    {
+      "key": "testResult.error.fileUploadError",
+      "value": "An error occurred while uploading the file."
+    },
+    {
+      "key": "testResult.error.uploadErrorDetail",
+      "value": "An error occurred while uploading: {error}"
+    },
+    {
+      "key": "testResult.error.uploadFailed",
+      "value": "File upload failed: {filename}"
+    },
+    {
+      "key": "testResult.export.pdf.summary.executedValue",
+      "value": "{count} executed"
+    },
+    {
+      "key": "testResult.export.pdf.summary.jiraLinkedValue",
+      "value": "{count} linked"
+    },
+    {
+      "key": "testResult.export.pdf.summary.passValue",
+      "value": "{count} passed"
+    },
+    {
+      "key": "testResult.export.pdf.summary.totalValue",
+      "value": "{count} cases"
+    },
+    {
+      "key": "testResult.form.detectedIssues",
+      "value": "Detected Issues:"
+    },
+    {
+      "key": "testResult.form.jiraCommentTooltip",
+      "value": "Add test result comment to JIRA issue"
+    },
+    {
+      "key": "testResult.header.saveError",
+      "value": "Auto-save failed"
+    },
+    {
+      "key": "testResult.header.saveFailed",
+      "value": "Auto-save failed"
+    },
+    {
+      "key": "testResult.header.saved",
+      "value": "Saved"
+    },
+    {
+      "key": "testResult.header.saving",
+      "value": "Saving..."
+    },
+    {
+      "key": "testResult.pieChart.totalCaseCountWithCount",
+      "value": "{label}: {count} cases"
+    },
+    {
+      "key": "testResultDashboard.chart.executionCount",
+      "value": "{count} executions"
+    },
+    {
+      "key": "testResultEdit.permissions.active",
+      "value": "Active"
+    },
+    {
+      "key": "testResultEdit.permissions.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "testResultEdit.permissions.applyFailed",
+      "value": "Failed to apply edit"
+    },
+    {
+      "key": "testResultEdit.permissions.approve",
+      "value": "Approve"
+    },
+    {
+      "key": "testResultEdit.permissions.approveFailed",
+      "value": "Failed to process edit approval"
+    },
+    {
+      "key": "testResultEdit.permissions.loadFailed",
+      "value": "Failed to load permission data"
+    },
+    {
+      "key": "testResultEdit.permissions.myEdits",
+      "value": "My Edits"
+    },
+    {
+      "key": "testResultEdit.permissions.myEditsTab",
+      "value": "My Edits"
+    },
+    {
+      "key": "testResultEdit.permissions.noMyEdits",
+      "value": "You have not created any edits."
+    },
+    {
+      "key": "testResultEdit.permissions.noPendingEdits",
+      "value": "No pending edits for approval."
+    },
+    {
+      "key": "testResultEdit.permissions.pendingApprovals",
+      "value": "Pending Approvals"
+    },
+    {
+      "key": "testResultEdit.permissions.pendingTab",
+      "value": "Pending"
+    },
+    {
+      "key": "testResultEdit.permissions.reject",
+      "value": "Reject"
+    },
+    {
+      "key": "testResultEdit.permissions.statistics",
+      "value": "Edit Statistics"
+    },
+    {
+      "key": "testResultEdit.permissions.statisticsTab",
+      "value": "Statistics"
+    },
+    {
+      "key": "testResultEdit.permissions.testCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResultEdit.permissions.title",
+      "value": "Edit Permissions Management"
+    },
+    {
+      "key": "testResultEdit.statistics.applied",
+      "value": "Applied"
+    },
+    {
+      "key": "testResultEdit.statistics.approvalRate",
+      "value": "Approval Rate"
+    },
+    {
+      "key": "testResultEdit.statistics.approved",
+      "value": "Approved: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.detailed",
+      "value": "Detailed Statistics"
+    },
+    {
+      "key": "testResultEdit.statistics.draft",
+      "value": "Draft: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.pending",
+      "value": "Pending"
+    },
+    {
+      "key": "testResultEdit.statistics.rejected",
+      "value": "Rejected: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.reverted",
+      "value": "Reverted: {count}"
+    },
+    {
+      "key": "testResultEdit.statistics.totalEdits",
+      "value": "Total Edits"
+    },
+    {
+      "key": "testResultEditDialog.activeEditExists",
+      "value": "Active edit by {name} exists."
+    },
+    {
+      "key": "testResultEditDialog.add",
+      "value": "Add"
+    },
+    {
+      "key": "testResultEditDialog.addTag",
+      "value": "Add Tag"
+    },
+    {
+      "key": "testResultEditDialog.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "testResultEditDialog.approve",
+      "value": "Approve"
+    },
+    {
+      "key": "testResultEditDialog.blocked",
+      "value": "Blocked (BLOCKED)"
+    },
+    {
+      "key": "testResultEditDialog.editContent",
+      "value": "Edit Content"
+    },
+    {
+      "key": "testResultEditDialog.editHistory",
+      "value": "Edit History"
+    },
+    {
+      "key": "testResultEditDialog.editHistoryToggle",
+      "value": "Edit History {action}"
+    },
+    {
+      "key": "testResultEditDialog.editReasonLabel",
+      "value": "Edit Reason"
+    },
+    {
+      "key": "testResultEditDialog.editReasonPlaceholder",
+      "value": "Enter reason for edit..."
+    },
+    {
+      "key": "testResultEditDialog.editReasonRequired",
+      "value": "Edit reason is required"
+    },
+    {
+      "key": "testResultEditDialog.fail",
+      "value": "Fail (FAIL)"
+    },
+    {
+      "key": "testResultEditDialog.jiraId",
+      "value": "JIRA ID"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueExists",
+      "value": "Issue exists"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueInvalid",
+      "value": "JIRA issue does not exist: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKey",
+      "value": "JIRA Issue Key"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyExample",
+      "value": "E.g., PRJ-123"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueKeyHelper",
+      "value": "Enter JIRA issue key to verify existence"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFound",
+      "value": "Issue not found"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueUrl",
+      "value": "JIRA Issue URL"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationError",
+      "value": "Error validating issue"
+    },
+    {
+      "key": "testResultEditDialog.jiraValidationFailed",
+      "value": "JIRA issue validation failed: {msg}"
+    },
+    {
+      "key": "testResultEditDialog.noEditHistory",
+      "value": "No edit history."
+    },
+    {
+      "key": "testResultEditDialog.noEditPermission",
+      "value": "You do not have edit permission."
+    },
+    {
+      "key": "testResultEditDialog.none",
+      "value": "None"
+    },
+    {
+      "key": "testResultEditDialog.noneAlt",
+      "value": "None"
+    },
+    {
+      "key": "testResultEditDialog.notRun",
+      "value": "Not Run (NOT_RUN)"
+    },
+    {
+      "key": "testResultEditDialog.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testResultEditDialog.notesLabel",
+      "value": "Notes"
+    },
+    {
+      "key": "testResultEditDialog.originalData",
+      "value": "Original Data"
+    },
+    {
+      "key": "testResultEditDialog.pass",
+      "value": "Pass (PASS)"
+    },
+    {
+      "key": "testResultEditDialog.reject",
+      "value": "Reject"
+    },
+    {
+      "key": "testResultEditDialog.requestApproval",
+      "value": "Request Approval"
+    },
+    {
+      "key": "testResultEditDialog.requestApprovalDescription",
+      "value": "Request approval for admin review before applying"
+    },
+    {
+      "key": "testResultEditDialog.result",
+      "value": "Result"
+    },
+    {
+      "key": "testResultEditDialog.revert",
+      "value": "Revert"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraft",
+      "value": "Save as Draft"
+    },
+    {
+      "key": "testResultEditDialog.saveAsDraftDescription",
+      "value": "Save as draft to continue editing later"
+    },
+    {
+      "key": "testResultEditDialog.testCaseName",
+      "value": "Test Case Name"
+    },
+    {
+      "key": "testResultEditDialog.testCaseNameLabel",
+      "value": "Test Case Name"
+    },
+    {
+      "key": "testResultEditDialog.testResultLabel",
+      "value": "Test Result"
+    },
+    {
+      "key": "testResultEditDialog.title",
+      "value": "Edit Test Result"
+    },
+    {
+      "key": "testResultEditDialog.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "testcase.details.executedAt",
+      "value": "Executed At"
+    },
+    {
+      "key": "testcase.details.executor",
+      "value": "Executor"
+    },
+    {
+      "key": "testcase.details.folderPath",
+      "value": "Folder Path"
+    },
+    {
+      "key": "testcase.details.result",
+      "value": "Execution Result"
+    },
+    {
+      "key": "testcase.details.title",
+      "value": "Test Case Details"
+    },
+    {
+      "key": "testcase.dragMultiple",
+      "value": "{name} + {count} more"
+    },
+    {
+      "key": "testcase.dragToMove",
+      "value": "Drag to move"
+    },
+    {
+      "key": "testcase.filter.activeFilters",
+      "value": "Active Filters:"
+    },
+    {
+      "key": "testcase.filter.allOption",
+      "value": "All"
+    },
+    {
+      "key": "testcase.filter.createdDateFrom",
+      "value": "Created From"
+    },
+    {
+      "key": "testcase.filter.createdDateTo",
+      "value": "Created To"
+    },
+    {
+      "key": "testcase.filter.hasResults",
+      "value": "Has Results"
+    },
+    {
+      "key": "testcase.filter.hasSteps",
+      "value": "Has Steps"
+    },
+    {
+      "key": "testcase.filter.priority.high",
+      "value": "High"
+    },
+    {
+      "key": "testcase.filter.priority.low",
+      "value": "Low"
+    },
+    {
+      "key": "testcase.filter.priority.medium",
+      "value": "Medium"
+    },
+    {
+      "key": "testcase.filter.priorityChip",
+      "value": "Priority: {label}"
+    },
+    {
+      "key": "testcase.filter.priorityLabel",
+      "value": "Priority"
+    },
+    {
+      "key": "testcase.filter.projectLabel",
+      "value": "Project"
+    },
+    {
+      "key": "testcase.filter.projectsChip",
+      "value": "Projects: {count}"
+    },
+    {
+      "key": "testcase.filter.resetButton",
+      "value": "Reset Filters"
+    },
+    {
+      "key": "testcase.filter.status.fail",
+      "value": "Fail"
+    },
+    {
+      "key": "testcase.filter.status.pass",
+      "value": "Pass"
+    },
+    {
+      "key": "testcase.filter.status.pending",
+      "value": "Pending"
+    },
+    {
+      "key": "testcase.filter.status.skip",
+      "value": "Skip"
+    },
+    {
+      "key": "testcase.filter.statusLabel",
+      "value": "Status"
+    },
+    {
+      "key": "testcase.filter.tagLabel",
+      "value": "Tags"
+    },
+    {
+      "key": "testcase.filter.tagPlaceholder",
+      "value": "Select tags..."
+    },
+    {
+      "key": "testcase.filter.tagsChip",
+      "value": "Tags: {count}"
+    },
+    {
+      "key": "testcase.filter.type.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testcase.filter.type.systemFolder",
+      "value": "System Folder"
+    },
+    {
+      "key": "testcase.filter.type.testcase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testcase.filter.typeChip",
+      "value": "Type: {label}"
+    },
+    {
+      "key": "testcase.filter.typeLabel",
+      "value": "Type"
+    },
+    {
+      "key": "testcase.filter.updatedDateFrom",
+      "value": "Updated From"
+    },
+    {
+      "key": "testcase.filter.updatedDateTo",
+      "value": "Updated To"
+    },
+    {
+      "key": "testcase.message.confirmTagCleanup",
+      "value": "Delete the tags [{tags}] inherited from the previous folder?\nChoose 'Yes' to remove them or 'No' to keep them."
+    },
+    {
+      "key": "testcase.noParent",
+      "value": "No Parent"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSavePartialFailure",
+      "value": "⚠️ Batch save partial failure:\n✅ Success: {success}\n❌ Failure: {failure}"
+    },
+    {
+      "key": "testcase.spreadsheet.batchSaveSuccess",
+      "value": "✅ Batch save complete: {folders} folders, {testcases} test cases"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "value": "Error deleting items: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.deleteRowsTooltip",
+      "value": "Delete {count} rows"
+    },
+    {
+      "key": "testcase.spreadsheet.errorsTitle",
+      "value": "🚨 Errors to Resolve"
+    },
+    {
+      "key": "testcase.spreadsheet.excelExportError",
+      "value": "Error exporting to Excel"
+    },
+    {
+      "key": "testcase.spreadsheet.folderAdded",
+      "value": "Folder \"{folderName}\" added"
+    },
+    {
+      "key": "testcase.spreadsheet.folderNameFormat",
+      "value": "{name} Folder"
+    },
+    {
+      "key": "testcase.spreadsheet.insertAboveTooltip",
+      "value": "Insert above row {row}"
+    },
+    {
+      "key": "testcase.spreadsheet.insertBelowTooltip",
+      "value": "Insert below row {row}"
+    },
+    {
+      "key": "testcase.spreadsheet.loadingData",
+      "value": "Loading test case data"
+    },
+    {
+      "key": "testcase.spreadsheet.noValidItemsToDelete",
+      "value": "No valid items to delete"
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "value": "Error exporting to PDF"
+    },
+    {
+      "key": "testcase.spreadsheet.refreshError",
+      "value": "Error during refresh: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.refreshSuccess",
+      "value": "Refreshed with latest data"
+    },
+    {
+      "key": "testcase.spreadsheet.renderError",
+      "value": "Spreadsheet rendering error"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedAbove",
+      "value": "{count} new rows added above row {rowNum}"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBelow",
+      "value": "{count} new rows added below row {rowNum}"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsAddedBottom",
+      "value": "{count} rows added at bottom"
+    },
+    {
+      "key": "testcase.spreadsheet.rowsDeleted",
+      "value": "{count} rows deleted"
+    },
+    {
+      "key": "testcase.spreadsheet.saveError",
+      "value": "Error saving: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirst",
+      "value": "Select a row first"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowFirstTooltip",
+      "value": "Select a row first"
+    },
+    {
+      "key": "testcase.spreadsheet.selectRowToDelete",
+      "value": "Select rows to delete"
+    },
+    {
+      "key": "testcase.spreadsheet.stepCountChanged",
+      "value": "Step count changed to {count}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "value": "Error during validation: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailedTitle",
+      "value": "⚠️ Validation Failed"
+    },
+    {
+      "key": "testcase.spreadsheet.validationFailure",
+      "value": "Validation complete: {errors} errors, {warnings} warnings found"
+    },
+    {
+      "key": "testcase.spreadsheet.validationSuccess",
+      "value": "Validation complete: All data is valid ({rows} rows)"
+    },
+    {
+      "key": "testcase.tree.error.conflictingPositions",
+      "value": "beforeId and afterId cannot be specified simultaneously."
+    },
+    {
+      "key": "testcaseAttachments.closeButton",
+      "value": "Close"
+    },
+    {
+      "key": "testcaseAttachments.deleteConfirm",
+      "value": "Delete this file?"
+    },
+    {
+      "key": "testcaseAttachments.deleteInlineConfirm",
+      "value": "This image is embedded in the test case body. Deleting it will break the image in the body. Delete it?"
+    },
+    {
+      "key": "testcaseAttachments.deleteError",
+      "value": "Failed to delete file"
+    },
+    {
+      "key": "testcaseAttachments.deleteTooltip",
+      "value": "Delete"
+    },
+    {
+      "key": "testcaseAttachments.descriptionLabel",
+      "value": "File Description (Optional)"
+    },
+    {
+      "key": "testcaseAttachments.descriptionPlaceholder",
+      "value": "Enter a brief description for this file"
+    },
+    {
+      "key": "testcaseAttachments.downloadError",
+      "value": "Failed to download file"
+    },
+    {
+      "key": "testcaseAttachments.staleError",
+      "value": "Attachment not found. It looks deleted, so the list was refreshed."
+    },
+    {
+      "key": "testcaseAttachments.downloadToPreview",
+      "value": "Please download the file to view it"
+    },
+    {
+      "key": "testcaseAttachments.downloadTooltip",
+      "value": "Download"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "value": "Failed to load attachments"
+    },
+    {
+      "key": "testcaseAttachments.imageLoadError",
+      "value": "Cannot load image"
+    },
+    {
+      "key": "testcaseAttachments.loadingFile",
+      "value": "Loading file..."
+    },
+    {
+      "key": "testcaseAttachments.noFiles",
+      "value": "No attached files"
+    },
+    {
+      "key": "testcaseAttachments.pdfLoadError",
+      "value": "Cannot load PDF"
+    },
+    {
+      "key": "testcaseAttachments.previewDownloadButton",
+      "value": "Download"
+    },
+    {
+      "key": "testcaseAttachments.previewTooltip",
+      "value": "Preview"
+    },
+    {
+      "key": "testcaseAttachments.selectedFile",
+      "value": "Selected File"
+    },
+    {
+      "key": "testcaseAttachments.tableAction",
+      "value": "Action"
+    },
+    {
+      "key": "testcaseAttachments.tableFileName",
+      "value": "Filename"
+    },
+    {
+      "key": "testcaseAttachments.tableSize",
+      "value": "Size"
+    },
+    {
+      "key": "testcaseAttachments.tableType",
+      "value": "Type"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadTime",
+      "value": "Upload Time"
+    },
+    {
+      "key": "testcaseAttachments.tableUploadedBy",
+      "value": "Uploaded By"
+    },
+    {
+      "key": "testcaseAttachments.textFileLoadError",
+      "value": "Cannot load text file"
+    },
+    {
+      "key": "testcaseAttachments.title",
+      "value": "Attachments"
+    },
+    {
+      "key": "testcaseAttachments.unsupportedFormat",
+      "value": "Unsupported file format for preview"
+    },
+    {
+      "key": "testcaseAttachments.uploadButton",
+      "value": "Upload File"
+    },
+    {
+      "key": "testcaseAttachments.uploadDialogTitle",
+      "value": "Upload File"
+    },
+    {
+      "key": "testcaseAttachments.uploadError",
+      "value": "Failed to upload file"
+    },
+    {
+      "key": "testcaseAttachments.uploading",
+      "value": "Uploading..."
+    },
+    {
+      "key": "testcaseAttachments.uploadingButton",
+      "value": "Uploading..."
+    },
+    {
+      "key": "testresult.notExecuted",
+      "value": "Not executed"
+    },
+    {
+      "key": "translation.cacheRefreshError",
+      "value": "Failed to refresh cache: {error}"
+    },
+    {
+      "key": "translation.cacheRefreshSuccess",
+      "value": "Cache refreshed successfully"
+    },
+    {
+      "key": "translation.categoryLabel",
+      "value": "Category: {category}"
+    },
+    {
+      "key": "translation.categoryLoadError",
+      "value": "Failed to load category list:"
+    },
+    {
+      "key": "translation.completeness",
+      "value": "Completeness"
+    },
+    {
+      "key": "translation.csvExportError",
+      "value": "Failed to export CSV: {error}"
+    },
+    {
+      "key": "translation.csvExportSuccess",
+      "value": "CSV file downloaded successfully"
+    },
+    {
+      "key": "translation.csvFileRequired",
+      "value": "Please select a CSV file"
+    },
+    {
+      "key": "translation.csvImportError",
+      "value": "Failed to import CSV: {error}"
+    },
+    {
+      "key": "translation.csvImportErrorDetails",
+      "value": "Error details:"
+    },
+    {
+      "key": "translation.csvImportMoreErrors",
+      "value": "{count} more errors"
+    },
+    {
+      "key": "translation.keyCreateError",
+      "value": "Failed to create translation key: {error}"
+    },
+    {
+      "key": "translation.keyCreateSuccess",
+      "value": "Translation key created successfully"
+    },
+    {
+      "key": "translation.keyDeleteConfirm",
+      "value": "Are you sure you want to delete this translation key?"
+    },
+    {
+      "key": "translation.keyDeleteError",
+      "value": "Failed to delete translation key: {error}"
+    },
+    {
+      "key": "translation.keyDeleteSuccess",
+      "value": "Translation key deleted successfully"
+    },
+    {
+      "key": "translation.keyLoadError",
+      "value": "Failed to load translation key list: {error}"
+    },
+    {
+      "key": "translation.keyUpdateError",
+      "value": "Failed to update translation key: {error}"
+    },
+    {
+      "key": "translation.keyUpdateSuccess",
+      "value": "Translation key updated successfully"
+    },
+    {
+      "key": "translation.languageCreateError",
+      "value": "Failed to create language: {error}"
+    },
+    {
+      "key": "translation.languageCreateSuccess",
+      "value": "Language created successfully"
+    },
+    {
+      "key": "translation.languageDeleteConfirm",
+      "value": "Are you sure you want to delete this language?"
+    },
+    {
+      "key": "translation.languageDeleteError",
+      "value": "Failed to delete language: {error}"
+    },
+    {
+      "key": "translation.languageDeleteSuccess",
+      "value": "Language deleted successfully"
+    },
+    {
+      "key": "translation.languageLoadError",
+      "value": "Failed to load language list: {error}"
+    },
+    {
+      "key": "translation.languageUpdateError",
+      "value": "Failed to update language: {error}"
+    },
+    {
+      "key": "translation.languageUpdateSuccess",
+      "value": "Language updated successfully"
+    },
+    {
+      "key": "translation.statisticsLoadError",
+      "value": "Failed to load statistics: {error}"
+    },
+    {
+      "key": "translation.translationDeleteConfirm",
+      "value": "Are you sure you want to delete this translation?"
+    },
+    {
+      "key": "translation.translationDeleteError",
+      "value": "Failed to delete translation: {error}"
+    },
+    {
+      "key": "translation.translationDeleteSuccess",
+      "value": "Translation deleted successfully"
+    },
+    {
+      "key": "translation.translationLoadError",
+      "value": "Failed to load translation list: {error}"
+    },
+    {
+      "key": "translation.translationSaveError",
+      "value": "Failed to save translation: {error}"
+    },
+    {
+      "key": "translation.translationSaveSuccess",
+      "value": "Translation saved successfully"
+    },
+    {
+      "key": "tree.orphan.description",
+      "value": "Items whose parent folder was deleted or is inaccessible."
+    },
+    {
+      "key": "tree.orphan.name",
+      "value": "[Unassigned Items]"
+    },
+    {
+      "key": "trend.analysisType.byExecutor",
+      "value": "By Executor"
+    },
+    {
+      "key": "trend.analysisType.byTestPlan",
+      "value": "By Test Plan"
+    },
+    {
+      "key": "trend.analysisType.timeline",
+      "value": "Timeline Trend"
+    },
+    {
+      "key": "trend.common.notSpecified",
+      "value": "Not Specified"
+    },
+    {
+      "key": "trend.dateFormat.yearMonth",
+      "value": "yyyy/MM"
+    },
+    {
+      "key": "trend.filter.period",
+      "value": "Period"
+    },
+    {
+      "key": "trend.filter.unit",
+      "value": "Unit"
+    },
+    {
+      "key": "trend.grouping.daily",
+      "value": "Daily"
+    },
+    {
+      "key": "trend.grouping.monthly",
+      "value": "Monthly"
+    },
+    {
+      "key": "trend.grouping.weekly",
+      "value": "Weekly"
+    },
+    {
+      "key": "trend.period.last30days",
+      "value": "Last 30 Days"
+    },
+    {
+      "key": "trend.period.last7days",
+      "value": "Last 7 Days"
+    },
+    {
+      "key": "trend.period.last90days",
+      "value": "Last 90 Days"
+    },
+    {
+      "key": "trend.plan.default",
+      "value": "Default Plan"
+    },
+    {
+      "key": "trend.trendData.refreshError",
+      "value": "Failed to refresh trend data:"
+    },
+    {
+      "key": "versionComparison.changeType",
+      "value": "Change Type"
+    },
+    {
+      "key": "versionComparison.changesCount",
+      "value": "{count} changes"
+    },
+    {
+      "key": "versionComparison.closeButton",
+      "value": "Close"
+    },
+    {
+      "key": "versionComparison.comparing",
+      "value": "Comparing versions..."
+    },
+    {
+      "key": "versionComparison.description",
+      "value": "Description:"
+    },
+    {
+      "key": "versionComparison.expectedResults",
+      "value": "Expected Results:"
+    },
+    {
+      "key": "versionComparison.fetchError",
+      "value": "Failed to load version comparison data"
+    },
+    {
+      "key": "versionComparison.fieldChanges",
+      "value": "Field Changes"
+    },
+    {
+      "key": "versionComparison.fieldDescription",
+      "value": "Description"
+    },
+    {
+      "key": "versionComparison.fieldExpectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "versionComparison.fieldName",
+      "value": "Test Name"
+    },
+    {
+      "key": "versionComparison.fieldPreCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "versionComparison.fieldPriority",
+      "value": "Priority"
+    },
+    {
+      "key": "versionComparison.identicalVersions",
+      "value": "Versions are identical"
+    },
+    {
+      "key": "versionComparison.name",
+      "value": "Name:"
+    },
+    {
+      "key": "versionComparison.noChanges",
+      "value": "No changes"
+    },
+    {
+      "key": "versionComparison.noDifferences",
+      "value": "No differences between selected versions"
+    },
+    {
+      "key": "versionComparison.preCondition",
+      "value": "Pre-condition:"
+    },
+    {
+      "key": "versionComparison.priority",
+      "value": "Priority:"
+    },
+    {
+      "key": "versionComparison.showDetails",
+      "value": "Show Details"
+    },
+    {
+      "key": "versionComparison.stepChanges",
+      "value": "Step Changes"
+    },
+    {
+      "key": "versionComparison.summary",
+      "value": "Change Summary"
+    },
+    {
+      "key": "versionComparison.testSteps",
+      "value": "Test Steps:"
+    },
+    {
+      "key": "versionComparison.testStepsChanges",
+      "value": "Test Steps"
+    },
+    {
+      "key": "versionComparison.title",
+      "value": "Version Comparison"
+    },
+    {
+      "key": "versionComparison.totalChanges",
+      "value": "Total {count} changes"
+    },
+    {
+      "key": "testResultEditDialog.jiraIssueNotFoundAgain",
+      "value": "Issue not found"
+    },
+    {
+      "key": "testResult.chart.countWithPct",
+      "value": "{count} ({pct}%)"
+    },
+    {
+      "key": "testResult.chart.totalCount",
+      "value": "Total {count}"
+    },
+    {
+      "key": "testResult.chart.countOnly",
+      "value": "{count}"
+    },
+    {
+      "key": "rag.chat.defaultConfigSuffix",
+      "value": "(default)"
+    },
+    {
+      "key": "rag.chat.modelDefault",
+      "value": "Default model from settings"
+    },
+    {
+      "key": "header.userMenu.manual",
+      "value": "User Manual"
+    },
+    {
+      "key": "login.manualLink",
+      "value": "User Manual"
+    },
+    {
+      "key": "manual.viewer.title",
+      "value": "User Manual"
+    },
+    {
+      "key": "manual.viewer.loading",
+      "value": "Loading manual..."
+    },
+    {
+      "key": "manual.viewer.error",
+      "value": "An error occurred while loading the manual. Please try again later."
+    },
+    {
+      "key": "manual.viewer.retry",
+      "value": "Retry"
+    },
+    {
+      "key": "manual.viewer.print",
+      "value": "Print"
+    },
+    {
+      "key": "manual.viewer.relatedGuides",
+      "value": "Related Guides"
+    },
+    {
+      "key": "manual.viewer.backToManual",
+      "value": "Back to Manual"
+    },
+    {
+      "key": "manual.viewer.guideError",
+      "value": "Failed to load the guide document."
+    },
+    {
+      "key": "manual.viewer.intro",
+      "value": "Introduction"
+    },
+    {
+      "key": "rag.chat.relatedDocuments",
+      "value": "Related Documents:"
+    },
+    {
+      "key": "rag.chat.similarity",
+      "value": "Similarity: {percent}%"
+    },
+    {
+      "key": "testResult.barChart.title",
+      "value": "Test Result Comparison"
+    },
+    {
+      "key": "testCaseResult.error.executionLoad",
+      "value": "Failed to load test execution information."
+    },
+    {
+      "key": "testCaseResult.error.caseLoad",
+      "value": "Failed to load test case information."
+    },
+    {
+      "key": "junit.version.compressed",
+      "value": "Compressed"
+    },
+    {
+      "key": "testResult.qaSummary.loadError",
+      "value": "Failed to load execution info for QA summary:"
+    },
+    {
+      "key": "testResult.qaSummary.saveFailed",
+      "value": "Failed to save QA summary:"
+    },
+    {
+      "key": "testResult.error.filteredResultsLoad",
+      "value": "Failed to load filtered test results"
+    },
+    {
+      "key": "testResult.error.resultsLoad",
+      "value": "Failed to load test results"
+    },
+    {
+      "key": "testResult.error.jiraConfig",
+      "value": "Failed to load JIRA configuration:"
+    },
+    {
+      "key": "testResult.defaultValue.root",
+      "value": "Root"
+    },
+    {
+      "key": "testResult.label.editVersion",
+      "value": "Edited"
+    },
+    {
+      "key": "testcaseAttachments.fetchError",
+      "value": "Failed to load the attachment list."
+    },
+    {
+      "key": "testcase.spreadsheet.deleteError",
+      "value": "An error occurred while deleting items: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.validationError",
+      "value": "An error occurred during validation: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.pdfExportError",
+      "value": "An error occurred during PDF export."
+    },
+    {
+      "key": "testCase.export.noData",
+      "value": "No data to export."
+    },
+    {
+      "key": "testCase.export.csvSuccess",
+      "value": "CSV file downloaded: {filename}"
+    },
+    {
+      "key": "testCase.export.csvError",
+      "value": "Error downloading CSV file: {message}"
+    },
+    {
+      "key": "testCase.export.excelSuccess",
+      "value": "Excel file downloaded: {filename}"
+    },
+    {
+      "key": "testCase.export.excelError",
+      "value": "Error downloading Excel file: {message}"
+    },
+    {
+      "key": "error.networkError",
+      "value": "Please check your network connection."
+    },
+    {
+      "key": "error.authRequired",
+      "value": "Login required or you do not have permission."
+    },
+    {
+      "key": "error.validationError",
+      "value": "Please check the information you entered."
+    },
+    {
+      "key": "error.serverError",
+      "value": "A problem occurred on the server. Please try again later."
+    },
+    {
+      "key": "error.unknownError",
+      "value": "An unknown error has occurred."
+    },
+    {
+      "key": "error.sessionExpired",
+      "value": "Your session has expired. Please log in again."
+    },
+    {
+      "key": "error.renderingError",
+      "value": "An error occurred while displaying the screen."
+    },
+    {
+      "key": "time.justNow",
+      "value": "Just now"
+    },
+    {
+      "key": "time.minutesAgo",
+      "value": "{n} minutes ago"
+    },
+    {
+      "key": "time.hoursAgo",
+      "value": "{n} hours ago"
+    },
+    {
+      "key": "time.daysAgo",
+      "value": "{n} days ago"
+    },
+    {
+      "key": "time.zeroSeconds",
+      "value": "0 seconds"
+    },
+    {
+      "key": "time.daysAndHours",
+      "value": "{days}d {hours}h"
+    },
+    {
+      "key": "time.daysOnly",
+      "value": "{days}d"
+    },
+    {
+      "key": "time.hoursAndMinutes",
+      "value": "{hours}h {minutes}m"
+    },
+    {
+      "key": "time.hoursOnly",
+      "value": "{hours}h"
+    },
+    {
+      "key": "time.minutesAndSeconds",
+      "value": "{minutes}m {seconds}s"
+    },
+    {
+      "key": "time.minutesOnly",
+      "value": "{minutes}m"
+    },
+    {
+      "key": "time.secondsOnly",
+      "value": "{seconds}s"
+    },
+    {
+      "key": "validation.password.required",
+      "value": "Please enter a password."
+    },
+    {
+      "key": "validation.password.minLength",
+      "value": "Password must be at least 8 characters."
+    },
+    {
+      "key": "validation.password.lowercase",
+      "value": "Must include a lowercase letter."
+    },
+    {
+      "key": "validation.password.uppercase",
+      "value": "Must include an uppercase letter."
+    },
+    {
+      "key": "validation.password.number",
+      "value": "Must include a number."
+    },
+    {
+      "key": "validation.password.special",
+      "value": "Must include a special character."
+    },
+    {
+      "key": "validation.username.required",
+      "value": "Please enter a username."
+    },
+    {
+      "key": "validation.username.minLength",
+      "value": "Username must be at least 3 characters."
+    },
+    {
+      "key": "validation.username.maxLength",
+      "value": "Username must be 20 characters or fewer."
+    },
+    {
+      "key": "validation.username.invalidChars",
+      "value": "Username may contain only letters, numbers, underscores, and hyphens."
+    },
+    {
+      "key": "validation.required.message",
+      "value": "{fieldName} is required."
+    },
+    {
+      "key": "validation.length.notString",
+      "value": "{fieldName} must be a string."
+    },
+    {
+      "key": "validation.length.tooShort",
+      "value": "{fieldName} must be at least {minLength} characters."
+    },
+    {
+      "key": "validation.length.tooLong",
+      "value": "{fieldName} must be {maxLength} characters or fewer."
+    },
+    {
+      "key": "validation.number.notValid",
+      "value": "{fieldName} must be a valid number."
+    },
+    {
+      "key": "validation.number.tooSmall",
+      "value": "{fieldName} must be at least {min}."
+    },
+    {
+      "key": "validation.number.tooLarge",
+      "value": "{fieldName} must be at most {max}."
+    },
+    {
+      "key": "testcase.form.button.delete",
+      "value": "Delete"
+    },
+    {
+      "key": "testcase.form.deleteConfirm",
+      "value": "Delete this test case? This action cannot be undone."
+    },
+    {
+      "key": "testcase.form.deleteError",
+      "value": "An error occurred while deleting."
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "translation.keyTab.statusLabel",
+      "value": "상태"
+    },
+    {
+      "key": "translation.management.title",
+      "value": "다국어 관리"
+    },
+    {
+      "key": "translation.management.exportCsv",
+      "value": "CSV 내보내기"
+    },
+    {
+      "key": "translation.management.importCsv",
+      "value": "CSV 가져오기"
+    },
+    {
+      "key": "translation.management.clearCache",
+      "value": "캐시 초기화"
+    },
+    {
+      "key": "translation.tabs.languageManagement",
+      "value": "언어 관리"
+    },
+    {
+      "key": "translation.tabs.keyManagement",
+      "value": "번역 키 관리"
+    },
+    {
+      "key": "translation.tabs.translationManagement",
+      "value": "번역 관리"
+    },
+    {
+      "key": "translation.tabs.statistics",
+      "value": "통계"
+    },
+    {
+      "key": "translation.csvImport.dialogTitle",
+      "value": "CSV 파일 가져오기"
+    },
+    {
+      "key": "translation.csvImport.formatDescription",
+      "value": "CSV 파일 형식: keyName, languageCode, value, context, isActive, updatedBy, updatedAt"
+    },
+    {
+      "key": "translation.csvImport.overwriteLabel",
+      "value": "기존 번역 덮어쓰기"
+    },
+    {
+      "key": "translation.csvImport.overwriteHelper",
+      "value": "체크하면 기존 번역이 있는 경우 새 값으로 덮어씁니다. 체크하지 않으면 기존 번역은 그대로 두고 새로운 번역만 추가합니다."
+    },
+    {
+      "key": "translation.languageDialog.addTitle",
+      "value": "언어 추가"
+    },
+    {
+      "key": "translation.languageDialog.editTitle",
+      "value": "언어 편집"
+    },
+    {
+      "key": "translation.languageDialog.codeLabel",
+      "value": "언어 코드"
+    },
+    {
+      "key": "translation.languageDialog.codeHelper",
+      "value": "예: ko, en, ja"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderLabel",
+      "value": "정렬 순서"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderHelper",
+      "value": "정렬 순서는 0 이상이어야 합니다"
+    },
+    {
+      "key": "translation.languageDialog.nameLabel",
+      "value": "언어명"
+    },
+    {
+      "key": "translation.languageDialog.nameHelper",
+      "value": "예: 한국어, English"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameLabel",
+      "value": "원어명"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameHelper",
+      "value": "예: 한국어, English"
+    },
+    {
+      "key": "translation.languageDialog.isDefaultLabel",
+      "value": "기본 언어로 설정"
+    },
+    {
+      "key": "translation.languageDialog.isActiveLabel",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.languageDialog.defaultLanguageWarning",
+      "value": "기본 언어로 설정하면 다른 언어들의 기본 설정이 해제됩니다."
+    },
+    {
+      "key": "translation.languageDialog.codeRequired",
+      "value": "언어 코드는 필수입니다"
+    },
+    {
+      "key": "translation.languageDialog.codeFormat",
+      "value": "언어 코드는 2-3자의 소문자여야 합니다"
+    },
+    {
+      "key": "translation.languageDialog.nameRequired",
+      "value": "언어명은 필수입니다"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameRequired",
+      "value": "원어명은 필수입니다"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderMin",
+      "value": "정렬 순서는 0 이상이어야 합니다"
+    },
+    {
+      "key": "translation.keyDialog.addTitle",
+      "value": "번역 키 추가"
+    },
+    {
+      "key": "translation.keyDialog.editTitle",
+      "value": "번역 키 편집"
+    },
+    {
+      "key": "translation.keyDialog.keyNameLabel",
+      "value": "키 이름"
+    },
+    {
+      "key": "translation.keyDialog.keyNameHelper",
+      "value": "예: login.title, button.submit"
+    },
+    {
+      "key": "translation.keyDialog.keyNameFormat",
+      "value": "키 이름은 영문자로 시작하며 영문자, 숫자, 점, 언더스코어만 사용 가능합니다"
+    },
+    {
+      "key": "translation.keyDialog.categoryLabel",
+      "value": "카테고리"
+    },
+    {
+      "key": "translation.keyDialog.category.login",
+      "value": "로그인"
+    },
+    {
+      "key": "translation.keyDialog.category.register",
+      "value": "회원가입"
+    },
+    {
+      "key": "translation.keyDialog.category.button",
+      "value": "버튼"
+    },
+    {
+      "key": "translation.keyDialog.category.message",
+      "value": "메시지"
+    },
+    {
+      "key": "translation.keyDialog.category.validation",
+      "value": "검증"
+    },
+    {
+      "key": "translation.keyDialog.category.navigation",
+      "value": "네비게이션"
+    },
+    {
+      "key": "translation.keyDialog.category.form",
+      "value": "폼"
+    },
+    {
+      "key": "translation.keyDialog.category.error",
+      "value": "오류"
+    },
+    {
+      "key": "translation.keyDialog.category.success",
+      "value": "성공"
+    },
+    {
+      "key": "translation.keyDialog.category.common",
+      "value": "공통"
+    },
+    {
+      "key": "translation.keyDialog.descriptionLabel",
+      "value": "설명"
+    },
+    {
+      "key": "translation.keyDialog.descriptionHelper",
+      "value": "이 키가 어디에 사용되는지 설명해주세요"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueLabel",
+      "value": "기본값"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueHelper",
+      "value": "번역이 없을 때 표시될 기본 텍스트"
+    },
+    {
+      "key": "translation.keyDialog.isActiveLabel",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.keyDialog.keyNameRequired",
+      "value": "키 이름은 필수입니다"
+    },
+    {
+      "key": "translation.keyDialog.categoryRequired",
+      "value": "카테고리를 선택해주세요"
+    },
+    {
+      "key": "translation.keyDialog.descriptionRequired",
+      "value": "설명은 필수입니다"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueRequired",
+      "value": "기본값은 필수입니다"
+    },
+    {
+      "key": "translation.translationDialog.addTitle",
+      "value": "번역 추가"
+    },
+    {
+      "key": "translation.translationDialog.editTitle",
+      "value": "번역 편집"
+    },
+    {
+      "key": "translation.translationDialog.keyLabel",
+      "value": "번역 키"
+    },
+    {
+      "key": "translation.translationDialog.languageLabel",
+      "value": "언어"
+    },
+    {
+      "key": "translation.translationDialog.keyDescription",
+      "value": "키 설명"
+    },
+    {
+      "key": "translation.translationDialog.defaultValue",
+      "value": "기본값"
+    },
+    {
+      "key": "translation.translationDialog.valueLabel",
+      "value": "번역값"
+    },
+    {
+      "key": "translation.translationDialog.valueHelper",
+      "value": "이 언어로 표시될 텍스트를 입력하세요"
+    },
+    {
+      "key": "translation.translationDialog.contextLabel",
+      "value": "컨텍스트"
+    },
+    {
+      "key": "translation.translationDialog.contextHelper",
+      "value": "번역의 맥락이나 사용 상황을 설명해주세요 (선택사항)"
+    },
+    {
+      "key": "translation.translationDialog.isActiveLabel",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.translationDialog.keyRequired",
+      "value": "번역 키를 선택해주세요"
+    },
+    {
+      "key": "translation.translationDialog.languageRequired",
+      "value": "언어를 선택해주세요"
+    },
+    {
+      "key": "translation.translationDialog.valueRequired",
+      "value": "번역값은 필수입니다"
+    },
+    {
+      "key": "translation.languageTab.listTitle",
+      "value": "언어 목록"
+    },
+    {
+      "key": "translation.languageTab.addLanguage",
+      "value": "언어 추가"
+    },
+    {
+      "key": "translation.languageTab.table.code",
+      "value": "언어 코드"
+    },
+    {
+      "key": "translation.languageTab.table.name",
+      "value": "언어명"
+    },
+    {
+      "key": "translation.languageTab.table.nativeName",
+      "value": "원어명"
+    },
+    {
+      "key": "translation.languageTab.table.isDefault",
+      "value": "기본 언어"
+    },
+    {
+      "key": "translation.languageTab.table.isActive",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.languageTab.table.sortOrder",
+      "value": "정렬 순서"
+    },
+    {
+      "key": "translation.keyTab.listTitle",
+      "value": "번역 키 목록"
+    },
+    {
+      "key": "translation.keyTab.addKey",
+      "value": "번역 키 추가"
+    },
+    {
+      "key": "translation.keyTab.categoryLabel",
+      "value": "카테고리"
+    },
+    {
+      "key": "translation.keyTab.isActiveLabel",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.keyTab.table.keyName",
+      "value": "키 이름"
+    },
+    {
+      "key": "translation.keyTab.table.category",
+      "value": "카테고리"
+    },
+    {
+      "key": "translation.keyTab.table.description",
+      "value": "설명"
+    },
+    {
+      "key": "translation.keyTab.table.defaultValue",
+      "value": "기본값"
+    },
+    {
+      "key": "translation.keyTab.table.isActive",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.translationTab.listTitle",
+      "value": "번역 목록"
+    },
+    {
+      "key": "translation.translationTab.exportCsvByLanguage",
+      "value": "{languageCode} CSV 내보내기"
+    },
+    {
+      "key": "translation.translationTab.addTranslation",
+      "value": "번역 추가"
+    },
+    {
+      "key": "translation.translationTab.languageLabel",
+      "value": "언어"
+    },
+    {
+      "key": "translation.translationTab.keyNameLabel",
+      "value": "번역 키 이름"
+    },
+    {
+      "key": "translation.translationTab.table.keyName",
+      "value": "번역 키"
+    },
+    {
+      "key": "translation.translationTab.table.language",
+      "value": "언어"
+    },
+    {
+      "key": "translation.translationTab.table.value",
+      "value": "번역값"
+    },
+    {
+      "key": "translation.translationTab.table.context",
+      "value": "컨텍스트"
+    },
+    {
+      "key": "translation.translationTab.table.isActive",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.translationTab.table.updatedBy",
+      "value": "수정자"
+    },
+    {
+      "key": "translation.statisticsTab.title",
+      "value": "번역 완성도 통계"
+    },
+    {
+      "key": "translation.statisticsTab.completionRateLabel",
+      "value": "완성도"
+    },
+    {
+      "key": "translation.statisticsTab.translatedCountLabel",
+      "value": "번역됨"
+    },
+    {
+      "key": "translation.statisticsTab.totalCountLabel",
+      "value": "전체"
+    },
+    {
+      "key": "translation.keyDialog.category.button",
+      "value": "버튼"
+    },
+    {
+      "key": "translation.keyDialog.descriptionLabel",
+      "value": "설명"
+    },
+    {
+      "key": "translation.keyDialog.descriptionHelper",
+      "value": "번역 키에 대한 설명을 입력하세요"
+    },
+    {
+      "key": "translation.keyTab.table.description",
+      "value": "설명"
+    },
+    {
+      "key": "translation.keyDialog.category.message",
+      "value": "메시지"
+    },
+    {
+      "key": "translation.keyTab.table.category",
+      "value": "카테고리"
+    },
+    {
+      "key": "translation.languageTab.table.name",
+      "value": "언어명"
+    },
+    {
+      "key": "translation.translationTab.table.value",
+      "value": "번역값"
+    },
+    {
+      "key": "translation.statisticsTab.title",
+      "value": "번역 통계"
+    },
+    {
+      "key": "translation.management.title",
+      "value": "번역 관리"
+    },
+    {
+      "key": "translation.keyDialog.category.error",
+      "value": "에러"
+    },
+    {
+      "key": "translation.keyDialog.category.success",
+      "value": "성공"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderLabel",
+      "value": "정렬 순서"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderHelper",
+      "value": "언어 표시 순서를 입력하세요"
+    },
+    {
+      "key": "translation.keyDialog.category.validation",
+      "value": "검증"
+    },
+    {
+      "key": "translation.keyTab.listTitle",
+      "value": "번역 키 목록"
+    },
+    {
+      "key": "translation.keyTab.table.keyName",
+      "value": "키 이름"
+    },
+    {
+      "key": "translation.keyTab.table.isActive",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.languageTab.listTitle",
+      "value": "언어 목록"
+    },
+    {
+      "key": "translation.languageTab.table.code",
+      "value": "언어 코드"
+    },
+    {
+      "key": "translation.languageTab.table.nativeName",
+      "value": "원어명"
+    },
+    {
+      "key": "translation.languageTab.table.isDefault",
+      "value": "기본 언어"
+    },
+    {
+      "key": "translation.languageTab.table.sortOrder",
+      "value": "정렬 순서"
+    },
+    {
+      "key": "translation.keyTab.table.defaultValue",
+      "value": "기본값"
+    },
+    {
+      "key": "translation.translationTab.listTitle",
+      "value": "번역 목록"
+    },
+    {
+      "key": "translation.translationTab.table.keyName",
+      "value": "키 이름"
+    },
+    {
+      "key": "translation.translationTab.table.language",
+      "value": "언어"
+    },
+    {
+      "key": "translation.translationTab.table.context",
+      "value": "컨텍스트"
+    },
+    {
+      "key": "translation.translationTab.table.isActive",
+      "value": "활성 상태"
+    },
+    {
+      "key": "translation.translationTab.table.updatedBy",
+      "value": "수정자"
+    }
+  ]
+}

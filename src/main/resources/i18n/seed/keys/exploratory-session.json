@@ -1,0 +1,292 @@
+{
+  "entries": [
+    {
+      "key": "projectHeader.tabs.exploratorySessions",
+      "category": "project",
+      "description": "탐색 세션 탭",
+      "defaultValue": "탐색 세션"
+    },
+    {
+      "key": "exploratory.workspace.title",
+      "category": "exploratory",
+      "description": "탐색 세션 워크스페이스 제목",
+      "defaultValue": "탐색 세션 워크스페이스"
+    },
+    {
+      "key": "exploratory.workspace.badgeDraft",
+      "category": "exploratory",
+      "description": "초안 배지",
+      "defaultValue": "UI 초안"
+    },
+    {
+      "key": "exploratory.view.charterManagement",
+      "category": "exploratory",
+      "description": "차터 관리 탭",
+      "defaultValue": "차터 관리"
+    },
+    {
+      "key": "exploratory.view.sessionList",
+      "category": "exploratory",
+      "description": "세션 목록 탭",
+      "defaultValue": "세션 목록"
+    },
+    {
+      "key": "exploratory.view.sessionEditor",
+      "category": "exploratory",
+      "description": "세션 작성/편집 탭",
+      "defaultValue": "세션 작성/편집"
+    },
+    {
+      "key": "exploratory.view.debriefApproval",
+      "category": "exploratory",
+      "description": "디브리프/승인 탭",
+      "defaultValue": "디브리프/승인"
+    },
+    {
+      "key": "exploratory.view.sessionDetail",
+      "category": "exploratory",
+      "description": "세션 상세 탭",
+      "defaultValue": "세션 상세"
+    },
+    {
+      "key": "exploratory.charter.filter.status",
+      "category": "exploratory",
+      "description": "차터 상태 필터",
+      "defaultValue": "상태 필터"
+    },
+    {
+      "key": "exploratory.charter.create",
+      "category": "exploratory",
+      "description": "차터 생성 버튼",
+      "defaultValue": "차터 생성"
+    },
+    {
+      "key": "exploratory.charter.dialog.createTitle",
+      "category": "exploratory",
+      "description": "차터 생성 다이얼로그 제목",
+      "defaultValue": "차터 생성"
+    },
+    {
+      "key": "exploratory.charter.dialog.editTitle",
+      "category": "exploratory",
+      "description": "차터 편집 다이얼로그 제목",
+      "defaultValue": "차터 편집"
+    },
+    {
+      "key": "exploratory.charter.dialog.name",
+      "category": "exploratory",
+      "description": "차터 이름",
+      "defaultValue": "차터 이름"
+    },
+    {
+      "key": "exploratory.charter.dialog.mission",
+      "category": "exploratory",
+      "description": "차터 미션",
+      "defaultValue": "미션"
+    },
+    {
+      "key": "exploratory.charter.dialog.status",
+      "category": "exploratory",
+      "description": "차터 상태",
+      "defaultValue": "상태"
+    },
+    {
+      "key": "exploratory.session.filter.tester",
+      "category": "exploratory",
+      "description": "세션 테스터 필터",
+      "defaultValue": "테스터"
+    },
+    {
+      "key": "exploratory.session.filter.linkedCharter",
+      "category": "exploratory",
+      "description": "세션 연결 차터 필터",
+      "defaultValue": "연결 차터"
+    },
+    {
+      "key": "exploratory.session.filter.periodFrom",
+      "category": "exploratory",
+      "description": "세션 기간 시작 필터",
+      "defaultValue": "기간 시작"
+    },
+    {
+      "key": "exploratory.session.filter.periodTo",
+      "category": "exploratory",
+      "description": "세션 기간 종료 필터",
+      "defaultValue": "기간 종료"
+    },
+    {
+      "key": "exploratory.editor.timer.start",
+      "category": "exploratory",
+      "description": "타이머 시작",
+      "defaultValue": "Start"
+    },
+    {
+      "key": "exploratory.editor.timer.pause",
+      "category": "exploratory",
+      "description": "타이머 일시정지",
+      "defaultValue": "Pause"
+    },
+    {
+      "key": "exploratory.editor.timer.resume",
+      "category": "exploratory",
+      "description": "타이머 재개",
+      "defaultValue": "Resume"
+    },
+    {
+      "key": "exploratory.editor.timer.end",
+      "category": "exploratory",
+      "description": "타이머 종료",
+      "defaultValue": "End"
+    },
+    {
+      "key": "exploratory.editor.field.environment",
+      "category": "exploratory",
+      "description": "환경 필드",
+      "defaultValue": "환경"
+    },
+    {
+      "key": "exploratory.editor.field.version",
+      "category": "exploratory",
+      "description": "버전 필드",
+      "defaultValue": "버전"
+    },
+    {
+      "key": "exploratory.editor.field.title",
+      "category": "exploratory",
+      "description": "세션 제목 필드",
+      "defaultValue": "제목"
+    },
+    {
+      "key": "exploratory.editor.charterSection.autoMission",
+      "category": "exploratory",
+      "description": "자동 바인딩 미션",
+      "defaultValue": "자동 바인딩된 미션"
+    },
+    {
+      "key": "exploratory.editor.field.netDuration",
+      "category": "exploratory",
+      "description": "목표 수행 시간 (분)",
+      "defaultValue": "목표 수행 시간 (분)"
+    },
+    {
+      "key": "exploratory.editor.notes.title",
+      "category": "exploratory",
+      "description": "테스트 노트 제목",
+      "defaultValue": "테스트 노트"
+    },
+    {
+      "key": "exploratory.editor.issue.title",
+      "category": "exploratory",
+      "description": "버그 이슈 제목",
+      "defaultValue": "버그/이슈"
+    },
+    {
+      "key": "exploratory.editor.artifact.title",
+      "category": "exploratory",
+      "description": "데이터/산출물 제목",
+      "defaultValue": "데이터/산출물"
+    },
+    {
+      "key": "exploratory.editor.artifact.upload",
+      "category": "exploratory",
+      "description": "증적 업로드",
+      "defaultValue": "증적 업로드"
+    },
+    {
+      "key": "exploratory.debrief.report.title",
+      "category": "exploratory",
+      "description": "디브리프 리포트 제목",
+      "defaultValue": "디브리프 리포트"
+    },
+    {
+      "key": "exploratory.debrief.leadComment",
+      "category": "exploratory",
+      "description": "리드 코멘트",
+      "defaultValue": "리드 코멘트"
+    },
+    {
+      "key": "exploratory.debrief.action.approve",
+      "category": "exploratory",
+      "description": "디브리프 승인 버튼",
+      "defaultValue": "승인"
+    },
+    {
+      "key": "exploratory.debrief.action.requestChanges",
+      "category": "exploratory",
+      "description": "디브리프 보완요청 버튼",
+      "defaultValue": "보완요청"
+    },
+    {
+      "key": "exploratory.editor.field.netDuration",
+      "category": "exploratory",
+      "description": "목표 수행 시간 (분)",
+      "defaultValue": "목표 수행 시간 (분)"
+    },
+    {
+      "key": "exploratory.session.status.draft",
+      "category": "exploratory",
+      "description": "세션 상태: 작성 중",
+      "defaultValue": "작성 중"
+    },
+    {
+      "key": "exploratory.session.status.running",
+      "category": "exploratory",
+      "description": "세션 상태: 수행 중",
+      "defaultValue": "수행 중"
+    },
+    {
+      "key": "exploratory.session.status.paused",
+      "category": "exploratory",
+      "description": "세션 상태: 일시 정지",
+      "defaultValue": "일시 정지"
+    },
+    {
+      "key": "exploratory.session.status.completed",
+      "category": "exploratory",
+      "description": "세션 상태: 수행 완료",
+      "defaultValue": "수행 완료"
+    },
+    {
+      "key": "exploratory.session.status.submitted",
+      "category": "exploratory",
+      "description": "세션 상태: 제출됨",
+      "defaultValue": "제출됨"
+    },
+    {
+      "key": "exploratory.session.status.approved",
+      "category": "exploratory",
+      "description": "세션 상태: 승인됨",
+      "defaultValue": "승인됨"
+    },
+    {
+      "key": "exploratory.session.status.archived",
+      "category": "exploratory",
+      "description": "세션 상태: 보관됨",
+      "defaultValue": "보관됨"
+    },
+    {
+      "key": "exploratory.session.status.needsUpdate",
+      "category": "exploratory",
+      "description": "세션 상태: 보완 필요",
+      "defaultValue": "보완 필요"
+    },
+    {
+      "key": "exploratory.session.confirmDelete",
+      "category": "exploratory",
+      "description": "세션 삭제 확인 메시지",
+      "defaultValue": "정말로 이 세션을 삭제하시겠습니까?"
+    },
+    {
+      "key": "exploratory.session.saveSuccess",
+      "category": "exploratory",
+      "description": "세션 저장 성공 메시지",
+      "defaultValue": "세션이 저장되었습니다."
+    },
+    {
+      "key": "exploratory.session.error.charterRequired",
+      "category": "exploratory",
+      "description": "차터 필수 선택 에러",
+      "defaultValue": "할당된 테스트 차터를 선택해야 합니다."
+    }
+  ]
+}
