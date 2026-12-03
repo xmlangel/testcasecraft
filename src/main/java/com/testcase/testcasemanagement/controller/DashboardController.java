@@ -51,7 +51,7 @@ public class DashboardController {
   @GetMapping("/projects/{projectId}/test-results-summary")
   @Operation(summary = "프로젝트 테스트 결과 요약", description = "프로젝트의 최근 테스트 실행 결과 요약을 조회합니다.")
   @PreAuthorize("@projectSecurityService.canAccessProject(#projectId, authentication.name)")
-  public ResponseEntity<Map<String, Object>> getProjectTestResultsSummary(
+  public ResponseEntity<TestResultsSummary> getProjectTestResultsSummary(
       @PathVariable String projectId, Authentication authentication, HttpServletRequest request) {
 
     logger.info("대시보드 테스트 결과 요약 조회 - 프로젝트: {}, 사용자: {}", projectId, authentication.getName());
@@ -59,54 +59,41 @@ public class DashboardController {
     return monitoringService.measureDashboardApiTime(
         "getProjectTestResultsSummary",
         () -> {
-          try {
-            // 사용자 세션 추적
-            monitoringService.recordUserSessionStart();
+          // 사용자 세션 추적
+          monitoringService.recordUserSessionStart();
 
-            // 프로젝트 테스트케이스 통계 조회
-            TestCaseStatisticsDto statistics = dashboardService.getTestCaseStatistics(projectId);
+          // 프로젝트 테스트케이스 통계 조회
+          TestCaseStatisticsDto statistics = dashboardService.getTestCaseStatistics(projectId);
 
-            Map<String, Object> response = new HashMap<>();
-            response.put("projectId", projectId);
-            response.put("totalCases", statistics.getTotalCases());
-            response.put(
-                "lastResult",
-                Map.of(
-                    TestResultStatus.PASS.value(), statistics.getPASS(),
-                    TestResultStatus.FAIL.value(), statistics.getFAIL(),
-                    TestResultStatus.BLOCKED.value(), statistics.getBLOCKED(),
-                    TestResultStatus.SKIPPED.value(), statistics.getSKIPPED(),
-                    TestResultStatus.NOT_RUN.responseKey(), statistics.getNOTRUN()));
+          Map<String, Object> lastResult =
+              Map.of(
+                  TestResultStatus.PASS.value(), statistics.getPASS(),
+                  TestResultStatus.FAIL.value(), statistics.getFAIL(),
+                  TestResultStatus.BLOCKED.value(), statistics.getBLOCKED(),
+                  TestResultStatus.SKIPPED.value(), statistics.getSKIPPED(),
+                  TestResultStatus.NOT_RUN.responseKey(), statistics.getNOTRUN());
 
-            // 완료율 계산
-            int completedCases =
-                statistics.getPASS()
-                    + statistics.getFAIL()
-                    + statistics.getBLOCKED()
-                    + statistics.getSKIPPED();
-            int completeRate =
-                statistics.getTotalCases() > 0
-                    ? Math.round((float) completedCases / statistics.getTotalCases() * 100)
-                    : 0;
+          // 완료율 계산
+          int completedCases =
+              statistics.getPASS()
+                  + statistics.getFAIL()
+                  + statistics.getBLOCKED()
+                  + statistics.getSKIPPED();
+          int completeRate =
+              statistics.getTotalCases() > 0
+                  ? Math.round((float) completedCases / statistics.getTotalCases() * 100)
+                  : 0;
 
-            response.put("completeRate", completeRate);
-            response.put(
-                "lastUpdated", LocalDateTime.now().format(DateTimeFormatter.ofPattern("M/d/yyyy")));
+          logger.debug(
+              "테스트 결과 요약 조회 성공 - 총 케이스: {}, 완료율: {}%", statistics.getTotalCases(), completeRate);
 
-            logger.debug(
-                "테스트 결과 요약 조회 성공 - 총 케이스: {}, 완료율: {}%", statistics.getTotalCases(), completeRate);
-
-            return ResponseEntity.ok(response);
-
-          } catch (Exception e) {
-            logger.error("테스트 결과 요약 조회 실패 - 프로젝트: {}, 오류: {}", projectId, e.getMessage());
-
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Unable to retrieve the test result summary.");
-            errorResponse.put("message", e.getMessage());
-
-            return ResponseEntity.status(500).body(errorResponse);
-          }
+          return ResponseEntity.ok(
+              new TestResultsSummary(
+                  projectId,
+                  statistics.getTotalCases(),
+                  lastResult,
+                  completeRate,
+                  LocalDateTime.now().format(DateTimeFormatter.ofPattern("M/d/yyyy"))));
         });
   }
 
@@ -114,7 +101,7 @@ public class DashboardController {
   @GetMapping("/projects/{projectId}/open-testrun-results")
   @Operation(summary = "오픈 테스트런 결과", description = "프로젝트의 진행 중인 테스트런별 결과를 조회합니다.")
   @PreAuthorize("@projectSecurityService.canAccessProject(#projectId, authentication.name)")
-  public ResponseEntity<Map<String, Object>> getOpenTestRunResults(
+  public ResponseEntity<OpenTestRunResults> getOpenTestRunResults(
       @PathVariable String projectId,
       @RequestParam(value = "limit", defaultValue = "10") int limit,
       Authentication authentication) {
@@ -128,48 +115,35 @@ public class DashboardController {
     return monitoringService.measureDashboardApiTime(
         "getOpenTestRunResults",
         () -> {
-          try {
-            List<OpenTestRunAssigneeResultDto> assigneeResults =
-                dashboardService.getOpenTestRunAssigneeResultsByProject(projectId, limit);
+          List<OpenTestRunAssigneeResultDto> assigneeResults =
+              dashboardService.getOpenTestRunAssigneeResultsByProject(projectId, limit);
 
-            // 바차트에 맞는 형태로 데이터 변환
-            List<Map<String, Object>> chartData =
-                assigneeResults.stream()
-                    .map(
-                        result -> {
-                          Map<String, Object> item = new HashMap<>();
-                          item.put("assignee", result.getAssigneeName());
-                          item.put(TestResultStatus.PASS.value(), result.getPassedTestCases());
-                          item.put(TestResultStatus.FAIL.value(), result.getFailedTestCases());
-                          item.put(TestResultStatus.BLOCKED.value(), result.getBlockedTestCases());
-                          item.put(
-                              TestResultStatus.NOT_RUN.responseKey(), result.getNotRunTestCases());
-                          item.put("totalCases", result.getTotalTestCases());
-                          item.put("completionRate", result.getCompletionRate());
-                          return item;
-                        })
-                    .collect(java.util.stream.Collectors.toList());
+          // 바차트에 맞는 형태로 데이터 변환
+          List<Map<String, Object>> chartData =
+              assigneeResults.stream()
+                  .map(
+                      result -> {
+                        Map<String, Object> item = new HashMap<>();
+                        item.put("assignee", result.getAssigneeName());
+                        item.put(TestResultStatus.PASS.value(), result.getPassedTestCases());
+                        item.put(TestResultStatus.FAIL.value(), result.getFailedTestCases());
+                        item.put(TestResultStatus.BLOCKED.value(), result.getBlockedTestCases());
+                        item.put(
+                            TestResultStatus.NOT_RUN.responseKey(), result.getNotRunTestCases());
+                        item.put("totalCases", result.getTotalTestCases());
+                        item.put("completionRate", result.getCompletionRate());
+                        return item;
+                      })
+                  .collect(java.util.stream.Collectors.toList());
 
-            Map<String, Object> response = new HashMap<>();
-            response.put("projectId", projectId);
-            response.put("openTestRunResults", chartData);
-            response.put("resultCount", chartData.size());
-            response.put(
-                "lastUpdated", LocalDateTime.now().format(DateTimeFormatter.ofPattern("M/d/yyyy")));
+          logger.debug("오픈 테스트런 결과 조회 성공 - 결과 수: {}개", chartData.size());
 
-            logger.debug("오픈 테스트런 결과 조회 성공 - 결과 수: {}개", chartData.size());
-
-            return ResponseEntity.ok(response);
-
-          } catch (Exception e) {
-            logger.error("오픈 테스트런 결과 조회 실패 - 프로젝트: {}, 오류: {}", projectId, e.getMessage());
-
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Unable to retrieve open test run results.");
-            errorResponse.put("message", e.getMessage());
-
-            return ResponseEntity.status(500).body(errorResponse);
-          }
+          return ResponseEntity.ok(
+              new OpenTestRunResults(
+                  projectId,
+                  chartData,
+                  chartData.size(),
+                  LocalDateTime.now().format(DateTimeFormatter.ofPattern("M/d/yyyy"))));
         });
   }
 
@@ -177,7 +151,7 @@ public class DashboardController {
   @GetMapping("/projects/{projectId}/overview")
   @Operation(summary = "프로젝트 대시보드 종합 정보", description = "프로젝트의 대시보드 종합 정보를 조회합니다.")
   @PreAuthorize("@projectSecurityService.canAccessProject(#projectId, authentication.name)")
-  public ResponseEntity<Map<String, Object>> getProjectDashboardOverview(
+  public ResponseEntity<DashboardOverview> getProjectDashboardOverview(
       @PathVariable String projectId, Authentication authentication) {
 
     logger.info("대시보드 종합 정보 조회 - 프로젝트: {}, 사용자: {}", projectId, authentication.getName());
@@ -185,66 +159,53 @@ public class DashboardController {
     return monitoringService.measureDashboardApiTime(
         "getProjectDashboardOverview",
         () -> {
-          try {
-            // 프로젝트 전체 통계 조회
-            ProjectStatisticsDto projectStats = dashboardService.getProjectStatistics(projectId);
+          // 프로젝트 전체 통계 조회
+          ProjectStatisticsDto projectStats = dashboardService.getProjectStatistics(projectId);
 
-            Map<String, Object> response = new HashMap<>();
-            response.put("projectId", projectId);
-            response.put("projectName", projectStats.getProjectName());
+          // 기본 통계
+          Map<String, Object> basicStats = new HashMap<>();
+          basicStats.put("totalTestCases", projectStats.getTotalTestCases());
+          // 폴더는 케이스 수에서 빠지므로 별도 항목으로 함께 내려준다.
+          basicStats.put("totalFolders", projectStats.getTotalFolders());
+          basicStats.put("totalTestPlans", projectStats.getTotalTestPlans());
+          basicStats.put("totalTestExecutions", projectStats.getTotalTestExecutions());
+          basicStats.put("executionRate", projectStats.getExecutionRate());
+          basicStats.put("passRate", projectStats.getPassRate());
+          basicStats.put("testCoverage", projectStats.getTestCoverage());
 
-            // 기본 통계
-            Map<String, Object> basicStats = new HashMap<>();
-            basicStats.put("totalTestCases", projectStats.getTotalTestCases());
-            // 폴더는 케이스 수에서 빠지므로 별도 항목으로 함께 내려준다.
-            basicStats.put("totalFolders", projectStats.getTotalFolders());
-            basicStats.put("totalTestPlans", projectStats.getTotalTestPlans());
-            basicStats.put("totalTestExecutions", projectStats.getTotalTestExecutions());
-            basicStats.put("executionRate", projectStats.getExecutionRate());
-            basicStats.put("passRate", projectStats.getPassRate());
-            basicStats.put("testCoverage", projectStats.getTestCoverage());
-            response.put("basicStatistics", basicStats);
+          // 활성 실행 정보
+          Map<String, Object> activeInfo = new HashMap<>();
+          activeInfo.put("activeTestExecutions", projectStats.getActiveTestExecutions());
+          activeInfo.put("completedTestExecutions", projectStats.getCompletedTestExecutions());
+          activeInfo.put("pausedTestExecutions", projectStats.getPausedTestExecutions());
 
-            // 활성 실행 정보
-            Map<String, Object> activeInfo = new HashMap<>();
-            activeInfo.put("activeTestExecutions", projectStats.getActiveTestExecutions());
-            activeInfo.put("completedTestExecutions", projectStats.getCompletedTestExecutions());
-            activeInfo.put("pausedTestExecutions", projectStats.getPausedTestExecutions());
-            response.put("activeExecutions", activeInfo);
+          // 우선순위별 활성 케이스
+          Map<String, Object> priorityInfo = new HashMap<>();
+          priorityInfo.put("high", projectStats.getActivePriorityHighCases());
+          priorityInfo.put("medium", projectStats.getActivePriorityMediumCases());
+          priorityInfo.put("low", projectStats.getActivePriorityLowCases());
 
-            // 우선순위별 활성 케이스
-            Map<String, Object> priorityInfo = new HashMap<>();
-            priorityInfo.put("high", projectStats.getActivePriorityHighCases());
-            priorityInfo.put("medium", projectStats.getActivePriorityMediumCases());
-            priorityInfo.put("low", projectStats.getActivePriorityLowCases());
-            response.put("activePriorityCases", priorityInfo);
+          // 변화 추이
+          Map<String, Object> trendInfo = new HashMap<>();
+          trendInfo.put("dailyChangeRate", projectStats.getDailyChangeRate());
+          trendInfo.put("weeklyChangeRate", projectStats.getWeeklyChangeRate());
+          trendInfo.put("averagePassRateLast7Days", projectStats.getAveragePassRateLast7Days());
+          trendInfo.put("averagePassRateLast30Days", projectStats.getAveragePassRateLast30Days());
 
-            // 변화 추이
-            Map<String, Object> trendInfo = new HashMap<>();
-            trendInfo.put("dailyChangeRate", projectStats.getDailyChangeRate());
-            trendInfo.put("weeklyChangeRate", projectStats.getWeeklyChangeRate());
-            trendInfo.put("averagePassRateLast7Days", projectStats.getAveragePassRateLast7Days());
-            trendInfo.put("averagePassRateLast30Days", projectStats.getAveragePassRateLast30Days());
-            response.put("trends", trendInfo);
+          logger.debug(
+              "대시보드 종합 정보 조회 성공 - 총 케이스: {}, 실행률: {}%",
+              projectStats.getTotalTestCases(), projectStats.getExecutionRate());
 
-            response.put("lastExecutionDate", projectStats.getLastExecutionDate());
-            response.put("calculatedAt", projectStats.getCalculatedAt());
-
-            logger.debug(
-                "대시보드 종합 정보 조회 성공 - 총 케이스: {}, 실행률: {}%",
-                projectStats.getTotalTestCases(), projectStats.getExecutionRate());
-
-            return ResponseEntity.ok(response);
-
-          } catch (Exception e) {
-            logger.error("대시보드 종합 정보 조회 실패 - 프로젝트: {}, 오류: {}", projectId, e.getMessage());
-
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Unable to retrieve the dashboard overview.");
-            errorResponse.put("message", e.getMessage());
-
-            return ResponseEntity.status(500).body(errorResponse);
-          }
+          return ResponseEntity.ok(
+              new DashboardOverview(
+                  projectId,
+                  projectStats.getProjectName(),
+                  basicStats,
+                  activeInfo,
+                  priorityInfo,
+                  trendInfo,
+                  projectStats.getLastExecutionDate(),
+                  projectStats.getCalculatedAt()));
         });
   }
 
@@ -269,6 +230,7 @@ public class DashboardController {
       return ResponseEntity.ok(testPlanDtos);
 
     } catch (Exception e) {
+      // 대시보드 위젯 흡수 경로다. 조회가 실패해도 화면이 빈 목록으로 열리던 동작(200)을 유지한다.
       logger.error("테스트 플랜 목록 조회 실패: {}", e.getMessage());
 
       // 빈 목록 반환 (프론트엔드 에러 방지)
@@ -335,9 +297,6 @@ public class DashboardController {
       List<RecentTestResultDto> results = dashboardService.getRecentTestResults(limit);
       return ResponseEntity.ok(results);
 
-    } catch (Exception e) {
-      logger.error("최근 테스트 결과 조회 중 오류 발생: {}", e.getMessage());
-      throw e; // GlobalExceptionHandler에서 처리
     } finally {
       // ICT-134: 사용자 세션 종료 기록 (API 응답 완료 시점)
       monitoringService.recordUserSessionEnd();
@@ -456,7 +415,7 @@ public class DashboardController {
   @GetMapping("/projects/{projectId}/test-results-trend")
   @Operation(summary = "프로젝트 테스트 결과 추이", description = "프로젝트의 테스트 결과 추이를 조회합니다.")
   @PreAuthorize("@projectSecurityService.canAccessProject(#projectId, authentication.name)")
-  public ResponseEntity<Map<String, Object>> getTestResultsTrend(
+  public ResponseEntity<TestResultsTrend> getTestResultsTrend(
       @PathVariable String projectId,
       @RequestParam(value = "days", defaultValue = "7") int days,
       Authentication authentication) {
@@ -470,88 +429,75 @@ public class DashboardController {
     return monitoringService.measureDashboardApiTime(
         "getTestResultsTrend",
         () -> {
-          try {
-            // 날짜 범위 계산
-            LocalDateTime endDate = LocalDateTime.now().withHour(23).withMinute(59).withSecond(59);
-            LocalDateTime startDate =
-                endDate.minusDays(days).withHour(0).withMinute(0).withSecond(0);
+          // 날짜 범위 계산
+          LocalDateTime endDate = LocalDateTime.now().withHour(23).withMinute(59).withSecond(59);
+          LocalDateTime startDate = endDate.minusDays(days).withHour(0).withMinute(0).withSecond(0);
 
-            // 기존 서비스 메소드를 사용하여 추이 데이터 조회
-            List<TestResultsTrendDto> trendResults =
-                dashboardService.getTestResultsTrend(projectId, startDate, endDate);
+          // 기존 서비스 메소드를 사용하여 추이 데이터 조회
+          List<TestResultsTrendDto> trendResults =
+              dashboardService.getTestResultsTrend(projectId, startDate, endDate);
 
-            // 대시보드 차트용으로 데이터 변환
-            List<Map<String, Object>> chartData =
-                trendResults.stream()
-                    .map(
-                        result -> {
-                          Map<String, Object> item = new HashMap<>();
-                          // 날짜 처리 개선 - TestResultsTrendDto의 date 필드가 String이므로 직접 사용
-                          String dateStr = result.getDate();
-                          if (dateStr != null && !dateStr.isEmpty()) {
-                            try {
-                              // YYYY-MM-DD 형식을 M/d 형식으로 변환
-                              if (dateStr.contains("-")) {
-                                String[] dateParts = dateStr.split("-");
-                                if (dateParts.length >= 3) {
-                                  int month = Integer.parseInt(dateParts[1]);
-                                  int day = Integer.parseInt(dateParts[2]);
-                                  item.put("date", month + "/" + day);
-                                } else {
-                                  item.put("date", dateStr);
-                                }
+          // 대시보드 차트용으로 데이터 변환
+          List<Map<String, Object>> chartData =
+              trendResults.stream()
+                  .map(
+                      result -> {
+                        Map<String, Object> item = new HashMap<>();
+                        // 날짜 처리 개선 - TestResultsTrendDto의 date 필드가 String이므로 직접 사용
+                        String dateStr = result.getDate();
+                        if (dateStr != null && !dateStr.isEmpty()) {
+                          try {
+                            // YYYY-MM-DD 형식을 M/d 형식으로 변환
+                            if (dateStr.contains("-")) {
+                              String[] dateParts = dateStr.split("-");
+                              if (dateParts.length >= 3) {
+                                int month = Integer.parseInt(dateParts[1]);
+                                int day = Integer.parseInt(dateParts[2]);
+                                item.put("date", month + "/" + day);
                               } else {
                                 item.put("date", dateStr);
                               }
-                            } catch (Exception e) {
-                              logger.warn("날짜 파싱 실패: {}, 원본 사용", dateStr);
+                            } else {
                               item.put("date", dateStr);
                             }
-                          } else {
-                            item.put("date", "N/A");
+                          } catch (Exception e) {
+                            logger.warn("날짜 파싱 실패: {}, 원본 사용", dateStr);
+                            item.put("date", dateStr);
                           }
+                        } else {
+                          item.put("date", "N/A");
+                        }
 
-                          // 결과 데이터 설정 (null 체크 추가)
-                          item.put(
-                              TestResultStatus.PASS.value(),
-                              result.getPASS() != null ? result.getPASS() : 0);
-                          item.put(
-                              TestResultStatus.FAIL.value(),
-                              result.getFAIL() != null ? result.getFAIL() : 0);
-                          item.put(
-                              TestResultStatus.BLOCKED.value(),
-                              result.getBLOCKED() != null ? result.getBLOCKED() : 0);
-                          item.put(
-                              TestResultStatus.SKIPPED.value(),
-                              result.getSKIPPED() != null ? result.getSKIPPED() : 0);
-                          item.put(
-                              TestResultStatus.NOT_RUN.responseKey(),
-                              result.getNOTRUN() != null ? result.getNOTRUN() : 0);
-                          return item;
-                        })
-                    .collect(java.util.stream.Collectors.toList());
+                        // 결과 데이터 설정 (null 체크 추가)
+                        item.put(
+                            TestResultStatus.PASS.value(),
+                            result.getPASS() != null ? result.getPASS() : 0);
+                        item.put(
+                            TestResultStatus.FAIL.value(),
+                            result.getFAIL() != null ? result.getFAIL() : 0);
+                        item.put(
+                            TestResultStatus.BLOCKED.value(),
+                            result.getBLOCKED() != null ? result.getBLOCKED() : 0);
+                        item.put(
+                            TestResultStatus.SKIPPED.value(),
+                            result.getSKIPPED() != null ? result.getSKIPPED() : 0);
+                        item.put(
+                            TestResultStatus.NOT_RUN.responseKey(),
+                            result.getNOTRUN() != null ? result.getNOTRUN() : 0);
+                        return item;
+                      })
+                  .collect(java.util.stream.Collectors.toList());
 
-            Map<String, Object> response = new HashMap<>();
-            response.put("projectId", projectId);
-            response.put("testResultsHistory", chartData);
-            response.put("dataCount", chartData.size());
-            response.put("startDate", startDate.format(DateTimeFormatter.ofPattern("M/d/yyyy")));
-            response.put("endDate", endDate.format(DateTimeFormatter.ofPattern("M/d/yyyy")));
-            response.put("period", days + "일");
+          logger.debug("테스트 결과 추이 조회 성공 - 데이터 포인트: {}개", chartData.size());
 
-            logger.debug("테스트 결과 추이 조회 성공 - 데이터 포인트: {}개", chartData.size());
-
-            return ResponseEntity.ok(response);
-
-          } catch (Exception e) {
-            logger.error("테스트 결과 추이 조회 실패 - 프로젝트: {}, 오류: {}", projectId, e.getMessage());
-
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Unable to retrieve the test result trend.");
-            errorResponse.put("message", e.getMessage());
-
-            return ResponseEntity.status(500).body(errorResponse);
-          }
+          return ResponseEntity.ok(
+              new TestResultsTrend(
+                  projectId,
+                  chartData,
+                  chartData.size(),
+                  startDate.format(DateTimeFormatter.ofPattern("M/d/yyyy")),
+                  endDate.format(DateTimeFormatter.ofPattern("M/d/yyyy")),
+                  days + "일"));
         });
   }
 
@@ -632,6 +578,7 @@ public class DashboardController {
       ProjectStatisticsDto statistics = dashboardService.getProjectStatistics(projectId);
       return ResponseEntity.ok(statistics);
     } catch (Exception e) {
+      // 대시보드 위젯 흡수 경로다. 통계 계산이 실패해도 위젯이 0 값으로 열리던 동작(200)을 유지한다.
       logger.error("프로젝트 통계 조회 중 오류 발생: " + e.getMessage(), e);
 
       // 오류 발생 시 기본값으로 빈 통계 반환
@@ -671,4 +618,38 @@ public class DashboardController {
       return ResponseEntity.ok(emptyStatistics);
     }
   }
+
+  // ==================== 응답 타입 (ICT-520) ====================
+  // 필드 이름은 원래 Map 키와 같다.
+
+  public record TestResultsSummary(
+      String projectId,
+      Integer totalCases,
+      Map<String, Object> lastResult,
+      int completeRate,
+      String lastUpdated) {}
+
+  public record OpenTestRunResults(
+      String projectId,
+      List<Map<String, Object>> openTestRunResults,
+      int resultCount,
+      String lastUpdated) {}
+
+  public record DashboardOverview(
+      String projectId,
+      String projectName,
+      Map<String, Object> basicStatistics,
+      Map<String, Object> activeExecutions,
+      Map<String, Object> activePriorityCases,
+      Map<String, Object> trends,
+      LocalDateTime lastExecutionDate,
+      LocalDateTime calculatedAt) {}
+
+  public record TestResultsTrend(
+      String projectId,
+      List<Map<String, Object>> testResultsHistory,
+      int dataCount,
+      String startDate,
+      String endDate,
+      String period) {}
 }
