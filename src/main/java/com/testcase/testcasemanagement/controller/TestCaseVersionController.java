@@ -4,6 +4,7 @@ package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.ApiResponse;
 import com.testcase.testcasemanagement.dto.TestCaseVersionDto;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.service.TestCaseVersionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -17,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * ICT-349: 테스트케이스 버전 관리 시스템 - Controller
@@ -40,17 +42,8 @@ public class TestCaseVersionController {
   @Operation(summary = "테스트케이스 버전 히스토리 조회", description = "특정 테스트케이스의 모든 버전 히스토리를 조회합니다.")
   public ResponseEntity<ApiResponse<List<TestCaseVersionDto>>> getVersionHistory(
       @Parameter(description = "테스트케이스 ID") @PathVariable String testCaseId) {
-
-    try {
-      List<TestCaseVersionDto> versions = versionService.getVersionHistory(testCaseId);
-      return ResponseEntity.ok(ApiResponse.success(versions));
-    } catch (Exception e) {
-      log.error("버전 히스토리 조회 실패: testCaseId={}, error={}", testCaseId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<List<TestCaseVersionDto>>error(
-                  "Failed to retrieve version history: " + e.getMessage()));
-    }
+    List<TestCaseVersionDto> versions = versionService.getVersionHistory(testCaseId);
+    return ResponseEntity.ok(ApiResponse.success(versions));
   }
 
   @PreAuthorize("@projectSecurityService.canAccessTestCase(#testCaseId)")
@@ -58,21 +51,11 @@ public class TestCaseVersionController {
   @Operation(summary = "테스트케이스 현재 버전 조회", description = "특정 테스트케이스의 현재 활성 버전을 조회합니다.")
   public ResponseEntity<ApiResponse<TestCaseVersionDto>> getCurrentVersion(
       @Parameter(description = "테스트케이스 ID") @PathVariable String testCaseId) {
-
-    try {
-      return versionService
-          .getCurrentVersion(testCaseId)
-          .map(version -> ResponseEntity.ok(ApiResponse.success(version)))
-          .orElse(
-              ResponseEntity.status(HttpStatus.NOT_FOUND)
-                  .body(ApiResponse.<TestCaseVersionDto>error("Current version not found")));
-    } catch (Exception e) {
-      log.error("현재 버전 조회 실패: testCaseId={}, error={}", testCaseId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<TestCaseVersionDto>error(
-                  "Failed to retrieve current version: " + e.getMessage()));
-    }
+    // 현재 버전이 없으면 404. 테스트케이스 화면(TestCaseForm)이 404 를 「버전 없음」 정상 상태로 본다.
+    return versionService
+        .getCurrentVersion(testCaseId)
+        .map(version -> ResponseEntity.ok(ApiResponse.success(version)))
+        .orElseThrow(() -> new ResourceNotFoundException("Current version not found"));
   }
 
   @PreAuthorize("@projectSecurityService.canAccessTestCaseVersion(#versionId)")
@@ -80,21 +63,10 @@ public class TestCaseVersionController {
   @Operation(summary = "버전 상세 조회", description = "특정 버전의 상세 정보를 조회합니다.")
   public ResponseEntity<ApiResponse<TestCaseVersionDto>> getVersionDetail(
       @Parameter(description = "버전 ID") @PathVariable String versionId) {
-
-    try {
-      return versionService
-          .getVersionDetail(versionId)
-          .map(version -> ResponseEntity.ok(ApiResponse.success(version)))
-          .orElse(
-              ResponseEntity.status(HttpStatus.NOT_FOUND)
-                  .body(ApiResponse.<TestCaseVersionDto>error("Version not found")));
-    } catch (Exception e) {
-      log.error("버전 상세 조회 실패: versionId={}, error={}", versionId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<TestCaseVersionDto>error(
-                  "Failed to retrieve version details: " + e.getMessage()));
-    }
+    return versionService
+        .getVersionDetail(versionId)
+        .map(version -> ResponseEntity.ok(ApiResponse.success(version)))
+        .orElseThrow(() -> new ResourceNotFoundException("Version not found"));
   }
 
   @PreAuthorize("@projectSecurityService.canAccessProject(#projectId)")
@@ -102,17 +74,8 @@ public class TestCaseVersionController {
   @Operation(summary = "프로젝트 현재 버전들 조회", description = "특정 프로젝트의 모든 현재 버전들을 조회합니다.")
   public ResponseEntity<ApiResponse<List<TestCaseVersionDto>>> getCurrentVersionsByProject(
       @Parameter(description = "프로젝트 ID") @PathVariable String projectId) {
-
-    try {
-      List<TestCaseVersionDto> versions = versionService.getCurrentVersionsByProject(projectId);
-      return ResponseEntity.ok(ApiResponse.success(versions));
-    } catch (Exception e) {
-      log.error("프로젝트 현재 버전들 조회 실패: projectId={}, error={}", projectId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<List<TestCaseVersionDto>>error(
-                  "Failed to retrieve current versions of the project: " + e.getMessage()));
-    }
+    List<TestCaseVersionDto> versions = versionService.getCurrentVersionsByProject(projectId);
+    return ResponseEntity.ok(ApiResponse.success(versions));
   }
 
   // ============ 버전 생성 API ============
@@ -123,30 +86,24 @@ public class TestCaseVersionController {
   public ResponseEntity<ApiResponse<TestCaseVersionDto>> createManualVersion(
       @Parameter(description = "테스트케이스 ID") @PathVariable String testCaseId,
       @RequestBody Map<String, String> request) {
+    String versionLabel = request.get("versionLabel");
+    String versionDescription = request.get("versionDescription");
 
-    try {
-      String versionLabel = request.get("versionLabel");
-      String versionDescription = request.get("versionDescription");
-
-      if (versionLabel == null || versionLabel.trim().isEmpty()) {
-        return ResponseEntity.badRequest()
-            .body(ApiResponse.<TestCaseVersionDto>error("Version label is required"));
-      }
-
-      TestCaseVersionDto version =
-          versionService.createManualVersion(testCaseId, versionLabel, versionDescription);
-      return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(version));
-    } catch (IllegalArgumentException e) {
-      log.warn("수동 버전 생성 요청 오류: testCaseId={}, error={}", testCaseId, e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.<TestCaseVersionDto>error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("수동 버전 생성 실패: testCaseId={}, error={}", testCaseId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<TestCaseVersionDto>error(
-                  "Failed to create manual version: " + e.getMessage()));
+    if (versionLabel == null || versionLabel.trim().isEmpty()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Version label is required");
     }
+
+    TestCaseVersionDto version;
+    try {
+      version = versionService.createManualVersion(testCaseId, versionLabel, versionDescription);
+    } catch (IllegalArgumentException e) {
+      // 요청 값 오류(테스트케이스 없음 등). 전역 처리기에는 이 예외 처리기가 없어 500 이 되므로 원래 400 과 문구를 지킨다.
+      // 버전 저장 화면(TestCaseForm)이 이 문구를 보여 준다.
+      log.warn("수동 버전 생성 요청 오류: testCaseId={}, error={}", testCaseId, e.getMessage());
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(version));
   }
 
   // ============ 버전 복원 API ============
@@ -156,21 +113,15 @@ public class TestCaseVersionController {
   @Operation(summary = "버전 복원", description = "특정 버전을 현재 버전으로 복원합니다.")
   public ResponseEntity<ApiResponse<TestCaseVersionDto>> restoreVersion(
       @Parameter(description = "버전 ID") @PathVariable String versionId) {
-
+    TestCaseVersionDto restoredVersion;
     try {
-      TestCaseVersionDto restoredVersion = versionService.restoreVersion(versionId);
-      return ResponseEntity.ok(ApiResponse.success(restoredVersion));
+      restoredVersion = versionService.restoreVersion(versionId);
     } catch (IllegalArgumentException e) {
+      // 요청 값 오류(버전 없음 등). 원래 400 과 문구를 지킨다.
       log.warn("버전 복원 요청 오류: versionId={}, error={}", versionId, e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.<TestCaseVersionDto>error(e.getMessage()));
-    } catch (Exception e) {
-      log.error("버전 복원 실패: versionId={}, error={}", versionId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<TestCaseVersionDto>error(
-                  "Failed to restore version: " + e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(restoredVersion));
   }
 
   // ============ 버전 비교 API ============
@@ -183,30 +134,19 @@ public class TestCaseVersionController {
   public ResponseEntity<ApiResponse<Map<String, Object>>> compareVersions(
       @Parameter(description = "첫 번째 버전 ID") @PathVariable String versionId1,
       @Parameter(description = "두 번째 버전 ID") @PathVariable String versionId2) {
-
+    Map<String, Object> comparison;
     try {
-      Map<String, Object> comparison = versionService.compareVersions(versionId1, versionId2);
-      return ResponseEntity.ok(ApiResponse.success(comparison));
+      comparison = versionService.compareVersions(versionId1, versionId2);
     } catch (IllegalArgumentException e) {
+      // 요청 값 오류(버전 없음 등). 원래 400 과 문구를 지킨다.
       log.warn(
           "버전 비교 요청 오류: versionId1={}, versionId2={}, error={}",
           versionId1,
           versionId2,
           e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.<Map<String, Object>>error(e.getMessage()));
-    } catch (Exception e) {
-      log.error(
-          "버전 비교 실패: versionId1={}, versionId2={}, error={}",
-          versionId1,
-          versionId2,
-          e.getMessage(),
-          e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<Map<String, Object>>error(
-                  "Failed to compare versions: " + e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+    return ResponseEntity.ok(ApiResponse.success(comparison));
   }
 
   // ============ 버전 관리 유틸리티 API ============
@@ -217,21 +157,9 @@ public class TestCaseVersionController {
   public ResponseEntity<ApiResponse<Integer>> cleanupOldVersions(
       @Parameter(description = "테스트케이스 ID") @PathVariable String testCaseId,
       @Parameter(description = "유지할 버전 개수") @RequestParam(defaultValue = "10") int keepCount) {
-
-    try {
-      int deletedCount = versionService.cleanupOldVersions(testCaseId, keepCount);
-      return ResponseEntity.ok(
-          ApiResponse.success(deletedCount, "오래된 버전 정리 완료: " + deletedCount + "개 버전 삭제"));
-    } catch (Exception e) {
-      log.error(
-          "오래된 버전 정리 실패: testCaseId={}, keepCount={}, error={}",
-          testCaseId,
-          keepCount,
-          e.getMessage(),
-          e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.<Integer>error("Failed to clean up old versions: " + e.getMessage()));
-    }
+    int deletedCount = versionService.cleanupOldVersions(testCaseId, keepCount);
+    return ResponseEntity.ok(
+        ApiResponse.success(deletedCount, "오래된 버전 정리 완료: " + deletedCount + "개 버전 삭제"));
   }
 
   // 프로젝트를 가리지 않고 전체 드래프트를 지우므로 시스템 관리자만 허용한다.
@@ -240,19 +168,11 @@ public class TestCaseVersionController {
   @Operation(summary = "임시 버전 정리", description = "지정된 날짜 이전의 임시 버전들을 삭제합니다.")
   public ResponseEntity<ApiResponse<Integer>> cleanupDraftVersions(
       @Parameter(description = "기준 날짜 (YYYY-MM-DDTHH:MM:SS)") @RequestParam String cutoffDate) {
-
-    try {
-      LocalDateTime cutoff = LocalDateTime.parse(cutoffDate);
-      int deletedCount = versionService.cleanupDraftVersions(cutoff);
-      return ResponseEntity.ok(
-          ApiResponse.success(deletedCount, "임시 버전 정리 완료: " + deletedCount + "개 버전 삭제"));
-    } catch (Exception e) {
-      log.error("임시 버전 정리 실패: cutoffDate={}, error={}", cutoffDate, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              ApiResponse.<Integer>error(
-                  "Failed to clean up temporary versions: " + e.getMessage()));
-    }
+    // 날짜 형식이 틀리면 원래처럼 500 이다(DateTimeParseException). 400 이 맞지만 동작 변경이라 그대로 둔다.
+    LocalDateTime cutoff = LocalDateTime.parse(cutoffDate);
+    int deletedCount = versionService.cleanupDraftVersions(cutoff);
+    return ResponseEntity.ok(
+        ApiResponse.success(deletedCount, "임시 버전 정리 완료: " + deletedCount + "개 버전 삭제"));
   }
 
   // ============ 헬스체크 API ============
@@ -260,19 +180,12 @@ public class TestCaseVersionController {
   @GetMapping("/health")
   @Operation(summary = "버전 관리 시스템 헬스체크", description = "버전 관리 시스템의 상태를 확인합니다.")
   public ResponseEntity<ApiResponse<Map<String, Object>>> healthCheck() {
-    try {
-      Map<String, Object> health =
-          Map.of(
-              "status", "UP",
-              "timestamp", LocalDateTime.now(),
-              "version", "1.0.0",
-              "description", "테스트케이스 버전 관리 시스템");
-
-      return ResponseEntity.ok(ApiResponse.success(health));
-    } catch (Exception e) {
-      log.error("헬스체크 실패: error={}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(ApiResponse.<Map<String, Object>>error("Version management system error"));
-    }
+    Map<String, Object> health =
+        Map.of(
+            "status", "UP",
+            "timestamp", LocalDateTime.now(),
+            "version", "1.0.0",
+            "description", "테스트케이스 버전 관리 시스템");
+    return ResponseEntity.ok(ApiResponse.success(health));
   }
 }
