@@ -6,9 +6,9 @@ import com.testcase.testcasemanagement.model.AuditLog;
 import com.testcase.testcasemanagement.model.OrganizationUser.OrganizationRole;
 import com.testcase.testcasemanagement.model.ProjectUser.ProjectRole;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.CsvPermissionService;
 import com.testcase.testcasemanagement.service.PermissionConflictService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.service.UserPermissionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,7 +43,7 @@ public class UserPermissionController {
 
   @Autowired private PermissionConflictService permissionConflictService;
 
-  @Autowired private UserRepository userRepository;
+  @Autowired private UserAccountService userAccountService;
 
   /** 특정 사용자의 권한 정보 조회 */
   @Operation(summary = "특정 사용자의 권한 정보 조회", description = "특정 사용자가 가진 모든 조직 및 프로젝트 권한을 조회합니다.")
@@ -61,7 +61,7 @@ public class UserPermissionController {
     String username = authentication.getName();
     // username으로 User를 조회하여 userId (UUID) 획득
     User user =
-        userRepository
+        userAccountService
             .findByUsername(username)
             .orElseThrow(() -> new RuntimeException("User not found: " + username));
 
