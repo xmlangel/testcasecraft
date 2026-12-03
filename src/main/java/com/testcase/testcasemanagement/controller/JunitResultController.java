@@ -3,7 +3,9 @@
 package com.testcase.testcasemanagement.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.testcase.testcasemanagement.dto.ErrorResponse;
 import com.testcase.testcasemanagement.dto.JunitTestResultDto;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.*;
 import com.testcase.testcasemanagement.service.JunitAsyncProcessingService;
 import com.testcase.testcasemanagement.service.JunitResultService;
@@ -11,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,11 +27,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 /** ICT-203: JUnit XML 테스트 결과 업로드 및 관리 API */
 @RestController
@@ -60,7 +65,8 @@ public class JunitResultController {
       @Parameter(description = "설명") @RequestParam(value = "description", required = false)
           String description,
       Authentication authentication,
-      HttpServletRequest request) {
+      HttpServletRequest request)
+      throws JunitResultService.JunitProcessingException {
 
     logger.info(
         "JUnit XML 파일 업로드 요청 - 파일: {}, 프로젝트: {}, 사용자: {}",
@@ -70,87 +76,65 @@ public class JunitResultController {
 
     Map<String, Object> response = new HashMap<>();
 
-    try {
-      // 파일 유효성 기본 검증
-      if (file.isEmpty()) {
-        response.put("success", false);
-        response.put("error", "The uploaded file is empty.");
-        return ResponseEntity.badRequest().body(response);
-      }
-
-      if (!isValidXmlFile(file)) {
-        response.put("success", false);
-        response.put("error", "Only XML files can be uploaded.");
-        return ResponseEntity.badRequest().body(response);
-      }
-
-      // 파일 크기에 따른 처리 방식 결정
-      boolean isLargeFile = file.getSize() > largeFileSizeThreshold;
-
-      if (isLargeFile) {
-        logger.info("대용량 파일 감지 - 비동기 처리 시작: {}MB", file.getSize() / 1024 / 1024);
-
-        // 비동기 처리를 위한 기본 엔티티 생성
-        JunitTestResult testResult =
-            junitResultService.createInitialTestResult(
-                file, projectId, authentication.getName(), executionName, description);
-
-        // 비동기 처리 시작
-        CompletableFuture<JunitTestResult> futureResult =
-            asyncProcessingService.processLargeJunitFileAsync(
-                testResult.getId(), testResult.getOriginalFilePath(), testResult.getUploadedBy());
-
-        // 즉시 응답 (처리 중 상태)
-        response.put("success", true);
-        response.put("message", "대용량 파일 업로드 완료. 백그라운드에서 처리 중입니다.");
-        response.put("testResultId", testResult.getId());
-        response.put("fileName", testResult.getFileName());
-        response.put("status", "PROCESSING");
-        response.put("isAsync", true);
-        response.put("estimatedProcessingTime", estimateProcessingTime(file.getSize()));
-        response.put("uploadedAt", testResult.getUploadedAt());
-
-      } else {
-        // 일반 동기 처리
-        JunitTestResult testResult =
-            junitResultService.uploadAndProcessJunitXml(
-                file, projectId, authentication.getName(), executionName, description);
-
-        // 성공 응답
-        response.put("success", true);
-        response.put("message", "JUnit XML 파일이 성공적으로 업로드되고 처리되었습니다.");
-        response.put("testResultId", testResult.getId());
-        response.put("fileName", testResult.getFileName());
-        response.put("totalTests", testResult.getTotalTests());
-        response.put("failures", testResult.getFailures());
-        response.put("errors", testResult.getErrors());
-        response.put("skipped", testResult.getSkipped());
-        response.put("successRate", testResult.getSuccessRate());
-        response.put("status", testResult.getStatus().name());
-        response.put("isAsync", false);
-        response.put("uploadedAt", testResult.getUploadedAt());
-      }
-
-      logger.info("JUnit XML 파일 업로드 성공 - ID: {}", response.get("testResultId"));
-
-      return ResponseEntity.ok(response);
-
-    } catch (JunitResultService.JunitProcessingException e) {
-      logger.error("JUnit XML 파일 처리 실패: {}", e.getMessage(), e);
-
-      response.put("success", false);
-      response.put("error", "An error occurred while processing the file: " + e.getMessage());
-
-      return ResponseEntity.status(500).body(response);
-
-    } catch (Exception e) {
-      logger.error("예상치 못한 오류 발생: {}", e.getMessage(), e);
-
-      response.put("success", false);
-      response.put("error", "An internal server error occurred.");
-
-      return ResponseEntity.status(500).body(response);
+    // 파일 유효성 기본 검증
+    if (file.isEmpty()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The uploaded file is empty.");
     }
+
+    if (!isValidXmlFile(file)) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only XML files can be uploaded.");
+    }
+
+    // 파일 크기에 따른 처리 방식 결정
+    boolean isLargeFile = file.getSize() > largeFileSizeThreshold;
+
+    if (isLargeFile) {
+      logger.info("대용량 파일 감지 - 비동기 처리 시작: {}MB", file.getSize() / 1024 / 1024);
+
+      // 비동기 처리를 위한 기본 엔티티 생성
+      JunitTestResult testResult =
+          junitResultService.createInitialTestResult(
+              file, projectId, authentication.getName(), executionName, description);
+
+      // 비동기 처리 시작
+      CompletableFuture<JunitTestResult> futureResult =
+          asyncProcessingService.processLargeJunitFileAsync(
+              testResult.getId(), testResult.getOriginalFilePath(), testResult.getUploadedBy());
+
+      // 즉시 응답 (처리 중 상태)
+      response.put("success", true);
+      response.put("message", "대용량 파일 업로드 완료. 백그라운드에서 처리 중입니다.");
+      response.put("testResultId", testResult.getId());
+      response.put("fileName", testResult.getFileName());
+      response.put("status", "PROCESSING");
+      response.put("isAsync", true);
+      response.put("estimatedProcessingTime", estimateProcessingTime(file.getSize()));
+      response.put("uploadedAt", testResult.getUploadedAt());
+
+    } else {
+      // 일반 동기 처리
+      JunitTestResult testResult =
+          junitResultService.uploadAndProcessJunitXml(
+              file, projectId, authentication.getName(), executionName, description);
+
+      // 성공 응답
+      response.put("success", true);
+      response.put("message", "JUnit XML 파일이 성공적으로 업로드되고 처리되었습니다.");
+      response.put("testResultId", testResult.getId());
+      response.put("fileName", testResult.getFileName());
+      response.put("totalTests", testResult.getTotalTests());
+      response.put("failures", testResult.getFailures());
+      response.put("errors", testResult.getErrors());
+      response.put("skipped", testResult.getSkipped());
+      response.put("successRate", testResult.getSuccessRate());
+      response.put("status", testResult.getStatus().name());
+      response.put("isAsync", false);
+      response.put("uploadedAt", testResult.getUploadedAt());
+    }
+
+    logger.info("JUnit XML 파일 업로드 성공 - ID: {}", response.get("testResultId"));
+
+    return ResponseEntity.ok(response);
   }
 
   /** 프로젝트별 테스트 결과 목록 조회 */
@@ -159,88 +143,56 @@ public class JunitResultController {
   @PreAuthorize(
       "(hasRole('ADMIN') or hasRole('TESTER') or hasRole('USER'))"
           + " and @projectSecurityService.canAccessProject(#projectId)")
-  public ResponseEntity<Map<String, Object>> getTestResultsByProject(
+  public ResponseEntity<PagedResult> getTestResultsByProject(
       @PathVariable String projectId,
       @RequestParam(value = "page", defaultValue = "0") int page,
       @RequestParam(value = "size", defaultValue = "20") int size,
       Authentication authentication) {
 
-    try {
-      Pageable pageable = PageRequest.of(page, size);
-      Page<JunitTestResult> testResults =
-          junitResultService.getTestResultsByProject(projectId, pageable);
+    Pageable pageable = PageRequest.of(page, size);
+    Page<JunitTestResult> testResults =
+        junitResultService.getTestResultsByProject(projectId, pageable);
 
-      // Entity to DTO 변환
-      List<JunitTestResultDto> dtoList =
-          testResults.getContent().stream()
-              .map(
-                  entity -> {
-                    JunitTestResultDto dto = JunitTestResultDto.fromEntity(entity);
-                    if (entity.getTestPlanId() != null) {
-                      dto.setTestPlanName(
-                          junitResultService.getTestPlanName(entity.getTestPlanId()));
-                    }
-                    dto.setNotesCount(junitResultService.getNotesCountByTestResult(entity.getId()));
-                    return dto;
-                  })
-              .toList();
+    // Entity to DTO 변환
+    List<JunitTestResultDto> dtoList =
+        testResults.getContent().stream()
+            .map(
+                entity -> {
+                  JunitTestResultDto dto = JunitTestResultDto.fromEntity(entity);
+                  if (entity.getTestPlanId() != null) {
+                    dto.setTestPlanName(junitResultService.getTestPlanName(entity.getTestPlanId()));
+                  }
+                  dto.setNotesCount(junitResultService.getNotesCountByTestResult(entity.getId()));
+                  return dto;
+                })
+            .toList();
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", dtoList);
-      response.put("totalElements", testResults.getTotalElements());
-      response.put("totalPages", testResults.getTotalPages());
-      response.put("currentPage", page);
-      response.put("size", size);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 결과 목록 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test result list.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(
+        new PagedResult(
+            true,
+            dtoList,
+            testResults.getTotalElements(),
+            testResults.getTotalPages(),
+            page,
+            size));
   }
 
   /** 테스트 결과 상세 조회 */
   @GetMapping("/{testResultId}")
   @PreAuthorize("@projectSecurityService.canAccessJunitResult(#testResultId)")
   @Operation(summary = "테스트 결과 상세 조회", description = "특정 테스트 결과의 상세 정보를 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getTestResultDetail(
-      @PathVariable String testResultId) {
+  public ResponseEntity<TestResultResult> getTestResultDetail(@PathVariable String testResultId) {
 
-    try {
-      Optional<JunitTestResult> testResult = junitResultService.getTestResultById(testResultId);
+    Optional<JunitTestResult> testResult = junitResultService.getTestResultById(testResultId);
 
-      if (testResult.isEmpty()) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", false);
-        response.put("error", "Test result not found.");
-        return ResponseEntity.notFound().build();
-      }
-
-      // Entity to DTO 변환
-      JunitTestResultDto dto = JunitTestResultDto.fromEntity(testResult.get());
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("testResult", dto);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 결과 상세 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test result.");
-
-      return ResponseEntity.status(500).body(response);
+    if (testResult.isEmpty()) {
+      throw new ResourceNotFoundException("Test result not found.");
     }
+
+    // Entity to DTO 변환
+    JunitTestResultDto dto = JunitTestResultDto.fromEntity(testResult.get());
+
+    return ResponseEntity.ok(new TestResultResult(true, dto));
   }
 
   /** 테스트 스위트 목록 조회 */
@@ -250,94 +202,53 @@ public class JunitResultController {
   @Operation(
       summary = "결과에 연결된 테스트케이스",
       description = "이 JUnit 결과의 케이스를 연결한 테스트케이스 목록을 조회합니다. (역방향)")
-  public ResponseEntity<Map<String, Object>> getLinkedTestCases(@PathVariable String testResultId) {
-    try {
-      List<Map<String, Object>> content =
-          junitResultService.getLinkedTestCasesByResult(testResultId);
+  public ResponseEntity<ContentCountResult> getLinkedTestCases(@PathVariable String testResultId) {
+    List<Map<String, Object>> content = junitResultService.getLinkedTestCasesByResult(testResultId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", content);
-      response.put("count", content.size());
-      return ResponseEntity.ok(response);
-    } catch (Exception e) {
-      logger.error("연결된 테스트케이스 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve linked test cases.");
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new ContentCountResult(true, content, content.size()));
   }
 
   @GetMapping("/{testResultId}/suites")
   @PreAuthorize("@projectSecurityService.canAccessJunitResult(#testResultId)")
   @Operation(summary = "테스트 스위트 목록", description = "테스트 결과에 포함된 스위트 목록을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getTestSuites(@PathVariable String testResultId) {
+  public ResponseEntity<TestSuitesResult> getTestSuites(@PathVariable String testResultId) {
 
-    try {
-      List<JunitTestSuite> testSuites = junitResultService.getTestSuitesByResult(testResultId);
+    List<JunitTestSuite> testSuites = junitResultService.getTestSuitesByResult(testResultId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("testSuites", testSuites);
-      response.put("count", testSuites.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 스위트 목록 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test suite list.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new TestSuitesResult(true, testSuites, testSuites.size()));
   }
 
   /** 테스트 케이스 목록 조회 */
   @GetMapping("/suites/{testSuiteId}/cases")
   @PreAuthorize("@projectSecurityService.canAccessJunitSuite(#testSuiteId)")
   @Operation(summary = "테스트 케이스 목록", description = "테스트 스위트에 포함된 케이스 목록을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getTestCases(
+  public ResponseEntity<PagedResult> getTestCases(
       @PathVariable String testSuiteId,
       @RequestParam(value = "page", defaultValue = "0") int page,
       @RequestParam(value = "size", defaultValue = "50") int size,
       @RequestParam(value = "status", required = false) String status) {
 
-    try {
-      JunitTestStatus testStatus = null;
-      if (status != null && !status.isEmpty() && !"ALL".equalsIgnoreCase(status)) {
-        try {
-          testStatus = JunitTestStatus.valueOf(status.toUpperCase());
-        } catch (IllegalArgumentException e) {
-          logger.warn("잘못된 상태 값 무시됨: {}", status);
-        }
+    JunitTestStatus testStatus = null;
+    if (status != null && !status.isEmpty() && !"ALL".equalsIgnoreCase(status)) {
+      try {
+        testStatus = JunitTestStatus.valueOf(status.toUpperCase());
+      } catch (IllegalArgumentException e) {
+        logger.warn("잘못된 상태 값 무시됨: {}", status);
       }
-
-      Pageable pageable = PageRequest.of(page, size);
-      Page<JunitTestCase> testCases =
-          junitResultService.getTestCasesBySuite(testSuiteId, testStatus, pageable);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", testCases.getContent());
-      response.put("totalElements", testCases.getTotalElements());
-      response.put("totalPages", testCases.getTotalPages());
-      response.put("currentPage", page);
-      response.put("size", size);
-
-      return ResponseEntity.ok(response);
-    } catch (Exception e) {
-      logger.error("테스트 케이스 목록 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test case list.");
-
-      return ResponseEntity.status(500).body(response);
     }
+
+    Pageable pageable = PageRequest.of(page, size);
+    Page<JunitTestCase> testCases =
+        junitResultService.getTestCasesBySuite(testSuiteId, testStatus, pageable);
+
+    return ResponseEntity.ok(
+        new PagedResult(
+            true,
+            testCases.getContent(),
+            testCases.getTotalElements(),
+            testCases.getTotalPages(),
+            page,
+            size));
   }
 
   /** 자동화 연결 선택기 관련 상한 (대량 IN 절·대량 페이지 요청 방지) */
@@ -351,39 +262,23 @@ public class JunitResultController {
   @Operation(
       summary = "프로젝트 JUnit 케이스 검색",
       description = "특정 프로젝트의 JUnit 개별 테스트 케이스를 검색합니다. (테스트케이스 자동화 연결 선택기용)")
-  public ResponseEntity<Map<String, Object>> searchProjectTestCases(
+  public ResponseEntity<PagedResult> searchProjectTestCases(
       @PathVariable String projectId,
       @RequestParam(value = "search", required = false) String search,
       @RequestParam(value = "page", defaultValue = "0") int page,
       @RequestParam(value = "size", defaultValue = "50") int size) {
 
-    try {
-      int cappedSize = Math.min(Math.max(size, 1), MAX_LINK_PICKER_PAGE_SIZE);
-      Pageable pageable = PageRequest.of(page, cappedSize);
-      Page<JunitTestCase> cases =
-          junitResultService.searchTestCasesByProject(projectId, search, pageable);
+    int cappedSize = Math.min(Math.max(size, 1), MAX_LINK_PICKER_PAGE_SIZE);
+    Pageable pageable = PageRequest.of(page, cappedSize);
+    Page<JunitTestCase> cases =
+        junitResultService.searchTestCasesByProject(projectId, search, pageable);
 
-      List<Map<String, Object>> content =
-          cases.getContent().stream().map(JunitResultController::toCaseSummary).toList();
+    List<Map<String, Object>> content =
+        cases.getContent().stream().map(JunitResultController::toCaseSummary).toList();
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", content);
-      response.put("totalElements", cases.getTotalElements());
-      response.put("totalPages", cases.getTotalPages());
-      response.put("currentPage", page);
-      response.put("size", cappedSize);
-
-      return ResponseEntity.ok(response);
-    } catch (Exception e) {
-      logger.error("프로젝트 JUnit 케이스 검색 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to search JUnit cases.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(
+        new PagedResult(
+            true, content, cases.getTotalElements(), cases.getTotalPages(), page, cappedSize));
   }
 
   /** ID 목록으로 JUnit 케이스 요약 조회 (연결된 케이스 표시용, 프로젝트 스코프) */
@@ -392,33 +287,20 @@ public class JunitResultController {
   @Operation(
       summary = "JUnit 케이스 요약 (ID 목록)",
       description = "프로젝트 범위에서 ID 목록에 해당하는 JUnit 케이스 요약을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getTestCasesByIds(
+  public ResponseEntity<ContentResult> getTestCasesByIds(
       @PathVariable String projectId,
       @RequestParam(value = "ids", required = false) List<String> ids) {
-    try {
-      // 대량 IN 절 방지: 상한 초과분은 잘라낸다
-      List<String> cappedIds =
-          (ids != null && ids.size() > MAX_LINK_PICKER_IDS)
-              ? ids.subList(0, MAX_LINK_PICKER_IDS)
-              : ids;
-      List<Map<String, Object>> content =
-          junitResultService.getTestCasesByIds(projectId, cappedIds).stream()
-              .map(JunitResultController::toCaseSummary)
-              .toList();
+    // 대량 IN 절 방지: 상한 초과분은 잘라낸다
+    List<String> cappedIds =
+        (ids != null && ids.size() > MAX_LINK_PICKER_IDS)
+            ? ids.subList(0, MAX_LINK_PICKER_IDS)
+            : ids;
+    List<Map<String, Object>> content =
+        junitResultService.getTestCasesByIds(projectId, cappedIds).stream()
+            .map(JunitResultController::toCaseSummary)
+            .toList();
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", content);
-      return ResponseEntity.ok(response);
-    } catch (Exception e) {
-      logger.error("JUnit 케이스 요약 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve JUnit cases.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new ContentResult(true, content));
   }
 
   /** JUnit 케이스를 선택기 표시용 경량 요약(Map)으로 변환 (지연 로딩 관계 노출 방지) */
@@ -440,138 +322,74 @@ public class JunitResultController {
   @GetMapping("/{testResultId}/failed-cases")
   @PreAuthorize("@projectSecurityService.canAccessJunitResult(#testResultId)")
   @Operation(summary = "실패한 테스트 케이스", description = "실패한 테스트 케이스만 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getFailedTestCases(@PathVariable String testResultId) {
+  public ResponseEntity<FailedCasesResult> getFailedTestCases(@PathVariable String testResultId) {
 
-    try {
-      List<JunitTestCase> failedCases = junitResultService.getFailedTestCases(testResultId);
+    List<JunitTestCase> failedCases = junitResultService.getFailedTestCases(testResultId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("failedCases", failedCases);
-      response.put("count", failedCases.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("실패한 테스트 케이스 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve failed test cases.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new FailedCasesResult(true, failedCases, failedCases.size()));
   }
 
   /** 가장 느린 테스트 케이스 조회 */
   @GetMapping("/{testResultId}/slowest-cases")
   @PreAuthorize("@projectSecurityService.canAccessJunitResult(#testResultId)")
   @Operation(summary = "가장 느린 테스트 케이스", description = "실행 시간이 가장 긴 테스트 케이스들을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getSlowestTestCases(
+  public ResponseEntity<SlowestCasesResult> getSlowestTestCases(
       @PathVariable String testResultId,
       @RequestParam(value = "limit", defaultValue = "10") int limit) {
 
-    try {
-      List<JunitTestCase> slowestCases =
-          junitResultService.getSlowestTestCases(testResultId, limit);
+    List<JunitTestCase> slowestCases = junitResultService.getSlowestTestCases(testResultId, limit);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("slowestCases", slowestCases);
-      response.put("count", slowestCases.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("가장 느린 테스트 케이스 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve slowest test cases.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new SlowestCasesResult(true, slowestCases, slowestCases.size()));
   }
 
   /** 테스트 케이스 편집 */
   @PutMapping("/cases/{testCaseId}")
   @PreAuthorize("@projectSecurityService.canModifyJunitCase(#testCaseId)")
   @Operation(summary = "테스트 케이스 편집", description = "테스트 케이스의 사용자 편집 정보를 업데이트합니다.")
-  public ResponseEntity<Map<String, Object>> updateTestCase(
+  public ResponseEntity<TestCaseUpdateResult> updateTestCase(
       @PathVariable String testCaseId,
       @RequestBody Map<String, Object> updateData,
       Authentication authentication) {
 
-    try {
-      String userTitle = (String) updateData.get("userTitle");
-      String userDescription = (String) updateData.get("userDescription");
-      String userNotes = (String) updateData.get("userNotes");
-      String tags = (String) updateData.get("tags");
-      String priority = (String) updateData.get("priority");
+    String userTitle = (String) updateData.get("userTitle");
+    String userDescription = (String) updateData.get("userDescription");
+    String userNotes = (String) updateData.get("userNotes");
+    String tags = (String) updateData.get("tags");
+    String priority = (String) updateData.get("priority");
 
-      JunitTestStatus userStatus = null;
-      if (updateData.get("userStatus") != null) {
-        userStatus = JunitTestStatus.valueOf((String) updateData.get("userStatus"));
-      }
-
-      JunitTestCase updatedTestCase =
-          junitResultService.updateTestCase(
-              testCaseId,
-              userTitle,
-              userDescription,
-              userNotes,
-              userStatus,
-              tags,
-              priority,
-              authentication.getName());
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("message", "테스트 케이스가 성공적으로 업데이트되었습니다.");
-      response.put("testCase", updatedTestCase);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 케이스 업데이트 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to update test case.");
-
-      return ResponseEntity.status(500).body(response);
+    JunitTestStatus userStatus = null;
+    if (updateData.get("userStatus") != null) {
+      userStatus = JunitTestStatus.valueOf((String) updateData.get("userStatus"));
     }
+
+    JunitTestCase updatedTestCase =
+        junitResultService.updateTestCase(
+            testCaseId,
+            userTitle,
+            userDescription,
+            userNotes,
+            userStatus,
+            tags,
+            priority,
+            authentication.getName());
+
+    return ResponseEntity.ok(
+        new TestCaseUpdateResult(true, "테스트 케이스가 성공적으로 업데이트되었습니다.", updatedTestCase));
   }
 
   /** 테스트 결과 삭제 */
   @DeleteMapping("/{testResultId}")
   @PreAuthorize("@projectSecurityService.canModifyJunitResult(#testResultId)")
   @Operation(summary = "테스트 결과 삭제", description = "테스트 결과와 관련된 모든 데이터를 삭제합니다.")
-  public ResponseEntity<Map<String, Object>> deleteTestResult(
+  public ResponseEntity<MessageResult> deleteTestResult(
       @PathVariable String testResultId, Authentication authentication) {
 
-    try {
-      boolean deleted = junitResultService.deleteTestResult(testResultId);
+    boolean deleted = junitResultService.deleteTestResult(testResultId);
 
-      Map<String, Object> response = new HashMap<>();
-      if (deleted) {
-        response.put("success", true);
-        response.put("message", "테스트 결과가 성공적으로 삭제되었습니다.");
-        return ResponseEntity.ok(response);
-      } else {
-        response.put("success", false);
-        response.put("error", "Test result not found.");
-        return ResponseEntity.notFound().build();
-      }
-
-    } catch (Exception e) {
-      logger.error("테스트 결과 삭제 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to delete test result.");
-
-      return ResponseEntity.status(500).body(response);
+    if (deleted) {
+      return ResponseEntity.ok(new MessageResult(true, "테스트 결과가 성공적으로 삭제되었습니다."));
+    } else {
+      throw new ResourceNotFoundException("Test result not found.");
     }
   }
 
@@ -582,78 +400,51 @@ public class JunitResultController {
   public ResponseEntity<Map<String, Object>> getProcessingProgress(
       @PathVariable String testResultId) {
 
-    try {
-      JunitAsyncProcessingService.ProcessingProgress progress =
-          asyncProcessingService.getProcessingProgress(testResultId);
+    JunitAsyncProcessingService.ProcessingProgress progress =
+        asyncProcessingService.getProcessingProgress(testResultId);
 
-      Map<String, Object> response = new HashMap<>();
+    Map<String, Object> response = new HashMap<>();
 
-      if (progress != null) {
-        response.put("success", true);
-        response.put("testResultId", testResultId);
-        response.put("progressPercentage", progress.getProgressPercentage());
-        response.put("currentStep", progress.getCurrentStep());
-        response.put("totalSteps", progress.getTotalSteps());
-        response.put("statusMessage", progress.getStatusMessage());
-        response.put("isCompleted", progress.isCompleted());
-        response.put("isFailed", progress.isFailed());
-        response.put("lastUpdated", progress.getLastUpdated());
+    if (progress != null) {
+      response.put("success", true);
+      response.put("testResultId", testResultId);
+      response.put("progressPercentage", progress.getProgressPercentage());
+      response.put("currentStep", progress.getCurrentStep());
+      response.put("totalSteps", progress.getTotalSteps());
+      response.put("statusMessage", progress.getStatusMessage());
+      response.put("isCompleted", progress.isCompleted());
+      response.put("isFailed", progress.isFailed());
+      response.put("lastUpdated", progress.getLastUpdated());
 
-        // 파싱 세부 진행률 (파싱 단계에서만)
-        if (progress.getCurrentStep() == 2 && progress.getParsingTotal() > 0) {
-          response.put(
-              "parsingProgress",
-              Map.of(
-                  "current", progress.getParsingCurrent(),
-                  "total", progress.getParsingTotal()));
-        }
-      } else {
-        // 진행률 정보가 없으면 완료된 것으로 간주
-        response.put("success", true);
-        response.put("testResultId", testResultId);
-        response.put("progressPercentage", 100.0);
-        response.put("isCompleted", true);
-        response.put("statusMessage", "처리 완료");
+      // 파싱 세부 진행률 (파싱 단계에서만)
+      if (progress.getCurrentStep() == 2 && progress.getParsingTotal() > 0) {
+        response.put(
+            "parsingProgress",
+            Map.of(
+                "current", progress.getParsingCurrent(),
+                "total", progress.getParsingTotal()));
       }
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("진행률 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve progress.");
-
-      return ResponseEntity.status(500).body(response);
+    } else {
+      // 진행률 정보가 없으면 완료된 것으로 간주
+      response.put("success", true);
+      response.put("testResultId", testResultId);
+      response.put("progressPercentage", 100.0);
+      response.put("isCompleted", true);
+      response.put("statusMessage", "처리 완료");
     }
+
+    return ResponseEntity.ok(response);
   }
 
   /** 모든 활성 처리 작업 조회 */
   @GetMapping("/active-processing")
   @Operation(summary = "활성 처리 작업 조회", description = "현재 처리 중인 모든 JUnit 파일의 진행률을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getActiveProcessing(Authentication authentication) {
+  public ResponseEntity<ActiveProcessingResult> getActiveProcessing(Authentication authentication) {
 
-    try {
-      Map<String, JunitAsyncProcessingService.ProcessingProgress> allProgress =
-          asyncProcessingService.getAllProcessingProgress();
+    Map<String, JunitAsyncProcessingService.ProcessingProgress> allProgress =
+        asyncProcessingService.getAllProcessingProgress();
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("activeCount", allProgress.size());
-      response.put("processingTasks", allProgress);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("활성 처리 작업 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve active processing jobs.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new ActiveProcessingResult(true, allProgress.size(), allProgress));
   }
 
   /** 파일 크기 기반 예상 처리 시간 계산 */
@@ -679,29 +470,13 @@ public class JunitResultController {
   @PreAuthorize(
       "(hasRole('ADMIN') or hasRole('TESTER') or hasRole('USER'))"
           + " and @projectSecurityService.canAccessProject(#projectId)")
-  public ResponseEntity<Map<String, Object>> getProjectJunitSummary(
+  public ResponseEntity<ProjectSummaryResult> getProjectJunitSummary(
       @PathVariable String projectId, Authentication authentication) {
 
-    try {
-      // 프로젝트별 JUnit 결과 요약 통계 조회
-      Map<String, Object> summary = junitResultService.getProjectSummaryStatistics(projectId);
+    // 프로젝트별 JUnit 결과 요약 통계 조회
+    Map<String, Object> summary = junitResultService.getProjectSummaryStatistics(projectId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("projectId", projectId);
-      response.put("summary", summary);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("프로젝트 JUnit 요약 통계 조회 실패 - 프로젝트: {}, 오류: {}", projectId, e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve JUnit summary statistics.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new ProjectSummaryResult(true, projectId, summary));
   }
 
   /** 여러 프로젝트의 JUnit 요약 통계 배치 조회 (ICT-211) */
@@ -712,30 +487,14 @@ public class JunitResultController {
   @PreAuthorize(
       "(hasRole('ADMIN') or hasRole('TESTER') or hasRole('USER'))"
           + " and @projectSecurityService.canAccessProjects(#projectIds)")
-  public ResponseEntity<Map<String, Object>> getBatchProjectJunitSummary(
+  public ResponseEntity<BatchSummaryResult> getBatchProjectJunitSummary(
       @RequestBody List<String> projectIds, Authentication authentication) {
 
-    try {
-      // 배치로 여러 프로젝트의 JUnit 요약 통계 조회
-      Map<String, Map<String, Object>> batchSummary =
-          junitResultService.getBatchProjectSummaryStatistics(projectIds);
+    // 배치로 여러 프로젝트의 JUnit 요약 통계 조회
+    Map<String, Map<String, Object>> batchSummary =
+        junitResultService.getBatchProjectSummaryStatistics(projectIds);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("summaries", batchSummary);
-      response.put("count", batchSummary.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("배치 프로젝트 JUnit 요약 통계 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve batch JUnit summary statistics.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new BatchSummaryResult(true, batchSummary, batchSummary.size()));
   }
 
   /** JUnit 통계 조회 (대시보드용) */
@@ -757,66 +516,48 @@ public class JunitResultController {
         timeRange,
         authentication.getName());
 
-    try {
-      Map<String, Object> response = new HashMap<>();
+    Map<String, Object> response = new HashMap<>();
 
-      if (projectId != null && !projectId.trim().isEmpty()) {
-        // 특정 프로젝트의 통계 조회
-        Map<String, Object> projectSummary =
-            junitResultService.getProjectSummaryStatistics(projectId);
+    if (projectId != null && !projectId.trim().isEmpty()) {
+      // 특정 프로젝트의 통계 조회
+      Map<String, Object> projectSummary =
+          junitResultService.getProjectSummaryStatistics(projectId);
 
-        // 프론트엔드가 기대하는 형식으로 변환
-        response.put("success", true);
-        response.put("projectId", projectId);
-        response.put("timeRange", timeRange);
+      // 프론트엔드가 기대하는 형식으로 변환
+      response.put("success", true);
+      response.put("projectId", projectId);
+      response.put("timeRange", timeRange);
 
-        // 기존 summary 데이터에서 필요한 필드 추출 및 변환
-        if (projectSummary.containsKey("hasResults")
-            && (Boolean) projectSummary.get("hasResults")) {
-          // 실제 결과가 있는 경우
-          Integer totalPassed = calculateTotalPassed(projectId);
-          Integer totalFailed = calculateTotalFailed(projectId);
-          Integer totalErrors = calculateTotalErrors(projectId);
-          Integer totalSkipped = calculateTotalSkipped(projectId);
-          Integer totalTests = totalPassed + totalFailed + totalErrors + totalSkipped;
+      // 기존 summary 데이터에서 필요한 필드 추출 및 변환
+      if (projectSummary.containsKey("hasResults") && (Boolean) projectSummary.get("hasResults")) {
+        // 실제 결과가 있는 경우
+        Integer totalPassed = calculateTotalPassed(projectId);
+        Integer totalFailed = calculateTotalFailed(projectId);
+        Integer totalErrors = calculateTotalErrors(projectId);
+        Integer totalSkipped = calculateTotalSkipped(projectId);
+        Integer totalTests = totalPassed + totalFailed + totalErrors + totalSkipped;
 
-          // 프론트엔드가 기대하는 형식으로 데이터 제공
-          response.put("totalTests", totalTests);
-          response.put("failures", totalFailed);
-          response.put("errors", totalErrors);
-          response.put("skipped", totalSkipped);
+        // 프론트엔드가 기대하는 형식으로 데이터 제공
+        response.put("totalTests", totalTests);
+        response.put("failures", totalFailed);
+        response.put("errors", totalErrors);
+        response.put("skipped", totalSkipped);
 
-          // 성공률 계산
-          Double successRate = 0.0;
-          if (totalTests > 0) {
-            successRate = (double) totalPassed / totalTests * 100;
-          }
-          response.put("successRate", successRate);
-
-          // 추가 통계 (호환성을 위해 유지)
-          response.put("totalPassed", totalPassed);
-          response.put("totalFailed", totalFailed);
-          response.put("totalErrors", totalErrors);
-          response.put("totalSkipped", totalSkipped);
-          response.put("averageSuccessRate", projectSummary.get("averageSuccessRate"));
-        } else {
-          // 결과가 없는 경우 기본값
-          response.put("totalTests", 0);
-          response.put("failures", 0);
-          response.put("errors", 0);
-          response.put("skipped", 0);
-          response.put("successRate", 0.0);
-          response.put("totalPassed", 0);
-          response.put("totalFailed", 0);
-          response.put("totalErrors", 0);
-          response.put("totalSkipped", 0);
-          response.put("averageSuccessRate", 0.0);
+        // 성공률 계산
+        Double successRate = 0.0;
+        if (totalTests > 0) {
+          successRate = (double) totalPassed / totalTests * 100;
         }
+        response.put("successRate", successRate);
 
+        // 추가 통계 (호환성을 위해 유지)
+        response.put("totalPassed", totalPassed);
+        response.put("totalFailed", totalFailed);
+        response.put("totalErrors", totalErrors);
+        response.put("totalSkipped", totalSkipped);
+        response.put("averageSuccessRate", projectSummary.get("averageSuccessRate"));
       } else {
-        // 전체 통계 조회 (프로젝트 ID가 없는 경우)
-        response.put("success", true);
-        response.put("timeRange", timeRange);
+        // 결과가 없는 경우 기본값
         response.put("totalTests", 0);
         response.put("failures", 0);
         response.put("errors", 0);
@@ -829,17 +570,23 @@ public class JunitResultController {
         response.put("averageSuccessRate", 0.0);
       }
 
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("JUnit 통계 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve statistics data.");
-
-      return ResponseEntity.status(500).body(response);
+    } else {
+      // 전체 통계 조회 (프로젝트 ID가 없는 경우)
+      response.put("success", true);
+      response.put("timeRange", timeRange);
+      response.put("totalTests", 0);
+      response.put("failures", 0);
+      response.put("errors", 0);
+      response.put("skipped", 0);
+      response.put("successRate", 0.0);
+      response.put("totalPassed", 0);
+      response.put("totalFailed", 0);
+      response.put("totalErrors", 0);
+      response.put("totalSkipped", 0);
+      response.put("averageSuccessRate", 0.0);
     }
+
+    return ResponseEntity.ok(response);
   }
 
   /** 프로젝트별 총 통과 테스트 수 계산 */
@@ -913,32 +660,21 @@ public class JunitResultController {
       @PathVariable String testCaseId) {
     logger.info("이전 테스트 케이스 노트 조회 - ID: {}", testCaseId);
 
-    try {
-      Map<String, Object> previousNoteInfo = junitResultService.getPreviousTestCaseNote(testCaseId);
+    Map<String, Object> previousNoteInfo = junitResultService.getPreviousTestCaseNote(testCaseId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
+    Map<String, Object> response = new HashMap<>();
+    response.put("success", true);
 
-      if (previousNoteInfo != null) {
-        response.put("hasNotes", true);
-        response.put("previousNotes", previousNoteInfo.get("userNotes"));
-        response.put("executionName", previousNoteInfo.get("executionName"));
-        response.put("uploadedAt", previousNoteInfo.get("uploadedAt"));
-      } else {
-        response.put("hasNotes", false);
-      }
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("이전 테스트 케이스 노트 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve previous notes.");
-
-      return ResponseEntity.status(500).body(response);
+    if (previousNoteInfo != null) {
+      response.put("hasNotes", true);
+      response.put("previousNotes", previousNoteInfo.get("userNotes"));
+      response.put("executionName", previousNoteInfo.get("executionName"));
+      response.put("uploadedAt", previousNoteInfo.get("uploadedAt"));
+    } else {
+      response.put("hasNotes", false);
     }
+
+    return ResponseEntity.ok(response);
   }
 
   /** ICT-337: 테스트 케이스 상세 정보 조회 (tracelog, testbody 포함) */
@@ -951,185 +687,139 @@ public class JunitResultController {
 
     logger.info("테스트 케이스 상세 정보 조회 - ID: {}", testCaseId);
 
-    try {
-      Optional<JunitTestCase> testCase = junitResultService.getTestCaseById(testCaseId);
+    Optional<JunitTestCase> testCase = junitResultService.getTestCaseById(testCaseId);
 
-      if (testCase.isEmpty()) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", false);
-        response.put("error", "Test case not found.");
-        return ResponseEntity.notFound().build();
-      }
-
-      JunitTestCase tc = testCase.get();
-
-      // 상세 정보 구성
-      Map<String, Object> details = new HashMap<>();
-      details.put("id", tc.getId());
-      details.put("name", tc.getName());
-      details.put("className", tc.getClassName());
-      details.put("status", tc.getStatus().name());
-      details.put("time", tc.getTime());
-
-      // tracelog 정보 (스택 트레이스 + 실패 메시지)
-      Map<String, Object> tracelog = new HashMap<>();
-      tracelog.put("stackTrace", tc.getStackTrace());
-      tracelog.put("failureMessage", tc.getFailureMessage());
-      tracelog.put("failureType", tc.getFailureType());
-      tracelog.put("skipMessage", tc.getSkipMessage());
-      tracelog.put("expectedResult", tc.getExpectedResult());
-      tracelog.put("actualResult", tc.getActualResult());
-
-      // testSteps가 있으면 JSON 파싱하여 전달 (프론트엔드 편의를 위함)
-      if (tc.getTestSteps() != null && !tc.getTestSteps().isEmpty()) {
-        try {
-          @SuppressWarnings("unchecked")
-          List<Map<String, Object>> steps =
-              objectMapper.readValue(tc.getTestSteps(), List.class);
-          tracelog.put("testSteps", steps);
-        } catch (Exception e) {
-          logger.warn("Failed to parse testSteps JSON: {}", e.getMessage());
-          tracelog.put("testSteps", tc.getTestSteps()); // 실패 시 원본 문자열이라도 전달
-        }
-      }
-
-      details.put("tracelog", tracelog);
-
-      // properties 정보 (ICT-337: 추가 속성 정보)
-      if (tc.getProperties() != null && !tc.getProperties().isEmpty()) {
-        try {
-          @SuppressWarnings("unchecked")
-          Map<String, Object> properties =
-              objectMapper.readValue(tc.getProperties(), Map.class);
-          details.put("properties", properties);
-        } catch (Exception e) {
-          logger.warn("Failed to parse properties JSON: {}", e.getMessage());
-          details.put("properties", tc.getProperties()); // 실패 시 원본 문자열이라도 전달
-        }
-      }
-
-      // testbody 정보 (시스템 출력)
-      // ICT-337: 테스트 케이스 자체 로그와 스위트 레벨 로그를 결합하여 제공 (사용자 요청)
-      Map<String, Object> testbody = new HashMap<>();
-
-      // systemOut 결합
-      StringBuilder combinedOut = new StringBuilder();
-      if (tc.getSystemOut() != null && !tc.getSystemOut().trim().isEmpty()) {
-        combinedOut.append(tc.getSystemOut());
-      }
-
-      String suiteOut = tc.getJunitTestSuite().getSystemOut();
-      if (suiteOut != null && !suiteOut.trim().isEmpty()) {
-        if (combinedOut.length() > 0) {
-          combinedOut.append("\n\n--- [Suite-level System Out] ---\n");
-        }
-        combinedOut.append(suiteOut);
-      }
-      testbody.put("systemOut", combinedOut.toString());
-
-      // systemErr 결합
-      StringBuilder combinedErr = new StringBuilder();
-      if (tc.getSystemErr() != null && !tc.getSystemErr().trim().isEmpty()) {
-        combinedErr.append(tc.getSystemErr());
-      }
-
-      String suiteErr = tc.getJunitTestSuite().getSystemErr();
-      if (suiteErr != null && !suiteErr.trim().isEmpty()) {
-        if (combinedErr.length() > 0) {
-          combinedErr.append("\n\n--- [Suite-level System Error] ---\n");
-        }
-        combinedErr.append(suiteErr);
-      }
-      testbody.put("systemErr", combinedErr.toString());
-
-      details.put("testbody", testbody);
-
-      // 사용자 편집 정보
-      Map<String, Object> userInfo = new HashMap<>();
-      userInfo.put("userTitle", tc.getUserTitle());
-      userInfo.put("userDescription", tc.getUserDescription());
-      userInfo.put("userNotes", tc.getUserNotes());
-      userInfo.put("tags", tc.getTags());
-      userInfo.put("priority", tc.getPriority());
-      userInfo.put("userStatus", tc.getUserStatus() != null ? tc.getUserStatus().name() : null);
-      details.put("userInfo", userInfo);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("testCase", details);
-
-      logger.info("테스트 케이스 상세 정보 조회 성공 - ID: {}, 이름: {}", testCaseId, tc.getName());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 케이스 상세 정보 조회 실패 - ID: {}, 오류: {}", testCaseId, e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test case details.");
-
-      return ResponseEntity.status(500).body(response);
+    if (testCase.isEmpty()) {
+      throw new ResourceNotFoundException("Test case not found.");
     }
+
+    JunitTestCase tc = testCase.get();
+
+    // 상세 정보 구성
+    Map<String, Object> details = new HashMap<>();
+    details.put("id", tc.getId());
+    details.put("name", tc.getName());
+    details.put("className", tc.getClassName());
+    details.put("status", tc.getStatus().name());
+    details.put("time", tc.getTime());
+
+    // tracelog 정보 (스택 트레이스 + 실패 메시지)
+    Map<String, Object> tracelog = new HashMap<>();
+    tracelog.put("stackTrace", tc.getStackTrace());
+    tracelog.put("failureMessage", tc.getFailureMessage());
+    tracelog.put("failureType", tc.getFailureType());
+    tracelog.put("skipMessage", tc.getSkipMessage());
+    tracelog.put("expectedResult", tc.getExpectedResult());
+    tracelog.put("actualResult", tc.getActualResult());
+
+    // testSteps가 있으면 JSON 파싱하여 전달 (프론트엔드 편의를 위함)
+    if (tc.getTestSteps() != null && !tc.getTestSteps().isEmpty()) {
+      try {
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> steps = objectMapper.readValue(tc.getTestSteps(), List.class);
+        tracelog.put("testSteps", steps);
+      } catch (Exception e) {
+        logger.warn("Failed to parse testSteps JSON: {}", e.getMessage());
+        tracelog.put("testSteps", tc.getTestSteps()); // 실패 시 원본 문자열이라도 전달
+      }
+    }
+
+    details.put("tracelog", tracelog);
+
+    // properties 정보 (ICT-337: 추가 속성 정보)
+    if (tc.getProperties() != null && !tc.getProperties().isEmpty()) {
+      try {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> properties = objectMapper.readValue(tc.getProperties(), Map.class);
+        details.put("properties", properties);
+      } catch (Exception e) {
+        logger.warn("Failed to parse properties JSON: {}", e.getMessage());
+        details.put("properties", tc.getProperties()); // 실패 시 원본 문자열이라도 전달
+      }
+    }
+
+    // testbody 정보 (시스템 출력)
+    // ICT-337: 테스트 케이스 자체 로그와 스위트 레벨 로그를 결합하여 제공 (사용자 요청)
+    Map<String, Object> testbody = new HashMap<>();
+
+    // systemOut 결합
+    StringBuilder combinedOut = new StringBuilder();
+    if (tc.getSystemOut() != null && !tc.getSystemOut().trim().isEmpty()) {
+      combinedOut.append(tc.getSystemOut());
+    }
+
+    String suiteOut = tc.getJunitTestSuite().getSystemOut();
+    if (suiteOut != null && !suiteOut.trim().isEmpty()) {
+      if (combinedOut.length() > 0) {
+        combinedOut.append("\n\n--- [Suite-level System Out] ---\n");
+      }
+      combinedOut.append(suiteOut);
+    }
+    testbody.put("systemOut", combinedOut.toString());
+
+    // systemErr 결합
+    StringBuilder combinedErr = new StringBuilder();
+    if (tc.getSystemErr() != null && !tc.getSystemErr().trim().isEmpty()) {
+      combinedErr.append(tc.getSystemErr());
+    }
+
+    String suiteErr = tc.getJunitTestSuite().getSystemErr();
+    if (suiteErr != null && !suiteErr.trim().isEmpty()) {
+      if (combinedErr.length() > 0) {
+        combinedErr.append("\n\n--- [Suite-level System Error] ---\n");
+      }
+      combinedErr.append(suiteErr);
+    }
+    testbody.put("systemErr", combinedErr.toString());
+
+    details.put("testbody", testbody);
+
+    // 사용자 편집 정보
+    Map<String, Object> userInfo = new HashMap<>();
+    userInfo.put("userTitle", tc.getUserTitle());
+    userInfo.put("userDescription", tc.getUserDescription());
+    userInfo.put("userNotes", tc.getUserNotes());
+    userInfo.put("tags", tc.getTags());
+    userInfo.put("priority", tc.getPriority());
+    userInfo.put("userStatus", tc.getUserStatus() != null ? tc.getUserStatus().name() : null);
+    details.put("userInfo", userInfo);
+
+    Map<String, Object> response = new HashMap<>();
+    response.put("success", true);
+    response.put("testCase", details);
+
+    logger.info("테스트 케이스 상세 정보 조회 성공 - ID: {}, 이름: {}", testCaseId, tc.getName());
+
+    return ResponseEntity.ok(response);
   }
 
   /** 테스트 결과를 테스트 플랜에 연결 */
   @PutMapping("/{testResultId}/link-plan")
   @PreAuthorize("@projectSecurityService.canModifyJunitResult(#testResultId)")
   @Operation(summary = "테스트 플랜 연결", description = "테스트 결과를 테스트 플랜에 연결합니다.")
-  public ResponseEntity<Map<String, Object>> linkTestPlan(
+  public ResponseEntity<LinkTestPlanResult> linkTestPlan(
       @PathVariable String testResultId, @RequestBody Map<String, String> body) {
 
-    try {
-      String testPlanId = body.get("testPlanId");
-      JunitTestResult linkedResult = junitResultService.linkTestPlan(testResultId, testPlanId);
+    String testPlanId = body.get("testPlanId");
+    JunitTestResult linkedResult = junitResultService.linkTestPlan(testResultId, testPlanId);
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("message", "테스트 플랜이 성공적으로 연결되었습니다.");
-      response.put("testResult", JunitTestResultDto.fromEntity(linkedResult));
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 플랜 연결 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to link test plan.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(
+        new LinkTestPlanResult(
+            true, "테스트 플랜이 성공적으로 연결되었습니다.", JunitTestResultDto.fromEntity(linkedResult)));
   }
 
   /** 테스트 플랜에 연결된 테스트 결과 목록 조회 */
   @GetMapping("/by-plan/{testPlanId}")
   @PreAuthorize("@projectSecurityService.canAccessTestPlan(#testPlanId)")
   @Operation(summary = "테스트 플랜별 결과 목록", description = "테스트 플랜에 연결된 테스트 결과 목록을 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getTestResultsByTestPlan(
+  public ResponseEntity<ContentCountResult> getTestResultsByTestPlan(
       @PathVariable String testPlanId) {
 
-    try {
-      List<JunitTestResult> results = junitResultService.getTestResultsByTestPlan(testPlanId);
-      List<JunitTestResultDto> dtoList =
-          results.stream().map(JunitTestResultDto::fromEntity).collect(Collectors.toList());
+    List<JunitTestResult> results = junitResultService.getTestResultsByTestPlan(testPlanId);
+    List<JunitTestResultDto> dtoList =
+        results.stream().map(JunitTestResultDto::fromEntity).collect(Collectors.toList());
 
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("content", dtoList);
-      response.put("count", dtoList.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      logger.error("테스트 플랜별 결과 목록 조회 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", false);
-      response.put("error", "Unable to retrieve test result list.");
-
-      return ResponseEntity.status(500).body(response);
-    }
+    return ResponseEntity.ok(new ContentCountResult(true, dtoList, dtoList.size()));
   }
 
   /** 플랜별 JUnit 비교 통계 조회 (View Type: By Plan) */
@@ -1141,14 +831,9 @@ public class JunitResultController {
 
     logger.info("플랜별 JUnit 비교 통계 조회 요청 - 프로젝트: {}", projectId);
 
-    try {
-      List<Map<String, Object>> statistics =
-          junitResultService.getComparisonStatisticsByPlan(projectId);
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      logger.error("플랜별 JUnit 비교 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    List<Map<String, Object>> statistics =
+        junitResultService.getComparisonStatisticsByPlan(projectId);
+    return ResponseEntity.ok(statistics);
   }
 
   /** 실행자별 JUnit 비교 통계 조회 (View Type: By Executor) */
@@ -1160,14 +845,9 @@ public class JunitResultController {
 
     logger.info("실행자별 JUnit 비교 통계 조회 요청 - 프로젝트: {}", projectId);
 
-    try {
-      List<Map<String, Object>> statistics =
-          junitResultService.getComparisonStatisticsByExecutor(projectId);
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      logger.error("실행자별 JUnit 비교 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    List<Map<String, Object>> statistics =
+        junitResultService.getComparisonStatisticsByExecutor(projectId);
+    return ResponseEntity.ok(statistics);
   }
 
   /** XML 파일 유효성 검증 */
@@ -1180,4 +860,62 @@ public class JunitResultController {
         || (contentType != null
             && (contentType.equals("text/xml") || contentType.equals("application/xml")));
   }
+
+  /**
+   * XML 파싱 실패는 사용자가 올린 파일의 문제라 원인 메시지를 화면에 보여 줘야 한다. 전역 500 처리기는 메시지를 숨기므로 원래대로 500 과 원인 문구를 내려
+   * 준다(ICT-520).
+   */
+  @ExceptionHandler(JunitResultService.JunitProcessingException.class)
+  public ResponseEntity<ErrorResponse> handleJunitProcessing(
+      JunitResultService.JunitProcessingException e) {
+    logger.error("JUnit XML 파일 처리 실패: {}", e.getMessage(), e);
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .body(
+            new ErrorResponse(
+                "JUNIT_PROCESSING_FAILED",
+                "An error occurred while processing the file: " + e.getMessage(),
+                LocalDateTime.now(),
+                null));
+  }
+
+  // ==================== 응답 타입 (ICT-520) ====================
+  // 필드 이름은 원래 Map 키와 같다. success 는 성공 응답에서 늘 true 다.
+
+  public record PagedResult(
+      boolean success,
+      List<?> content,
+      long totalElements,
+      int totalPages,
+      int currentPage,
+      int size) {}
+
+  public record ContentResult(boolean success, List<?> content) {}
+
+  public record ContentCountResult(boolean success, List<?> content, int count) {}
+
+  public record TestResultResult(boolean success, JunitTestResultDto testResult) {}
+
+  public record TestSuitesResult(boolean success, List<JunitTestSuite> testSuites, int count) {}
+
+  public record FailedCasesResult(boolean success, List<JunitTestCase> failedCases, int count) {}
+
+  public record SlowestCasesResult(boolean success, List<JunitTestCase> slowestCases, int count) {}
+
+  public record MessageResult(boolean success, String message) {}
+
+  public record TestCaseUpdateResult(boolean success, String message, JunitTestCase testCase) {}
+
+  public record LinkTestPlanResult(
+      boolean success, String message, JunitTestResultDto testResult) {}
+
+  public record ActiveProcessingResult(
+      boolean success,
+      int activeCount,
+      Map<String, JunitAsyncProcessingService.ProcessingProgress> processingTasks) {}
+
+  public record ProjectSummaryResult(
+      boolean success, String projectId, Map<String, Object> summary) {}
+
+  public record BatchSummaryResult(
+      boolean success, Map<String, Map<String, Object>> summaries, int count) {}
 }

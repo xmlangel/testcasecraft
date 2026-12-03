@@ -3,6 +3,7 @@
 package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.*;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.TestPlan;
 import com.testcase.testcasemanagement.service.JunitResultService;
 import com.testcase.testcasemanagement.service.TestExecutionService;
@@ -50,30 +51,21 @@ public class TestResultApiController {
 
     log.info("테스트 결과 검색 요청 - 프로젝트: {}, 페이지: {}", query.getProjectId(), query.getPage());
 
-    try {
-      // 쿼리를 기존 필터 DTO로 변환
-      TestResultFilterDto filter = convertQueryToFilter(query);
+    // 쿼리를 기존 필터 DTO로 변환
+    TestResultFilterDto filter = convertQueryToFilter(query);
 
-      // 페이징 처리된 결과 조회
-      Page<TestResultReportDto> resultPage =
-          testResultReportService.getDetailedTestResultReport(filter);
+    // 페이징 처리된 결과 조회
+    Page<TestResultReportDto> resultPage =
+        testResultReportService.getDetailedTestResultReport(filter);
 
-      // 메타데이터 생성
-      Map<String, Object> metadata =
-          Map.of(
-              "queryExecutedAt", LocalDateTime.now(),
-              "totalResults", resultPage.getTotalElements(),
-              "searchCriteria", query);
+    // 메타데이터 생성
+    Map<String, Object> metadata =
+        Map.of(
+            "queryExecutedAt", LocalDateTime.now(),
+            "totalResults", resultPage.getTotalElements(),
+            "searchCriteria", query);
 
-      return ResponseEntity.ok(ApiResponse.success(resultPage.getContent(), metadata));
-
-    } catch (Exception e) {
-      log.error("테스트 결과 검색 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "SEARCH_FAILED", "Failed to search test results: " + e.getMessage()));
-    }
+    return ResponseEntity.ok(ApiResponse.success(resultPage.getContent(), metadata));
   }
 
   /** 테스트 결과 상세 조회 */
@@ -91,33 +83,23 @@ public class TestResultApiController {
 
     log.info("테스트 결과 상세 조회 - ID: {}, 타입: {}", resultId, resultType);
 
-    try {
-      Object result;
+    Object result;
 
-      if ("junitResult".equals(resultType)) {
-        result = junitResultService.getTestResultById(resultId);
-      } else {
-        // TestResult 조회 (기존 로직 사용)
-        result = testResultReportService.getTestResultDetail(resultId);
-      }
-
-      if (result == null) {
-        return ResponseEntity.notFound().build();
-      }
-
-      Map<String, Object> metadata =
-          Map.of("resultType", resultType, "retrievedAt", LocalDateTime.now());
-
-      return ResponseEntity.ok(ApiResponse.success(result, metadata));
-
-    } catch (Exception e) {
-      log.error("테스트 결과 상세 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "DETAIL_FETCH_FAILED",
-                  "Failed to retrieve test result details: " + e.getMessage()));
+    if ("junitResult".equals(resultType)) {
+      result = junitResultService.getTestResultById(resultId);
+    } else {
+      // TestResult 조회 (기존 로직 사용)
+      result = testResultReportService.getTestResultDetail(resultId);
     }
+
+    if (result == null) {
+      throw new ResourceNotFoundException("Test result not found: " + resultId);
+    }
+
+    Map<String, Object> metadata =
+        Map.of("resultType", resultType, "retrievedAt", LocalDateTime.now());
+
+    return ResponseEntity.ok(ApiResponse.success(result, metadata));
   }
 
   /** 종합 통계 조회 */
@@ -131,27 +113,13 @@ public class TestResultApiController {
 
     log.info("종합 통계 조회 요청 - 프로젝트: {}", query.getProjectId());
 
-    try {
-      TestResultSummaryDto statistics = statisticsService.generateComprehensiveStatistics(query);
+    TestResultSummaryDto statistics = statisticsService.generateComprehensiveStatistics(query);
 
-      Map<String, Object> metadata =
-          Map.of(
-              "statisticsType",
-              "comprehensive",
-              "generatedAt",
-              LocalDateTime.now(),
-              "query",
-              query);
+    Map<String, Object> metadata =
+        Map.of(
+            "statisticsType", "comprehensive", "generatedAt", LocalDateTime.now(), "query", query);
 
-      return ResponseEntity.ok(ApiResponse.success(statistics, metadata));
-
-    } catch (Exception e) {
-      log.error("종합 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "STATISTICS_FAILED", "Failed to generate statistics: " + e.getMessage()));
-    }
+    return ResponseEntity.ok(ApiResponse.success(statistics, metadata));
   }
 
   /** 기본 통계 조회 (기존 API 호환) */
@@ -168,25 +136,15 @@ public class TestResultApiController {
 
     log.info("기본 통계 조회 요청 - 프로젝트: {}, 플랜: {}", projectId, testPlanId);
 
-    try {
-      List<String> testPlanIds =
-          testPlanId != null && !testPlanId.isEmpty() ? List.of(testPlanId) : null;
-      TestResultStatisticsDto statistics =
-          testResultReportService.getTestResultStatistics(projectId, testPlanIds, testExecutionId);
+    List<String> testPlanIds =
+        testPlanId != null && !testPlanId.isEmpty() ? List.of(testPlanId) : null;
+    TestResultStatisticsDto statistics =
+        testResultReportService.getTestResultStatistics(projectId, testPlanIds, testExecutionId);
 
-      Map<String, Object> metadata =
-          Map.of("statisticsType", "basic", "generatedAt", LocalDateTime.now());
+    Map<String, Object> metadata =
+        Map.of("statisticsType", "basic", "generatedAt", LocalDateTime.now());
 
-      return ResponseEntity.ok(ApiResponse.success(statistics, metadata));
-
-    } catch (Exception e) {
-      log.error("기본 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "BASIC_STATISTICS_FAILED",
-                  "Failed to retrieve basic statistics: " + e.getMessage()));
-    }
+    return ResponseEntity.ok(ApiResponse.success(statistics, metadata));
   }
 
   /** 대시보드용 차트 데이터 조회 */
@@ -200,31 +158,22 @@ public class TestResultApiController {
 
     log.info("대시보드 차트 데이터 조회 - 프로젝트: {}, 차트 타입: {}", projectId, chartTypes);
 
-    try {
-      Map<String, Object> chartData =
-          Map.of(
-              "pieChart", testResultReportService.getTestResultStatistics(projectId, null, null),
-              "trendChart", getTrendChartData(projectId, days),
-              "barChart", getBarChartData(projectId));
+    Map<String, Object> chartData =
+        Map.of(
+            "pieChart", testResultReportService.getTestResultStatistics(projectId, null, null),
+            "trendChart", getTrendChartData(projectId, days),
+            "barChart", getBarChartData(projectId));
 
-      Map<String, Object> metadata =
-          Map.of(
-              "chartTypes",
-              chartTypes != null ? chartTypes : List.of("pieChart", "trendChart", "barChart"),
-              "periodDays",
-              days,
-              "generatedAt",
-              LocalDateTime.now());
+    Map<String, Object> metadata =
+        Map.of(
+            "chartTypes",
+            chartTypes != null ? chartTypes : List.of("pieChart", "trendChart", "barChart"),
+            "periodDays",
+            days,
+            "generatedAt",
+            LocalDateTime.now());
 
-      return ResponseEntity.ok(ApiResponse.success(chartData, metadata));
-
-    } catch (Exception e) {
-      log.error("대시보드 차트 데이터 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "CHART_DATA_FAILED", "Failed to retrieve chart data: " + e.getMessage()));
-    }
+    return ResponseEntity.ok(ApiResponse.success(chartData, metadata));
   }
 
   /** 테스트 결과 내보내기 */
@@ -237,30 +186,22 @@ public class TestResultApiController {
 
     log.info("테스트 결과 내보내기 요청 - 프로젝트: {}", query.getProjectId());
 
-    try {
-      // 쿼리를 기존 필터 DTO로 변환
-      TestResultFilterDto filter = convertQueryToFilter(query);
+    // 쿼리를 기존 필터 DTO로 변환
+    TestResultFilterDto filter = convertQueryToFilter(query);
 
-      // 내보내기 실행
-      byte[] exportData = testResultReportService.exportTestResultReport(filter);
+    // 내보내기 실행
+    byte[] exportData = testResultReportService.exportTestResultReport(filter);
 
-      String filename =
-          "test_results_"
-              + LocalDateTime.now().toString().substring(0, 19).replace(":", "")
-              + "."
-              + (filter.getExportFormat() != null
-                  ? filter.getExportFormat().toLowerCase()
-                  : "xlsx");
+    String filename =
+        "test_results_"
+            + LocalDateTime.now().toString().substring(0, 19).replace(":", "")
+            + "."
+            + (filter.getExportFormat() != null ? filter.getExportFormat().toLowerCase() : "xlsx");
 
-      return ResponseEntity.ok()
-          .header("Content-Disposition", "attachment; filename=" + filename)
-          .header("Content-Type", getContentType(filter.getExportFormat()))
-          .body(exportData);
-
-    } catch (Exception e) {
-      log.error("테스트 결과 내보내기 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    return ResponseEntity.ok()
+        .header("Content-Disposition", "attachment; filename=" + filename)
+        .header("Content-Type", getContentType(filter.getExportFormat()))
+        .body(exportData);
   }
 
   /** API 상태 및 메타 정보 조회 */
@@ -268,29 +209,22 @@ public class TestResultApiController {
   @Operation(summary = "API 상태 조회", description = "테스트 결과 API의 상태와 메타 정보를 조회합니다.")
   public ResponseEntity<ApiResponse<Map<String, Object>>> getApiHealth() {
 
-    try {
-      Map<String, Object> healthInfo =
-          Map.of(
-              "status", "UP",
-              "version", "v2.0",
-              "description", "ICT-208: 통합 테스트 결과 조회 및 통계 API",
-              "supportedFeatures",
-                  List.of(
-                      "테스트 결과 검색 및 필터링", "종합 통계 및 분석", "대시보드 차트 데이터", "다양한 형식 내보내기", "실시간 통계 업데이트"),
-              "endpoints",
-                  Map.of(
-                      "search", "/api/test-results-v2/search",
-                      "statistics", "/api/test-results-v2/statistics/comprehensive",
-                      "dashboard", "/api/test-results-v2/dashboard/charts",
-                      "export", "/api/test-results-v2/export"));
+    Map<String, Object> healthInfo =
+        Map.of(
+            "status", "UP",
+            "version", "v2.0",
+            "description", "ICT-208: 통합 테스트 결과 조회 및 통계 API",
+            "supportedFeatures",
+                List.of(
+                    "테스트 결과 검색 및 필터링", "종합 통계 및 분석", "대시보드 차트 데이터", "다양한 형식 내보내기", "실시간 통계 업데이트"),
+            "endpoints",
+                Map.of(
+                    "search", "/api/test-results-v2/search",
+                    "statistics", "/api/test-results-v2/statistics/comprehensive",
+                    "dashboard", "/api/test-results-v2/dashboard/charts",
+                    "export", "/api/test-results-v2/export"));
 
-      return ResponseEntity.ok(ApiResponse.success(healthInfo));
-
-    } catch (Exception e) {
-      log.error("API 상태 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(ApiResponse.error("HEALTH_CHECK_FAILED", "Failed to retrieve API status"));
-    }
+    return ResponseEntity.ok(ApiResponse.success(healthInfo));
   }
 
   // Helper Methods
@@ -369,36 +303,25 @@ public class TestResultApiController {
 
     log.info("테스트 플랜 목록 조회 요청 - 프로젝트: {}", projectId);
 
-    try {
-      List<TestPlan> testPlanEntities = testPlanService.getTestPlansByProject(projectId);
+    List<TestPlan> testPlanEntities = testPlanService.getTestPlansByProject(projectId);
 
-      List<Map<String, Object>> planOptions =
-          testPlanEntities.stream()
-              .map(
-                  plan ->
-                      Map.<String, Object>of(
-                          "id", plan.getId(),
-                          "name", plan.getName(),
-                          "description",
-                              plan.getDescription() != null ? plan.getDescription() : ""))
-              .collect(Collectors.toList());
+    List<Map<String, Object>> planOptions =
+        testPlanEntities.stream()
+            .map(
+                plan ->
+                    Map.<String, Object>of(
+                        "id", plan.getId(),
+                        "name", plan.getName(),
+                        "description", plan.getDescription() != null ? plan.getDescription() : ""))
+            .collect(Collectors.toList());
 
-      Map<String, Object> metadata =
-          Map.of(
-              "projectId", projectId,
-              "planCount", planOptions.size(),
-              "retrievedAt", LocalDateTime.now());
+    Map<String, Object> metadata =
+        Map.of(
+            "projectId", projectId,
+            "planCount", planOptions.size(),
+            "retrievedAt", LocalDateTime.now());
 
-      return ResponseEntity.ok(ApiResponse.success(planOptions, metadata));
-
-    } catch (Exception e) {
-      log.error("테스트 플랜 목록 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "TEST_PLANS_FETCH_FAILED",
-                  "Failed to retrieve test plan list: " + e.getMessage()));
-    }
+    return ResponseEntity.ok(ApiResponse.success(planOptions, metadata));
   }
 
   /** 테스트 플랜의 테스트 실행 목록 조회 */
@@ -410,59 +333,47 @@ public class TestResultApiController {
 
     log.info("테스트 실행 목록 조회 요청 - 프로젝트: {}, 테스트 플랜: {}", projectId, testPlanId);
 
-    try {
-      List<TestExecutionDto> testExecutions;
+    List<TestExecutionDto> testExecutions;
 
-      if (testPlanId != null && !testPlanId.isEmpty()) {
-        // 특정 테스트 플랜의 실행 목록
-        testExecutions = testExecutionService.getTestExecutions(testPlanId);
-      } else {
-        // 프로젝트의 모든 테스트 실행 목록
-        testExecutions = testExecutionService.getTestExecutionsByProject(projectId, null);
-      }
-
-      List<Map<String, Object>> executionOptions =
-          testExecutions.stream()
-              .map(
-                  execution ->
-                      Map.<String, Object>of(
-                          "id",
-                          execution.getId(),
-                          "name",
-                          execution.getName(),
-                          "testPlanId",
-                          execution.getTestPlanId() != null ? execution.getTestPlanId() : "",
-                          "status",
-                          execution.getStatus(),
-                          "startDate",
-                          execution.getStartDate() != null
-                              ? execution.getStartDate().toString()
-                              : "",
-                          "endDate",
-                          execution.getEndDate() != null ? execution.getEndDate().toString() : ""))
-              .collect(Collectors.toList());
-
-      Map<String, Object> metadata =
-          Map.of(
-              "projectId",
-              projectId,
-              "testPlanId",
-              testPlanId != null ? testPlanId : "all",
-              "executionCount",
-              executionOptions.size(),
-              "retrievedAt",
-              LocalDateTime.now());
-
-      return ResponseEntity.ok(ApiResponse.success(executionOptions, metadata));
-
-    } catch (Exception e) {
-      log.error("테스트 실행 목록 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "TEST_EXECUTIONS_FETCH_FAILED",
-                  "Failed to retrieve test execution list: " + e.getMessage()));
+    if (testPlanId != null && !testPlanId.isEmpty()) {
+      // 특정 테스트 플랜의 실행 목록
+      testExecutions = testExecutionService.getTestExecutions(testPlanId);
+    } else {
+      // 프로젝트의 모든 테스트 실행 목록
+      testExecutions = testExecutionService.getTestExecutionsByProject(projectId, null);
     }
+
+    List<Map<String, Object>> executionOptions =
+        testExecutions.stream()
+            .map(
+                execution ->
+                    Map.<String, Object>of(
+                        "id",
+                        execution.getId(),
+                        "name",
+                        execution.getName(),
+                        "testPlanId",
+                        execution.getTestPlanId() != null ? execution.getTestPlanId() : "",
+                        "status",
+                        execution.getStatus(),
+                        "startDate",
+                        execution.getStartDate() != null ? execution.getStartDate().toString() : "",
+                        "endDate",
+                        execution.getEndDate() != null ? execution.getEndDate().toString() : ""))
+            .collect(Collectors.toList());
+
+    Map<String, Object> metadata =
+        Map.of(
+            "projectId",
+            projectId,
+            "testPlanId",
+            testPlanId != null ? testPlanId : "all",
+            "executionCount",
+            executionOptions.size(),
+            "retrievedAt",
+            LocalDateTime.now());
+
+    return ResponseEntity.ok(ApiResponse.success(executionOptions, metadata));
   }
 
   /** 필터링된 테스트 결과 조회 */
@@ -487,60 +398,50 @@ public class TestResultApiController {
         testExecutionId,
         latestOnly);
 
-    try {
-      // 필터 생성
-      TestResultFilterDto filter =
-          TestResultFilterDto.builder().projectId(projectId).page(page).size(size).build();
+    // 필터 생성
+    TestResultFilterDto filter =
+        TestResultFilterDto.builder().projectId(projectId).page(page).size(size).build();
 
-      // 테스트 플랜 필터 적용
-      if (testPlanId != null && !testPlanId.isEmpty()) {
-        filter.setTestPlanIds(List.of(testPlanId));
-      }
-
-      // 테스트 실행 필터 적용
-      if (testExecutionId != null && !testExecutionId.isEmpty()) {
-        filter.setTestExecutionIds(List.of(testExecutionId));
-      }
-
-      // 최신 결과만 보기 옵션 적용
-      if (latestOnly) {
-        filter.setLatestOnly(true);
-      }
-
-      // 기본 컬럼 설정
-      filter.setDefaultDisplayColumns();
-
-      // 필터링된 결과 조회
-      Page<TestResultReportDto> resultPage =
-          testResultReportService.getDetailedTestResultReport(filter);
-
-      Map<String, Object> metadata =
-          Map.of(
-              "projectId",
-              projectId,
-              "testPlanId",
-              testPlanId != null ? testPlanId : "all",
-              "testExecutionId",
-              testExecutionId != null ? testExecutionId : "all",
-              "totalResults",
-              resultPage.getTotalElements(),
-              "page",
-              page,
-              "size",
-              size,
-              "retrievedAt",
-              LocalDateTime.now());
-
-      return ResponseEntity.ok(ApiResponse.success(resultPage.getContent(), metadata));
-
-    } catch (Exception e) {
-      log.error("필터링된 테스트 결과 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500)
-          .body(
-              ApiResponse.error(
-                  "FILTERED_RESULTS_FETCH_FAILED",
-                  "Failed to retrieve filtered test results: " + e.getMessage()));
+    // 테스트 플랜 필터 적용
+    if (testPlanId != null && !testPlanId.isEmpty()) {
+      filter.setTestPlanIds(List.of(testPlanId));
     }
+
+    // 테스트 실행 필터 적용
+    if (testExecutionId != null && !testExecutionId.isEmpty()) {
+      filter.setTestExecutionIds(List.of(testExecutionId));
+    }
+
+    // 최신 결과만 보기 옵션 적용
+    if (latestOnly) {
+      filter.setLatestOnly(true);
+    }
+
+    // 기본 컬럼 설정
+    filter.setDefaultDisplayColumns();
+
+    // 필터링된 결과 조회
+    Page<TestResultReportDto> resultPage =
+        testResultReportService.getDetailedTestResultReport(filter);
+
+    Map<String, Object> metadata =
+        Map.of(
+            "projectId",
+            projectId,
+            "testPlanId",
+            testPlanId != null ? testPlanId : "all",
+            "testExecutionId",
+            testExecutionId != null ? testExecutionId : "all",
+            "totalResults",
+            resultPage.getTotalElements(),
+            "page",
+            page,
+            "size",
+            size,
+            "retrievedAt",
+            LocalDateTime.now());
+
+    return ResponseEntity.ok(ApiResponse.success(resultPage.getContent(), metadata));
   }
 
   /** 플랜별 비교 통계 조회 (View Type: By Plan) */
@@ -552,14 +453,9 @@ public class TestResultApiController {
 
     log.info("플랜별 비교 통계 조회 요청 - 프로젝트: {}", projectId);
 
-    try {
-      List<Map<String, Object>> statistics =
-          statisticsService.getComparisonStatisticsByPlan(projectId);
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      log.error("플랜별 비교 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    List<Map<String, Object>> statistics =
+        statisticsService.getComparisonStatisticsByPlan(projectId);
+    return ResponseEntity.ok(statistics);
   }
 
   /** 실행자별 비교 통계 조회 (View Type: By Executor) */
@@ -571,14 +467,9 @@ public class TestResultApiController {
 
     log.info("실행자별 비교 통계 조회 요청 - 프로젝트: {}", projectId);
 
-    try {
-      List<Map<String, Object>> statistics =
-          statisticsService.getComparisonStatisticsByExecutor(projectId);
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      log.error("실행자별 비교 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    List<Map<String, Object>> statistics =
+        statisticsService.getComparisonStatisticsByExecutor(projectId);
+    return ResponseEntity.ok(statistics);
   }
 
   /** 실행별 비교 통계 조회 (View Type: By Execution) */
@@ -594,13 +485,8 @@ public class TestResultApiController {
 
     log.info("실행별 비교 통계 조회 요청 - 프로젝트: {}, 플랜: {}", projectId, testPlanId);
 
-    try {
-      List<Map<String, Object>> statistics =
-          statisticsService.getComparisonStatisticsByExecution(projectId, testPlanId);
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      log.error("실행별 비교 통계 조회 실패: {}", e.getMessage(), e);
-      return ResponseEntity.status(500).build();
-    }
+    List<Map<String, Object>> statistics =
+        statisticsService.getComparisonStatisticsByExecution(projectId, testPlanId);
+    return ResponseEntity.ok(statistics);
   }
 }
