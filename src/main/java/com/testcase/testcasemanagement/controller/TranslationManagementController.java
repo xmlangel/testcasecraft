@@ -15,12 +15,14 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 @Tag(name = "Admin - Translation Management", description = "번역 관리 API (관리자용)")
 @Slf4j
@@ -244,17 +246,12 @@ public class TranslationManagementController {
       response.put("data", translation);
 
       return ResponseEntity.ok(response);
-
     } catch (Exception e) {
+      // 없는 키·언어 등 입력 문제로 저장이 실패하면 400 으로 알려 왔다. 상태 코드와 문구를 지키고 본문 형식만 맞춘다.
       log.error("번역 저장 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> errorResponse = new HashMap<>();
-      errorResponse.put("success", false);
-      errorResponse.put(
-          "message", "An error occurred while saving the translation: " + e.getMessage());
-      errorResponse.put("error", e.getClass().getSimpleName());
-
-      return ResponseEntity.badRequest().body(errorResponse);
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST,
+          "An error occurred while saving the translation: " + e.getMessage());
     }
   }
 
@@ -341,24 +338,20 @@ public class TranslationManagementController {
   public ResponseEntity<byte[]> exportTranslationsAsCsv(
       @RequestParam(required = false) String languageCode) {
 
-    try {
-      String csvContent = translationManagementService.exportTranslationsAsCsv(languageCode);
+    String csvContent = translationManagementService.exportTranslationsAsCsv(languageCode);
 
-      String filename =
-          languageCode != null
-              ? String.format("translations_%s.csv", languageCode)
-              : "translations_all.csv";
+    String filename =
+        languageCode != null
+            ? String.format("translations_%s.csv", languageCode)
+            : "translations_all.csv";
 
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.parseMediaType("text/csv; charset=UTF-8"));
-      headers.setContentDispositionFormData("attachment", filename);
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.parseMediaType("text/csv; charset=UTF-8"));
+    headers.setContentDispositionFormData("attachment", filename);
 
-      return ResponseEntity.ok().headers(headers).body(csvContent.getBytes("UTF-8"));
-
-    } catch (Exception e) {
-      log.error("CSV 내보내기 실패: {}", e.getMessage(), e);
-      throw new RuntimeException("An error occurred while exporting CSV: " + e.getMessage());
-    }
+    return ResponseEntity.ok()
+        .headers(headers)
+        .body(csvContent.getBytes(java.nio.charset.StandardCharsets.UTF_8));
   }
 
   /** CSV 파일을 통한 번역 데이터 가져오기 */
@@ -384,16 +377,11 @@ public class TranslationManagementController {
               file.getInputStream(), overwrite, updatedBy);
 
       return ResponseEntity.ok(result);
-
     } catch (Exception e) {
+      // 빈 파일·확장자·CSV 형식 오류를 400 으로 알려 왔다. 화면은 본문의 message 를 띄운다.
       log.error("CSV 가져오기 실패: {}", e.getMessage(), e);
-
-      Map<String, Object> errorResponse = new HashMap<>();
-      errorResponse.put("success", false);
-      errorResponse.put("message", "An error occurred while importing CSV: " + e.getMessage());
-      errorResponse.put("error", e.getClass().getSimpleName());
-
-      return ResponseEntity.badRequest().body(errorResponse);
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "An error occurred while importing CSV: " + e.getMessage());
     }
   }
 

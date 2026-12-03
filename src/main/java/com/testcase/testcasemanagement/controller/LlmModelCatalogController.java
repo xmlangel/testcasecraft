@@ -21,12 +21,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * LLM 모델 카탈로그 API 컨트롤러
@@ -156,15 +158,16 @@ public class LlmModelCatalogController {
       List<LlmModelDTO> models = llmConfigService.listSelectableModels(request);
       return ResponseEntity.ok(ApiResponse.success(models, "무료 모델 " + models.size() + "개"));
     } catch (EncryptionKeyNotConfiguredException e) {
-      log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
+      // 아래 Exception 흡수에 섞이지 않게 먼저 다시 던진다. 화면 안내용 본문은 이 컨트롤러의 처리기가 만든다.
+      throw e;
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+      // API Key 누락 등 요청 오류다. 전역 처리기에 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (Exception e) {
+      // 외부 OpenRouter 조회 실패를 흡수한다. 관리자가 키·주소를 고칠 수 있게 400 과 원인을 지킨다.
       log.error("❌ OpenRouter 무료 모델 목록 조회 실패", e);
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error("Failed to retrieve free model list: " + e.getMessage()));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Failed to retrieve free model list: " + e.getMessage(), e);
     }
   }
 
@@ -187,20 +190,20 @@ public class LlmModelCatalogController {
       return ResponseEntity.accepted()
           .body(ApiResponse.success(job, "확인 대상 " + job.getTotal() + "개"));
     } catch (EncryptionKeyNotConfiguredException e) {
-      log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
+      // 아래 Exception 흡수에 섞이지 않게 먼저 다시 던진다. 화면 안내용 본문은 이 컨트롤러의 처리기가 만든다.
+      throw e;
     } catch (IllegalStateException e) {
       // 동시 작업 상한을 넘었다. 잘못된 요청이 아니라 지금 받을 수 없다는 뜻이라 429 를 쓴다.
       log.warn("⚠️ 확인 작업을 받지 못했다: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-          .body(ApiResponse.error(e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, e.getMessage());
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+      // API Key 누락 등 요청 오류다. 전역 처리기에 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (Exception e) {
+      // 외부 제공자 조회 실패를 흡수한다. 관리자가 키·주소를 고칠 수 있게 400 과 원인을 지킨다.
       log.error("❌ 확인 작업 시작 실패", e);
-      return ResponseEntity.badRequest()
-          .body(ApiResponse.error("Failed to start check: " + e.getMessage()));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Failed to start check: " + e.getMessage(), e);
     }
   }
 
@@ -217,13 +220,12 @@ public class LlmModelCatalogController {
     return llmConfigService
         .findProbeJob(jobId)
         .map(job -> ResponseEntity.ok(ApiResponse.success(job, describe(job))))
-        .orElseGet(
+        .orElseThrow(
             () ->
-                ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(
-                        ApiResponse.error(
-                            "Check job not found. It may have been removed after 10 minutes or the"
-                                + " server may have restarted.")));
+                new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Check job not found. It may have been removed after 10 minutes or the"
+                        + " server may have restarted."));
   }
 
   /** 작업 상태를 사람이 읽을 문구로 만든다. */
@@ -233,5 +235,14 @@ public class LlmModelCatalogController {
       case DONE -> "확인 완료 " + job.getDone() + "개";
       case FAILED -> "확인 실패";
     };
+  }
+
+  /** 암호화 키 미설정은 화면이 errorCode 로 안내를 띄우므로 ApiResponse 형식을 지킨다(LlmConfigController 와 같다). */
+  @ExceptionHandler(EncryptionKeyNotConfiguredException.class)
+  public ResponseEntity<ApiResponse<Void>> handleEncryptionKeyNotConfigured(
+      EncryptionKeyNotConfiguredException e) {
+    log.error("❌ 암호화 키 미설정으로 요청을 거부: {}", e.getMessage());
+    return ResponseEntity.badRequest()
+        .body(ApiResponse.error(EncryptionKeyNotConfiguredException.ERROR_CODE, e.getMessage()));
   }
 }

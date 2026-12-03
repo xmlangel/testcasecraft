@@ -1,7 +1,6 @@
 // src/main/java/com/testcase/testcasemanagement/controller/TestPlanController.java
 package com.testcase.testcasemanagement.controller;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.dto.TestPlanDto;
 import com.testcase.testcasemanagement.mapper.TestPlanMapper;
 import com.testcase.testcasemanagement.model.TestPlan;
@@ -11,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -57,20 +57,12 @@ public class TestPlanController {
 
   @Operation(summary = "테스트 계획 조회", description = "ID로 특정 테스트 계획을 조회합니다.")
   @GetMapping("/{id}")
-  public ResponseEntity<?> getTestPlanById(@PathVariable String id) {
-    try {
-      return testPlanService
-          .getTestPlanById(id)
-          .map(testPlanMapper::toDto)
-          .map(ResponseEntity::ok)
-          .orElse(ResponseEntity.notFound().build());
-    } catch (org.springframework.security.access.AccessDeniedException e) {
-      throw e;
-    } catch (Exception e) {
-      log.error("테스트 플랜 조회 중 오류", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body("Error fetching test plan: " + e.getMessage());
-    }
+  public ResponseEntity<TestPlanDto> getTestPlanById(@PathVariable String id) {
+    return testPlanService
+        .getTestPlanById(id)
+        .map(testPlanMapper::toDto)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
   }
 
   @Operation(summary = "프로젝트별 테스트 계획 조회", description = "특정 프로젝트에 속한 모든 테스트 계획을 조회합니다.")
