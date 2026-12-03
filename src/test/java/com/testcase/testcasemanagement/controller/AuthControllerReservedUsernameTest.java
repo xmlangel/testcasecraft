@@ -17,6 +17,7 @@ import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.CustomUserDetailsService;
 import com.testcase.testcasemanagement.service.EmailVerificationService;
 import com.testcase.testcasemanagement.service.RefreshTokenService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.service.UserManagementService;
 import com.testcase.testcasemanagement.util.JwtTokenUtil;
 import org.mockito.Mock;
@@ -58,7 +59,7 @@ public class AuthControllerReservedUsernameTest {
             authenticationManager,
             jwtTokenUtil,
             userDetailsService,
-            userRepository,
+            new UserAccountService(userRepository),
             passwordEncoder,
             refreshTokenService,
             userManagementService,

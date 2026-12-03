@@ -27,6 +27,23 @@ public class UserAccountService {
     return userRepository.findByUsername(username);
   }
 
+  /** 사용자명으로 사용자를 찾으면서 PESSIMISTIC_WRITE 락을 건다. 락은 호출하는 쪽 트랜잭션이 끝날 때 풀리므로 반드시 트랜잭션 안에서 불러야 한다. */
+  public Optional<User> findByUsernameForUpdate(String username) {
+    return userRepository.findByUsernameForUpdate(username);
+  }
+
+  public boolean existsByUsername(String username) {
+    return userRepository.existsByUsername(username);
+  }
+
+  public boolean existsByEmail(String email) {
+    return userRepository.existsByEmail(email);
+  }
+
+  public User save(User user) {
+    return userRepository.save(user);
+  }
+
   /** 프로젝트에 아직 없는 활성 사용자 가운데 검색어와 맞는 사람. */
   public List<User> searchProjectMemberCandidates(
       String projectId, String keyword, Pageable pageable) {
