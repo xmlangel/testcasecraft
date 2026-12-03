@@ -1,11 +1,16 @@
 package com.testcase.testcasemanagement.service;
 
+import static com.testcase.testcasemanagement.service.rag.api.RagApiConstants.DEFAULT_BLOCK_TIMEOUT;
+import static com.testcase.testcasemanagement.service.rag.api.RagApiConstants.DEFAULT_PDF_PARSER;
+import static com.testcase.testcasemanagement.service.rag.api.RagApiConstants.EMBEDDING_STATUS_SKIPPED;
+import static com.testcase.testcasemanagement.service.rag.api.RagApiConstants.RAG_DOCUMENT_NOT_FOUND_MESSAGE;
+
 import com.testcase.testcasemanagement.dto.rag.*;
 import com.testcase.testcasemanagement.exception.RagDisabledException;
-import com.testcase.testcasemanagement.exception.RagVectorWriteDisabledException;
 import com.testcase.testcasemanagement.model.LlmConfig;
 import com.testcase.testcasemanagement.repository.LlmConfigRepository;
 import com.testcase.testcasemanagement.security.EncryptionUtil;
+import com.testcase.testcasemanagement.service.rag.api.RagApiGuard;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.HashMap;
@@ -37,23 +42,12 @@ public class RagServiceImpl implements RagService {
   public static final UUID GLOBAL_PROJECT_ID =
       UUID.fromString("00000000-0000-0000-0000-000000000000");
 
-  /** WebClient block 호출의 기본 타임아웃. 무한 대기를 막아 응답 없는 RAG API로부터 시스템 보호. */
-  static final Duration DEFAULT_BLOCK_TIMEOUT = Duration.ofSeconds(30);
-
-  /** 벡터 색인을 끈 상태에서 건너뛴 메시지에 남기는 상태값. "failed" 와 갈라 기록한다. */
-  private static final String EMBEDDING_STATUS_SKIPPED = "skipped";
-
-  /** 기본 PDF 파서 식별자. RAG API에서 인식하는 파서명. */
-  static final String DEFAULT_PDF_PARSER = "pymupdf4llm";
-
-  /** RAG API의 'Document not found' 에러 메시지 식별자. statusCode 404와 함께 의미적 매칭에 사용. */
-  static final String RAG_DOCUMENT_NOT_FOUND_MESSAGE = "Document not found";
-
   private final WebClient ragWebClient;
   private final String ragApiUrl;
   private final LlmConfigRepository llmConfigRepository;
   private final EncryptionUtil encryptionUtil;
   private final SystemSettingService systemSettingService;
+  private final RagApiGuard guard;
 
   // ICT-Performance: RAG 문서 목록 캐시 (N+1 조회를 방지하기 위해 10초간 유지)
   private RagDocumentListResponse documentListCache;
@@ -71,13 +65,14 @@ public class RagServiceImpl implements RagService {
     this.llmConfigRepository = llmConfigRepository;
     this.encryptionUtil = encryptionUtil;
     this.systemSettingService = systemSettingService;
+    this.guard = new RagApiGuard(systemSettingService);
     log.info("RAG Service initialized with API URL: {}", ragApiUrl);
   }
 
   @Override
   public RagDocumentResponse uploadDocument(MultipartFile file, UUID projectId, String uploadedBy) {
-    checkRagEnabled();
-    checkVectorWriteEnabled();
+    guard.checkRagEnabled();
+    guard.checkVectorWriteEnabled();
     log.info(
         "Uploading document to RAG API: file={}, projectId={}",
         file.getOriginalFilename(),
@@ -130,8 +125,8 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagDocumentResponse analyzeDocument(UUID documentId, String parser) {
-    checkRagEnabled();
-    checkVectorWriteEnabled();
+    guard.checkRagEnabled();
+    guard.checkVectorWriteEnabled();
     log.info("Analyzing document in RAG API: documentId={}, parser={}", documentId, parser);
 
     try {
@@ -179,8 +174,8 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagDocumentResponse generateEmbeddings(UUID documentId) {
-    checkRagEnabled();
-    checkVectorWriteEnabled();
+    guard.checkRagEnabled();
+    guard.checkVectorWriteEnabled();
     log.info("Generating embeddings in RAG API: documentId={}", documentId);
 
     try {
@@ -234,7 +229,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagSearchResponse searchSimilar(RagSearchRequest request) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info("Searching similar chunks in RAG API: query={}", request.getQueryText());
 
     try {
@@ -273,7 +268,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagSearchResponse searchAdvanced(RagAdvancedSearchRequest request) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info(
         "Advanced search in RAG API: query={}, method={}",
         request.getQueryText(),
@@ -320,7 +315,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagDocumentResponse getDocument(UUID documentId) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info("Getting document from RAG API: documentId={}", documentId);
 
     try {
@@ -360,7 +355,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagDocumentListResponse listDocuments(UUID projectId, Integer page, Integer size) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info(
         "Listing documents from RAG API: projectId={}, page={}, size={}", projectId, page, size);
 
@@ -413,7 +408,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public String deleteDocument(UUID documentId) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info("Deleting document from RAG API: documentId={}", documentId);
 
     try {
@@ -448,7 +443,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public byte[] downloadDocument(UUID documentId) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info("Downloading document from RAG API: documentId={}", documentId);
 
     try {
@@ -486,7 +481,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagChunkListResponse getDocumentChunks(UUID documentId, Integer skip, Integer limit) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info(
         "Getting document chunks from RAG API: documentId={}, skip={}, limit={}",
         documentId,
@@ -664,7 +659,7 @@ public class RagServiceImpl implements RagService {
     }
 
     // 배경에서 도는 색인이다. 예외를 던지면 테스트케이스 저장까지 실패로 보이므로 건너뛴다.
-    if (!isVectorWriteEnabled()) {
+    if (!guard.isVectorWriteEnabled()) {
       log.info("벡터 색인이 중지되어 테스트케이스 벡터화를 건너뜁니다: testCaseId={}", testCaseId);
       return;
     }
@@ -910,11 +905,11 @@ public class RagServiceImpl implements RagService {
   @Override
   public RagConversationMessageIndexResponse indexConversationMessage(
       RagConversationMessageIndexRequest request) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
 
     // 채팅이 부르는 색인이다. 예외를 던지면 호출부가 그것을 잡아 메시지를 "failed" 로
     // 기록한다. 끈 것을 실패로 남기면 나중에 원인을 되짚을 수 없으므로 상태로 알린다.
-    if (!isVectorWriteEnabled()) {
+    if (!guard.isVectorWriteEnabled()) {
       log.info("벡터 색인이 중지되어 대화 메시지 색인을 건너뜁니다: messageId={}", request.getMessageId());
       return RagConversationMessageIndexResponse.builder()
           .messageId(request.getMessageId())
@@ -954,7 +949,7 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public void deleteConversationMessage(UUID messageId) {
-    checkRagEnabled();
+    guard.checkRagEnabled();
     log.info("Deleting conversation message from RAG: messageId={}", messageId);
 
     try {
@@ -987,8 +982,8 @@ public class RagServiceImpl implements RagService {
 
   @Override
   public RagDocumentResponse uploadGlobalDocument(MultipartFile file, String uploadedBy) {
-    checkRagEnabled();
-    checkVectorWriteEnabled();
+    guard.checkRagEnabled();
+    guard.checkVectorWriteEnabled();
     log.info(
         "Uploading global document to RAG API: file={}, globalProjectId={}",
         file.getOriginalFilename(),
@@ -1039,29 +1034,6 @@ public class RagServiceImpl implements RagService {
     } catch (Exception e) {
       log.error("Failed to upload global document to RAG API", e);
       throw new RuntimeException("Failed to upload global document: " + e.getMessage(), e);
-    }
-  }
-
-  private void checkRagEnabled() {
-    if (!systemSettingService.getBooleanSetting(RagDisabledException.SETTING_KEY, true)) {
-      throw new RagDisabledException();
-    }
-  }
-
-  /**
-   * 벡터 쓰기가 켜져 있는지 본다.
-   *
-   * <p>질의는 이 설정과 무관하게 계속 된다. 이미 색인된 자료로 답하는 데에는 새 벡터가 필요하지 않기 때문이다.
-   */
-  private boolean isVectorWriteEnabled() {
-    return systemSettingService.getBooleanSetting(
-        RagVectorWriteDisabledException.SETTING_KEY, true);
-  }
-
-  /** 사용자가 직접 누른 쓰기 작업에서 쓴다. 왜 거부됐는지 화면에 알려야 하므로 예외로 막는다. */
-  private void checkVectorWriteEnabled() {
-    if (!isVectorWriteEnabled()) {
-      throw new RagVectorWriteDisabledException();
     }
   }
 
@@ -1267,7 +1239,7 @@ public class RagServiceImpl implements RagService {
   @Override
   public RagLlmAnalysisResponse analyzeDocumentWithLlm(
       UUID documentId, RagLlmAnalysisRequest request) {
-    checkVectorWriteEnabled();
+    guard.checkVectorWriteEnabled();
     log.info(
         "Starting LLM analysis: documentId={}, llmConfigId={}, llmProvider={}, llmModel={},"
             + " batchSize={}",
