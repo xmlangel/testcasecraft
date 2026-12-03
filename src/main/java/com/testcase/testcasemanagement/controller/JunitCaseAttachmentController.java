@@ -9,8 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
@@ -23,6 +22,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * 자동화 결과 케이스에 붙는 첨부. 자동화 대시보드가 실행 당시 화면을 함께 보여 주기 위한 것이다.
@@ -42,55 +42,43 @@ public class JunitCaseAttachmentController {
   @PostMapping("/cases/{caseId}/attachments")
   @PreAuthorize("@projectSecurityService.canModifyJunitCase(#caseId)")
   @Operation(summary = "자동화 케이스에 첨부 올리기")
-  public ResponseEntity<Map<String, Object>> upload(
+  public ResponseEntity<UploadResult> upload(
       @PathVariable String caseId,
       @RequestParam("file") MultipartFile file,
       @RequestParam(value = "description", required = false) String description,
-      @AuthenticationPrincipal UserDetails userDetails) {
+      @AuthenticationPrincipal UserDetails userDetails)
+      throws java.io.IOException {
 
-    Map<String, Object> body = new HashMap<>();
+    User uploader =
+        userDetails == null
+            ? null
+            : userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    if (uploader == null) {
+      throw new ResponseStatusException(
+          HttpStatus.UNAUTHORIZED, "Unable to verify login information.");
+    }
     try {
-      User uploader =
-          userDetails == null
-              ? null
-              : userRepository.findByUsername(userDetails.getUsername()).orElse(null);
-      if (uploader == null) {
-        body.put("success", false);
-        body.put("error", "Unable to verify login information.");
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
-      }
 
       JunitCaseAttachmentDto dto = attachmentService.upload(caseId, file, uploader, description);
-      body.put("success", true);
-      body.put("attachment", dto);
-      return ResponseEntity.ok(body);
-
+      return ResponseEntity.ok(new UploadResult(true, dto));
     } catch (IllegalArgumentException | IllegalStateException e) {
-      body.put("success", false);
-      body.put("error", e.getMessage());
-      return ResponseEntity.badRequest().body(body);
-    } catch (Exception e) {
-      log.error("자동화 케이스 첨부 실패 (케이스 {}): {}", caseId, e.getMessage(), e);
-      body.put("success", false);
-      body.put("error", "Unable to save the attachment.");
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
+      // 빈 파일·크기 초과·허용하지 않는 형식이다. 전역 처리기에 이 두 예외의 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
   @GetMapping("/cases/{caseId}/attachments")
   @PreAuthorize("@projectSecurityService.canAccessJunitCase(#caseId)")
   @Operation(summary = "자동화 케이스 첨부 목록")
-  public ResponseEntity<Map<String, Object>> list(@PathVariable String caseId) {
-    Map<String, Object> body = new HashMap<>();
-    body.put("success", true);
-    body.put("attachments", attachmentService.list(caseId));
-    return ResponseEntity.ok(body);
+  public ResponseEntity<ListResult> list(@PathVariable String caseId) {
+    return ResponseEntity.ok(new ListResult(true, attachmentService.list(caseId)));
   }
 
   @GetMapping("/attachments/{attachmentId}/download")
   @PreAuthorize("@projectSecurityService.canAccessJunitCaseAttachment(#attachmentId)")
   @Operation(summary = "자동화 케이스 첨부 내려받기")
-  public ResponseEntity<Resource> download(@PathVariable String attachmentId) {
+  public ResponseEntity<Resource> download(@PathVariable String attachmentId)
+      throws java.io.IOException {
     try {
       JunitCaseAttachment attachment = attachmentService.get(attachmentId);
       Resource resource = attachmentService.load(attachmentId);
@@ -113,26 +101,30 @@ public class JunitCaseAttachmentController {
           .body(resource);
 
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.notFound().build();
-    } catch (Exception e) {
-      log.error("자동화 케이스 첨부 내려받기 실패 ({}): {}", attachmentId, e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      // 없는 첨부다. 전역 처리기에 IllegalArgumentException 처리기가 없어 404 를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
     }
   }
 
   @DeleteMapping("/attachments/{attachmentId}")
   @PreAuthorize("@projectSecurityService.canDeleteJunitCaseAttachment(#attachmentId)")
   @Operation(summary = "자동화 케이스 첨부 지우기")
-  public ResponseEntity<Map<String, Object>> delete(@PathVariable String attachmentId) {
-    Map<String, Object> body = new HashMap<>();
+  public ResponseEntity<SuccessResult> delete(@PathVariable String attachmentId) {
     try {
       attachmentService.delete(attachmentId);
-      body.put("success", true);
-      return ResponseEntity.ok(body);
+      return ResponseEntity.ok(new SuccessResult(true));
     } catch (IllegalArgumentException e) {
-      body.put("success", false);
-      body.put("error", e.getMessage());
-      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+      // 없는 첨부다. 404 를 지키고 본문 형식만 맞춘다.
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
     }
   }
+
+  /** 업로드 응답. 필드 이름은 기존 Map 키와 같다. */
+  public record UploadResult(boolean success, JunitCaseAttachmentDto attachment) {}
+
+  /** 목록 응답. */
+  public record ListResult(boolean success, List<JunitCaseAttachmentDto> attachments) {}
+
+  /** 삭제 응답. */
+  public record SuccessResult(boolean success) {}
 }

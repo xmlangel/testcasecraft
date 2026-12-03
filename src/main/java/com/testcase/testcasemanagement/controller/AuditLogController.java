@@ -14,9 +14,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /** 감사 로그 조회 컨트롤러 Spring Security @PreAuthorize를 통한 메서드 레벨 보안 적용 */
 @Tag(name = "Admin - Audit Log", description = "감사 로그 API")
@@ -217,7 +219,8 @@ public class AuditLogController {
 
       return ResponseEntity.ok(logs);
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body(null);
+      // 날짜 형식이 잘못되면 400 을 돌려 왔다. 상태 코드를 지키고 빈 본문 대신 ErrorResponse 형식으로 알린다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid date range.");
     }
   }
 

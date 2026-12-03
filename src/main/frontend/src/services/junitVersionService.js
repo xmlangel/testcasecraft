@@ -59,7 +59,7 @@ class JunitVersionService {
           message: data.message,
         };
       } else {
-        throw new Error(data.error || "버전 생성 실패");
+        throw new Error(data.message || data.error || "버전 생성 실패");
       }
     } catch (error) {
       console.error("파일 버전 생성 실패:", error);
@@ -111,7 +111,7 @@ class JunitVersionService {
           versionCount: data.versionCount,
         };
       } else {
-        throw new Error(data.error || "히스토리 조회 실패");
+        throw new Error(data.message || data.error || "히스토리 조회 실패");
       }
     } catch (error) {
       console.error("버전 히스토리 조회 실패:", error);
@@ -152,7 +152,7 @@ class JunitVersionService {
           message: data.message,
         };
       } else {
-        throw new Error(data.error || "버전 복원 실패");
+        throw new Error(data.message || data.error || "버전 복원 실패");
       }
     } catch (error) {
       console.error("버전 복원 실패:", error);
@@ -187,7 +187,7 @@ class JunitVersionService {
           comparison: data.comparison,
         };
       } else {
-        throw new Error(data.error || "버전 비교 실패");
+        throw new Error(data.message || data.error || "버전 비교 실패");
       }
     } catch (error) {
       console.error("버전 비교 실패:", error);
@@ -227,7 +227,7 @@ class JunitVersionService {
           message: data.message,
         };
       } else {
-        throw new Error(data.error || "백업 생성 실패");
+        throw new Error(data.message || data.error || "백업 생성 실패");
       }
     } catch (error) {
       console.error("백업 생성 실패:", error);
@@ -277,7 +277,7 @@ class JunitVersionService {
           statistics: data.statistics,
         };
       } else {
-        throw new Error(data.error || "통계 조회 실패");
+        throw new Error(data.message || data.error || "통계 조회 실패");
       }
     } catch (error) {
       console.error("스토리지 통계 조회 실패:", error);
