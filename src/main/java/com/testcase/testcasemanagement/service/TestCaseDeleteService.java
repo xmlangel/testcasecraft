@@ -15,7 +15,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * ICT-521: 테스트케이스 삭제(하위 항목 포함)와 일괄 삭제. 세 메서드가 서로를 같은 객체 안에서 부르는 구조를 그대로 옮겼으므로 트랜잭션 경계도
@@ -28,16 +30,19 @@ public class TestCaseDeleteService {
   private final TestCaseRepository testCaseRepository;
   private final ProjectSecurityService projectSecurityService;
   private final TestCaseRagIndexService ragIndexService;
+  private final TransactionTemplate transactionTemplate;
 
   @PersistenceContext private EntityManager entityManager;
 
   public TestCaseDeleteService(
       TestCaseRepository testCaseRepository,
       ProjectSecurityService projectSecurityService,
-      TestCaseRagIndexService ragIndexService) {
+      TestCaseRagIndexService ragIndexService,
+      PlatformTransactionManager transactionManager) {
     this.testCaseRepository = testCaseRepository;
     this.projectSecurityService = projectSecurityService;
     this.ragIndexService = ragIndexService;
+    this.transactionTemplate = new TransactionTemplate(transactionManager);
   }
 
   /**
@@ -201,9 +206,12 @@ public class TestCaseDeleteService {
     int successCount = 0;
     List<String> errors = new ArrayList<>();
 
+    // ICT-527: 같은 객체 안에서 deleteTestCase 를 부르면 @Transactional 이 걸리지 않아 네이티브 DELETE 가
+    // 실패하고, 그 실패를 deleteTestCase 가 삼켜 성공으로 셌다. 항목마다 트랜잭션을 따로 열어 한 건이 실패해도
+    // 나머지는 지우고, 실패한 건은 롤백돼 errors 에 남는다.
     for (String id : ids) {
       try {
-        deleteTestCase(id);
+        transactionTemplate.executeWithoutResult(status -> deleteTestCase(id));
         successCount++;
       } catch (Exception e) {
         String errorMsg = String.format("Failed to delete ID %s: %s", id, e.getMessage());
