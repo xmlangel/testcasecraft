@@ -12,9 +12,7 @@ import com.testcase.testcasemanagement.dto.BatchSaveResult;
 import com.testcase.testcasemanagement.dto.TestCaseDto;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.TestCase;
-import com.testcase.testcasemanagement.repository.DisplayIdHistoryRepository;
 import com.testcase.testcasemanagement.repository.ProjectRepository;
-import com.testcase.testcasemanagement.repository.TestCaseAttachmentRepository;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import jakarta.persistence.EntityManager;
@@ -49,18 +47,37 @@ public class TestCaseServiceProjectGuardTest {
     projectRepository = Mockito.mock(ProjectRepository.class);
     projectSecurityService = Mockito.mock(ProjectSecurityService.class);
 
+    TestCaseServiceSupport support =
+        new TestCaseServiceSupport(testCaseRepository, Mockito.mock(GoogleConfigService.class));
+    TestCaseDisplayIdService displayIdService = Mockito.mock(TestCaseDisplayIdService.class);
+    ApplicationEventPublisher eventPublisher = Mockito.mock(ApplicationEventPublisher.class);
+    TestCaseRagIndexService ragIndexService = Mockito.mock(TestCaseRagIndexService.class);
+    TestCaseBatchSaveService batchSaveService =
+        new TestCaseBatchSaveService(
+            testCaseRepository,
+            projectRepository,
+            projectSecurityService,
+            displayIdService,
+            eventPublisher,
+            support,
+            ragIndexService);
+    ReflectionTestUtils.setField(
+        batchSaveService, "entityManager", Mockito.mock(EntityManager.class));
     service =
         new TestCaseService(
             testCaseRepository,
-            Mockito.mock(TestCaseDisplayIdService.class),
-            Mockito.mock(ApplicationEventPublisher.class),
-            Mockito.mock(RagService.class),
-            Mockito.mock(TestCaseAttachmentRepository.class),
-            Mockito.mock(DisplayIdHistoryRepository.class),
-            Mockito.mock(GoogleConfigService.class),
+            displayIdService,
+            eventPublisher,
             projectRepository,
-            projectSecurityService);
-    ReflectionTestUtils.setField(service, "entityManager", Mockito.mock(EntityManager.class));
+            projectSecurityService,
+            support,
+            Mockito.mock(TestCaseImportService.class),
+            Mockito.mock(TestCaseStandardImportService.class),
+            ragIndexService,
+            batchSaveService,
+            Mockito.mock(TestCaseQueryService.class),
+            Mockito.mock(TestCaseExportService.class),
+            Mockito.mock(TestCaseDeleteService.class));
 
     projectA = new Project();
     projectA.setId(PROJECT_A);
