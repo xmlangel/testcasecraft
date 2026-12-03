@@ -83,7 +83,8 @@ public class AttachmentControllerErrorResponseTest {
         MockMvcBuilders.standaloneSetup(
                 new TestCaseAttachmentController(
                     caseStorage, new UserAccountService(userRepository), i18n),
-                new TestResultAttachmentController(resultStorage, userRepository, i18n),
+                new TestResultAttachmentController(
+                    resultStorage, new UserAccountService(userRepository), i18n),
                 new TestSessionAttachmentController(sessionStorage, userRepository, i18n))
             .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
             .setControllerAdvice(new GlobalExceptionHandler(new SimpleMeterRegistry()))
