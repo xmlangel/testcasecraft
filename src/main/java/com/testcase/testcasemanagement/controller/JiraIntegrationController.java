@@ -4,10 +4,10 @@ package com.testcase.testcasemanagement.controller;
 import com.testcase.testcasemanagement.dto.JiraConfigDto;
 import com.testcase.testcasemanagement.model.JiraSyncStatus;
 import com.testcase.testcasemanagement.model.TestResult;
-import com.testcase.testcasemanagement.repository.TestResultRepository;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import com.testcase.testcasemanagement.service.DashboardService;
 import com.testcase.testcasemanagement.service.JiraIntegrationService;
+import com.testcase.testcasemanagement.service.JiraTestResultSyncService;
 import com.testcase.testcasemanagement.util.SecurityContextUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -35,7 +35,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class JiraIntegrationController {
 
   private final JiraIntegrationService jiraIntegrationService;
-  private final TestResultRepository testResultRepository;
+  private final JiraTestResultSyncService jiraTestResultSyncService;
   private final DashboardService dashboardService;
   private final SecurityContextUtil securityContextUtil;
   private final ProjectSecurityService projectSecurityService;
@@ -173,7 +173,7 @@ public class JiraIntegrationController {
 
     // 테스트 결과 조회
     TestResult testResult =
-        testResultRepository
+        jiraTestResultSyncService
             .findById(testResultId)
             .orElseThrow(
                 () -> new IllegalArgumentException("Test result not found: " + testResultId));
@@ -191,7 +191,7 @@ public class JiraIntegrationController {
       // TestResult에 JIRA 이슈 정보 업데이트
       testResult.setJiraIssueKey(jiraIssueKey);
       testResult.markJiraSyncSuccess(null); // 코멘트 ID는 실제 구현에서 반환받아야 함
-      testResultRepository.save(testResult);
+      jiraTestResultSyncService.save(testResult);
 
       // ICT-198: 대시보드 캐시 무효화
       try {
@@ -226,7 +226,7 @@ public class JiraIntegrationController {
 
     Pageable pageable = PageRequest.of(0, limit);
     List<TestResult> testResults =
-        testResultRepository.findRecentResultsByJiraIssue(jiraIssueKey, pageable);
+        jiraTestResultSyncService.findRecentResultsByJiraIssue(jiraIssueKey, pageable);
 
     // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
     return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
@@ -244,7 +244,7 @@ public class JiraIntegrationController {
     }
 
     List<TestResult> testResults =
-        testResultRepository.findByJiraIssueKeyOrderByExecutedAtDesc(jiraIssueKey);
+        jiraTestResultSyncService.findByJiraIssueKeyOrderByExecutedAtDesc(jiraIssueKey);
 
     // 크로스-프로젝트 유출 차단: 현재 사용자가 접근 가능한 프로젝트의 결과만 반환.
     return ResponseEntity.ok(scopeToAccessibleProjects(testResults));
@@ -268,9 +268,10 @@ public class JiraIntegrationController {
 
     List<TestResult> pendingResults;
     if (projectId != null && !projectId.isEmpty()) {
-      pendingResults = testResultRepository.findByProjectAndSyncStatusIn(projectId, syncStatuses);
+      pendingResults =
+          jiraTestResultSyncService.findByProjectAndSyncStatusIn(projectId, syncStatuses);
     } else {
-      pendingResults = testResultRepository.findBySyncStatusIn(syncStatuses, pageable);
+      pendingResults = jiraTestResultSyncService.findBySyncStatusIn(syncStatuses, pageable);
     }
 
     return ResponseEntity.ok(pendingResults);
@@ -286,7 +287,7 @@ public class JiraIntegrationController {
       @RequestParam(required = false) String projectId) {
 
     List<Map<String, Object>> statistics =
-        testResultRepository.findJiraSyncStatusStatistics(projectId);
+        jiraTestResultSyncService.findJiraSyncStatusStatistics(projectId);
     return ResponseEntity.ok(statistics);
   }
 
@@ -302,7 +303,7 @@ public class JiraIntegrationController {
     Pageable pageable = PageRequest.of(0, batchSize);
 
     List<TestResult> failedSyncs =
-        testResultRepository.findFailedSyncsForRetry(retryAfter, pageable);
+        jiraTestResultSyncService.findFailedSyncsForRetry(retryAfter, pageable);
 
     if (failedSyncs.isEmpty()) {
       return ResponseEntity.ok(new RetryResult(true, "재시도할 실패한 동기화가 없습니다", 0));
@@ -311,7 +312,7 @@ public class JiraIntegrationController {
     // 상태를 RETRY_REQUIRED로 변경
     List<String> failedIds = failedSyncs.stream().map(TestResult::getId).toList();
 
-    testResultRepository.updateJiraSyncStatus(
+    jiraTestResultSyncService.updateJiraSyncStatus(
         failedIds, JiraSyncStatus.RETRY_REQUIRED, "재시도 대상으로 설정됨 - " + LocalDateTime.now());
 
     return ResponseEntity.ok(new RetryResult(true, "재시도 대상으로 설정되었습니다", failedSyncs.size()));
@@ -325,7 +326,8 @@ public class JiraIntegrationController {
       @RequestParam(defaultValue = "30") int timeoutMinutes) {
 
     LocalDateTime timeoutTime = LocalDateTime.now().minusMinutes(timeoutMinutes);
-    List<TestResult> timedOutSyncs = testResultRepository.findTimedOutInProgressSyncs(timeoutTime);
+    List<TestResult> timedOutSyncs =
+        jiraTestResultSyncService.findTimedOutInProgressSyncs(timeoutTime);
 
     if (timedOutSyncs.isEmpty()) {
       return ResponseEntity.ok(new CleanupResult(true, "타임아웃된 동기화가 없습니다", 0));
@@ -334,7 +336,7 @@ public class JiraIntegrationController {
     // 상태를 RETRY_REQUIRED로 변경
     List<String> timedOutIds = timedOutSyncs.stream().map(TestResult::getId).toList();
 
-    testResultRepository.updateJiraSyncStatus(
+    jiraTestResultSyncService.updateJiraSyncStatus(
         timedOutIds, JiraSyncStatus.RETRY_REQUIRED, "타임아웃으로 인한 재시도 설정 - " + LocalDateTime.now());
 
     return ResponseEntity.ok(new CleanupResult(true, "타임아웃된 동기화가 정리되었습니다", timedOutSyncs.size()));
@@ -360,7 +362,7 @@ public class JiraIntegrationController {
     org.springframework.data.domain.Pageable pageable =
         org.springframework.data.domain.PageRequest.of(0, 20);
     java.util.List<com.testcase.testcasemanagement.model.TestResult> results =
-        testResultRepository.findRecentResultsByJiraIssue(issueKey, pageable);
+        jiraTestResultSyncService.findRecentResultsByJiraIssue(issueKey, pageable);
 
     if (results.isEmpty()) {
       // 프런트(JiraIssueRedirect.jsx)가 404 를 "연결된 결과 없음" 안내로 분기하므로 빈 404 를 유지한다.
