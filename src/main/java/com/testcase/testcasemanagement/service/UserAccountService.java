@@ -3,6 +3,7 @@ package com.testcase.testcasemanagement.service;
 import com.testcase.testcasemanagement.model.User;
 import com.testcase.testcasemanagement.repository.UserRepository;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,11 @@ public class UserAccountService {
 
   public UserAccountService(UserRepository userRepository) {
     this.userRepository = userRepository;
+  }
+
+  /** 사용자명으로 사용자를 찾는다. */
+  public Optional<User> findByUsername(String username) {
+    return userRepository.findByUsername(username);
   }
 
   /** 프로젝트에 아직 없는 활성 사용자 가운데 검색어와 맞는 사람. */
