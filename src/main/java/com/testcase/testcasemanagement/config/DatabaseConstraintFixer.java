@@ -1,5 +1,6 @@
 package com.testcase.testcasemanagement.config;
 
+import lombok.extern.slf4j.Slf4j;
 import jakarta.persistence.EntityManager;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,6 +15,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Configuration
 public class DatabaseConstraintFixer {
 
@@ -41,7 +43,7 @@ public class DatabaseConstraintFixer {
         try {
           notNull = isOwnerColumnNotNull(connection);
         } catch (SQLException e) {
-          System.err.println(
+          log.error(
               "test_case_attachments.test_case_id 의 NULL 허용 여부를 확인하지 못해 해제를 시도합니다: "
                   + e.getMessage());
           notNull = true;
@@ -53,9 +55,9 @@ public class DatabaseConstraintFixer {
           statement.executeUpdate(
               "ALTER TABLE test_case_attachments ALTER COLUMN test_case_id DROP NOT NULL");
         }
-        System.out.println("🔧 test_case_attachments.test_case_id: NOT NULL 해제 완료");
+        log.info("🔧 test_case_attachments.test_case_id: NOT NULL 해제 완료");
       } catch (Exception e) {
-        System.err.println(
+        log.error(
             "test_case_attachments.test_case_id 의 NOT NULL 을 해제하지 못했습니다. "
                 + "테스트케이스를 지울 때 첨부 기록이 남지 않을 수 있습니다: "
                 + e.getMessage());
@@ -103,10 +105,10 @@ public class DatabaseConstraintFixer {
         int filled =
             statement.executeUpdate("UPDATE testcases SET version = 0 WHERE version IS NULL");
         if (filled > 0) {
-          System.out.println("🔧 testcases.version 이 비어 있던 " + filled + "행을 0 으로 채웠습니다");
+          log.info("🔧 testcases.version 이 비어 있던 " + filled + "행을 0 으로 채웠습니다");
         }
       } catch (Exception e) {
-        System.err.println(
+        log.error(
             "testcases.version 을 채우지 못했습니다. 해당 행을 수정할 때 오류가 날 수 있습니다: " + e.getMessage());
       }
     };
@@ -119,7 +121,7 @@ public class DatabaseConstraintFixer {
       try {
         processConstraintFix();
       } catch (Exception e) {
-        System.err.println(
+        log.error(
             "Failed to fix test_sessions_status_check constraint: " + e.getMessage());
         // 제약 조건이 이미 올바르거나 테이블이 없을 수 있음
       }
@@ -131,7 +133,7 @@ public class DatabaseConstraintFixer {
     // PostgreSQL에서 체크 제약 조건 유무 확인 및 수정
     // Hibernate의 ddl-auto: update는 기존 체크 제약 조건을 자동으로 업데이트하지 않음.
 
-    System.out.println("🔧 Checking and fixing test_sessions_status_check constraint...");
+    log.info("🔧 Checking and fixing test_sessions_status_check constraint...");
 
     // 1. 컬럼 추가 (PostgreSQL 9.6+ 문법 사용)
     // ddl-auto: update가 놓칠 수 있는 컬럼 추가를 보장함
@@ -159,6 +161,6 @@ public class DatabaseConstraintFixer {
                 + "CHECK (status >= 0 AND status <= 7)")
         .executeUpdate();
 
-    System.out.println("✅ Successfully updated test_sessions schema and constraints.");
+    log.info("✅ Successfully updated test_sessions schema and constraints.");
   }
 }

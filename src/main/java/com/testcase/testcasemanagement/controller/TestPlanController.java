@@ -1,6 +1,7 @@
 // src/main/java/com/testcase/testcasemanagement/controller/TestPlanController.java
 package com.testcase.testcasemanagement.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.dto.TestPlanDto;
 import com.testcase.testcasemanagement.mapper.TestPlanMapper;
 import com.testcase.testcasemanagement.model.TestPlan;
@@ -15,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @Tag(name = "Test Plan - Management", description = "테스트 계획 관리 API")
 @RestController
 @RequestMapping("/api/test-plans")
@@ -65,7 +67,7 @@ public class TestPlanController {
     } catch (org.springframework.security.access.AccessDeniedException e) {
       throw e;
     } catch (Exception e) {
-      e.printStackTrace();
+      log.error("테스트 플랜 조회 중 오류", e);
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
           .body("Error fetching test plan: " + e.getMessage());
     }

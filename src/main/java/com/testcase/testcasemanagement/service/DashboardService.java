@@ -325,7 +325,7 @@ public class DashboardService {
                 })
             .collect(Collectors.toList());
 
-    System.out.println(
+    logger.info(
         "ICT-265 Debug - getTestResultsTrend 기간 필터 후 개수: " + filteredByDateResults.size());
 
     // ICT-265: ICT-263과 동일한 중복 제거 로직 적용 (통계 계산용)
@@ -349,7 +349,7 @@ public class DashboardService {
                     }));
 
     List<TestResult> uniqueResults = new ArrayList<>(latestResultsMap.values());
-    System.out.println("ICT-265 Debug - getTestResultsTrend 중복 제거 후 개수: " + uniqueResults.size());
+    logger.info("ICT-265 Debug - getTestResultsTrend 중복 제거 후 개수: " + uniqueResults.size());
 
     // 날짜별로 그룹화하여 집계 데이터 생성 (중복 제거된 데이터 기준)
     Map<String, Map<String, Integer>> groupedData =
