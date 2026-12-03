@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @Service
 public class TestCaseStandardImportService {
+  /** 스레드 안전하므로 메서드마다 만들지 않고 하나를 재사용한다. 스프링 빈과 설정이 달라 빈으로 바꾸지 않는다. */
   private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
 
   private final TestCaseRepository testCaseRepository;

@@ -11,7 +11,6 @@ import com.testcase.testcasemanagement.mapper.TestCaseMapper;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.TestCase;
 import com.testcase.testcasemanagement.repository.ProjectRepository;
-import com.testcase.testcasemanagement.repository.TestCaseAttachmentRepository;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import com.testcase.testcasemanagement.util.CsvMappingConfig;
@@ -35,16 +34,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @Service
 public class TestCaseService {
-  /** 스레드 안전하므로 메서드마다 만들지 않고 하나를 재사용한다. 스프링 빈과 설정이 달라 빈으로 바꾸지 않는다. */
   private final TestCaseRepository testCaseRepository;
-
   private final TestCaseDisplayIdService displayIdService;
   private final ApplicationEventPublisher eventPublisher;
-  private final RagService ragService;
-  private final TestCaseAttachmentRepository testCaseAttachmentRepository;
-  private final com.testcase.testcasemanagement.repository.DisplayIdHistoryRepository
-      displayIdHistoryRepository;
-  private final GoogleConfigService googleConfigService;
   private final ProjectRepository projectRepository;
   private final ProjectSecurityService projectSecurityService;
   private final TestCaseServiceSupport support;
@@ -61,11 +53,6 @@ public class TestCaseService {
       TestCaseRepository testCaseRepository,
       TestCaseDisplayIdService displayIdService,
       ApplicationEventPublisher eventPublisher,
-      RagService ragService,
-      TestCaseAttachmentRepository testCaseAttachmentRepository,
-      com.testcase.testcasemanagement.repository.DisplayIdHistoryRepository
-          displayIdHistoryRepository,
-      GoogleConfigService googleConfigService,
       ProjectRepository projectRepository,
       ProjectSecurityService projectSecurityService,
       TestCaseServiceSupport support,
@@ -78,10 +65,6 @@ public class TestCaseService {
     this.testCaseRepository = testCaseRepository;
     this.displayIdService = displayIdService;
     this.eventPublisher = eventPublisher;
-    this.ragService = ragService;
-    this.testCaseAttachmentRepository = testCaseAttachmentRepository;
-    this.displayIdHistoryRepository = displayIdHistoryRepository;
-    this.googleConfigService = googleConfigService;
     this.projectRepository = projectRepository;
     this.projectSecurityService = projectSecurityService;
     this.support = support;

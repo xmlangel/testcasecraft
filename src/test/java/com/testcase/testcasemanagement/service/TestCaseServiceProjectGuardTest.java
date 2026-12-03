@@ -12,9 +12,7 @@ import com.testcase.testcasemanagement.dto.BatchSaveResult;
 import com.testcase.testcasemanagement.dto.TestCaseDto;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.TestCase;
-import com.testcase.testcasemanagement.repository.DisplayIdHistoryRepository;
 import com.testcase.testcasemanagement.repository.ProjectRepository;
-import com.testcase.testcasemanagement.repository.TestCaseAttachmentRepository;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import jakarta.persistence.EntityManager;
@@ -70,10 +68,6 @@ public class TestCaseServiceProjectGuardTest {
             testCaseRepository,
             displayIdService,
             eventPublisher,
-            Mockito.mock(RagService.class),
-            Mockito.mock(TestCaseAttachmentRepository.class),
-            Mockito.mock(DisplayIdHistoryRepository.class),
-            Mockito.mock(GoogleConfigService.class),
             projectRepository,
             projectSecurityService,
             support,
