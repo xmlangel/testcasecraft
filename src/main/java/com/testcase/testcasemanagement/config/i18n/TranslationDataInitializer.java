@@ -1,6 +1,8 @@
 // src/main/java/com/testcase/testcasemanagement/config/i18n/TranslationDataInitializer.java
 package com.testcase.testcasemanagement.config.i18n;
 
+import com.testcase.testcasemanagement.util.ExportLabels;
+import com.testcase.testcasemanagement.util.JiraCommentLabels;
 import com.testcase.testcasemanagement.config.i18n.translations.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -14,38 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class TranslationDataInitializer {
 
-  // Korean translation initializers
-  private final KoreanTranslationManagementTranslations koreanTranslationManagementTranslations;
-  private final KoreanJiraIntegrationTranslations koreanJiraIntegrationTranslations;
-  private final KoreanTestExecutionTranslations koreanTestExecutionTranslations;
-  private final KoreanTestResultTranslations koreanTestResultTranslations;
-  private final KoreanLoginDashboardAndProjectTranslations
-      koreanLoginDashboardAndProjectTranslations;
-  private final KoreanTestCaseAndAutomationTranslations koreanTestCaseAndAutomationTranslations;
-  private final KoreanOrganizationAndUserManagementTranslations
-      koreanOrganizationAndUserManagementTranslations;
-  private final KoreanAdvancedFeaturesAndCommonUITranslations
-      koreanAdvancedFeaturesAndCommonUITranslations;
+  /** ICT-519: 번역 시드 JSON(classpath:i18n/seed/) 적재기. */
+  private final I18nSeedFileLoader seedFiles;
 
-  // English translation initializers
-  private final EnglishTranslationManagementTranslations englishTranslationManagementTranslations;
-  private final EnglishJiraIntegrationTranslations englishJiraIntegrationTranslations;
-  private final EnglishTestExecutionTranslations englishTestExecutionTranslations;
-  private final EnglishTestResultTranslations englishTestResultTranslations;
-  private final EnglishLoginDashboardAndProjectTranslations
-      englishLoginDashboardAndProjectTranslations;
-  private final EnglishTestCaseAndAutomationTranslations englishTestCaseAndAutomationTranslations;
-  private final EnglishOrganizationAndUserManagementTranslations
-      englishOrganizationAndUserManagementTranslations;
-  private final EnglishAdvancedFeaturesAndCommonUITranslations
-      englishAdvancedFeaturesAndCommonUITranslations;
-
-  // 2026-06-06 i18n 전수 감사 누락분
-  private final KoreanI18nGapTranslations koreanI18nGapTranslations;
-  private final EnglishI18nGapTranslations englishI18nGapTranslations;
-  // 2026-06-06 하드코딩 래핑 신설 키
-  private final KoreanI18nHardcodedTranslations koreanI18nHardcodedTranslations;
-  private final EnglishI18nHardcodedTranslations englishI18nHardcodedTranslations;
+  // 아래는 저장소를 직접 쓰는 옛 형태라 JSON 으로 옮기지 않았다(ICT-519 범위 밖).
   // 2026-06-09 즐겨찾기/개인 북마크 기능
   private final KoreanBookmarkTranslations koreanBookmarkTranslations;
   private final EnglishBookmarkTranslations englishBookmarkTranslations;
@@ -84,55 +58,47 @@ public class TranslationDataInitializer {
 
     // Initialize Korean translations
     log.info("한국어 번역 초기화 시작");
-    step(
-        "koreanTranslationManagementTranslations",
-        koreanTranslationManagementTranslations::initialize);
-    step("koreanJiraIntegrationTranslations", koreanJiraIntegrationTranslations::initialize);
-    step("koreanTestExecutionTranslations", koreanTestExecutionTranslations::initialize);
-    step("koreanTestResultTranslations", koreanTestResultTranslations::initialize);
-    step(
-        "koreanLoginDashboardAndProjectTranslations",
-        koreanLoginDashboardAndProjectTranslations::initialize);
-    step(
-        "koreanTestCaseAndAutomationTranslations",
-        koreanTestCaseAndAutomationTranslations::initialize);
-    step(
-        "koreanOrganizationAndUserManagementTranslations",
-        koreanOrganizationAndUserManagementTranslations::initialize);
-    step(
-        "koreanAdvancedFeaturesAndCommonUITranslations",
-        koreanAdvancedFeaturesAndCommonUITranslations::initialize);
+    step("koreanTranslationManagementTranslations", () -> seedFiles.translations("ko", "translation-management"));
+    step("koreanJiraIntegrationTranslations", () -> {
+          seedFiles.translations("ko", "jira-integration");
+          seedFiles.labelTableTranslations(JiraCommentLabels.TABLE, "ko");
+        });
+    step("koreanTestExecutionTranslations", () -> seedFiles.translations("ko", "test-execution"));
+    step("koreanTestResultTranslations", () -> {
+          seedFiles.translations("ko", "test-result");
+          seedFiles.labelTableTranslations(ExportLabels.TABLE, "ko");
+        });
+    step("koreanLoginDashboardAndProjectTranslations", () -> seedFiles.translations("ko", "login-dashboard-and-project"));
+    step("koreanTestCaseAndAutomationTranslations", () -> seedFiles.translations("ko", "test-case-and-automation"));
+    step("koreanOrganizationAndUserManagementTranslations", () -> seedFiles.translations("ko", "organization-and-user-management"));
+    step("koreanAdvancedFeaturesAndCommonUITranslations", () -> seedFiles.translations("ko", "advanced-features-and-common-ui"));
     log.info("한국어 번역 초기화 완료");
 
     // Initialize English translations
     log.info("영어 번역 초기화 시작");
-    step(
-        "englishTranslationManagementTranslations",
-        englishTranslationManagementTranslations::initialize);
-    step("englishJiraIntegrationTranslations", englishJiraIntegrationTranslations::initialize);
-    step("englishTestExecutionTranslations", englishTestExecutionTranslations::initialize);
-    step("englishTestResultTranslations", englishTestResultTranslations::initialize);
-    step(
-        "englishLoginDashboardAndProjectTranslations",
-        englishLoginDashboardAndProjectTranslations::initialize);
-    step(
-        "englishTestCaseAndAutomationTranslations",
-        englishTestCaseAndAutomationTranslations::initialize);
-    step(
-        "englishOrganizationAndUserManagementTranslations",
-        englishOrganizationAndUserManagementTranslations::initialize);
-    step(
-        "englishAdvancedFeaturesAndCommonUITranslations",
-        englishAdvancedFeaturesAndCommonUITranslations::initialize);
+    step("englishTranslationManagementTranslations", () -> seedFiles.translations("en", "translation-management"));
+    step("englishJiraIntegrationTranslations", () -> {
+          seedFiles.translations("en", "jira-integration");
+          seedFiles.labelTableTranslations(JiraCommentLabels.TABLE, "en");
+        });
+    step("englishTestExecutionTranslations", () -> seedFiles.translations("en", "test-execution"));
+    step("englishTestResultTranslations", () -> {
+          seedFiles.translations("en", "test-result");
+          seedFiles.labelTableTranslations(ExportLabels.TABLE, "en");
+        });
+    step("englishLoginDashboardAndProjectTranslations", () -> seedFiles.translations("en", "login-dashboard-and-project"));
+    step("englishTestCaseAndAutomationTranslations", () -> seedFiles.translations("en", "test-case-and-automation"));
+    step("englishOrganizationAndUserManagementTranslations", () -> seedFiles.translations("en", "organization-and-user-management"));
+    step("englishAdvancedFeaturesAndCommonUITranslations", () -> seedFiles.translations("en", "advanced-features-and-common-ui"));
     log.info("영어 번역 초기화 완료");
 
     // 2026-06-06 i18n 전수 감사 누락분 (481건 × ko/en)
-    step("koreanI18nGapTranslations", koreanI18nGapTranslations::initialize);
-    step("englishI18nGapTranslations", englishI18nGapTranslations::initialize);
+    step("koreanI18nGapTranslations", () -> seedFiles.translations("ko", "i18n-gap"));
+    step("englishI18nGapTranslations", () -> seedFiles.translations("en", "i18n-gap"));
 
     // 2026-06-06 하드코딩 래핑 신설 키 (712건 × ko/en)
-    step("koreanI18nHardcodedTranslations", koreanI18nHardcodedTranslations::initialize);
-    step("englishI18nHardcodedTranslations", englishI18nHardcodedTranslations::initialize);
+    step("koreanI18nHardcodedTranslations", () -> seedFiles.translations("ko", "i18n-hardcoded"));
+    step("englishI18nHardcodedTranslations", () -> seedFiles.translations("en", "i18n-hardcoded"));
 
     // 2026-06-09 즐겨찾기/개인 북마크 기능
     step("koreanBookmarkTranslations", koreanBookmarkTranslations::initialize);
