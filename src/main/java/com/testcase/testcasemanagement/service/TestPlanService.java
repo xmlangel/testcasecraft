@@ -99,6 +99,14 @@ public class TestPlanService {
     testPlanRepository.deleteById(id);
   }
 
+  /**
+   * 모든 프로젝트의 테스트 플랜을 권한 검사 없이 돌려준다. 시스템 관리자 전용 대시보드 경로(DashboardController)가 쓰며, 접근 제한은 호출하는 엔드포인트가
+   * 맡는다.
+   */
+  public List<TestPlan> getAllTestPlans() {
+    return testPlanRepository.findAll();
+  }
+
   public Optional<TestPlan> getTestPlanById(String id) {
     Optional<TestPlan> testPlan = testPlanRepository.findById(id);
     testPlan.ifPresent(

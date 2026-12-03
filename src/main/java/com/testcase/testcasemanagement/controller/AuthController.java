@@ -9,10 +9,10 @@ import com.testcase.testcasemanagement.dto.ErrorResponse;
 import com.testcase.testcasemanagement.dto.UserDto;
 import com.testcase.testcasemanagement.model.RefreshToken;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.CustomUserDetailsService;
 import com.testcase.testcasemanagement.service.EmailVerificationService;
 import com.testcase.testcasemanagement.service.RefreshTokenService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.service.UserManagementService;
 import com.testcase.testcasemanagement.util.JwtTokenUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -44,7 +44,7 @@ public class AuthController {
   private final AuthenticationManager authenticationManager;
   private final JwtTokenUtil jwtTokenUtil;
   private final CustomUserDetailsService userDetailsService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
   private final PasswordEncoder passwordEncoder;
   private final RefreshTokenService refreshTokenService;
   private final UserManagementService userManagementService;
@@ -55,7 +55,7 @@ public class AuthController {
       AuthenticationManager authenticationManager,
       JwtTokenUtil jwtTokenUtil,
       CustomUserDetailsService userDetailsService,
-      UserRepository userRepository,
+      UserAccountService userAccountService,
       PasswordEncoder passwordEncoder,
       RefreshTokenService refreshTokenService,
       UserManagementService userManagementService,
@@ -64,7 +64,7 @@ public class AuthController {
     this.authenticationManager = authenticationManager;
     this.jwtTokenUtil = jwtTokenUtil;
     this.userDetailsService = userDetailsService;
-    this.userRepository = userRepository;
+    this.userAccountService = userAccountService;
     this.passwordEncoder = passwordEncoder;
     this.refreshTokenService = refreshTokenService;
     this.userManagementService = userManagementService;
@@ -92,7 +92,7 @@ public class AuthController {
 
     // 중복 응답은 요청에 담겨 온 값(사용자명·이름·이메일·역할)을 되돌려 보내지 않는다. 어느 칸이 겹쳤는지만 details.field 로
     // 알린다(ICT-520).
-    if (userRepository.existsByUsername(user.getUsername())) {
+    if (userAccountService.existsByUsername(user.getUsername())) {
       throw authError(
           HttpStatus.CONFLICT,
           "USERNAME_ALREADY_EXISTS",
@@ -100,7 +100,7 @@ public class AuthController {
           Map.of("field", "username"));
     }
 
-    if (user.getEmail() != null && userRepository.existsByEmail(user.getEmail())) {
+    if (user.getEmail() != null && userAccountService.existsByEmail(user.getEmail())) {
       throw authError(
           HttpStatus.CONFLICT,
           "EMAIL_ALREADY_EXISTS",
@@ -117,7 +117,7 @@ public class AuthController {
     // 특권 role 부여는 인증된 관리자용 API(UserManagementService.changeUserRole 등)로만 가능해야 한다.
     newUser.setRole("TESTER");
 
-    userRepository.save(newUser);
+    userAccountService.save(newUser);
 
     return ResponseEntity.ok(
         new RegisterResponse(
@@ -145,7 +145,7 @@ public class AuthController {
 
       // 사용자 정보 조회
       final UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
-      Optional<User> userEntityOpt = userRepository.findByUsername(user.getUsername());
+      Optional<User> userEntityOpt = userAccountService.findByUsername(user.getUsername());
 
       if (userEntityOpt.isEmpty()) {
         throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
@@ -240,7 +240,7 @@ public class AuthController {
     String username = authentication.getName();
 
     // DB에서 사용자 조회 (username으로)
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
     }
@@ -265,7 +265,7 @@ public class AuthController {
       changed = true;
     }
     if (changed) {
-      userRepository.save(user);
+      userAccountService.save(user);
     }
     return ResponseEntity.ok(
         new UserProfileResponse(
@@ -291,7 +291,7 @@ public class AuthController {
     }
 
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
 
     if (userOpt.isEmpty()) {
       throw authError(
@@ -320,7 +320,7 @@ public class AuthController {
           HttpStatus.UNAUTHORIZED, "AUTHENTICATION_REQUIRED", "Authentication required.");
     }
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
     }
@@ -338,7 +338,7 @@ public class AuthController {
           HttpStatus.UNAUTHORIZED, "AUTHENTICATION_REQUIRED", "Authentication required.");
     }
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
     }
@@ -349,7 +349,7 @@ public class AuthController {
     }
     User user = userOpt.get();
     user.setUiPreferences(json);
-    userRepository.save(user);
+    userAccountService.save(user);
     return ResponseEntity.ok(new UiPreferencesResponse(json));
   }
 
@@ -374,7 +374,7 @@ public class AuthController {
       throw authError(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "key required");
     }
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsernameForUpdate(username);
+    Optional<User> userOpt = userAccountService.findByUsernameForUpdate(username);
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
     }
@@ -399,7 +399,7 @@ public class AuthController {
       throw authError(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "uiPreferences too large");
     }
     user.setUiPreferences(json);
-    userRepository.save(user);
+    userAccountService.save(user);
     return ResponseEntity.ok(new UiPreferencesResponse(json));
   }
 
@@ -441,7 +441,7 @@ public class AuthController {
     // 현재 사용자의 모든 토큰 무효화 (선택사항)
     if (authentication != null) {
       String username = authentication.getName();
-      Optional<User> userOpt = userRepository.findByUsername(username);
+      Optional<User> userOpt = userAccountService.findByUsername(username);
       if (userOpt.isPresent()) {
         // refreshTokenService.revokeAllUserTokens(userOpt.get().getId());
       }
@@ -460,7 +460,7 @@ public class AuthController {
     }
 
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
 
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
@@ -577,7 +577,7 @@ public class AuthController {
     }
 
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
 
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");
@@ -585,7 +585,7 @@ public class AuthController {
 
     User user = userOpt.get();
     user.setPreferredLanguage(languageCode);
-    userRepository.save(user);
+    userAccountService.save(user);
 
     return ResponseEntity.ok(
         new PreferredLanguageResponse(
@@ -605,7 +605,7 @@ public class AuthController {
     }
 
     String username = authentication.getName();
-    Optional<User> userOpt = userRepository.findByUsername(username);
+    Optional<User> userOpt = userAccountService.findByUsername(username);
 
     if (userOpt.isEmpty()) {
       throw authError(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User not found");

@@ -3,9 +3,9 @@ package com.testcase.testcasemanagement.controller;
 import com.testcase.testcasemanagement.dto.ErrorResponse;
 import com.testcase.testcasemanagement.dto.TestSessionAttachmentDto;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.I18nService;
 import com.testcase.testcasemanagement.service.TestSessionFileStorageService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
@@ -34,7 +34,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class TestSessionAttachmentController {
 
   private final TestSessionFileStorageService fileStorageService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
   private final I18nService i18nService;
 
   @PostMapping("/upload/{sessionId}")
@@ -47,7 +47,7 @@ public class TestSessionAttachmentController {
       @AuthenticationPrincipal UserDetails userDetails)
       throws IOException {
 
-    User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (currentUser == null) {
       throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required.");
     }
@@ -108,7 +108,7 @@ public class TestSessionAttachmentController {
   public ResponseEntity<SuccessResult> deleteAttachment(
       @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
 
-    User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (currentUser == null) {
       throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }

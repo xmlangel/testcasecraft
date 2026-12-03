@@ -21,7 +21,6 @@ import com.testcase.testcasemanagement.dto.TestCaseMoveResultDto;
 import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.mapper.TestCaseMapper;
 import com.testcase.testcasemanagement.model.TestCase;
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.service.TestCaseAiGenerationService;
 import com.testcase.testcasemanagement.service.TestCaseCrossProjectService;
 import com.testcase.testcasemanagement.service.TestCaseLatestResultService;
@@ -60,7 +59,6 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/testcases")
 public class TestCaseController {
-  @Autowired private TestCaseRepository testCaseRepository;
   @Autowired private LlmCallRateLimiter llmCallRateLimiter;
 
   private final TestCaseService testCaseService;
@@ -179,8 +177,8 @@ public class TestCaseController {
   @DeleteMapping("/{id}")
   public ResponseEntity<TestCaseDto> deleteTestCase(@PathVariable String id) {
     TestCase deleted =
-        testCaseRepository
-            .findById(id)
+        testCaseService
+            .getTestCaseById(id)
             .orElseThrow(() -> new ResourceNotFoundException("TestCase not found: " + id));
     TestCaseDto dto = TestCaseMapper.toDto(deleted); // 세션 내에서 DTO 변환
     testCaseService.deleteTestCase(id);

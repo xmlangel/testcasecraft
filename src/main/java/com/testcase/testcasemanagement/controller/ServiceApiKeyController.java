@@ -2,8 +2,8 @@ package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.ServiceApiKeyResponse;
 import com.testcase.testcasemanagement.model.ServiceApiKey;
-import com.testcase.testcasemanagement.repository.ServiceApiKeyRepository;
 import com.testcase.testcasemanagement.service.RedirectTokenStore;
+import com.testcase.testcasemanagement.service.ServiceApiKeyService;
 import com.testcase.testcasemanagement.util.ApiKeyHasher;
 import com.testcase.testcasemanagement.util.JwtTokenUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Service API Keys", description = "서비스 API 키 관리")
 public class ServiceApiKeyController {
 
-  private final ServiceApiKeyRepository serviceApiKeyRepository;
+  private final ServiceApiKeyService serviceApiKeyService;
   private final RedirectTokenStore redirectTokenStore;
   private final JwtTokenUtil jwtTokenUtil;
   private final UserDetailsService userDetailsService;
@@ -42,7 +42,7 @@ public class ServiceApiKeyController {
   @Operation(summary = "모든 서비스 API 키 조회 (관리자, 키 값 제외 메타데이터만)")
   public ResponseEntity<List<ServiceApiKeyResponse>> getAllKeys() {
     List<ServiceApiKeyResponse> keys =
-        serviceApiKeyRepository.findAll().stream().map(ServiceApiKeyResponse::from).toList();
+        serviceApiKeyService.findAll().stream().map(ServiceApiKeyResponse::from).toList();
     return ResponseEntity.ok(keys);
   }
 
@@ -60,11 +60,11 @@ public class ServiceApiKeyController {
   @PreAuthorize("hasRole('ADMIN')")
   @Operation(summary = "서비스 API 키 삭제(비활성화) (관리자)")
   public ResponseEntity<Map<String, Object>> deleteKeyAdmin(@PathVariable String id) {
-    Optional<ServiceApiKey> keyOpt = serviceApiKeyRepository.findById(id);
+    Optional<ServiceApiKey> keyOpt = serviceApiKeyService.findById(id);
     if (keyOpt.isPresent()) {
       ServiceApiKey key = keyOpt.get();
       key.setActive(false);
-      serviceApiKeyRepository.save(key);
+      serviceApiKeyService.save(key);
       return ResponseEntity.ok(Map.of("success", true, "message", "API 키가 비활성화되었습니다."));
     } else {
       return ResponseEntity.notFound().build();
@@ -82,7 +82,7 @@ public class ServiceApiKeyController {
     // 키 값은 DB에 해시로만 저장되며 재조회 불가 — 메타데이터만 DTO로 반환한다.
     // (이전엔 관리 엔티티에 setApiKey 로 in-place 마스킹 → OSIV flush 시 DB 값 오염 위험)
     List<ServiceApiKeyResponse> keys =
-        serviceApiKeyRepository.findByCreatedByOrderByCreatedAtDesc(username).stream()
+        serviceApiKeyService.findByCreatedByOrderByCreatedAtDesc(username).stream()
             .map(ServiceApiKeyResponse::from)
             .toList();
     return ResponseEntity.ok(keys);
@@ -97,7 +97,7 @@ public class ServiceApiKeyController {
     // 키 이름 중복/초과 방지: 사용자당 최대 10개
     String username = userDetails.getUsername();
     long activeCount =
-        serviceApiKeyRepository.findByCreatedByOrderByCreatedAtDesc(username).stream()
+        serviceApiKeyService.findByCreatedByOrderByCreatedAtDesc(username).stream()
             .filter(ServiceApiKey::isActive)
             .count();
     if (activeCount >= 10) {
@@ -113,11 +113,11 @@ public class ServiceApiKeyController {
   public ResponseEntity<Map<String, Object>> deleteMyKey(
       @PathVariable String id, @AuthenticationPrincipal UserDetails userDetails) {
     String username = userDetails.getUsername();
-    Optional<ServiceApiKey> keyOpt = serviceApiKeyRepository.findByIdAndCreatedBy(id, username);
+    Optional<ServiceApiKey> keyOpt = serviceApiKeyService.findByIdAndCreatedBy(id, username);
     if (keyOpt.isPresent()) {
       ServiceApiKey key = keyOpt.get();
       key.setActive(false);
-      serviceApiKeyRepository.save(key);
+      serviceApiKeyService.save(key);
       return ResponseEntity.ok(Map.of("success", true, "message", "API 키가 비활성화되었습니다."));
     } else {
       return ResponseEntity.notFound().build();
@@ -140,8 +140,7 @@ public class ServiceApiKeyController {
     }
 
     String apiKeyHash = ApiKeyHasher.sha256Hex(apiKey);
-    Optional<ServiceApiKey> keyOpt =
-        serviceApiKeyRepository.findByApiKeyAndIsActiveTrue(apiKeyHash);
+    Optional<ServiceApiKey> keyOpt = serviceApiKeyService.findByApiKeyAndIsActiveTrue(apiKeyHash);
     if (keyOpt.isEmpty()) {
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
           .body(Map.of("error", "Invalid API key."));
@@ -176,8 +175,7 @@ public class ServiceApiKeyController {
           .body(Map.of("error", "The temporary token is invalid or has expired."));
     }
 
-    Optional<ServiceApiKey> keyOpt =
-        serviceApiKeyRepository.findByApiKeyAndIsActiveTrue(apiKeyHash);
+    Optional<ServiceApiKey> keyOpt = serviceApiKeyService.findByApiKeyAndIsActiveTrue(apiKeyHash);
     if (keyOpt.isEmpty()) {
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
           .body(Map.of("error", "API key has been deactivated."));
@@ -227,7 +225,7 @@ public class ServiceApiKeyController {
             .isActive(true)
             .build();
 
-    serviceApiKeyRepository.save(newKey);
+    serviceApiKeyService.save(newKey);
 
     return ResponseEntity.ok(
         Map.of(

@@ -26,6 +26,7 @@ import com.testcase.testcasemanagement.service.FileStorageService;
 import com.testcase.testcasemanagement.service.I18nService;
 import com.testcase.testcasemanagement.service.TestCaseFileStorageService;
 import com.testcase.testcasemanagement.service.TestSessionFileStorageService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -80,9 +81,12 @@ public class AttachmentControllerErrorResponseTest {
 
     mvc =
         MockMvcBuilders.standaloneSetup(
-                new TestCaseAttachmentController(caseStorage, userRepository, i18n),
-                new TestResultAttachmentController(resultStorage, userRepository, i18n),
-                new TestSessionAttachmentController(sessionStorage, userRepository, i18n))
+                new TestCaseAttachmentController(
+                    caseStorage, new UserAccountService(userRepository), i18n),
+                new TestResultAttachmentController(
+                    resultStorage, new UserAccountService(userRepository), i18n),
+                new TestSessionAttachmentController(
+                    sessionStorage, new UserAccountService(userRepository), i18n))
             .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
             .setControllerAdvice(new GlobalExceptionHandler(new SimpleMeterRegistry()))
             .build();

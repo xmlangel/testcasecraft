@@ -25,6 +25,8 @@ import com.testcase.testcasemanagement.service.DashboardService;
 import com.testcase.testcasemanagement.service.JiraConfigService;
 import com.testcase.testcasemanagement.service.JiraIntegrationService;
 import com.testcase.testcasemanagement.service.JiraStatusAggregationService;
+import com.testcase.testcasemanagement.service.JiraTestResultSyncService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.util.SecurityContextUtil;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.security.Principal;
@@ -72,14 +74,15 @@ public class JiraControllerErrorResponseTest {
     JiraIntegrationController integration =
         new JiraIntegrationController(
             integrationService,
-            testResultRepository,
+            new JiraTestResultSyncService(testResultRepository),
             mock(DashboardService.class),
             securityContextUtil,
             mock(ProjectSecurityService.class));
     JiraConfigController config =
         new JiraConfigController(
             configService, securityContextUtil, mock(JiraConfig.JiraProperties.class));
-    JiraStatusController jiraStatus = new JiraStatusController(aggregationService, userRepository);
+    JiraStatusController jiraStatus =
+        new JiraStatusController(aggregationService, new UserAccountService(userRepository));
 
     mvc =
         MockMvcBuilders.standaloneSetup(integration, config, jiraStatus)

@@ -1,7 +1,7 @@
 package com.testcase.testcasemanagement.controller;
 
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.service.RagService;
+import com.testcase.testcasemanagement.service.TestCaseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.*;
@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 public class RagAdminController {
 
   private final RagService ragService;
-  private final TestCaseRepository testCaseRepository;
+  private final TestCaseService testCaseService;
 
   /**
    * 고아 RAG 문서 찾기 및 삭제
@@ -53,7 +53,7 @@ public class RagAdminController {
         String testCaseId = doc.getFileName().replace("testcase_", "").replace(".txt", "");
 
         // DB에 TestCase가 존재하는지 확인
-        boolean exists = testCaseRepository.existsById(testCaseId);
+        boolean exists = testCaseService.existsById(testCaseId);
 
         if (!exists) {
           log.info(

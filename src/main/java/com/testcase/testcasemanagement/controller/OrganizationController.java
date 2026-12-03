@@ -9,8 +9,8 @@ import com.testcase.testcasemanagement.dto.UpdateOrganizationRequest;
 import com.testcase.testcasemanagement.model.Organization;
 import com.testcase.testcasemanagement.model.OrganizationUser;
 import com.testcase.testcasemanagement.model.Project;
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.service.OrganizationService;
+import com.testcase.testcasemanagement.service.ProjectCountQueryService;
 import com.testcase.testcasemanagement.service.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -33,7 +33,7 @@ public class OrganizationController {
 
   @Autowired private ProjectService projectService;
 
-  @Autowired private TestCaseRepository testCaseRepository;
+  @Autowired private ProjectCountQueryService projectCountQueryService;
 
   /** 새 조직 생성 권한: 시스템 관리자만 가능 */
   @Operation(summary = "조직 생성", description = "새로운 조직을 생성합니다. (시스템 관리자 전용)")
@@ -173,7 +173,7 @@ public class OrganizationController {
                 project -> {
                   // 폴더를 빼고 케이스만 센다 (ICT-512)
                   long testCaseCount =
-                      testCaseRepository.countTestCasesOnlyByProjectId(project.getId());
+                      projectCountQueryService.countTestCasesOnlyByProjectId(project.getId());
                   return new ProjectWithTestCaseCountDto(project, testCaseCount);
                 })
             .collect(Collectors.toList());

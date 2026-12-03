@@ -4,8 +4,8 @@ package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.JiraStatusSummaryDto;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.JiraStatusAggregationService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.util.JiraKeyUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -30,7 +30,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class JiraStatusController {
 
   private final JiraStatusAggregationService jiraStatusAggregationService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
 
   /**
    * 프로젝트의 JIRA 상태 요약 조회
@@ -311,14 +311,14 @@ public class JiraStatusController {
   private String resolveUserId(java.security.Principal principal) {
     if (principal == null) {
       // 인증되지 않은 경우, admin 사용자의 ID 조회 시도
-      return userRepository
+      return userAccountService
           .findByUsername("admin")
           .map(User::getId)
           .orElse("admin"); // admin 사용자가 없으면 "admin" 문자열 반환 (레거시 호환성)
     }
 
     // 인증된 경우, Principal 이름(username)으로 사용자 ID 조회
-    return userRepository
+    return userAccountService
         .findByUsername(principal.getName())
         .map(User::getId)
         .orElse(principal.getName()); // 사용자를 찾을 수 없으면 Principal 이름 그대로 반환

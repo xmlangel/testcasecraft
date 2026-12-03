@@ -3,8 +3,8 @@ package com.testcase.testcasemanagement.controller;
 import com.testcase.testcasemanagement.dto.JunitCaseAttachmentDto;
 import com.testcase.testcasemanagement.model.JunitCaseAttachment;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.JunitCaseAttachmentService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URLEncoder;
@@ -37,7 +37,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class JunitCaseAttachmentController {
 
   private final JunitCaseAttachmentService attachmentService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
 
   @PostMapping("/cases/{caseId}/attachments")
   @PreAuthorize("@projectSecurityService.canModifyJunitCase(#caseId)")
@@ -52,7 +52,7 @@ public class JunitCaseAttachmentController {
     User uploader =
         userDetails == null
             ? null
-            : userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+            : userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (uploader == null) {
       throw new ResponseStatusException(
           HttpStatus.UNAUTHORIZED, "Unable to verify login information.");

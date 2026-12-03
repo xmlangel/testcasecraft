@@ -16,11 +16,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.testcase.testcasemanagement.dto.TestCaseStatisticsDto;
 import com.testcase.testcasemanagement.exception.GlobalExceptionHandler;
+import com.testcase.testcasemanagement.mapper.TestPlanMapper;
 import com.testcase.testcasemanagement.repository.TestPlanRepository;
+import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import com.testcase.testcasemanagement.service.DashboardService;
 import com.testcase.testcasemanagement.service.JiraMonitoringService;
 import com.testcase.testcasemanagement.service.MonitoringService;
 import com.testcase.testcasemanagement.service.PageVisitMetricsService;
+import com.testcase.testcasemanagement.service.TestPlanService;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.security.Principal;
 import java.util.List;
@@ -71,7 +74,11 @@ public class MonitoringControllerErrorResponseTest {
 
     DashboardController dashboard = new DashboardController();
     ReflectionTestUtils.setField(dashboard, "dashboardService", dashboardService);
-    ReflectionTestUtils.setField(dashboard, "testPlanRepository", testPlanRepository);
+    ReflectionTestUtils.setField(
+        dashboard,
+        "testPlanService",
+        new TestPlanService(
+            testPlanRepository, mock(TestPlanMapper.class), mock(ProjectSecurityService.class)));
     ReflectionTestUtils.setField(dashboard, "monitoringService", monitoringService);
 
     mvc =

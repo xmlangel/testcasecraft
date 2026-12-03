@@ -7,12 +7,8 @@ import com.testcase.testcasemanagement.mapper.ProjectMapper;
 import com.testcase.testcasemanagement.model.Organization;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.ProjectUser;
-import com.testcase.testcasemanagement.repository.OrganizationUserRepository;
-import com.testcase.testcasemanagement.repository.ProjectUserRepository;
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
-import com.testcase.testcasemanagement.repository.TestExecutionRepository;
-import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.service.OrganizationService;
+import com.testcase.testcasemanagement.service.ProjectCountQueryService;
 import com.testcase.testcasemanagement.service.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -54,15 +50,7 @@ public class ProjectController {
 
   @Autowired private OrganizationService organizationService;
 
-  @Autowired private TestCaseRepository testCaseRepository;
-
-  @Autowired private TestPlanRepository testPlanRepository;
-
-  @Autowired private TestExecutionRepository testExecutionRepository;
-
-  @Autowired private ProjectUserRepository projectUserRepository;
-
-  @Autowired private OrganizationUserRepository organizationUserRepository;
+  @Autowired private ProjectCountQueryService projectCountQueryService;
 
   /** 전체 프로젝트 목록 조회 */
   @Operation(
@@ -164,17 +152,19 @@ public class ProjectController {
 
     // 배치 카운트 조회 (N+1 문제 해결)
     Map<String, Long> testCaseCounts =
-        convertToCountMap(testCaseRepository.countTestCasesOnlyByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestCasesOnlyByProjectIds(projectIds));
     Map<String, Long> testPlanCounts =
-        convertToCountMap(testPlanRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestPlansByProjectIds(projectIds));
     Map<String, Long> testExecutionCounts =
-        convertToCountMap(testExecutionRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestExecutionsByProjectIds(projectIds));
     Map<String, Long> projectMemberCounts =
-        convertToCountMap(projectUserRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countProjectMembersByProjectIds(projectIds));
     Map<String, Long> organizationMemberCounts =
         organizationIds.isEmpty()
             ? Map.of()
-            : convertToCountMap(organizationUserRepository.countByOrganizationIds(organizationIds));
+            : convertToCountMap(
+                projectCountQueryService.countOrganizationMembersByOrganizationIds(
+                    organizationIds));
 
     // DTO 변환
     List<ProjectWithTestCaseCountDto> dtos =
@@ -849,7 +839,7 @@ public class ProjectController {
                 project -> {
                   // 폴더를 빼고 케이스만 센다 (ICT-512)
                   long testCaseCount =
-                      testCaseRepository.countTestCasesOnlyByProjectId(project.getId());
+                      projectCountQueryService.countTestCasesOnlyByProjectId(project.getId());
                   return new ProjectWithTestCaseCountDto(project, testCaseCount);
                 })
             .collect(Collectors.toList());

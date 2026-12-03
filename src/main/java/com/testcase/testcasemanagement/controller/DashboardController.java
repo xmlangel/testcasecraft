@@ -11,9 +11,9 @@ import com.testcase.testcasemanagement.dto.TestPlanDto;
 import com.testcase.testcasemanagement.dto.TestResultsTrendDto;
 import com.testcase.testcasemanagement.model.TestPlan;
 import com.testcase.testcasemanagement.model.TestResultStatus;
-import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.service.DashboardService;
 import com.testcase.testcasemanagement.service.MonitoringService;
+import com.testcase.testcasemanagement.service.TestPlanService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,7 +40,7 @@ public class DashboardController {
 
   @Autowired private DashboardService dashboardService;
 
-  @Autowired private TestPlanRepository testPlanRepository;
+  @Autowired private TestPlanService testPlanService;
 
   // ICT-134: 모니터링 서비스 주입
   @Autowired private MonitoringService monitoringService;
@@ -218,7 +218,7 @@ public class DashboardController {
   @PreAuthorize("hasRole('ADMIN') or hasAuthority('ROLE_ADMIN')")
   public ResponseEntity<List<TestPlanDto>> getTestPlans() {
     try {
-      List<TestPlan> testPlans = testPlanRepository.findAll();
+      List<TestPlan> testPlans = testPlanService.getAllTestPlans();
 
       // TestPlan 엔티티를 DTO로 변환 (Hibernate 프록시 문제 해결)
       List<TestPlanDto> testPlanDtos =

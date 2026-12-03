@@ -4,9 +4,9 @@ import com.testcase.testcasemanagement.dto.TestCaseAttachmentDto;
 import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.TestCaseAttachment;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.I18nService;
 import com.testcase.testcasemanagement.service.TestCaseFileStorageService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -38,7 +38,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class TestCaseAttachmentController {
 
   private final TestCaseFileStorageService fileStorageService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
   private final I18nService i18nService;
 
   // 기본 언어: 한국어
@@ -62,7 +62,7 @@ public class TestCaseAttachmentController {
       @RequestParam("file") MultipartFile file,
       @RequestParam(value = "description", required = false) String description,
       @AuthenticationPrincipal UserDetails userDetails) {
-    User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (currentUser == null) {
       throw new ResponseStatusException(
           HttpStatus.UNAUTHORIZED,
@@ -256,7 +256,7 @@ public class TestCaseAttachmentController {
   @Operation(summary = "첨부파일 삭제")
   public ResponseEntity<MessageResult> deleteAttachment(
       @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
-    User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (currentUser == null) {
       throw new ResponseStatusException(
           HttpStatus.UNAUTHORIZED,
@@ -284,7 +284,7 @@ public class TestCaseAttachmentController {
   @Operation(summary = "내 첨부파일 목록")
   public ResponseEntity<AttachmentListResult> getMyAttachments(
       @AuthenticationPrincipal UserDetails userDetails) {
-    User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
     if (currentUser == null) {
       throw new ResponseStatusException(
           HttpStatus.UNAUTHORIZED,

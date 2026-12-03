@@ -18,7 +18,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.testcase.testcasemanagement.exception.GlobalExceptionHandler;
 import com.testcase.testcasemanagement.exception.RagDisabledException;
 import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.service.RagGlobalDocumentRequestService;
 import com.testcase.testcasemanagement.service.RagService;
 import com.testcase.testcasemanagement.service.TestCaseAiGenerationService;
@@ -40,7 +39,6 @@ import java.util.UUID;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.testng.annotations.BeforeMethod;
@@ -58,7 +56,6 @@ public class ControllerErrorResponseTest {
   private TestCaseService testCaseService;
   private TestCaseTreeMoveService treeMoveService;
   private TestCaseCrossProjectService crossProjectService;
-  private TestCaseRepository testCaseRepository;
   private RagService ragService;
   private RagGlobalDocumentRequestService globalRequestService;
   private MockMvc mvc;
@@ -68,7 +65,6 @@ public class ControllerErrorResponseTest {
     testCaseService = mock(TestCaseService.class);
     treeMoveService = mock(TestCaseTreeMoveService.class);
     crossProjectService = mock(TestCaseCrossProjectService.class);
-    testCaseRepository = mock(TestCaseRepository.class);
     ragService = mock(RagService.class);
     globalRequestService = mock(RagGlobalDocumentRequestService.class);
 
@@ -79,7 +75,6 @@ public class ControllerErrorResponseTest {
             mock(TestCaseAiGenerationService.class),
             treeMoveService,
             crossProjectService);
-    ReflectionTestUtils.setField(testCaseController, "testCaseRepository", testCaseRepository);
     RagController ragController =
         new RagController(
             ragService, testCaseService, globalRequestService, mock(LlmCallRateLimiter.class));
@@ -179,7 +174,7 @@ public class ControllerErrorResponseTest {
 
   @Test
   public void deleteMissingReturns404WithErrorResponse() throws Exception {
-    when(testCaseRepository.findById("c1")).thenReturn(Optional.empty());
+    when(testCaseService.getTestCaseById("c1")).thenReturn(Optional.empty());
     mvc.perform(delete("/api/testcases/c1"))
         .andExpect(status().isNotFound())
         .andExpect(jsonPath("$.errorCode").value("RESOURCE_NOT_FOUND"));
