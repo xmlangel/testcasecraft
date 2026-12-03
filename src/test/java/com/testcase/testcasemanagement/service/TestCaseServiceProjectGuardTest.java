@@ -49,21 +49,38 @@ public class TestCaseServiceProjectGuardTest {
     projectRepository = Mockito.mock(ProjectRepository.class);
     projectSecurityService = Mockito.mock(ProjectSecurityService.class);
 
+    TestCaseServiceSupport support =
+        new TestCaseServiceSupport(testCaseRepository, Mockito.mock(GoogleConfigService.class));
+    TestCaseDisplayIdService displayIdService = Mockito.mock(TestCaseDisplayIdService.class);
+    ApplicationEventPublisher eventPublisher = Mockito.mock(ApplicationEventPublisher.class);
+    TestCaseRagIndexService ragIndexService = Mockito.mock(TestCaseRagIndexService.class);
+    TestCaseBatchSaveService batchSaveService =
+        new TestCaseBatchSaveService(
+            testCaseRepository,
+            projectRepository,
+            projectSecurityService,
+            displayIdService,
+            eventPublisher,
+            support,
+            ragIndexService);
+    ReflectionTestUtils.setField(
+        batchSaveService, "entityManager", Mockito.mock(EntityManager.class));
     service =
         new TestCaseService(
             testCaseRepository,
-            Mockito.mock(TestCaseDisplayIdService.class),
-            Mockito.mock(ApplicationEventPublisher.class),
+            displayIdService,
+            eventPublisher,
             Mockito.mock(RagService.class),
             Mockito.mock(TestCaseAttachmentRepository.class),
             Mockito.mock(DisplayIdHistoryRepository.class),
             Mockito.mock(GoogleConfigService.class),
             projectRepository,
             projectSecurityService,
-            new TestCaseServiceSupport(testCaseRepository, Mockito.mock(GoogleConfigService.class)),
+            support,
             Mockito.mock(TestCaseImportService.class),
             Mockito.mock(TestCaseStandardImportService.class),
-            Mockito.mock(TestCaseRagIndexService.class));
+            ragIndexService,
+            batchSaveService);
     ReflectionTestUtils.setField(service, "entityManager", Mockito.mock(EntityManager.class));
 
     projectA = new Project();

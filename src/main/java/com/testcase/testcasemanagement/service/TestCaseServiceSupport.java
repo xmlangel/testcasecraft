@@ -1,6 +1,7 @@
 package com.testcase.testcasemanagement.service;
 
 import com.google.api.services.sheets.v4.Sheets;
+import com.testcase.testcasemanagement.dto.TestCaseDto;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.TestCase;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
@@ -8,6 +9,8 @@ import com.testcase.testcasemanagement.util.SheetsServiceUtil;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Cell;
@@ -121,5 +124,42 @@ public class TestCaseServiceSupport {
       default:
         return "";
     }
+  }
+
+  /** ICT-349: 테스트케이스 변경 사항 요약 생성 */
+  public static String generateChangeSummary(TestCaseDto dto) {
+    List<String> changes = new ArrayList<>();
+
+    if (dto.getName() != null) {
+      changes.add("testcase.version.summary.updated|field:testcase.version.field.name");
+    }
+    if (dto.getDescription() != null) {
+      changes.add("testcase.version.summary.updated|field:testcase.version.field.description");
+    }
+    if (dto.getSteps() != null && !dto.getSteps().isEmpty()) {
+      changes.add("testcase.version.summary.steps_updated|count:" + dto.getSteps().size());
+    }
+    if (dto.getExpectedResults() != null) {
+      changes.add("testcase.version.summary.updated|field:testcase.version.field.expectedResults");
+    }
+    if (dto.getPreCondition() != null) {
+      changes.add("testcase.version.summary.updated|field:testcase.version.field.preCondition");
+    }
+    if (dto.getPostCondition() != null) {
+      changes.add("testcase.version.summary.updated|field:testcase.version.field.postCondition");
+    }
+    // Priority field is not available in TestCaseDto directly, but if it were:
+    // if (dto.getPriority() != null) {
+    // changes.add("testcase.version.summary.updated|field:testcase.version.field.priority"); }
+
+    if (dto.getParentId() != null) {
+      changes.add("testcase.version.field.folder");
+    }
+
+    if (changes.isEmpty()) {
+      return "testcase.versionHistory.changeType.update";
+    }
+
+    return String.join("; ", changes);
   }
 }
