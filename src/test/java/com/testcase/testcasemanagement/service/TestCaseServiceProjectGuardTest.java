@@ -81,7 +81,8 @@ public class TestCaseServiceProjectGuardTest {
             Mockito.mock(TestCaseStandardImportService.class),
             ragIndexService,
             batchSaveService,
-            Mockito.mock(TestCaseQueryService.class));
+            Mockito.mock(TestCaseQueryService.class),
+            Mockito.mock(TestCaseExportService.class));
     ReflectionTestUtils.setField(service, "entityManager", Mockito.mock(EntityManager.class));
 
     projectA = new Project();
