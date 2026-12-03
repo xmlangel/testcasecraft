@@ -26,21 +26,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
+/**
+ * 테스트 결과 리포트 서비스.
+ *
+ * <p>ICT-521: 계산과 조회는 service.report 패키지의 책임별 클래스가 맡고, 이 클래스는 공개 API 와 트랜잭션 경계만 맡는다. 협력 객체는 Spring
+ * 빈이 아니라 생성자에서 직접 만든다. 그래서 빈 구성과 트랜잭션 프록시 적용 범위는 분해 전과 같다.
+ */
 @Slf4j
 @Service
 public class TestResultReportService {
 
-  private final TestExecutionRepository testExecutionRepository;
-  private final TestPlanRepository testPlanRepository;
-  private final ProjectRepository projectRepository;
   private final TestResultRepository testResultRepository;
-  private final TestCaseRepository testCaseRepository;
   private final ExportService exportService;
   private final TestResultReportDtoConverter testResultReportDtoConverter;
   private final TestResultSummaryAggregator testResultSummaryAggregator;
   private final TestResultStatisticsCalculator testResultStatisticsCalculator;
   private final JiraStatusSummaryBuilder jiraStatusSummaryBuilder;
-  private final TestResultPopulationQuery testResultPopulationQuery;
   private final HierarchicalReportBuilder hierarchicalReportBuilder;
   private final DetailedReportQuery detailedReportQuery;
 
@@ -52,11 +53,7 @@ public class TestResultReportService {
       TestResultRepository testResultRepository,
       TestCaseRepository testCaseRepository,
       ExportService exportService) {
-    this.testExecutionRepository = testExecutionRepository;
-    this.testPlanRepository = testPlanRepository;
-    this.projectRepository = projectRepository;
     this.testResultRepository = testResultRepository;
-    this.testCaseRepository = testCaseRepository;
     this.exportService = exportService;
     this.testResultReportDtoConverter =
         new TestResultReportDtoConverter(testCaseRepository, testPlanRepository);
@@ -66,7 +63,7 @@ public class TestResultReportService {
             testExecutionRepository, testPlanRepository, testResultRepository, testCaseRepository);
     this.jiraStatusSummaryBuilder =
         new JiraStatusSummaryBuilder(testExecutionRepository, testResultRepository);
-    this.testResultPopulationQuery =
+    TestResultPopulationQuery testResultPopulationQuery =
         new TestResultPopulationQuery(
             testExecutionRepository,
             testPlanRepository,
@@ -105,6 +102,7 @@ public class TestResultReportService {
   }
 
   // Helper: 담당자별 결과 집계 (Assignee 정보가 TestResult에 있다고 가정)
+  // ICT-521: TestResultReportServiceNpeTest 가 리플렉션으로 부르므로 위임 메서드로 남겨 둔다.
   private List<Map<String, Object>> aggregateTestResultsByAssignee(List<TestExecution> executions) {
     return testResultSummaryAggregator.aggregateTestResultsByAssignee(executions);
   }
@@ -228,7 +226,11 @@ public class TestResultReportService {
 
   // ========== Helper Methods ==========
 
-  /** JIRA 이슈에 대한 요약 정보 생성 */
+  /**
+   * JIRA 이슈에 대한 요약 정보 생성.
+   *
+   * <p>ICT-521: TestResultReportServiceNpeTest 가 리플렉션으로 부르므로 위임 메서드로 남겨 둔다.
+   */
   private JiraStatusSummaryDto createJiraStatusSummary(
       String jiraKey, List<TestResult> relatedResults) {
     return jiraStatusSummaryBuilder.createJiraStatusSummary(jiraKey, relatedResults);
