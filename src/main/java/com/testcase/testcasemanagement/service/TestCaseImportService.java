@@ -9,6 +9,7 @@ import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.TestCase;
 import com.testcase.testcasemanagement.repository.ProjectRepository;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
+import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import com.testcase.testcasemanagement.util.CsvMappingConfig;
 import com.testcase.testcasemanagement.util.CsvUtils;
 import java.io.IOException;
@@ -22,6 +23,7 @@ import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,14 +37,27 @@ public class TestCaseImportService {
   private final TestCaseRepository testCaseRepository;
   private final ProjectRepository projectRepository;
   private final TestCaseServiceSupport support;
+  private final ProjectSecurityService projectSecurityService;
 
   public TestCaseImportService(
       TestCaseRepository testCaseRepository,
       ProjectRepository projectRepository,
-      TestCaseServiceSupport support) {
+      TestCaseServiceSupport support,
+      ProjectSecurityService projectSecurityService) {
     this.testCaseRepository = testCaseRepository;
     this.projectRepository = projectRepository;
     this.support = support;
+    this.projectSecurityService = projectSecurityService;
+  }
+
+  /**
+   * ICT-527: 단건 생성·수정·일괄 저장처럼 서비스에서도 프로젝트 편집 권한을 확인한다. HTTP 경로는 컨트롤러의 @PreAuthorize 가 이미 막지만, 다른 호출
+   * 경로가 생겨도 권한 없이 쓰지 못하게 한다.
+   */
+  private void requireEditPermission(String projectId) {
+    if (!projectSecurityService.canEditProject(projectId)) {
+      throw new AccessDeniedException("No permission to edit the project: " + projectId);
+    }
   }
 
   /** CSV 임포트 시, 상위 폴더가 없을 경우 "Import폴더"를 자동 생성하여 그 하위에 테스트케이스를 임포트합니다. */
@@ -56,6 +71,7 @@ public class TestCaseImportService {
       throw new IllegalArgumentException("Invalid project ID: " + projectId);
 
     Project project = projectOpt.get();
+    requireEditPermission(projectId);
     List<Map<String, String>> rows = CsvUtils.parseCsv(is, config);
     List<TestCase> testCases = new ArrayList<>();
     List<Map<String, Object>> errors = new ArrayList<>();
@@ -124,6 +140,7 @@ public class TestCaseImportService {
     }
 
     Project project = projectOpt.get();
+    requireEditPermission(projectId);
     List<Map<String, String>> rows = parseExcel(is, config);
     List<TestCase> testCases = new ArrayList<>();
     List<Map<String, Object>> errors = new ArrayList<>();
@@ -194,6 +211,7 @@ public class TestCaseImportService {
     if (!projectOpt.isPresent())
       throw new IllegalArgumentException("Invalid project ID: " + projectId);
     Project project = projectOpt.get();
+    requireEditPermission(projectId);
 
     if (config.getFieldMappings() == null || config.getFieldMappings().isEmpty()) {
       throw new ResourceNotValidException(

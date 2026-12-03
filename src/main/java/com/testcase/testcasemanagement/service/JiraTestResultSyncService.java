@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * ICT-521: 테스트 결과의 Jira 연결·동기화 상태를 읽고 쓰는 호출. JiraIntegrationController 가 리포지토리를 직접 쓰던 호출을 받는다.
@@ -63,6 +64,8 @@ public class JiraTestResultSyncService {
     return testResultRepository.findTimedOutInProgressSyncs(timeoutTime);
   }
 
+  /** ICT-527: 갱신 쿼리(@Modifying)는 트랜잭션이 있어야 실행된다. 컨트롤러에서 바로 부르는 경로라 여기서 연다. */
+  @Transactional
   public void updateJiraSyncStatus(List<String> ids, JiraSyncStatus status, String errorMessage) {
     testResultRepository.updateJiraSyncStatus(ids, status, errorMessage);
   }
