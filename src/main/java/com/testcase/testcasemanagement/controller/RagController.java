@@ -2,7 +2,7 @@ package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.rag.*;
 import com.testcase.testcasemanagement.exception.RagDisabledException;
-import com.testcase.testcasemanagement.exception.RagVectorWriteDisabledException;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.rag.RagGlobalDocumentRequestStatus;
 import com.testcase.testcasemanagement.service.RagGlobalDocumentRequestService;
 import com.testcase.testcasemanagement.service.RagService;
@@ -63,46 +63,35 @@ public class RagController {
         file.getOriginalFilename(),
         projectId);
 
-    try {
-      // 1. 파일 검증 (크기, 타입)
-      if (file.isEmpty()) {
-        return ResponseEntity.badRequest().build();
-      }
-
-      // 파일 크기 검증 (50MB 제한)
-      long maxFileSize = 50 * 1024 * 1024; // 50MB
-      if (file.getSize() > maxFileSize) {
-        log.warn("File size exceeds limit: {} > {}", file.getSize(), maxFileSize);
-        return ResponseEntity.status(413).build(); // Payload Too Large
-      }
-
-      // 파일 타입 검증
-      String contentType = file.getContentType();
-      if (contentType == null
-          || !(contentType.equals("application/pdf")
-              || contentType.equals(
-                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-              || contentType.equals("application/msword")
-              || contentType.equals("text/plain"))) {
-        log.warn("Unsupported file type: {}", contentType);
-        return ResponseEntity.status(415).build(); // Unsupported Media Type
-      }
-
-      // 2. ragService.uploadDocument() 호출
-      RagDocumentResponse response = ragService.uploadDocument(file, projectId, uploadedBy);
-
-      // 3. 적절한 HTTP 상태 코드와 함께 응답 반환
-      return ResponseEntity.status(201).body(response);
-    } catch (RagVectorWriteDisabledException e) {
-      // 관리자가 색인을 막아 둔 상태다. 전역 핸들러가 원인 코드와 함께 409 로 내려준다.
-      throw e;
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to upload document", e);
-      return ResponseEntity.internalServerError().build();
+    // 1. 파일 검증 (크기, 타입)
+    if (file.isEmpty()) {
+      return ResponseEntity.badRequest().build();
     }
+
+    // 파일 크기 검증 (50MB 제한)
+    long maxFileSize = 50 * 1024 * 1024; // 50MB
+    if (file.getSize() > maxFileSize) {
+      log.warn("File size exceeds limit: {} > {}", file.getSize(), maxFileSize);
+      return ResponseEntity.status(413).build(); // Payload Too Large
+    }
+
+    // 파일 타입 검증
+    String contentType = file.getContentType();
+    if (contentType == null
+        || !(contentType.equals("application/pdf")
+            || contentType.equals(
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            || contentType.equals("application/msword")
+            || contentType.equals("text/plain"))) {
+      log.warn("Unsupported file type: {}", contentType);
+      return ResponseEntity.status(415).build(); // Unsupported Media Type
+    }
+
+    // 2. ragService.uploadDocument() 호출
+    RagDocumentResponse response = ragService.uploadDocument(file, projectId, uploadedBy);
+
+    // 3. 적절한 HTTP 상태 코드와 함께 응답 반환
+    return ResponseEntity.status(201).body(response);
   }
 
   /**
@@ -119,22 +108,11 @@ public class RagController {
 
     log.info("REST API: Analyze document request - documentId={}, parser={}", documentId, parser);
 
-    try {
-      RagDocumentResponse response = ragService.analyzeDocument(documentId, parser);
-      if (response == null) {
-        return ResponseEntity.status(HttpStatus.ACCEPTED).build();
-      }
-      return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
-    } catch (RagVectorWriteDisabledException e) {
-      // 관리자가 색인을 막아 둔 상태다. 전역 핸들러가 원인 코드와 함께 409 로 내려준다.
-      throw e;
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to analyze document: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
+    RagDocumentResponse response = ragService.analyzeDocument(documentId, parser);
+    if (response == null) {
+      return ResponseEntity.status(HttpStatus.ACCEPTED).build();
     }
+    return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
   }
 
   /**
@@ -150,22 +128,11 @@ public class RagController {
 
     log.info("REST API: Generate embeddings request - documentId={}", documentId);
 
-    try {
-      RagDocumentResponse response = ragService.generateEmbeddings(documentId);
-      if (response == null) {
-        return ResponseEntity.status(HttpStatus.ACCEPTED).build();
-      }
-      return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
-    } catch (RagVectorWriteDisabledException e) {
-      // 관리자가 색인을 막아 둔 상태다. 전역 핸들러가 원인 코드와 함께 409 로 내려준다.
-      throw e;
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to generate embeddings: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
+    RagDocumentResponse response = ragService.generateEmbeddings(documentId);
+    if (response == null) {
+      return ResponseEntity.status(HttpStatus.ACCEPTED).build();
     }
+    return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
   }
 
   /**
@@ -184,20 +151,12 @@ public class RagController {
 
     log.info("REST API: Search similar request - query={}", request.getQueryText());
 
-    try {
-      // 1. 요청 검증 (@Valid 어노테이션으로 자동 처리)
-      // 2. ragService.searchSimilar() 호출
-      RagSearchResponse response = ragService.searchSimilar(request);
+    // 1. 요청 검증 (@Valid 어노테이션으로 자동 처리)
+    // 2. ragService.searchSimilar() 호출
+    RagSearchResponse response = ragService.searchSimilar(request);
 
-      // 3. 검색 결과 반환
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to search similar chunks: query={}", request.getQueryText(), e);
-      return ResponseEntity.internalServerError().build();
-    }
+    // 3. 검색 결과 반환
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -213,7 +172,7 @@ public class RagController {
           + " or @projectSecurityService.canAccessProject(#request.projectId.toString())")
   public ResponseEntity<RagSearchResponse> searchAdvanced(
       @Valid @RequestBody RagAdvancedSearchRequest request) {
-    // reranker 계산이 드는 호출이다. 아래 catch(Exception) 이 429 를 500 으로 바꾸지 않도록 try 밖에서 허가받는다.
+    // reranker 계산이 드는 호출이다. 사용자별 호출 빈도를 넘으면 전역 처리기가 429 로 내려준다.
     llmCallRateLimiter.acquire(
         "rag-search-advanced", SecurityContextUtil.getCurrentUsernameStatic());
 
@@ -222,24 +181,12 @@ public class RagController {
         request.getQueryText(),
         request.getSearchMethod());
 
-    try {
-      // 1. 요청 검증 (@Valid 어노테이션으로 자동 처리)
-      // 2. ragService.searchAdvanced() 호출
-      RagSearchResponse response = ragService.searchAdvanced(request);
+    // 1. 요청 검증 (@Valid 어노테이션으로 자동 처리)
+    // 2. ragService.searchAdvanced() 호출
+    RagSearchResponse response = ragService.searchAdvanced(request);
 
-      // 3. 검색 결과 반환
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error(
-          "Failed to perform advanced search: query={}, method={}",
-          request.getQueryText(),
-          request.getSearchMethod(),
-          e);
-      return ResponseEntity.internalServerError().build();
-    }
+    // 3. 검색 결과 반환
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -254,16 +201,8 @@ public class RagController {
 
     log.info("REST API: Get document request - documentId={}", documentId);
 
-    try {
-      RagDocumentResponse response = ragService.getDocument(documentId);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to get document: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagDocumentResponse response = ragService.getDocument(documentId);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -286,16 +225,8 @@ public class RagController {
     log.info(
         "REST API: List documents request - projectId={}, page={}, size={}", projectId, page, size);
 
-    try {
-      RagDocumentListResponse response = ragService.listDocuments(projectId, page, size);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to list documents: projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagDocumentListResponse response = ragService.listDocuments(projectId, page, size);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -309,16 +240,8 @@ public class RagController {
   public ResponseEntity<String> deleteDocument(@PathVariable UUID documentId) {
     log.info("REST API: Delete document request - documentId={}", documentId);
 
-    try {
-      String message = ragService.deleteDocument(documentId);
-      return ResponseEntity.ok(message);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to delete document: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    String message = ragService.deleteDocument(documentId);
+    return ResponseEntity.ok(message);
   }
 
   /**
@@ -334,36 +257,28 @@ public class RagController {
       @PathVariable UUID documentId, Authentication authentication) {
     log.info("REST API: Download document request - documentId={}", documentId);
 
-    try {
-      // 1. RAG API에서 문서 메타데이터 조회
-      RagDocumentResponse documentInfo = ragService.getDocument(documentId);
+    // 1. RAG API에서 문서 메타데이터 조회
+    RagDocumentResponse documentInfo = ragService.getDocument(documentId);
 
-      // 2. RAG API에서 파일 다운로드
-      byte[] fileData = ragService.downloadDocument(documentId);
+    // 2. RAG API에서 파일 다운로드
+    byte[] fileData = ragService.downloadDocument(documentId);
 
-      // 3. Resource로 변환
-      ByteArrayResource resource = new ByteArrayResource(fileData);
+    // 3. Resource로 변환
+    ByteArrayResource resource = new ByteArrayResource(fileData);
 
-      // 4. Content-Disposition 헤더 설정 (파일명 포함)
-      String filename = documentInfo.getFileName();
-      HttpHeaders headers = new HttpHeaders();
-      headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"");
+    // 4. Content-Disposition 헤더 설정 (파일명 포함)
+    String filename = documentInfo.getFileName();
+    HttpHeaders headers = new HttpHeaders();
+    headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"");
 
-      // 5. Content-Type 결정
-      MediaType mediaType = determineMediaType(documentInfo.getFileType());
+    // 5. Content-Type 결정
+    MediaType mediaType = determineMediaType(documentInfo.getFileType());
 
-      return ResponseEntity.ok()
-          .headers(headers)
-          .contentLength(fileData.length)
-          .contentType(mediaType)
-          .body(resource);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to download document: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    return ResponseEntity.ok()
+        .headers(headers)
+        .contentLength(fileData.length)
+        .contentType(mediaType)
+        .body(resource);
   }
 
   /**
@@ -386,16 +301,8 @@ public class RagController {
         skip,
         limit);
 
-    try {
-      RagChunkListResponse response = ragService.getDocumentChunks(documentId, skip, limit);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to get document chunks: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagChunkListResponse response = ragService.getDocumentChunks(documentId, skip, limit);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -415,24 +322,16 @@ public class RagController {
 
     log.info("ICT-388 REST API: Vectorize all testcases request - projectId={}", projectId);
 
-    try {
-      Map<String, Object> result = testCaseService.vectorizeAllTestCases(projectId);
+    Map<String, Object> result = testCaseService.vectorizeAllTestCases(projectId);
 
-      log.info(
-          "ICT-388 REST API: Vectorize all testcases completed - totalCount={}, successCount={},"
-              + " failureCount={}",
-          result.get("totalCount"),
-          result.get("successCount"),
-          result.get("failureCount"));
+    log.info(
+        "ICT-388 REST API: Vectorize all testcases completed - totalCount={}, successCount={},"
+            + " failureCount={}",
+        result.get("totalCount"),
+        result.get("successCount"),
+        result.get("failureCount"));
 
-      return ResponseEntity.ok(result);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("ICT-388 REST API: Failed to vectorize all testcases - projectId={}", projectId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    return ResponseEntity.ok(result);
   }
 
   /**
@@ -463,11 +362,9 @@ public class RagController {
       // RuntimeException 보다 앞에 두어야 한다. 뒤에 두면 도달하지 못한다.
       throw e;
     } catch (RuntimeException e) {
+      // 원래부터 RuntimeException 은 원인과 상관없이 404 로 내려 왔다. 상태 코드를 지키려고 그대로 404 로 바꾼다(ICT-520).
       log.error("REST API: TestCase not found - testCaseId={}", testCaseId, e);
-      return ResponseEntity.notFound().build();
-    } catch (Exception e) {
-      log.error("REST API: 단일 TestCase RAG 등록 실패 - testCaseId={}", testCaseId, e);
-      return ResponseEntity.internalServerError().build();
+      throw new ResourceNotFoundException("TestCase not found: " + testCaseId, e);
     }
   }
 
@@ -479,21 +376,23 @@ public class RagController {
   @Operation(summary = "테스트케이스 RAG 등록 상태 조회", description = "단일 테스트케이스의 RAG 벡터화 여부를 조회합니다.")
   @GetMapping("/testcases/{testCaseId}/status")
   @PreAuthorize("@projectSecurityService.canAccessTestCase(#testCaseId)")
-  public ResponseEntity<Map<String, Object>> getTestCaseVectorizationStatus(
+  public ResponseEntity<TestCaseVectorizationStatus> getTestCaseVectorizationStatus(
       @PathVariable String testCaseId) {
 
     log.debug("REST API: TestCase RAG 상태 조회 - testCaseId={}", testCaseId);
 
     try {
       boolean vectorized = ragService.isTestCaseVectorized(testCaseId);
-      return ResponseEntity.ok(Map.of("testCaseId", testCaseId, "vectorized", vectorized));
+      return ResponseEntity.ok(new TestCaseVectorizationStatus(testCaseId, vectorized));
     } catch (RagDisabledException e) {
       // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
       throw e;
     } catch (Exception e) {
+      // 외부 RAG 서비스 조회 실패를 일부러 흡수한다. 상태 표시는 부가 정보라 실패하면 「미등록」으로 보여 주고
+      // 테스트케이스 화면은 그대로 열리게 한다(ICT-520 에서 유지).
       log.warn(
           "REST API: TestCase RAG 상태 조회 실패 - testCaseId={}, error={}", testCaseId, e.getMessage());
-      return ResponseEntity.ok(Map.of("testCaseId", testCaseId, "vectorized", false));
+      return ResponseEntity.ok(new TestCaseVectorizationStatus(testCaseId, false));
     }
   }
 
@@ -511,46 +410,35 @@ public class RagController {
 
     log.info("REST API: Upload global document request - file={}", file.getOriginalFilename());
 
-    try {
-      // 1. 파일 검증 (크기, 타입)
-      if (file.isEmpty()) {
-        return ResponseEntity.badRequest().build();
-      }
-
-      // 파일 크기 검증 (50MB 제한)
-      long maxFileSize = 50 * 1024 * 1024; // 50MB
-      if (file.getSize() > maxFileSize) {
-        log.warn("File size exceeds limit: {} > {}", file.getSize(), maxFileSize);
-        return ResponseEntity.status(413).build(); // Payload Too Large
-      }
-
-      // 파일 타입 검증
-      String contentType = file.getContentType();
-      if (contentType == null
-          || !(contentType.equals("application/pdf")
-              || contentType.equals(
-                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-              || contentType.equals("application/msword")
-              || contentType.equals("text/plain"))) {
-        log.warn("Unsupported file type: {}", contentType);
-        return ResponseEntity.status(415).build(); // Unsupported Media Type
-      }
-
-      // 2. ragService.uploadGlobalDocument() 호출
-      RagDocumentResponse response = ragService.uploadGlobalDocument(file, uploadedBy);
-
-      // 3. 적절한 HTTP 상태 코드와 함께 응답 반환
-      return ResponseEntity.status(201).body(response);
-    } catch (RagVectorWriteDisabledException e) {
-      // 관리자가 색인을 막아 둔 상태다. 전역 핸들러가 원인 코드와 함께 409 로 내려준다.
-      throw e;
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to upload global document", e);
-      return ResponseEntity.internalServerError().build();
+    // 1. 파일 검증 (크기, 타입)
+    if (file.isEmpty()) {
+      return ResponseEntity.badRequest().build();
     }
+
+    // 파일 크기 검증 (50MB 제한)
+    long maxFileSize = 50 * 1024 * 1024; // 50MB
+    if (file.getSize() > maxFileSize) {
+      log.warn("File size exceeds limit: {} > {}", file.getSize(), maxFileSize);
+      return ResponseEntity.status(413).build(); // Payload Too Large
+    }
+
+    // 파일 타입 검증
+    String contentType = file.getContentType();
+    if (contentType == null
+        || !(contentType.equals("application/pdf")
+            || contentType.equals(
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            || contentType.equals("application/msword")
+            || contentType.equals("text/plain"))) {
+      log.warn("Unsupported file type: {}", contentType);
+      return ResponseEntity.status(415).build(); // Unsupported Media Type
+    }
+
+    // 2. ragService.uploadGlobalDocument() 호출
+    RagDocumentResponse response = ragService.uploadGlobalDocument(file, uploadedBy);
+
+    // 3. 적절한 HTTP 상태 코드와 함께 응답 반환
+    return ResponseEntity.status(201).body(response);
   }
 
   /**
@@ -566,16 +454,8 @@ public class RagController {
 
     log.info("REST API: List global documents request - page={}, size={}", page, size);
 
-    try {
-      RagDocumentListResponse response = ragService.listGlobalDocuments(page, size);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to list global documents", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagDocumentListResponse response = ragService.listGlobalDocuments(page, size);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -589,16 +469,8 @@ public class RagController {
   public ResponseEntity<String> deleteGlobalDocument(@PathVariable UUID documentId) {
     log.info("REST API: Delete global document request - documentId={}", documentId);
 
-    try {
-      String message = ragService.deleteDocument(documentId);
-      return ResponseEntity.ok(message);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to delete global document: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    String message = ragService.deleteDocument(documentId);
+    return ResponseEntity.ok(message);
   }
 
   /** 프로젝트 문서를 공통 문서로 승격 (관리자 전용) */
@@ -611,18 +483,10 @@ public class RagController {
       Authentication authentication) {
 
     log.info("REST API: Promote document to global request - documentId={}", documentId);
-    try {
-      String reason = request != null ? request.getReason() : null;
-      RagDocumentResponse response =
-          ragService.moveDocumentToGlobal(documentId, authentication.getName(), reason);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to promote document to global: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    String reason = request != null ? request.getReason() : null;
+    RagDocumentResponse response =
+        ragService.moveDocumentToGlobal(documentId, authentication.getName(), reason);
+    return ResponseEntity.ok(response);
   }
 
   /** 공통 문서 등록 요청 생성 (일반 사용자) */
@@ -638,18 +502,10 @@ public class RagController {
         "REST API: Create global document request - documentId={}, requestedBy={}",
         documentId,
         authentication.getName());
-    try {
-      RagGlobalDocumentRequestDto response =
-          ragGlobalDocumentRequestService.createRequest(
-              documentId, authentication.getName(), request != null ? request.getMessage() : null);
-      return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to create global document request: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagGlobalDocumentRequestDto response =
+        ragGlobalDocumentRequestService.createRequest(
+            documentId, authentication.getName(), request != null ? request.getMessage() : null);
+    return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
   /** 공통 문서 요청 목록 조회 (관리자) */
@@ -658,17 +514,9 @@ public class RagController {
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<List<RagGlobalDocumentRequestDto>> listGlobalDocumentRequests(
       @RequestParam(value = "status", required = false) RagGlobalDocumentRequestStatus status) {
-    try {
-      List<RagGlobalDocumentRequestDto> responses =
-          ragGlobalDocumentRequestService.listRequests(status);
-      return ResponseEntity.ok(responses);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to list global document requests", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    List<RagGlobalDocumentRequestDto> responses =
+        ragGlobalDocumentRequestService.listRequests(status);
+    return ResponseEntity.ok(responses);
   }
 
   /** 공통 문서 요청 승인 (관리자) */
@@ -679,18 +527,10 @@ public class RagController {
       @PathVariable String requestId,
       @RequestBody(required = false) RagGlobalDocumentRequestDecisionRequest request,
       Authentication authentication) {
-    try {
-      RagGlobalDocumentRequestDto response =
-          ragGlobalDocumentRequestService.approveRequest(
-              requestId, authentication.getName(), request != null ? request.getNote() : null);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to approve global document request: requestId={}", requestId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagGlobalDocumentRequestDto response =
+        ragGlobalDocumentRequestService.approveRequest(
+            requestId, authentication.getName(), request != null ? request.getNote() : null);
+    return ResponseEntity.ok(response);
   }
 
   /** 공통 문서 요청 거절 (관리자) */
@@ -701,18 +541,10 @@ public class RagController {
       @PathVariable String requestId,
       @RequestBody(required = false) RagGlobalDocumentRequestDecisionRequest request,
       Authentication authentication) {
-    try {
-      RagGlobalDocumentRequestDto response =
-          ragGlobalDocumentRequestService.rejectRequest(
-              requestId, authentication.getName(), request != null ? request.getNote() : null);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to reject global document request: requestId={}", requestId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagGlobalDocumentRequestDto response =
+        ragGlobalDocumentRequestService.rejectRequest(
+            requestId, authentication.getName(), request != null ? request.getNote() : null);
+    return ResponseEntity.ok(response);
   }
 
   /** 파일 타입에 따른 MediaType 결정 */
@@ -770,16 +602,8 @@ public class RagController {
         request.getLlmProvider(),
         request.getLlmModel());
 
-    try {
-      RagCostEstimateResponse response = ragService.estimateAnalysisCost(documentId, request);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to estimate analysis cost: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagCostEstimateResponse response = ragService.estimateAnalysisCost(documentId, request);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -799,19 +623,8 @@ public class RagController {
         request.getLlmProvider(),
         request.getLlmModel());
 
-    try {
-      RagLlmAnalysisResponse response = ragService.analyzeDocumentWithLlm(documentId, request);
-      return ResponseEntity.accepted().body(response); // 202 Accepted (백그라운드 작업)
-    } catch (RagVectorWriteDisabledException e) {
-      // 관리자가 색인을 막아 둔 상태다. 전역 핸들러가 원인 코드와 함께 409 로 내려준다.
-      throw e;
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to start LLM analysis: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisResponse response = ragService.analyzeDocumentWithLlm(documentId, request);
+    return ResponseEntity.accepted().body(response); // 202 Accepted (백그라운드 작업)
   }
 
   /**
@@ -828,16 +641,8 @@ public class RagController {
 
     log.debug("REST API: Get LLM analysis status - documentId={}", documentId);
 
-    try {
-      RagLlmAnalysisStatusResponse response = ragService.getLlmAnalysisStatus(documentId);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to get LLM analysis status: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisStatusResponse response = ragService.getLlmAnalysisStatus(documentId);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -860,17 +665,9 @@ public class RagController {
         skip,
         limit);
 
-    try {
-      RagLlmAnalysisResultsResponse response =
-          ragService.getLlmAnalysisResults(documentId, skip, limit);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to get LLM analysis results: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisResultsResponse response =
+        ragService.getLlmAnalysisResults(documentId, skip, limit);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -885,16 +682,8 @@ public class RagController {
 
     log.info("REST API: Pause LLM analysis - documentId={}", documentId);
 
-    try {
-      RagLlmAnalysisStatusResponse response = ragService.pauseAnalysis(documentId);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to pause LLM analysis: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisStatusResponse response = ragService.pauseAnalysis(documentId);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -910,16 +699,8 @@ public class RagController {
 
     log.info("REST API: Resume LLM analysis - documentId={}", documentId);
 
-    try {
-      RagLlmAnalysisStatusResponse response = ragService.resumeAnalysis(documentId);
-      return ResponseEntity.accepted().body(response); // 202 Accepted (백그라운드 작업 재개)
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to resume LLM analysis: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisStatusResponse response = ragService.resumeAnalysis(documentId);
+    return ResponseEntity.accepted().body(response); // 202 Accepted (백그라운드 작업 재개)
   }
 
   /**
@@ -935,16 +716,8 @@ public class RagController {
 
     log.info("REST API: Cancel LLM analysis - documentId={}", documentId);
 
-    try {
-      RagLlmAnalysisStatusResponse response = ragService.cancelAnalysis(documentId);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to cancel LLM analysis: documentId={}", documentId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisStatusResponse response = ragService.cancelAnalysis(documentId);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -970,17 +743,9 @@ public class RagController {
         page,
         size);
 
-    try {
-      RagLlmAnalysisJobListResponse response =
-          ragService.listLlmAnalysisJobs(projectId, status, page, size);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to list LLM analysis jobs: projectId={}, status={}", projectId, status, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagLlmAnalysisJobListResponse response =
+        ragService.listLlmAnalysisJobs(projectId, status, page, size);
+    return ResponseEntity.ok(response);
   }
 
   // ==================== 분석 요약 CRUD 엔드포인트 ====================
@@ -1000,16 +765,8 @@ public class RagController {
 
     log.info("REST API: Create analysis summary - title={}", request.getTitle());
 
-    try {
-      RagAnalysisSummaryResponse response = ragService.createAnalysisSummary(request);
-      return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to create analysis summary", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagAnalysisSummaryResponse response = ragService.createAnalysisSummary(request);
+    return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
   /**
@@ -1039,17 +796,9 @@ public class RagController {
         skip,
         limit);
 
-    try {
-      java.util.List<RagAnalysisSummaryResponse> response =
-          ragService.listAnalysisSummaries(documentId, userId, isPublic, skip, limit);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to list analysis summaries", e);
-      return ResponseEntity.internalServerError().build();
-    }
+    java.util.List<RagAnalysisSummaryResponse> response =
+        ragService.listAnalysisSummaries(documentId, userId, isPublic, skip, limit);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -1065,16 +814,8 @@ public class RagController {
 
     log.info("REST API: Get analysis summary - summaryId={}", summaryId);
 
-    try {
-      RagAnalysisSummaryResponse response = ragService.getAnalysisSummary(summaryId);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to get analysis summary: summaryId={}", summaryId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagAnalysisSummaryResponse response = ragService.getAnalysisSummary(summaryId);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -1089,16 +830,8 @@ public class RagController {
 
     log.info("REST API: Update analysis summary - summaryId={}", summaryId);
 
-    try {
-      RagAnalysisSummaryResponse response = ragService.updateAnalysisSummary(summaryId, request);
-      return ResponseEntity.ok(response);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to update analysis summary: summaryId={}", summaryId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    RagAnalysisSummaryResponse response = ragService.updateAnalysisSummary(summaryId, request);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -1112,15 +845,10 @@ public class RagController {
 
     log.info("REST API: Delete analysis summary - summaryId={}", summaryId);
 
-    try {
-      String message = ragService.deleteAnalysisSummary(summaryId);
-      return ResponseEntity.ok(message);
-    } catch (RagDisabledException e) {
-      // 관리자가 중지해 둔 상태다. 전역 핸들러가 원인 코드와 함께 503 으로 내려준다.
-      throw e;
-    } catch (Exception e) {
-      log.error("Failed to delete analysis summary: summaryId={}", summaryId, e);
-      return ResponseEntity.internalServerError().build();
-    }
+    String message = ragService.deleteAnalysisSummary(summaryId);
+    return ResponseEntity.ok(message);
   }
+
+  /** 단일 테스트케이스 RAG 등록 상태 응답. */
+  public record TestCaseVectorizationStatus(String testCaseId, boolean vectorized) {}
 }
