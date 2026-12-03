@@ -22,6 +22,9 @@ import org.springframework.web.reactive.function.client.WebClient;
  * RAG API 클라이언트 서비스 구현체
  *
  * <p>WebClient를 사용하여 FastAPI RAG 서비스와 통신합니다.
+ *
+ * <p>ICT-521: 실제 요청은 책임별 클래스(service.rag.api 패키지)가 보내고, 이 클래스는 RagService 계약과 비동기 실행 경계(@Async)만
+ * 맡는다. 협력 객체는 Spring 빈이 아니라 생성자에서 직접 만든다. 그래서 빈 구성과 프록시 적용 범위는 분해 전과 같다.
  */
 @Slf4j
 @Service
@@ -31,12 +34,6 @@ public class RagServiceImpl implements RagService {
   public static final UUID GLOBAL_PROJECT_ID =
       UUID.fromString("00000000-0000-0000-0000-000000000000");
 
-  private final WebClient ragWebClient;
-  private final String ragApiUrl;
-  private final LlmConfigRepository llmConfigRepository;
-  private final EncryptionUtil encryptionUtil;
-  private final SystemSettingService systemSettingService;
-  private final RagApiGuard guard;
   private final RagIndexingClient ragIndexingClient;
   private final RagDocumentClient ragDocumentClient;
   private final RagSearchClient ragSearchClient;
@@ -49,12 +46,7 @@ public class RagServiceImpl implements RagService {
       LlmConfigRepository llmConfigRepository,
       EncryptionUtil encryptionUtil,
       SystemSettingService systemSettingService) {
-    this.ragWebClient = ragWebClient;
-    this.ragApiUrl = ragApiUrl;
-    this.llmConfigRepository = llmConfigRepository;
-    this.encryptionUtil = encryptionUtil;
-    this.systemSettingService = systemSettingService;
-    this.guard = new RagApiGuard(systemSettingService);
+    RagApiGuard guard = new RagApiGuard(systemSettingService);
     this.ragAnalysisSummaryClient = new RagAnalysisSummaryClient(ragWebClient);
     this.ragSearchClient = new RagSearchClient(ragWebClient, guard);
     this.ragDocumentClient = new RagDocumentClient(ragWebClient, guard);
