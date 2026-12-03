@@ -91,6 +91,11 @@ public class TestCaseService {
     return queryService.getTestCaseById(id);
   }
 
+  /** 테스트케이스가 있는지만 본다. 권한 검사와 트랜잭션 없이 리포지토리를 그대로 부른다. */
+  public boolean existsById(String id) {
+    return testCaseRepository.existsById(id);
+  }
+
   public List<TestCase> getTestCasesByProjectId(String projectId) {
     return queryService.getTestCasesByProjectId(projectId);
   }
