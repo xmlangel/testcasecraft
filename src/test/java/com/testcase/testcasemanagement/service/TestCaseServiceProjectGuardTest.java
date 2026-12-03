@@ -59,7 +59,10 @@ public class TestCaseServiceProjectGuardTest {
             Mockito.mock(DisplayIdHistoryRepository.class),
             Mockito.mock(GoogleConfigService.class),
             projectRepository,
-            projectSecurityService);
+            projectSecurityService,
+            new TestCaseServiceSupport(testCaseRepository, Mockito.mock(GoogleConfigService.class)),
+            Mockito.mock(TestCaseImportService.class),
+            Mockito.mock(TestCaseStandardImportService.class));
     ReflectionTestUtils.setField(service, "entityManager", Mockito.mock(EntityManager.class));
 
     projectA = new Project();

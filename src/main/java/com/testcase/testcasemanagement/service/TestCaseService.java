@@ -2,16 +2,12 @@
 
 package com.testcase.testcasemanagement.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.google.api.client.googleapis.json.GoogleJsonResponseException;
 import com.google.api.services.sheets.v4.Sheets;
 import com.google.api.services.sheets.v4.model.ClearValuesRequest;
-import com.google.api.services.sheets.v4.model.Spreadsheet;
 import com.google.api.services.sheets.v4.model.ValueRange;
-import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
 import com.testcase.testcasemanagement.dto.ImportValidationResultDto;
 import com.testcase.testcasemanagement.dto.TestCaseDto;
@@ -26,14 +22,11 @@ import com.testcase.testcasemanagement.repository.TestCaseAttachmentRepository;
 import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
 import com.testcase.testcasemanagement.util.CsvMappingConfig;
-import com.testcase.testcasemanagement.util.CsvUtils;
-import com.testcase.testcasemanagement.util.SheetsServiceUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
@@ -49,8 +42,6 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,6 +61,9 @@ public class TestCaseService {
   private final GoogleConfigService googleConfigService;
   private final ProjectRepository projectRepository;
   private final ProjectSecurityService projectSecurityService;
+  private final TestCaseServiceSupport support;
+  private final TestCaseImportService importService;
+  private final TestCaseStandardImportService standardImportService;
 
   @PersistenceContext private EntityManager entityManager;
 
@@ -83,7 +77,10 @@ public class TestCaseService {
           displayIdHistoryRepository,
       GoogleConfigService googleConfigService,
       ProjectRepository projectRepository,
-      ProjectSecurityService projectSecurityService) {
+      ProjectSecurityService projectSecurityService,
+      TestCaseServiceSupport support,
+      TestCaseImportService importService,
+      TestCaseStandardImportService standardImportService) {
     this.testCaseRepository = testCaseRepository;
     this.displayIdService = displayIdService;
     this.eventPublisher = eventPublisher;
@@ -93,6 +90,9 @@ public class TestCaseService {
     this.googleConfigService = googleConfigService;
     this.projectRepository = projectRepository;
     this.projectSecurityService = projectSecurityService;
+    this.support = support;
+    this.importService = importService;
+    this.standardImportService = standardImportService;
   }
 
   public List<TestCase> getAllTestCases() {
@@ -786,394 +786,45 @@ public class TestCaseService {
     return toDtoWithParentName(entity);
   }
 
-  /** CSV 임포트 시, 상위 폴더가 없을 경우 "Import폴더"를 자동 생성하여 그 하위에 테스트케이스를 임포트합니다. */
   @Transactional
   public List<TestCase> importFromCsv(InputStream is, String projectId, CsvMappingConfig config) {
-    Optional<Project> projectOpt = projectRepository.findById(projectId);
-    if (config.getFieldMappings() == null || config.getFieldMappings().isEmpty())
-      throw new CsvImportException(
-          "No field mappings", Collections.singletonList(Map.of("error", "No field mappings")));
-    if (!projectOpt.isPresent())
-      throw new IllegalArgumentException("Invalid project ID: " + projectId);
-
-    Project project = projectOpt.get();
-    List<Map<String, String>> rows = CsvUtils.parseCsv(is, config);
-    List<TestCase> testCases = new ArrayList<>();
-    List<Map<String, Object>> errors = new ArrayList<>();
-
-    // Import폴더 자동 생성 또는 재사용 (공통 메서드 활용)
-    String importFolderId = getOrCreateImportFolder(project);
-
-    // parentId별 displayOrder 관리
-    Map<String, Integer> parentMaxOrderMap = new HashMap<>();
-
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      try {
-        // parentId 추출
-        String parentId = row.getOrDefault("parentId", null);
-
-        // parentId가 없거나, DB에 존재하지 않으면 Import폴더로 지정
-        boolean parentExists = false;
-        if (parentId != null && !parentId.isEmpty()) {
-          parentExists = testCaseRepository.findById(parentId).isPresent();
-        }
-        if (parentId == null || parentId.isEmpty() || !parentExists) {
-          parentId = importFolderId;
-        }
-
-        // displayOrder 계산
-        if (!parentMaxOrderMap.containsKey(parentId)) {
-          Integer maxOrder = testCaseRepository.findMaxDisplayOrderByParentId(parentId);
-          parentMaxOrderMap.put(parentId, maxOrder == null ? 0 : maxOrder);
-        }
-        int nextOrder = parentMaxOrderMap.get(parentId) + 1;
-        parentMaxOrderMap.put(parentId, nextOrder);
-
-        // buildTestCase에서 parentId를 지정
-        TestCase tc = buildTestCase(row, project, config);
-        tc.setParentId(parentId);
-        tc.setCreatedAt(LocalDateTime.now());
-        tc.setUpdatedAt(LocalDateTime.now());
-        tc.setDisplayOrder(nextOrder);
-
-        testCaseRepository.save(tc);
-        testCases.add(tc);
-      } catch (Exception e) {
-        errors.add(Map.of("row", i + 1, "data", row, "message", e.getMessage()));
-      }
-    }
-    if (!errors.isEmpty()) throw new CsvImportException("CSV import failed", errors);
-
-    return testCases;
+    return importService.importFromCsv(is, projectId, config);
   }
 
-  /** Excel 파일을 통한 테스트케이스 일괄 Import (중복 displayOrder 방지 및 상세 오류 반환) */
   @Transactional
   public List<TestCase> importFromExcel(InputStream is, String projectId, CsvMappingConfig config) {
-    Optional<Project> projectOpt = projectRepository.findById(projectId);
-
-    if (config.getFieldMappings() == null || config.getFieldMappings().isEmpty()) {
-      throw new CsvImportException(
-          "Field mapping information is required",
-          Collections.singletonList(Map.of("error", "No field mappings")));
-    }
-
-    if (!projectOpt.isPresent()) {
-      throw new IllegalArgumentException("Invalid project ID: " + projectId);
-    }
-
-    Project project = projectOpt.get();
-    List<Map<String, String>> rows = parseExcel(is, config);
-    List<TestCase> testCases = new ArrayList<>();
-    List<Map<String, Object>> errors = new ArrayList<>();
-
-    // parentId + displayOrder 중복 방지용 Map
-    Set<String> parentOrderSet = new HashSet<>();
-
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      try {
-        TestCase tc = buildTestCase(row, project, config);
-
-        // parentId, displayOrder 중복 체크 (Excel 내에서)
-        String parentId = tc.getParentId();
-        if (parentId == null || parentId.isEmpty()) parentId = null;
-        Integer displayOrder = tc.getDisplayOrder();
-        String key = parentId + "_" + (displayOrder != null ? displayOrder : "null");
-
-        if (displayOrder != null) {
-          if (!parentOrderSet.add(key)) {
-            errors.add(
-                Map.of(
-                    "row", i + 1,
-                    "data", row,
-                    "message", "Duplicate parentId + displayOrder in Excel: " + key));
-            continue;
-          }
-        }
-
-        tc.setCreatedAt(LocalDateTime.now());
-        tc.setUpdatedAt(LocalDateTime.now());
-        // displayOrder 자동 할당 (null일 때만)
-        if (tc.getDisplayOrder() == null) {
-          Integer maxOrder = testCaseRepository.findMaxDisplayOrderByParentId(tc.getParentId());
-          tc.setDisplayOrder(maxOrder == null ? 1 : maxOrder + 1);
-        }
-        // DB에 이미 동일 parentId/displayOrder가 있으면 에러로 처리
-        Optional<TestCase> orderDup =
-            testCaseRepository.findByParentIdAndDisplayOrder(
-                tc.getParentId(), tc.getDisplayOrder());
-        if (orderDup.isPresent()) {
-          errors.add(
-              Map.of(
-                  "row", i + 1,
-                  "data", row,
-                  "message", "parentId + displayOrder already exists in the DB: " + key));
-          continue;
-        }
-        testCaseRepository.save(tc);
-        testCases.add(tc);
-      } catch (Exception e) {
-        errors.add(Map.of("row", i + 1, "data", row, "message", e.getMessage()));
-      }
-    }
-    if (!errors.isEmpty()) {
-      throw new CsvImportException("Excel import failed", errors);
-    }
-
-    return testCases;
+    return importService.importFromExcel(is, projectId, config);
   }
 
   @Transactional
   public List<TestCase> importFromGoogleSheet(
       String spreadsheetId, String sheetName, String projectId, CsvMappingConfig config)
       throws IOException, GeneralSecurityException {
+    return importService.importFromGoogleSheet(spreadsheetId, sheetName, projectId, config);
+  }
 
-    Optional<Project> projectOpt = projectRepository.findById(projectId);
-    if (!projectOpt.isPresent())
-      throw new IllegalArgumentException("Invalid project ID: " + projectId);
-    Project project = projectOpt.get();
+  @Transactional
+  public List<TestCase> importFromStandardCsv(InputStream is, String projectId) {
+    return standardImportService.importFromStandardCsv(is, projectId);
+  }
 
-    if (config.getFieldMappings() == null || config.getFieldMappings().isEmpty()) {
-      throw new ResourceNotValidException(
-          "No field mappings", Map.of("fieldMappings", "No field mappings"));
-    }
+  @Transactional
+  public List<TestCase> importFromStandardExcel(InputStream is, String projectId) {
+    return standardImportService.importFromStandardExcel(is, projectId);
+  }
 
-    Sheets sheetsService = getSheetsServiceForCurrentUser();
+  @Transactional
+  public List<TestCase> importFromJson(InputStream is, String projectId) {
+    return standardImportService.importFromJson(is, projectId);
+  }
 
-    // 1. Spreadsheet(문서) 존재 확인
-    Spreadsheet spreadsheet;
-    try {
-      spreadsheet = sheetsService.spreadsheets().get(spreadsheetId).execute();
-    } catch (GoogleJsonResponseException e) {
-      if (e.getStatusCode() == 404) {
-        throw new ResourceNotValidException(
-            "Google Sheets document (spreadsheetId) does not exist: " + spreadsheetId,
-            Map.of("entity", "spreadsheet", "spreadsheetId", spreadsheetId));
-      }
-      throw e;
-    }
-
-    // 2. Sheet(탭) 존재 확인
-    boolean sheetFound =
-        spreadsheet.getSheets().stream()
-            .anyMatch(sheet -> sheetName.equals(sheet.getProperties().getTitle()));
-    if (!sheetFound) {
-      throw new ResourceNotValidException(
-          "Google Sheets sheet name (sheetName) does not exist: " + sheetName,
-          Map.of("entity", "sheet", "sheetName", sheetName));
-    }
-
-    // 3. 데이터 읽기
-    String range = sheetName + "!A1:Z1000"; // 필요에 따라 컬럼 범위 조정
-    ValueRange response;
-    try {
-      response = sheetsService.spreadsheets().values().get(spreadsheetId, range).execute();
-    } catch (GoogleJsonResponseException e) {
-      throw new ResourceNotValidException(
-          "Failed to retrieve Google Sheets data: " + e.getDetails().getMessage(),
-          Map.of("entity", "sheet", "sheetName", sheetName));
-    }
-    List<List<Object>> sheetValues = response.getValues();
-
-    if (sheetValues == null || sheetValues.isEmpty()) {
-      throw new ResourceNotValidException(
-          "Google Sheet is empty", Map.of("entity", "sheet", "sheetName", sheetName));
-    }
-
-    // 헤더 추출
-    List<String> headers = new ArrayList<>();
-    for (Object cell : sheetValues.get(0)) {
-      headers.add(cell.toString().trim());
-    }
-
-    // 데이터 파싱
-    List<Map<String, String>> rows = new ArrayList<>();
-    for (int i = 1; i < sheetValues.size(); i++) {
-      List<Object> row = sheetValues.get(i);
-      Map<String, String> rowMap = new HashMap<>();
-      for (int j = 0; j < headers.size(); j++) {
-        String value = (j < row.size()) ? row.get(j).toString() : "";
-        rowMap.put(headers.get(j), value);
-      }
-      rows.add(rowMap);
-    }
-
-    List<TestCase> testCases = new ArrayList<>();
-    List<Map<String, Object>> errors = new ArrayList<>();
-    // Import 폴더 처리 (기존 import와 동일)
-    String importFolderId = getOrCreateImportFolder(project);
-
-    Map<String, Integer> parentMaxOrderMap = new HashMap<>();
-    List<TestCase> preparedTestCases = new ArrayList<>();
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      try {
-        String parentId = row.getOrDefault("parentId", null);
-        if (parentId == null || parentId.isEmpty()) parentId = importFolderId;
-
-        if (!parentMaxOrderMap.containsKey(parentId)) {
-          Integer maxOrder = testCaseRepository.findMaxDisplayOrderByParentId(parentId);
-          parentMaxOrderMap.put(parentId, maxOrder == null ? 0 : maxOrder);
-        }
-        int nextOrder = parentMaxOrderMap.get(parentId) + 1;
-        parentMaxOrderMap.put(parentId, nextOrder);
-
-        // 1. DisplayID 기반 기존 데이터 조회 (중복 방지 및 업데이트)
-        String displayIdValue = null;
-        for (Map.Entry<String, String> entry : config.getFieldMappings().entrySet()) {
-          if ("displayId".equals(entry.getValue())) {
-            displayIdValue = row.get(entry.getKey());
-            break;
-          }
-        }
-        if (displayIdValue == null || displayIdValue.isEmpty()) {
-          displayIdValue = row.getOrDefault("DisplayID", row.getOrDefault("displayId", null));
-        }
-
-        TestCase existingTc = null;
-        if (displayIdValue != null && !displayIdValue.trim().isEmpty()) {
-          existingTc =
-              testCaseRepository
-                  .findByProjectIdAndDisplayId(projectId, displayIdValue.trim())
-                  .orElse(null);
-        }
-
-        // 2. 기존 엔티티가 있으면 업데이트, 없으면 신규 생성 시 중복 체크
-        TestCase tc = buildTestCase(row, project, config, existingTc);
-
-        // 신규 항목인 경우 이름 중복 체크 로직 추가
-        if (tc.getId() == null) {
-          Long nameDuplicateCount =
-              testCaseRepository.countByProjectIdAndNameAndParentIdAndTypeAndIdNot(
-                  projectId, tc.getName(), parentId, tc.getType(), "NEW_ID");
-
-          if (nameDuplicateCount > 0) {
-            String msg =
-                String.format(
-                    "Row %d: '%s' already exists in the folder. (Duplicate name)",
-                    i + 1, tc.getName());
-            errors.add(
-                Map.of(
-                    "row",
-                    i + 1,
-                    "type",
-                    "DUPLICATE_NAME",
-                    "message",
-                    msg,
-                    "guide",
-                    "To modify an existing item, enter its 'DisplayID' or rename the item in the"
-                        + " sheet."));
-            continue; // 중복 시 해당 행 스킵
-          }
-
-          tc.setParentId(parentId);
-          tc.setCreatedAt(LocalDateTime.now());
-          tc.setDisplayOrder(nextOrder);
-          String currentUser = getCurrentUsername();
-          if (tc.getCreatedBy() == null) tc.setCreatedBy(currentUser);
-        }
-
-        tc.setUpdatedAt(LocalDateTime.now());
-        tc.setUpdatedBy(getCurrentUsername());
-
-        preparedTestCases.add(tc);
-      } catch (Exception e) {
-        errors.add(
-            Map.of(
-                "row",
-                i + 1,
-                "type",
-                "SYSTEM_ERROR",
-                "message",
-                e.getMessage(),
-                "data",
-                row.toString()));
-      }
-    }
-
-    // [중간 단계: 오류 발생 시 즉시 중단 및 롤백]
-    // 하나라도 오류가 발견되면 전체 저장을 수행하지 않습니다.
-    if (!errors.isEmpty()) {
-      StringBuilder fullMessage =
-          new StringBuilder(
-              "Errors were found while importing from Google Sheets, so the entire operation was"
-                  + " aborted.\n");
-      fullMessage.append("- If there is any error, no data is saved.\n");
-      fullMessage.append("- Duplicate names are not allowed.\n");
-      fullMessage.append("- To update existing items, keep the 'DisplayID' column values.\n\n");
-      fullMessage.append("Error details:\n");
-      for (Map<String, Object> err : errors) {
-        fullMessage.append(String.format("[Row %s] %s\n", err.get("row"), err.get("message")));
-      }
-
-      throw new ResourceNotValidException(
-          fullMessage.toString(),
-          Map.of("errors", errors.toString(), "count", String.valueOf(errors.size())));
-    }
-
-    // [2단계: 일괄 저장 루프] - 모든 검증이 완료된 후에만 실제 DB 저장 수행
-    List<TestCase> savedTestCases = new ArrayList<>();
-    for (TestCase tc : preparedTestCases) {
-      savedTestCases.add(testCaseRepository.save(tc));
-    }
-
-    return savedTestCases;
+  public ImportValidationResultDto validateImport(InputStream is, String format, String projectId) {
+    return standardImportService.validateImport(is, format, projectId);
   }
 
   /** Import 또는 미할당 테스트케이스 보관용 폴더를 조회하거나 새로 생성합니다. */
   private String getOrCreateImportFolder(Project project) {
-    String projectId = project.getId();
-    Optional<TestCase> importFolderOpt =
-        testCaseRepository.findByProjectIdAndType(projectId, "folder").stream()
-            .filter(tc -> "Import폴더".equals(tc.getName()))
-            .findFirst();
-
-    if (importFolderOpt.isPresent()) {
-      return importFolderOpt.get().getId();
-    } else {
-      TestCase importFolder = new TestCase();
-      importFolder.setName("Import폴더");
-      importFolder.setType("folder");
-      importFolder.setProject(project);
-      importFolder.setCreatedAt(LocalDateTime.now());
-      importFolder.setUpdatedAt(LocalDateTime.now());
-      importFolder.setDisplayOrder(1);
-      importFolder.setDescription("시스템 자동 생성 폴더 (Import 및 미할당 항목)");
-      importFolder = testCaseRepository.save(importFolder);
-      return importFolder.getId();
-    }
-  }
-
-  private List<Map<String, String>> parseExcel(InputStream is, CsvMappingConfig config) {
-    List<Map<String, String>> rows = new ArrayList<>();
-    try (Workbook workbook = new XSSFWorkbook(is)) {
-      Sheet sheet = workbook.getSheetAt(0);
-      Iterator<Row> rowIterator = sheet.iterator();
-
-      if (!rowIterator.hasNext()) return Collections.emptyList();
-      Row headerRow = rowIterator.next();
-      List<String> headers = new ArrayList<>();
-      for (Cell cell : headerRow) {
-        headers.add(cell.getStringCellValue().trim());
-      }
-      while (rowIterator.hasNext()) {
-        Row row = rowIterator.next();
-        Map<String, String> rowMap = new HashMap<>();
-        for (int i = 0; i < headers.size(); i++) {
-          Cell cell = row.getCell(i, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-          String value = getCellValueAsString(cell);
-          rowMap.put(headers.get(i), value);
-        }
-        rows.add(rowMap);
-      }
-    } catch (Exception e) {
-      throw new CsvImportException(
-          "Excel parsing error: " + e.getMessage(),
-          Collections.singletonList(Map.of("error", e.getMessage())));
-    }
-    return rows;
+    return support.getOrCreateImportFolder(project);
   }
 
   public static class CsvImportException extends RuntimeException {
@@ -1189,35 +840,6 @@ public class TestCaseService {
 
     public List<Map<String, Object>> getErrors() {
       return errors;
-    }
-  }
-
-  private String getCellValueAsString(Cell cell) {
-    if (cell == null) return "";
-    switch (cell.getCellType()) {
-      case STRING:
-        return cell.getStringCellValue().trim();
-      case NUMERIC:
-        if (DateUtil.isCellDateFormatted(cell)) {
-          return cell.getLocalDateTimeCellValue().toString();
-        }
-        double d = cell.getNumericCellValue();
-        if (d == (long) d) {
-          return String.valueOf((long) d);
-        } else {
-          return String.valueOf(d);
-        }
-      case BOOLEAN:
-        return String.valueOf(cell.getBooleanCellValue());
-      case FORMULA:
-        try {
-          return cell.getStringCellValue();
-        } catch (Exception e) {
-          return String.valueOf(cell.getNumericCellValue());
-        }
-      case BLANK:
-      default:
-        return "";
     }
   }
 
@@ -1314,79 +936,6 @@ public class TestCaseService {
         .update(SPREADSHEET_ID, RANGE, body)
         .setValueInputOption("RAW")
         .execute();
-  }
-
-  @Transactional
-  private TestCase buildTestCase(
-      Map<String, String> row, Project project, CsvMappingConfig config, TestCase existingTc) {
-    TestCase testCase = existingTc != null ? existingTc : new TestCase();
-    testCase.setProject(project);
-
-    // 업데이트 시 기존 스텝 초기화 (시트의 데이터로 덮어쓰기 위함)
-    if (existingTc != null && testCase.getSteps() != null) {
-      testCase.getSteps().clear();
-    }
-
-    for (Map.Entry<String, String> entry : config.getFieldMappings().entrySet()) {
-      String csvColumn = entry.getKey();
-      String modelField = entry.getValue();
-      String rawValue = row.getOrDefault(csvColumn, "");
-      Object value = convertValue(rawValue, getTargetType(modelField, config));
-
-      if (modelField.startsWith("steps")) {
-        if (testCase.getSteps() == null) {
-          testCase.setSteps(new ArrayList<>());
-        }
-      }
-
-      CsvUtils.setNestedField(testCase, modelField, value);
-    }
-
-    if (testCase.getSteps() != null) {
-      for (int i = 0; i < testCase.getSteps().size(); i++) {
-        testCase.getSteps().get(i).setStepNumber(i + 1);
-      }
-    }
-
-    return testCase;
-  }
-
-  /** 하위 호환성을 위한 오버로딩 */
-  private TestCase buildTestCase(
-      Map<String, String> row, Project project, CsvMappingConfig config) {
-    return buildTestCase(row, project, config, null);
-  }
-
-  @Transactional
-  private Class<?> getTargetType(String modelField, CsvMappingConfig config) {
-    for (CsvMappingConfig.FieldConverter fc : config.getConverters()) {
-      if (fc.getTargetField().equals(modelField)) {
-        return fc.getTargetType();
-      }
-    }
-    return String.class;
-  }
-
-  @Transactional
-  private Object convertValue(String value, Class<?> targetType) {
-    if (value == null || value.isEmpty()) return null;
-    try {
-      if (targetType == Integer.class) {
-        if (value.contains(".")) {
-          double d = Double.parseDouble(value);
-          return (int) d;
-        }
-        return Integer.parseInt(value);
-      } else if (targetType == LocalDateTime.class) {
-        return LocalDateTime.parse(value, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS"));
-      } else if (targetType == String.class) {
-        return value;
-      }
-    } catch (Exception e) {
-      log.error("값 변환 중 오류", e);
-      return null;
-    }
-    return null;
   }
 
   /** ICT-349: 테스트케이스 변경 사항 요약 생성 */
@@ -1774,41 +1323,12 @@ public class TestCaseService {
     }
   }
 
-  /**
-   * 현재 로그인한 사용자의 username을 가져옴
-   *
-   * @return 현재 사용자의 username, 없으면 "system"
-   */
   private String getCurrentUsername() {
-    try {
-      Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-      if (authentication != null
-          && authentication.isAuthenticated()
-          && !"anonymousUser".equals(authentication.getPrincipal())) {
-        return authentication.getName();
-      }
-    } catch (Exception e) {
-      log.warn("현재 사용자 정보를 가져오는데 실패했습니다: {}", e.getMessage());
-    }
-    return "system";
+    return support.getCurrentUsername();
   }
 
-  /** ICT-GoogleSheets: 현재 로그인한 사용자의 구글 설정을 기반으로 Sheets 서비스를 생성함 */
   private Sheets getSheetsServiceForCurrentUser() throws IOException, GeneralSecurityException {
-    try {
-      Optional<com.testcase.testcasemanagement.model.GoogleConfig> configOpt =
-          googleConfigService.getCurrentUserConfig();
-
-      if (configOpt.isPresent() && configOpt.get().getIsActive()) {
-        String decryptedKey = googleConfigService.getDecryptedKey(configOpt.get());
-        return SheetsServiceUtil.getSheetsServiceFromContent(decryptedKey);
-      }
-    } catch (Exception e) {
-      log.warn("DB에서 구글 설정을 가져오는데 실패했습니다. 기본 설정을 시도합니다: {}", e.getMessage());
-    }
-
-    // DB 설정이 없거나 실패하면 기존 파일 시스템 방식(google.json) 시도
-    return SheetsServiceUtil.getSheetsService();
+    return support.getSheetsServiceForCurrentUser();
   }
 
   /**
@@ -2119,8 +1639,6 @@ public class TestCaseService {
     "isAutomated",
     "tags"
   };
-  private static final Set<String> VALID_TYPES = Set.of("testcase", "folder");
-  private static final Set<String> VALID_PRIORITIES = Set.of("HIGH", "MEDIUM", "LOW");
 
   /** 샘플 CSV 바이트 생성 (BOM 포함 UTF-8) */
   public byte[] generateSampleCsv() throws IOException {
@@ -2301,426 +1819,13 @@ public class TestCaseService {
 
   // -------- 표준 형식 CSV Import --------
 
-  @Transactional
-  public List<TestCase> importFromStandardCsv(InputStream is, String projectId) {
-    Project project =
-        projectRepository
-            .findById(projectId)
-            .orElseThrow(() -> new IllegalArgumentException("Invalid project ID: " + projectId));
-    List<Map<String, String>> rows = parseStandardCsv(is);
-    return processStandardRows(rows, project);
-  }
-
-  private List<Map<String, String>> parseStandardCsv(InputStream is) {
-    List<Map<String, String>> rows = new ArrayList<>();
-    try (CSVReader reader = new CSVReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-      String[] headers = reader.readNext();
-      if (headers == null) return rows;
-      // BOM 제거
-      if (headers.length > 0 && headers[0].startsWith("\uFEFF")) {
-        headers[0] = headers[0].substring(1);
-      }
-      String[] values;
-      while ((values = reader.readNext()) != null) {
-        Map<String, String> row = new LinkedHashMap<>();
-        for (int i = 0; i < headers.length; i++) {
-          row.put(headers[i].trim(), i < values.length ? values[i] : "");
-        }
-        rows.add(row);
-      }
-    } catch (Exception e) {
-      throw new CsvImportException(
-          "CSV parsing error: " + e.getMessage(),
-          Collections.singletonList(Map.of("error", e.getMessage())));
-    }
-    return rows;
-  }
-
   // -------- 표준 형식 Excel Import --------
-
-  @Transactional
-  public List<TestCase> importFromStandardExcel(InputStream is, String projectId) {
-    Project project =
-        projectRepository
-            .findById(projectId)
-            .orElseThrow(() -> new IllegalArgumentException("Invalid project ID: " + projectId));
-    // 기존 parseExcel 재사용 (빈 CsvMappingConfig 사용)
-    CsvMappingConfig dummyConfig = new CsvMappingConfig();
-    List<Map<String, String>> rows = parseExcelRaw(is);
-    return processStandardRows(rows, project);
-  }
-
-  /** Excel → List<Map<header,value>> (CsvMappingConfig 없이 raw 파싱) */
-  private List<Map<String, String>> parseExcelRaw(InputStream is) {
-    List<Map<String, String>> rows = new ArrayList<>();
-    try (Workbook workbook = new XSSFWorkbook(is)) {
-      Sheet sheet = workbook.getSheetAt(0);
-      Iterator<Row> rowIterator = sheet.iterator();
-      if (!rowIterator.hasNext()) return rows;
-      Row headerRow = rowIterator.next();
-      List<String> headers = new ArrayList<>();
-      for (Cell cell : headerRow) {
-        headers.add(getCellValueAsString(cell).trim());
-      }
-      while (rowIterator.hasNext()) {
-        Row row = rowIterator.next();
-        Map<String, String> rowMap = new LinkedHashMap<>();
-        for (int i = 0; i < headers.size(); i++) {
-          Cell cell = row.getCell(i, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-          rowMap.put(headers.get(i), getCellValueAsString(cell));
-        }
-        rows.add(rowMap);
-      }
-    } catch (Exception e) {
-      throw new CsvImportException(
-          "Excel parsing error: " + e.getMessage(),
-          Collections.singletonList(Map.of("error", e.getMessage())));
-    }
-    return rows;
-  }
 
   // -------- 표준 형식 JSON Import --------
 
-  @Transactional
-  public List<TestCase> importFromJson(InputStream is, String projectId) {
-    Project project =
-        projectRepository
-            .findById(projectId)
-            .orElseThrow(() -> new IllegalArgumentException("Invalid project ID: " + projectId));
-    try {
-      ObjectMapper mapper = JSON_MAPPER;
-      JsonNode root = mapper.readTree(is);
-      JsonNode testCasesNode = root.get("testCases");
-      if (testCasesNode == null || !testCasesNode.isArray()) {
-        throw new CsvImportException(
-            "Invalid JSON format: testCases array is missing",
-            Collections.singletonList(Map.of("error", "testCases array missing")));
-      }
-      // JSON → List<Map<String,String>> 변환
-      List<Map<String, String>> rows = new ArrayList<>();
-      for (JsonNode node : testCasesNode) {
-        Map<String, String> row = new LinkedHashMap<>();
-        row.put("type", getJsonText(node, "type", "testcase"));
-        row.put("name", getJsonText(node, "name", ""));
-        row.put("parentPath", getJsonText(node, "parentPath", ""));
-        row.put("description", getJsonText(node, "description", ""));
-        row.put("preCondition", getJsonText(node, "preCondition", ""));
-        row.put("postCondition", getJsonText(node, "postCondition", ""));
-        row.put("priority", getJsonText(node, "priority", "MEDIUM"));
-        row.put("executionType", getJsonText(node, "executionType", "Manual"));
-        row.put("isAutomated", getJsonText(node, "isAutomated", "false"));
-        // tags: array → semicolon string
-        JsonNode tagsNode = node.get("tags");
-        if (tagsNode != null && tagsNode.isArray()) {
-          List<String> tagList = new ArrayList<>();
-          for (JsonNode t : tagsNode) tagList.add(t.asText());
-          row.put("tags", String.join(";", tagList));
-        }
-        // steps: array → step1_action, step1_expected, ...
-        JsonNode stepsNode = node.get("steps");
-        if (stepsNode != null && stepsNode.isArray()) {
-          int sn = 1;
-          for (JsonNode step : stepsNode) {
-            row.put("step" + sn + "_action", getJsonText(step, "description", ""));
-            row.put("step" + sn + "_expected", getJsonText(step, "expectedResult", ""));
-            sn++;
-          }
-        }
-        rows.add(row);
-      }
-      return processStandardRows(rows, project);
-    } catch (CsvImportException e) {
-      throw e;
-    } catch (Exception e) {
-      throw new CsvImportException(
-          "JSON processing error: " + e.getMessage(),
-          Collections.singletonList(Map.of("error", e.getMessage())));
-    }
-  }
-
-  private String getJsonText(JsonNode node, String field, String defaultVal) {
-    JsonNode v = node.get(field);
-    if (v == null || v.isNull()) return defaultVal;
-    return v.asText();
-  }
-
   // -------- 공통 표준 Import 처리 --------
 
-  @Transactional
-  private List<TestCase> processStandardRows(List<Map<String, String>> rows, Project project) {
-    List<Map<String, Object>> errors = new ArrayList<>();
-    List<TestCase> saved = new ArrayList<>();
-    String projectId = project.getId();
-
-    // 1단계: 프로젝트 내 기존 폴더 목록 조회 (name → id 맵)
-    Map<String, String> folderNameToId = new LinkedHashMap<>();
-    testCaseRepository
-        .findByProjectIdAndType(projectId, "folder")
-        .forEach(f -> folderNameToId.put(f.getName(), f.getId()));
-
-    // 2단계: 파일 내 folder 항목 먼저 처리
-    Map<String, Integer> parentMaxOrderMap = new HashMap<>();
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      String type = row.getOrDefault("type", "testcase").trim().toLowerCase();
-      if (!"folder".equals(type)) continue;
-      try {
-        String name = row.getOrDefault("name", "").trim();
-        if (name.isEmpty()) {
-          errors.add(Map.of("row", i + 2, "message", "Folder name is empty"));
-          continue;
-        }
-        if (folderNameToId.containsKey(name)) continue; // 이미 존재
-
-        TestCase folder = new TestCase();
-        folder.setProject(project);
-        folder.setName(name);
-        folder.setType("folder");
-        folder.setDescription(row.getOrDefault("description", ""));
-        folder.setCreatedAt(LocalDateTime.now());
-        folder.setUpdatedAt(LocalDateTime.now());
-        // displayOrder
-        String parentPath = row.getOrDefault("parentPath", "").trim();
-        String parentFolderId = parentPath.isEmpty() ? null : folderNameToId.get(parentPath);
-        folder.setParentId(parentFolderId);
-        int nextOrder = getNextDisplayOrder(parentFolderId, parentMaxOrderMap);
-        folder.setDisplayOrder(nextOrder);
-        folder = testCaseRepository.save(folder);
-        folderNameToId.put(name, folder.getId());
-        saved.add(folder);
-      } catch (Exception e) {
-        errors.add(Map.of("row", i + 2, "message", "Failed to create folder: " + e.getMessage()));
-      }
-    }
-
-    // 3단계: testcase 항목 처리
-    String importFolderId = null; // 지연 초기화 (실제로 필요할 때만 생성)
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      String type = row.getOrDefault("type", "testcase").trim().toLowerCase();
-      if ("folder".equals(type)) continue;
-      try {
-        String name = row.getOrDefault("name", "").trim();
-        if (name.isEmpty()) {
-          errors.add(Map.of("row", i + 2, "message", "Name is empty"));
-          continue;
-        }
-
-        String parentPath = row.getOrDefault("parentPath", "").trim();
-        String parentId = null;
-        if (!parentPath.isEmpty()) {
-          parentId = folderNameToId.get(parentPath);
-          if (parentId == null) {
-            // 폴더가 없으면 Import 폴더 사용
-            if (importFolderId == null) importFolderId = getOrCreateImportFolder(project);
-            parentId = importFolderId;
-          }
-        }
-
-        TestCase tc = new TestCase();
-        tc.setProject(project);
-        tc.setName(name);
-        tc.setType("testcase");
-        tc.setParentId(parentId);
-        tc.setDescription(row.getOrDefault("description", ""));
-        tc.setPreCondition(row.getOrDefault("preCondition", ""));
-        tc.setPostCondition(row.getOrDefault("postCondition", ""));
-        tc.setExpectedResults(row.getOrDefault("expectedResults", ""));
-
-        String priority = row.getOrDefault("priority", "MEDIUM").trim().toUpperCase();
-        tc.setPriority(VALID_PRIORITIES.contains(priority) ? priority : "MEDIUM");
-        tc.setExecutionType(row.getOrDefault("executionType", "Manual").trim());
-        String isAuto = row.getOrDefault("isAutomated", "false").trim().toLowerCase();
-        tc.setIsAutomated("true".equals(isAuto));
-
-        // tags
-        String tagsRaw = row.getOrDefault("tags", "").trim();
-        if (!tagsRaw.isEmpty()) {
-          tc.setTags(new ArrayList<>(Arrays.asList(tagsRaw.split(";"))));
-        }
-
-        // steps
-        List<TestStep> steps = parseStepsFromRow(row);
-        tc.setSteps(steps);
-
-        tc.setCreatedAt(LocalDateTime.now());
-        tc.setUpdatedAt(LocalDateTime.now());
-        int nextOrder = getNextDisplayOrder(parentId, parentMaxOrderMap);
-        tc.setDisplayOrder(nextOrder);
-
-        testCaseRepository.save(tc);
-        saved.add(tc);
-      } catch (Exception e) {
-        errors.add(
-            Map.of("row", i + 2, "message", "Failed to create test case: " + e.getMessage()));
-      }
-    }
-
-    if (!errors.isEmpty()) {
-      throw new CsvImportException(
-          "Error occurred during import (" + errors.size() + " errors)", errors);
-    }
-    return saved;
-  }
-
-  private int getNextDisplayOrder(String parentId, Map<String, Integer> parentMaxOrderMap) {
-    String key = parentId == null ? "__root__" : parentId;
-    if (!parentMaxOrderMap.containsKey(key)) {
-      Integer maxOrder = testCaseRepository.findMaxDisplayOrderByParentId(parentId);
-      parentMaxOrderMap.put(key, maxOrder == null ? 0 : maxOrder);
-    }
-    int next = parentMaxOrderMap.get(key) + 1;
-    parentMaxOrderMap.put(key, next);
-    return next;
-  }
-
-  private List<TestStep> parseStepsFromRow(Map<String, String> row) {
-    List<TestStep> steps = new ArrayList<>();
-    for (int sn = 1; sn <= 50; sn++) {
-      String action = row.getOrDefault("step" + sn + "_action", "").trim();
-      String expected = row.getOrDefault("step" + sn + "_expected", "").trim();
-      if (action.isEmpty() && expected.isEmpty()) break;
-      TestStep step = new TestStep();
-      step.setStepNumber(sn);
-      step.setDescription(action);
-      step.setExpectedResult(expected);
-      steps.add(step);
-    }
-    return steps;
-  }
-
   // -------- 사전 검증 --------
-
-  public ImportValidationResultDto validateImport(InputStream is, String format, String projectId) {
-    List<Map<String, String>> rows;
-    try {
-      switch (format.toLowerCase()) {
-        case "csv":
-          rows = parseStandardCsv(is);
-          break;
-        case "excel":
-          rows = parseExcelRaw(is);
-          break;
-        case "json":
-          rows = parseJsonToRowMaps(is);
-          break;
-        default:
-          throw new IllegalArgumentException("Unsupported format: " + format);
-      }
-    } catch (CsvImportException e) {
-      ImportValidationResultDto result = new ImportValidationResultDto();
-      result.setTotalRows(0);
-      result.setValidRows(0);
-      result.setInvalidRows(0);
-      result.setErrors(
-          Collections.singletonList(
-              new ImportValidationResultDto.ValidationError(0, "file", e.getMessage(), "")));
-      result.setPreviewData(Collections.emptyList());
-      return result;
-    }
-
-    List<ImportValidationResultDto.ValidationError> errors = new ArrayList<>();
-    List<ImportValidationResultDto.PreviewRow> preview = new ArrayList<>();
-    int validCount = 0;
-
-    for (int i = 0; i < rows.size(); i++) {
-      Map<String, String> row = rows.get(i);
-      int rowNum = i + 2; // header = 1
-      boolean rowValid = true;
-
-      String name = row.getOrDefault("name", "").trim();
-      String type = row.getOrDefault("type", "testcase").trim().toLowerCase();
-      String priority = row.getOrDefault("priority", "").trim().toUpperCase();
-
-      if (name.isEmpty()) {
-        errors.add(
-            new ImportValidationResultDto.ValidationError(
-                rowNum, "name", "Name is required", name));
-        rowValid = false;
-      }
-      if (!type.isEmpty() && !VALID_TYPES.contains(type)) {
-        errors.add(
-            new ImportValidationResultDto.ValidationError(
-                rowNum, "type", "Invalid type (folder or testcase)", type));
-        rowValid = false;
-      }
-      if (!priority.isEmpty() && !VALID_PRIORITIES.contains(priority)) {
-        errors.add(
-            new ImportValidationResultDto.ValidationError(
-                rowNum, "priority", "Invalid priority (HIGH, MEDIUM, LOW)", priority));
-        rowValid = false;
-      }
-
-      if (rowValid) validCount++;
-
-      if (preview.size() < 20) {
-        ImportValidationResultDto.PreviewRow pr = new ImportValidationResultDto.PreviewRow();
-        pr.setName(name);
-        pr.setType(type.isEmpty() ? "testcase" : type);
-        pr.setParentPath(row.getOrDefault("parentPath", ""));
-        pr.setPriority(row.getOrDefault("priority", ""));
-        pr.setTags(row.getOrDefault("tags", ""));
-        pr.setStepsCount(countStepsInRow(row));
-        pr.setValid(rowValid);
-        preview.add(pr);
-      }
-    }
-
-    ImportValidationResultDto result = new ImportValidationResultDto();
-    result.setTotalRows(rows.size());
-    result.setValidRows(validCount);
-    result.setInvalidRows(rows.size() - validCount);
-    result.setErrors(errors);
-    result.setPreviewData(preview);
-    return result;
-  }
-
-  private int countStepsInRow(Map<String, String> row) {
-    int count = 0;
-    for (int sn = 1; sn <= 50; sn++) {
-      if (!row.getOrDefault("step" + sn + "_action", "").isEmpty()) count++;
-      else break;
-    }
-    return count;
-  }
-
-  private List<Map<String, String>> parseJsonToRowMaps(InputStream is) {
-    List<Map<String, String>> rows = new ArrayList<>();
-    try {
-      ObjectMapper mapper = JSON_MAPPER;
-      JsonNode root = mapper.readTree(is);
-      JsonNode arr = root.get("testCases");
-      if (arr == null || !arr.isArray()) return rows;
-      for (JsonNode node : arr) {
-        Map<String, String> row = new LinkedHashMap<>();
-        row.put("type", getJsonText(node, "type", "testcase"));
-        row.put("name", getJsonText(node, "name", ""));
-        row.put("parentPath", getJsonText(node, "parentPath", ""));
-        row.put("priority", getJsonText(node, "priority", ""));
-        JsonNode tagsNode = node.get("tags");
-        if (tagsNode != null && tagsNode.isArray()) {
-          List<String> tl = new ArrayList<>();
-          for (JsonNode t : tagsNode) tl.add(t.asText());
-          row.put("tags", String.join(";", tl));
-        }
-        JsonNode stepsNode = node.get("steps");
-        if (stepsNode != null && stepsNode.isArray()) {
-          int sn = 1;
-          for (JsonNode step : stepsNode) {
-            row.put("step" + sn + "_action", getJsonText(step, "description", ""));
-            row.put("step" + sn + "_expected", getJsonText(step, "expectedResult", ""));
-            sn++;
-          }
-        }
-        rows.add(row);
-      }
-    } catch (Exception e) {
-      throw new CsvImportException(
-          "JSON parsing error: " + e.getMessage(),
-          Collections.singletonList(Map.of("error", e.getMessage())));
-    }
-    return rows;
-  }
 
   // -------- Export (importable 표준 형식) --------
 
