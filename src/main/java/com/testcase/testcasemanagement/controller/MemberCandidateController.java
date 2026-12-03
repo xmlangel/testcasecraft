@@ -3,7 +3,7 @@ package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.UserDto;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -41,7 +41,7 @@ public class MemberCandidateController {
   /** 검색어 최소 길이. 한 글자면 사실상 전체 목록이 된다. */
   private static final int MIN_QUERY_LENGTH = 2;
 
-  @Autowired private UserRepository userRepository;
+  @Autowired private UserAccountService userAccountService;
 
   @Operation(summary = "프로젝트 멤버 후보 검색", description = "이 프로젝트에 아직 없는 활성 사용자를 사용자명·이름·이메일로 찾는다.")
   @GetMapping("/projects/{projectId}/member-candidates")
@@ -58,7 +58,7 @@ public class MemberCandidateController {
     }
 
     return ResponseEntity.ok(
-        toSummaries(userRepository.searchProjectMemberCandidates(projectId, keyword, limit())));
+        toSummaries(userAccountService.searchProjectMemberCandidates(projectId, keyword, limit())));
   }
 
   @Operation(summary = "조직 멤버 후보 검색", description = "이 조직에 아직 없는 활성 사용자를 사용자명·이름·이메일로 찾는다.")
@@ -79,7 +79,8 @@ public class MemberCandidateController {
 
     return ResponseEntity.ok(
         toSummaries(
-            userRepository.searchOrganizationMemberCandidates(organizationId, keyword, limit())));
+            userAccountService.searchOrganizationMemberCandidates(
+                organizationId, keyword, limit())));
   }
 
   /** 검색어를 다듬는다. 짧거나 비어 있으면 null 을 돌려 호출부가 빈 목록을 내게 한다. */
