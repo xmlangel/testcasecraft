@@ -127,20 +127,7 @@ public class TestExecutionController {
       // ICT-469: 없는 스텝 번호·결과 누락 등 요청 오류는 400
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (IllegalStateException e) {
-      if ("COMPLETED_EXECUTION".equals(e.getMessage())) {
-        String message =
-            i18nService.getTranslation(
-                "testExecution.error.alreadyCompleted",
-                "This test execution is already completed. Results can no longer be entered or"
-                    + " modified.");
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
-      }
-      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-    } catch (org.springframework.security.access.AccessDeniedException e) {
-      // 인가 실패는 403으로 전달 (GlobalExceptionHandler가 처리) — 500으로 삼키지 않는다
-      throw e;
-    } catch (Exception e) {
-      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+      throw badRequestFor(e);
     }
   }
 
@@ -154,29 +141,20 @@ public class TestExecutionController {
           testExecutionService.updateTestResultsBulk(executionId, bulkResultDto);
       return ResponseEntity.ok(updated);
     } catch (IllegalStateException e) {
-      if ("COMPLETED_EXECUTION".equals(e.getMessage())) {
-        String message =
-            i18nService.getTranslation(
-                "testExecution.error.alreadyCompleted",
-                "This test execution is already completed. Results can no longer be entered or"
-                    + " modified.");
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
-      }
-      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-    } catch (Exception e) {
-      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+      throw badRequestFor(e);
     }
   }
 
   @GetMapping("/by-project/{projectId}")
-  public ResponseEntity<?> getTestExecutionsByProject(
-      @PathVariable String projectId,
-      @RequestParam(required = false) String name,
-      @org.springframework.data.web.PageableDefault(
-              size = 20,
-              sort = "createdAt",
-              direction = org.springframework.data.domain.Sort.Direction.DESC)
-          org.springframework.data.domain.Pageable pageable) {
+  public ResponseEntity<org.springframework.data.domain.Page<TestExecutionDto>>
+      getTestExecutionsByProject(
+          @PathVariable String projectId,
+          @RequestParam(required = false) String name,
+          @org.springframework.data.web.PageableDefault(
+                  size = 20,
+                  sort = "createdAt",
+                  direction = org.springframework.data.domain.Sort.Direction.DESC)
+              org.springframework.data.domain.Pageable pageable) {
 
     org.springframework.data.domain.Page<TestExecutionDto> executionPage =
         testExecutionService.getTestExecutionsByProject(projectId, name, pageable);
@@ -217,17 +195,7 @@ public class TestExecutionController {
     } catch (IllegalArgumentException e) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (IllegalStateException e) {
-      if ("COMPLETED_EXECUTION".equals(e.getMessage())) {
-        String message =
-            i18nService.getTranslation(
-                "testExecution.error.alreadyCompleted",
-                "This test execution is already completed. Results can no longer be entered or"
-                    + " modified.");
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
-      }
-      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-    } catch (Exception e) {
-      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+      throw badRequestFor(e);
     }
   }
 
@@ -249,20 +217,23 @@ public class TestExecutionController {
     } catch (IllegalArgumentException e) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (IllegalStateException e) {
-      if ("COMPLETED_EXECUTION".equals(e.getMessage())) {
-        String message =
-            i18nService.getTranslation(
-                "testExecution.error.alreadyCompleted",
-                "This test execution is already completed. Results can no longer be entered or"
-                    + " modified.");
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
-      }
-      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-    } catch (org.springframework.security.access.AccessDeniedException e) {
-      // 인가 실패는 403으로 전달 (GlobalExceptionHandler가 처리) — 500으로 삼키지 않는다
-      throw e;
-    } catch (Exception e) {
-      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+      throw badRequestFor(e);
     }
+  }
+
+  /**
+   * 서비스가 던지는 IllegalStateException 을 400 으로 바꾼다. 전역 처리기에는 이 예외의 처리기가 없어 그대로 두면 500 이 된다. 완료된 실행에
+   * 결과를 넣으려 한 경우(COMPLETED_EXECUTION)는 번역 문구로 알린다.
+   */
+  private ResponseStatusException badRequestFor(IllegalStateException e) {
+    if ("COMPLETED_EXECUTION".equals(e.getMessage())) {
+      String message =
+          i18nService.getTranslation(
+              "testExecution.error.alreadyCompleted",
+              "This test execution is already completed. Results can no longer be entered or"
+                  + " modified.");
+      return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    }
+    return new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
   }
 }

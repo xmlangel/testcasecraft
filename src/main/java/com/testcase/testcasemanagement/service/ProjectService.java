@@ -1,5 +1,6 @@
 package com.testcase.testcasemanagement.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.exception.AccessDeniedException;
 import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.Organization;
@@ -25,6 +26,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @Transactional
 public class ProjectService {
@@ -562,7 +564,7 @@ public class ProjectService {
       String newCode = dto.getCode();
 
       // 코드 변경 로그
-      System.out.println("🔄 프로젝트 코드 변경: " + oldCode + " -> " + newCode + " (프로젝트 ID: " + id + ")");
+      log.info("🔄 프로젝트 코드 변경: " + oldCode + " -> " + newCode + " (프로젝트 ID: " + id + ")");
 
       // 프로젝트 코드 업데이트
       existingProject.setCode(newCode);
@@ -648,7 +650,7 @@ public class ProjectService {
         testCaseRepository.findByProjectId(projectId);
 
     if (testCases.isEmpty()) {
-      System.out.println("   ℹ️  업데이트할 테스트 케이스가 없습니다.");
+      log.info("   ℹ️  업데이트할 테스트 케이스가 없습니다.");
       return;
     }
 
@@ -695,14 +697,14 @@ public class ProjectService {
       // 3단계: 영속화된 TestCase를 참조하는 히스토리 저장
       displayIdHistoryRepository.saveAll(histories);
 
-      System.out.println(
+      log.info(
           "   ✅ 프로젝트 "
               + projectId
               + " - "
               + updateCount
               + " 개의 테스트 케이스 DisplayID 업데이트 및 히스토리 저장 완료");
     } else {
-      System.out.println("   ℹ️  DisplayID 업데이트가 필요한 테스트 케이스가 없습니다.");
+      log.info("   ℹ️  DisplayID 업데이트가 필요한 테스트 케이스가 없습니다.");
     }
   }
 }

@@ -2,6 +2,7 @@
 
 package com.testcase.testcasemanagement.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.testcase.testcasemanagement.dto.PageVisitMetricsDto;
 import com.testcase.testcasemanagement.dto.PageVisitRecordRequest;
 import com.testcase.testcasemanagement.service.MonitoringService;
@@ -105,6 +106,8 @@ public class MonitoringController implements HealthIndicator {
       return ResponseEntity.ok(healthStatus);
 
     } catch (Exception e) {
+      // 헬스 체크 응답이다. 점검 도구는 503 과 status=DOWN 으로 상태를 판단하므로 오류 응답 형식으로
+      // 바꾸지 않는다.
       healthStatus.put("status", "DOWN");
       healthStatus.put("error", e.getMessage());
       healthStatus.put("timestamp", LocalDateTime.now());
@@ -116,145 +119,123 @@ public class MonitoringController implements HealthIndicator {
   /** 대시보드 성능 메트릭 조회 */
   @GetMapping("/metrics/dashboard")
   @Operation(summary = "대시보드 성능 메트릭", description = "대시보드의 상세 성능 지표를 조회합니다.")
-  public ResponseEntity<Map<String, Object>> getDashboardMetrics() {
-    Map<String, Object> response = new HashMap<>();
+  public ResponseEntity<DashboardMetrics> getDashboardMetrics() {
+    // 캐시 메트릭
+    Map<String, Object> cacheMetrics = new HashMap<>();
 
+    // 프로젝트 캐시
+    Map<String, Object> projectCache = new HashMap<>();
     try {
-      // 캐시 메트릭
-      Map<String, Object> cacheMetrics = new HashMap<>();
+      double projectHits =
+          meterRegistry.counter("cache.gets", "cache", "project", "result", "hit").count();
+      double projectMisses =
+          meterRegistry.counter("cache.gets", "cache", "project", "result", "miss").count();
+      double projectHitRate =
+          (projectHits + projectMisses) > 0
+              ? (projectHits / (projectHits + projectMisses)) * 100
+              : 0;
 
-      // 프로젝트 캐시
-      Map<String, Object> projectCache = new HashMap<>();
-      try {
-        double projectHits =
-            meterRegistry.counter("cache.gets", "cache", "project", "result", "hit").count();
-        double projectMisses =
-            meterRegistry.counter("cache.gets", "cache", "project", "result", "miss").count();
-        double projectHitRate =
-            (projectHits + projectMisses) > 0
-                ? (projectHits / (projectHits + projectMisses)) * 100
-                : 0;
-
-        projectCache.put("hitCount", (long) projectHits);
-        projectCache.put("missCount", (long) projectMisses);
-        projectCache.put("hitRate", projectHitRate);
-      } catch (Exception e) {
-        projectCache.put("hitCount", 0L);
-        projectCache.put("missCount", 0L);
-        projectCache.put("hitRate", 0.0);
-      }
-
-      // 테스트케이스 캐시
-      Map<String, Object> testCaseCache = new HashMap<>();
-      try {
-        double testCaseHits =
-            meterRegistry.counter("cache.gets", "cache", "testCase", "result", "hit").count();
-        double testCaseMisses =
-            meterRegistry.counter("cache.gets", "cache", "testCase", "result", "miss").count();
-        double testCaseHitRate =
-            (testCaseHits + testCaseMisses) > 0
-                ? (testCaseHits / (testCaseHits + testCaseMisses)) * 100
-                : 0;
-
-        testCaseCache.put("hitCount", (long) testCaseHits);
-        testCaseCache.put("missCount", (long) testCaseMisses);
-        testCaseCache.put("hitRate", testCaseHitRate);
-      } catch (Exception e) {
-        testCaseCache.put("hitCount", 0L);
-        testCaseCache.put("missCount", 0L);
-        testCaseCache.put("hitRate", 0.0);
-      }
-
-      cacheMetrics.put("projectCache", projectCache);
-      cacheMetrics.put("testCaseCache", testCaseCache);
-
-      // 성능 메트릭
-      Map<String, Object> performanceMetrics = new HashMap<>();
-
-      // 응답 시간 (평균)
-      try {
-        var timer = meterRegistry.timer("http.server.requests");
-        double avgResponseTime = timer.count() > 0 ? timer.mean(TimeUnit.MILLISECONDS) : 0;
-        performanceMetrics.put("averageResponseTime", avgResponseTime);
-      } catch (Exception e) {
-        performanceMetrics.put("averageResponseTime", 0.0);
-      }
-
-      // 초당 요청 수
-      try {
-        double totalRequests = meterRegistry.counter("http.server.requests").count();
-        double requestsPerSecond = totalRequests / 60.0; // 간단한 추정
-        performanceMetrics.put("requestsPerSecond", requestsPerSecond);
-      } catch (Exception e) {
-        performanceMetrics.put("requestsPerSecond", 0.0);
-      }
-
-      // 활성 연결
-      try {
-        long activeConnections = monitoringService.getCurrentConcurrentUsers();
-        performanceMetrics.put("activeConnections", activeConnections);
-      } catch (Exception e) {
-        performanceMetrics.put("activeConnections", 0L);
-      }
-
-      response.put("cacheMetrics", cacheMetrics);
-      response.put("performanceMetrics", performanceMetrics);
-      response.put("timestamp", LocalDateTime.now());
-
-      return ResponseEntity.ok(response);
-
+      projectCache.put("hitCount", (long) projectHits);
+      projectCache.put("missCount", (long) projectMisses);
+      projectCache.put("hitRate", projectHitRate);
     } catch (Exception e) {
-      Map<String, Object> error = new HashMap<>();
-      error.put("error", "Failed to retrieve dashboard metrics: " + e.getMessage());
-      error.put("timestamp", LocalDateTime.now());
-      return ResponseEntity.status(500).body(error);
+      // 지표 하나를 못 읽어도 나머지 지표는 화면에 떠야 하므로 이 항목만 0 으로 채운다(아래 네 곳도 같다).
+      projectCache.put("hitCount", 0L);
+      projectCache.put("missCount", 0L);
+      projectCache.put("hitRate", 0.0);
     }
+
+    // 테스트케이스 캐시
+    Map<String, Object> testCaseCache = new HashMap<>();
+    try {
+      double testCaseHits =
+          meterRegistry.counter("cache.gets", "cache", "testCase", "result", "hit").count();
+      double testCaseMisses =
+          meterRegistry.counter("cache.gets", "cache", "testCase", "result", "miss").count();
+      double testCaseHitRate =
+          (testCaseHits + testCaseMisses) > 0
+              ? (testCaseHits / (testCaseHits + testCaseMisses)) * 100
+              : 0;
+
+      testCaseCache.put("hitCount", (long) testCaseHits);
+      testCaseCache.put("missCount", (long) testCaseMisses);
+      testCaseCache.put("hitRate", testCaseHitRate);
+    } catch (Exception e) {
+      testCaseCache.put("hitCount", 0L);
+      testCaseCache.put("missCount", 0L);
+      testCaseCache.put("hitRate", 0.0);
+    }
+
+    cacheMetrics.put("projectCache", projectCache);
+    cacheMetrics.put("testCaseCache", testCaseCache);
+
+    // 성능 메트릭
+    Map<String, Object> performanceMetrics = new HashMap<>();
+
+    // 응답 시간 (평균)
+    try {
+      var timer = meterRegistry.timer("http.server.requests");
+      double avgResponseTime = timer.count() > 0 ? timer.mean(TimeUnit.MILLISECONDS) : 0;
+      performanceMetrics.put("averageResponseTime", avgResponseTime);
+    } catch (Exception e) {
+      performanceMetrics.put("averageResponseTime", 0.0);
+    }
+
+    // 초당 요청 수
+    try {
+      double totalRequests = meterRegistry.counter("http.server.requests").count();
+      double requestsPerSecond = totalRequests / 60.0; // 간단한 추정
+      performanceMetrics.put("requestsPerSecond", requestsPerSecond);
+    } catch (Exception e) {
+      performanceMetrics.put("requestsPerSecond", 0.0);
+    }
+
+    // 활성 연결
+    try {
+      long activeConnections = monitoringService.getCurrentConcurrentUsers();
+      performanceMetrics.put("activeConnections", activeConnections);
+    } catch (Exception e) {
+      performanceMetrics.put("activeConnections", 0L);
+    }
+
+    return ResponseEntity.ok(
+        new DashboardMetrics(cacheMetrics, performanceMetrics, LocalDateTime.now()));
   }
 
   /** 시스템 리소스 상태 조회 (프론트엔드용) */
   @GetMapping("/system/resources")
   @Operation(summary = "시스템 리소스 상태", description = "CPU, 메모리, 디스크 사용률을 반환합니다.")
-  public ResponseEntity<Map<String, Object>> getSystemResources() {
-    Map<String, Object> resources = new HashMap<>();
+  public ResponseEntity<SystemResources> getSystemResources() {
+    // JVM 메모리 정보
+    Runtime runtime = Runtime.getRuntime();
+    long maxMemory = runtime.maxMemory();
+    long totalMemory = runtime.totalMemory();
+    long freeMemory = runtime.freeMemory();
+    long usedMemory = totalMemory - freeMemory;
 
-    try {
-      // JVM 메모리 정보
-      Runtime runtime = Runtime.getRuntime();
-      long maxMemory = runtime.maxMemory();
-      long totalMemory = runtime.totalMemory();
-      long freeMemory = runtime.freeMemory();
-      long usedMemory = totalMemory - freeMemory;
+    // 메모리 사용률
+    double memoryUsage = (double) usedMemory / maxMemory * 100;
 
-      // 메모리 사용률
-      double memoryUsage = (double) usedMemory / maxMemory * 100;
+    // CPU 사용률 추정 (실제로는 OperatingSystemMXBean 사용 권장)
+    double cpuUsage = Math.min(100.0, memoryUsage * 0.4); // 간단한 추정
 
-      // CPU 사용률 추정 (실제로는 OperatingSystemMXBean 사용 권장)
-      double cpuUsage = Math.min(100.0, memoryUsage * 0.4); // 간단한 추정
-
-      // 디스크 사용률 (루트 파티션 기준)
-      java.io.File root = new java.io.File("/");
-      double diskUsage = 0;
-      if (root.exists()) {
-        long totalSpace = root.getTotalSpace();
-        long usableSpace = root.getUsableSpace();
-        if (totalSpace > 0) {
-          diskUsage = ((double) (totalSpace - usableSpace) / totalSpace) * 100;
-        }
+    // 디스크 사용률 (루트 파티션 기준)
+    java.io.File root = new java.io.File("/");
+    double diskUsage = 0;
+    if (root.exists()) {
+      long totalSpace = root.getTotalSpace();
+      long usableSpace = root.getUsableSpace();
+      if (totalSpace > 0) {
+        diskUsage = ((double) (totalSpace - usableSpace) / totalSpace) * 100;
       }
-
-      resources.put("cpuUsage", Math.round(cpuUsage * 10.0) / 10.0);
-      resources.put("memoryUsage", Math.round(memoryUsage * 10.0) / 10.0);
-      resources.put("diskUsage", Math.round(diskUsage * 10.0) / 10.0);
-      resources.put("timestamp", LocalDateTime.now());
-
-      return ResponseEntity.ok(resources);
-
-    } catch (Exception e) {
-      Map<String, Object> error = new HashMap<>();
-      error.put("error", "Failed to retrieve system resources: " + e.getMessage());
-      error.put("timestamp", LocalDateTime.now());
-      return ResponseEntity.status(500).body(error);
     }
+
+    return ResponseEntity.ok(
+        new SystemResources(
+            Math.round(cpuUsage * 10.0) / 10.0,
+            Math.round(memoryUsage * 10.0) / 10.0,
+            Math.round(diskUsage * 10.0) / 10.0,
+            LocalDateTime.now()));
   }
 
   /** 시스템 리소스 상태 조회 (기존 엔드포인트 유지) */
@@ -291,6 +272,7 @@ public class MonitoringController implements HealthIndicator {
       return ResponseEntity.ok(resources);
 
     } catch (Exception e) {
+      // 헬스 체크 응답이다. 점검 도구가 읽는 status=ERROR 본문을 그대로 둔다.
       resources.put("status", "ERROR");
       resources.put("error", e.getMessage());
       resources.put("timestamp", LocalDateTime.now());
@@ -302,63 +284,38 @@ public class MonitoringController implements HealthIndicator {
   /** 서버 현재 시간 조회 (시간대 정보 포함) */
   @GetMapping("/server-time")
   @Operation(summary = "서버 현재 시간 조회", description = "서버의 현재 시간과 시간대 정보를 반환합니다.")
-  public ResponseEntity<Map<String, Object>> getServerTime() {
-    try {
-      Map<String, Object> timeInfo = new HashMap<>();
+  public ResponseEntity<ServerTime> getServerTime() {
+    // 서버 시간대 정보
+    ZoneId systemZone = ZoneId.systemDefault();
+    ZonedDateTime zonedDateTime = ZonedDateTime.now(systemZone);
+    LocalDateTime localDateTime = LocalDateTime.now();
 
-      // 서버 시간대 정보
-      ZoneId systemZone = ZoneId.systemDefault();
-      ZonedDateTime zonedDateTime = ZonedDateTime.now(systemZone);
-      LocalDateTime localDateTime = LocalDateTime.now();
+    // UTC 시간
+    ZonedDateTime utcDateTime = ZonedDateTime.now(ZoneId.of("UTC"));
 
-      // UTC 시간
-      ZonedDateTime utcDateTime = ZonedDateTime.now(ZoneId.of("UTC"));
+    // 포맷터
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    DateTimeFormatter isoFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
 
-      // 포맷터
-      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-      DateTimeFormatter isoFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
-
-      timeInfo.put("serverTime", localDateTime.format(formatter));
-      timeInfo.put("serverTimeISO", zonedDateTime.format(isoFormatter));
-      timeInfo.put("utcTime", utcDateTime.format(formatter));
-      timeInfo.put("utcTimeISO", utcDateTime.format(isoFormatter));
-      timeInfo.put("timezone", systemZone.getId());
-      timeInfo.put("timezoneOffset", zonedDateTime.getOffset().toString());
-      timeInfo.put("isUTC", systemZone.getId().equals("UTC") || systemZone.getId().equals("Z"));
-      timeInfo.put("timestamp", System.currentTimeMillis());
-
-      return ResponseEntity.ok(timeInfo);
-
-    } catch (Exception e) {
-      Map<String, Object> error = new HashMap<>();
-      error.put("status", "ERROR");
-      error.put("error", e.getMessage());
-      error.put("timestamp", LocalDateTime.now());
-
-      return ResponseEntity.status(500).body(error);
-    }
+    return ResponseEntity.ok(
+        new ServerTime(
+            localDateTime.format(formatter),
+            zonedDateTime.format(isoFormatter),
+            utcDateTime.format(formatter),
+            utcDateTime.format(isoFormatter),
+            systemZone.getId(),
+            zonedDateTime.getOffset().toString(),
+            systemZone.getId().equals("UTC") || systemZone.getId().equals("Z"),
+            System.currentTimeMillis()));
   }
 
   /** 서버 현재 시간 조회 (ISO 8601 형식) */
   @GetMapping("/server-time-iso")
   @Operation(summary = "서버 현재 시간 조회 (ISO)", description = "서버의 현재 시간을 ISO 8601 형식으로 반환합니다.")
-  public ResponseEntity<Map<String, Object>> getServerTimeIso() {
-    try {
-      Map<String, Object> timeInfo = new HashMap<>();
-      ZonedDateTime utcDateTime = ZonedDateTime.now(ZoneId.of("UTC"));
-
-      timeInfo.put("serverTime", utcDateTime.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
-
-      return ResponseEntity.ok(timeInfo);
-
-    } catch (Exception e) {
-      Map<String, Object> error = new HashMap<>();
-      error.put("status", "ERROR");
-      error.put("error", e.getMessage());
-      error.put("timestamp", LocalDateTime.now());
-
-      return ResponseEntity.status(500).body(error);
-    }
+  public ResponseEntity<ServerTimeIso> getServerTimeIso() {
+    ZonedDateTime utcDateTime = ZonedDateTime.now(ZoneId.of("UTC"));
+    return ResponseEntity.ok(
+        new ServerTimeIso(utcDateTime.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)));
   }
 
   /** 페이지 방문을 기록합니다. */
@@ -417,7 +374,31 @@ public class MonitoringController implements HealthIndicator {
       return builder.build();
 
     } catch (Exception e) {
+      // HealthIndicator 계약상 예외를 던지지 않고 DOWN 을 돌려준다.
       return Health.down().withDetail("error", e.getMessage()).build();
     }
   }
+
+  // ==================== 응답 타입 (ICT-520) ====================
+  // 필드 이름은 원래 Map 키와 같다.
+
+  public record DashboardMetrics(
+      Map<String, Object> cacheMetrics,
+      Map<String, Object> performanceMetrics,
+      LocalDateTime timestamp) {}
+
+  public record SystemResources(
+      double cpuUsage, double memoryUsage, double diskUsage, LocalDateTime timestamp) {}
+
+  public record ServerTime(
+      String serverTime,
+      String serverTimeISO,
+      String utcTime,
+      String utcTimeISO,
+      String timezone,
+      String timezoneOffset,
+      @JsonProperty("isUTC") boolean isUTC,
+      long timestamp) {}
+
+  public record ServerTimeIso(String serverTime) {}
 }

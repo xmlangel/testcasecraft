@@ -2,6 +2,7 @@
 
 package com.testcase.testcasemanagement.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.dto.BulkTestResultDto;
 import com.testcase.testcasemanagement.dto.JiraConfigDto;
 import com.testcase.testcasemanagement.dto.TestExecutionDto;
@@ -24,6 +25,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 public class TestExecutionService {
 
@@ -337,7 +339,7 @@ public class TestExecutionService {
           // JIRA 설정이 없는 경우는 검증을 건너뛰고 계속 진행
           if (validationResult.getErrorMessage() != null
               && validationResult.getErrorMessage().contains("JIRA configuration is required")) {
-            System.out.println("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
+            log.info("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
           } else if (!validationResult.getExists()) {
             // JIRA 설정은 있지만 이슈가 존재하지 않는 경우만 에러 처리
             throw new IllegalArgumentException(
@@ -351,7 +353,7 @@ public class TestExecutionService {
         } catch (IllegalArgumentException e) {
           throw e;
         } catch (Exception e) {
-          System.err.println(
+          log.error(
               "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
         }
       }
@@ -445,7 +447,7 @@ public class TestExecutionService {
 
           if (validationResult.getErrorMessage() != null
               && validationResult.getErrorMessage().contains("JIRA configuration is required")) {
-            System.out.println("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
+            log.info("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
           } else if (!validationResult.getExists()) {
             throw new IllegalArgumentException(
                 String.format(
@@ -458,7 +460,7 @@ public class TestExecutionService {
         } catch (IllegalArgumentException e) {
           throw e;
         } catch (Exception e) {
-          System.err.println(
+          log.error(
               "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
         }
       }
@@ -958,7 +960,7 @@ public class TestExecutionService {
 
             if (validationResult.getErrorMessage() != null
                 && validationResult.getErrorMessage().contains("JIRA configuration is required")) {
-              System.out.println("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
+              log.info("JIRA 설정이 없어 이슈 검증을 건너뜁니다: " + jiraIssueKey);
             } else if (!validationResult.getExists()) {
               throw new IllegalArgumentException(
                   String.format(
@@ -971,7 +973,7 @@ public class TestExecutionService {
           } catch (IllegalArgumentException e) {
             throw e;
           } catch (Exception e) {
-            System.err.println(
+            log.error(
                 "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
           }
         }
@@ -1033,7 +1035,7 @@ public class TestExecutionService {
       responseDto.setTags(new ArrayList<>(updatedResult.getTags()));
     }
 
-    System.out.println("✅ 테스트 결과 수정 완료: " + resultId + " by " + currentUsername);
+    log.info("✅ 테스트 결과 수정 완료: " + resultId + " by " + currentUsername);
     return responseDto;
   }
 
@@ -1078,7 +1080,7 @@ public class TestExecutionService {
     // 참조할 수 있고, 여기서 지우면 그쪽 화면의 이미지가 조용히 사라진다.
     testResultRepository.delete(existingResult);
 
-    System.out.println("🗑️ 테스트 결과 삭제 완료: " + resultId + " by " + currentUsername);
+    log.info("🗑️ 테스트 결과 삭제 완료: " + resultId + " by " + currentUsername);
   }
 
   /**
@@ -1095,7 +1097,7 @@ public class TestExecutionService {
         fileStorageService.markAsUsedIfPresent(attachmentId);
       } catch (Exception e) {
         // 표시 실패가 결과 저장을 되돌리게 하지 않는다
-        System.err.println("❌ 인라인 이미지 사용 표시 실패 (ID: " + attachmentId + "): " + e.getMessage());
+        log.error("❌ 인라인 이미지 사용 표시 실패 (ID: " + attachmentId + "): " + e.getMessage());
       }
     }
   }

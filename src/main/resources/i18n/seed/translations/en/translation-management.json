@@ -1,0 +1,511 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "translation.keyTab.statusLabel",
+      "value": "Status"
+    },
+    {
+      "key": "translation.management.title",
+      "value": "Language Management"
+    },
+    {
+      "key": "translation.management.exportCsv",
+      "value": "Export CSV"
+    },
+    {
+      "key": "translation.management.importCsv",
+      "value": "Import CSV"
+    },
+    {
+      "key": "translation.management.clearCache",
+      "value": "Clear Cache"
+    },
+    {
+      "key": "translation.tabs.languageManagement",
+      "value": "Language Management"
+    },
+    {
+      "key": "translation.tabs.keyManagement",
+      "value": "Translation Key Management"
+    },
+    {
+      "key": "translation.tabs.translationManagement",
+      "value": "Translation Management"
+    },
+    {
+      "key": "translation.tabs.statistics",
+      "value": "Statistics"
+    },
+    {
+      "key": "translation.csvImport.dialogTitle",
+      "value": "Import CSV File"
+    },
+    {
+      "key": "translation.csvImport.formatDescription",
+      "value": "CSV File Format: keyName, languageCode, value, context, isActive, updatedBy, updatedAt"
+    },
+    {
+      "key": "translation.csvImport.overwriteLabel",
+      "value": "Overwrite Existing Translations"
+    },
+    {
+      "key": "translation.csvImport.overwriteHelper",
+      "value": "If checked, existing translations will be overwritten with new values. If unchecked, existing translations will be kept and only new translations will be added."
+    },
+    {
+      "key": "translation.languageDialog.addTitle",
+      "value": "Add Language"
+    },
+    {
+      "key": "translation.languageDialog.editTitle",
+      "value": "Edit Language"
+    },
+    {
+      "key": "translation.languageDialog.codeLabel",
+      "value": "Language Code"
+    },
+    {
+      "key": "translation.languageDialog.codeHelper",
+      "value": "e.g., ko, en, ja"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderLabel",
+      "value": "Sort Order"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderHelper",
+      "value": "Sort order must be 0 or greater"
+    },
+    {
+      "key": "translation.languageDialog.nameLabel",
+      "value": "Language Name"
+    },
+    {
+      "key": "translation.languageDialog.nameHelper",
+      "value": "e.g., Korean, English"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameLabel",
+      "value": "Native Name"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameHelper",
+      "value": "e.g., 한국어, English"
+    },
+    {
+      "key": "translation.languageDialog.isDefaultLabel",
+      "value": "Set as Default Language"
+    },
+    {
+      "key": "translation.languageDialog.isActiveLabel",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.languageDialog.defaultLanguageWarning",
+      "value": "Setting as default language will unset default for other languages."
+    },
+    {
+      "key": "translation.languageDialog.codeRequired",
+      "value": "Language code is required"
+    },
+    {
+      "key": "translation.languageDialog.codeFormat",
+      "value": "Language code must be 2-3 lowercase letters"
+    },
+    {
+      "key": "translation.languageDialog.nameRequired",
+      "value": "Language name is required"
+    },
+    {
+      "key": "translation.languageDialog.nativeNameRequired",
+      "value": "Native name is required"
+    },
+    {
+      "key": "translation.languageDialog.sortOrderMin",
+      "value": "Sort order must be 0 or greater"
+    },
+    {
+      "key": "translation.keyDialog.addTitle",
+      "value": "Add Translation Key"
+    },
+    {
+      "key": "translation.keyDialog.editTitle",
+      "value": "Edit Translation Key"
+    },
+    {
+      "key": "translation.keyDialog.keyNameLabel",
+      "value": "Key Name"
+    },
+    {
+      "key": "translation.keyDialog.keyNameHelper",
+      "value": "e.g., login.title, button.submit"
+    },
+    {
+      "key": "translation.keyDialog.keyNameFormat",
+      "value": "Key name must start with a letter and contain only letters, numbers, dots, or underscores"
+    },
+    {
+      "key": "translation.keyDialog.categoryLabel",
+      "value": "Category"
+    },
+    {
+      "key": "translation.keyDialog.category.login",
+      "value": "Login"
+    },
+    {
+      "key": "translation.keyDialog.category.register",
+      "value": "Register"
+    },
+    {
+      "key": "translation.keyDialog.category.button",
+      "value": "Button"
+    },
+    {
+      "key": "translation.keyDialog.category.message",
+      "value": "Message"
+    },
+    {
+      "key": "translation.keyDialog.category.validation",
+      "value": "Validation"
+    },
+    {
+      "key": "translation.keyDialog.category.navigation",
+      "value": "Navigation"
+    },
+    {
+      "key": "translation.keyDialog.category.form",
+      "value": "Form"
+    },
+    {
+      "key": "translation.keyDialog.category.error",
+      "value": "Error"
+    },
+    {
+      "key": "translation.keyDialog.category.success",
+      "value": "Success"
+    },
+    {
+      "key": "translation.keyDialog.category.common",
+      "value": "Common"
+    },
+    {
+      "key": "translation.keyDialog.descriptionLabel",
+      "value": "Description"
+    },
+    {
+      "key": "translation.keyDialog.descriptionHelper",
+      "value": "Describe where this key is used"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueLabel",
+      "value": "Default Value"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueHelper",
+      "value": "Default text to display if no translation exists"
+    },
+    {
+      "key": "translation.keyDialog.isActiveLabel",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.keyDialog.keyNameRequired",
+      "value": "Key name is required"
+    },
+    {
+      "key": "translation.keyDialog.categoryRequired",
+      "value": "Please select a category"
+    },
+    {
+      "key": "translation.keyDialog.descriptionRequired",
+      "value": "Description is required"
+    },
+    {
+      "key": "translation.keyDialog.defaultValueRequired",
+      "value": "Default value is required"
+    },
+    {
+      "key": "translation.translationDialog.addTitle",
+      "value": "Add Translation"
+    },
+    {
+      "key": "translation.translationDialog.editTitle",
+      "value": "Edit Translation"
+    },
+    {
+      "key": "translation.translationDialog.keyLabel",
+      "value": "Translation Key"
+    },
+    {
+      "key": "translation.translationDialog.languageLabel",
+      "value": "Language"
+    },
+    {
+      "key": "translation.translationDialog.keyDescription",
+      "value": "Key Description"
+    },
+    {
+      "key": "translation.translationDialog.defaultValue",
+      "value": "Default Value"
+    },
+    {
+      "key": "translation.translationDialog.valueLabel",
+      "value": "Translation Value"
+    },
+    {
+      "key": "translation.translationDialog.valueHelper",
+      "value": "Enter the text to display in this language"
+    },
+    {
+      "key": "translation.translationDialog.contextLabel",
+      "value": "Context"
+    },
+    {
+      "key": "translation.translationDialog.contextHelper",
+      "value": "Describe the context or usage of the translation (optional)"
+    },
+    {
+      "key": "translation.translationDialog.isActiveLabel",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.translationDialog.keyRequired",
+      "value": "Please select a translation key"
+    },
+    {
+      "key": "translation.translationDialog.languageRequired",
+      "value": "Please select a language"
+    },
+    {
+      "key": "translation.translationDialog.valueRequired",
+      "value": "Translation value is required"
+    },
+    {
+      "key": "translation.languageTab.listTitle",
+      "value": "Language List"
+    },
+    {
+      "key": "translation.languageTab.addLanguage",
+      "value": "Add Language"
+    },
+    {
+      "key": "translation.languageTab.table.code",
+      "value": "Language Code"
+    },
+    {
+      "key": "translation.languageTab.table.name",
+      "value": "Language Name"
+    },
+    {
+      "key": "translation.languageTab.table.nativeName",
+      "value": "Native Name"
+    },
+    {
+      "key": "translation.languageTab.table.isDefault",
+      "value": "Default Language"
+    },
+    {
+      "key": "translation.languageTab.table.isActive",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.languageTab.table.sortOrder",
+      "value": "Sort Order"
+    },
+    {
+      "key": "translation.keyTab.listTitle",
+      "value": "Translation Key List"
+    },
+    {
+      "key": "translation.keyTab.addKey",
+      "value": "Add Translation Key"
+    },
+    {
+      "key": "translation.keyTab.categoryLabel",
+      "value": "Category"
+    },
+    {
+      "key": "translation.keyTab.isActiveLabel",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.keyTab.table.keyName",
+      "value": "Key Name"
+    },
+    {
+      "key": "translation.keyTab.table.category",
+      "value": "Category"
+    },
+    {
+      "key": "translation.keyTab.table.description",
+      "value": "Description"
+    },
+    {
+      "key": "translation.keyTab.table.defaultValue",
+      "value": "Default Value"
+    },
+    {
+      "key": "translation.keyTab.table.isActive",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.translationTab.listTitle",
+      "value": "Translation List"
+    },
+    {
+      "key": "translation.translationTab.exportCsvByLanguage",
+      "value": "{languageCode} Export CSV"
+    },
+    {
+      "key": "translation.translationTab.addTranslation",
+      "value": "Add Translation"
+    },
+    {
+      "key": "translation.translationTab.languageLabel",
+      "value": "Language"
+    },
+    {
+      "key": "translation.translationTab.keyNameLabel",
+      "value": "Translation Key Name"
+    },
+    {
+      "key": "translation.translationTab.table.keyName",
+      "value": "Translation Key"
+    },
+    {
+      "key": "translation.translationTab.table.language",
+      "value": "Language"
+    },
+    {
+      "key": "translation.translationTab.table.value",
+      "value": "Translation Value"
+    },
+    {
+      "key": "translation.translationTab.table.context",
+      "value": "Context"
+    },
+    {
+      "key": "translation.translationTab.table.isActive",
+      "value": "Active Status"
+    },
+    {
+      "key": "translation.translationTab.table.updatedBy",
+      "value": "Updated By"
+    },
+    {
+      "key": "translation.statisticsTab.title",
+      "value": "Translation Completion Statistics"
+    },
+    {
+      "key": "translation.statisticsTab.completionRateLabel",
+      "value": "Completion Rate"
+    },
+    {
+      "key": "translation.statisticsTab.translatedCountLabel",
+      "value": "Translated"
+    },
+    {
+      "key": "translation.statisticsTab.totalCountLabel",
+      "value": "Total"
+    },
+    {
+      "key": "translation.management.title",
+      "value": "Language Management"
+    },
+    {
+      "key": "translation.management.exportCsv",
+      "value": "Export CSV"
+    },
+    {
+      "key": "translation.management.importCsv",
+      "value": "Import CSV"
+    },
+    {
+      "key": "translation.management.clearCache",
+      "value": "Clear Cache"
+    },
+    {
+      "key": "translation.tabs.languageManagement",
+      "value": "Language Management"
+    },
+    {
+      "key": "translation.tabs.keyManagement",
+      "value": "Translation Key Management"
+    },
+    {
+      "key": "translation.tabs.translationManagement",
+      "value": "Translation Management"
+    },
+    {
+      "key": "translation.tabs.statistics",
+      "value": "Statistics"
+    },
+    {
+      "key": "translation.csvImport.dialogTitle",
+      "value": "Import CSV File"
+    },
+    {
+      "key": "translation.csvImport.formatDescription",
+      "value": "CSV File Format: keyName, languageCode, value, context, isActive, updatedBy, updatedAt"
+    },
+    {
+      "key": "translation.csvImport.overwriteLabel",
+      "value": "Overwrite Existing Translations"
+    },
+    {
+      "key": "translation.csvImport.overwriteHelper",
+      "value": "If checked, existing translations will be overwritten with new values. If unchecked, existing translations will be kept and only new translations will be added."
+    },
+    {
+      "key": "translation.keyDialog.category.button",
+      "value": "Button"
+    },
+    {
+      "key": "translation.keyDialog.descriptionLabel",
+      "value": "Description"
+    },
+    {
+      "key": "translation.keyDialog.descriptionHelper",
+      "value": "Enter description for the translation key"
+    },
+    {
+      "key": "translation.keyTab.table.description",
+      "value": "Description"
+    },
+    {
+      "key": "translation.keyDialog.category.message",
+      "value": "Message"
+    },
+    {
+      "key": "translation.keyTab.table.category",
+      "value": "Category"
+    },
+    {
+      "key": "translation.languageTab.table.name",
+      "value": "Language Name"
+    },
+    {
+      "key": "translation.translationTab.table.value",
+      "value": "Translation Value"
+    },
+    {
+      "key": "translation.statisticsTab.title",
+      "value": "Translation Statistics"
+    },
+    {
+      "key": "translation.management.title",
+      "value": "Translation Management"
+    },
+    {
+      "key": "translation.keyDialog.category.error",
+      "value": "Error"
+    },
+    {
+      "key": "translation.keyDialog.category.success",
+      "value": "Success"
+    }
+  ]
+}

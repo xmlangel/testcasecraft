@@ -1,0 +1,2659 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "testcase.sections.steps",
+      "value": "테스트 단계"
+    },
+    {
+      "key": "testcase.sections.expectedResults",
+      "value": "기대 결과"
+    },
+    {
+      "key": "testcase.tabs.details",
+      "value": "상세 정보"
+    },
+    {
+      "key": "testcase.tabs.attachments",
+      "value": "첨부 파일"
+    },
+    {
+      "key": "testcase.tabs.execution",
+      "value": "실행 이력"
+    },
+    {
+      "key": "testcase.tabs.history",
+      "value": "기록"
+    },
+    {
+      "key": "testcase.execution.column.date",
+      "value": "실행일시"
+    },
+    {
+      "key": "testcase.execution.column.executionName",
+      "value": "테스트 실행"
+    },
+    {
+      "key": "testcase.execution.column.result",
+      "value": "결과"
+    },
+    {
+      "key": "testcase.execution.column.executor",
+      "value": "실행자"
+    },
+    {
+      "key": "testcase.execution.column.notes",
+      "value": "노트"
+    },
+    {
+      "key": "testcase.execution.noData",
+      "value": "실행 이력이 없습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.button.addFolder",
+      "value": "폴더 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.button.validate",
+      "value": "검증"
+    },
+    {
+      "key": "testcase.spreadsheet.button.export",
+      "value": "Export"
+    },
+    {
+      "key": "testcase.spreadsheet.button.save",
+      "value": "일괄 저장"
+    },
+    {
+      "key": "testcase.spreadsheet.button.saving",
+      "value": "저장 중..."
+    },
+    {
+      "key": "testcase.spreadsheet.button.stepManagement",
+      "value": "스텝 관리"
+    },
+    {
+      "key": "testcase.spreadsheet.button.fullscreen",
+      "value": "전체화면"
+    },
+    {
+      "key": "testcase.spreadsheet.button.exitFullscreen",
+      "value": "전체화면 종료"
+    },
+    {
+      "key": "testcase.spreadsheet.button.expandCells",
+      "value": "긴 셀 모두 펼치기"
+    },
+    {
+      "key": "testcase.spreadsheet.button.collapseCells",
+      "value": "긴 셀 3줄로 줄이기"
+    },
+    {
+      "key": "testcase.spreadsheet.column.createdBy",
+      "value": "작성자"
+    },
+    {
+      "key": "testcase.spreadsheet.column.updatedBy",
+      "value": "수정자"
+    },
+    {
+      "key": "testcase.spreadsheet.column.order",
+      "value": "순서"
+    },
+    {
+      "key": "testcase.spreadsheet.column.type",
+      "value": "타입"
+    },
+    {
+      "key": "testcase.spreadsheet.column.parentFolder",
+      "value": "상위폴더"
+    },
+    {
+      "key": "testcase.spreadsheet.column.name",
+      "value": "이름"
+    },
+    {
+      "key": "testcase.spreadsheet.column.description",
+      "value": "설명"
+    },
+    {
+      "key": "testcase.spreadsheet.column.preCondition",
+      "value": "사전조건"
+    },
+    {
+      "key": "testcase.spreadsheet.column.postCondition",
+      "value": "사후조건"
+    },
+    {
+      "key": "testcase.spreadsheet.column.expectedResults",
+      "value": "예상결과"
+    },
+    {
+      "key": "testcase.spreadsheet.column.isAutomated",
+      "value": "자동화여부"
+    },
+    {
+      "key": "testcase.spreadsheet.column.executionType",
+      "value": "Manual/Automation"
+    },
+    {
+      "key": "testcase.spreadsheet.column.testTechnique",
+      "value": "테스트기법"
+    },
+    {
+      "key": "testcase.spreadsheet.column.step",
+      "value": "Step {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.column.expected",
+      "value": "Expected {number}"
+    },
+    {
+      "key": "testcase.type.folder",
+      "value": "폴더"
+    },
+    {
+      "key": "testcase.type.testcase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.title",
+      "value": "사용법:"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.basicUsage",
+      "value": "Excel과 같이 셀을 클릭하여 직접 편집하세요. Tab/Enter로 다음 셀로 이동, Ctrl+C/V로 복사/붙여넣기가 가능합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.folderFunction",
+      "value": "폴더 기능: \"폴더 추가\" 버튼을 클릭하거나 이름 셀에 \"📁 폴더명\" 형태로 입력하면 폴더가 생성됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.stepManagement",
+      "value": "스텝 관리: ⚙️ 버튼을 클릭하여 스텝 수를 조정할 수 있습니다 (최대 10개)."
+    },
+    {
+      "key": "testcase.advancedGrid.features.title",
+      "value": "고급 기능:"
+    },
+    {
+      "key": "testcase.advancedGrid.features.lineBreak",
+      "value": "셀 내에서 Enter로 줄바꿈이 가능합니다."
+    },
+    {
+      "key": "testcase.advancedGrid.features.navigation",
+      "value": "Tab으로 다음 셀 이동, Ctrl+C/V로 복사/붙여넣기 지원."
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.title",
+      "value": "다중 선택:"
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.range",
+      "value": "Shift+클릭으로 범위 선택, Ctrl+클릭으로 개별 선택 가능."
+    },
+    {
+      "key": "testcase.advancedGrid.multiSelect.resize",
+      "value": "드래그하여 셀 크기 조정 및 데이터 자동 채우기 지원."
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.addStep",
+      "value": "스텝 추가 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.removeStep",
+      "value": "스텝 제거 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.settings",
+      "value": "스텝 수 직접 설정..."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.title",
+      "value": "스텝 수 설정"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.description",
+      "value": "테스트케이스의 스텝 수를 설정하세요. 기존 데이터는 유지됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.label",
+      "value": "스텝 수"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.helper",
+      "value": "1개부터 10개까지 설정 가능합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.apply",
+      "value": "적용"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.title",
+      "value": "새 폴더 생성"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.description",
+      "value": "새 폴더의 이름을 입력하세요. 폴더는 스프레드시트 상단에 추가됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.label",
+      "value": "폴더명"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.placeholder",
+      "value": "예: API 테스트, UI 테스트"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testcase.spreadsheet.folderDialog.create",
+      "value": "생성"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleAbove",
+      "value": "위에 {count}개 행 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleBelow",
+      "value": "아래에 {count}개 행 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.titleAppend",
+      "value": "{count}개 행 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.confirm",
+      "value": "추가"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.description",
+      "value": "추가할 행의 개수를 입력하세요 (1-100)."
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.label",
+      "value": "행 개수"
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.helper",
+      "value": "기본값은 5개입니다."
+    },
+    {
+      "key": "testcase.spreadsheet.rowCountDialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csv.title",
+      "value": "CSV로 내보내기"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csv.description",
+      "value": "스프레드시트 호환 형식"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excel.title",
+      "value": "Excel로 내보내기"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excel.description",
+      "value": "Microsoft  Excel 형식 (.xlsx)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csvRaw.title",
+      "value": "CSV로 내보내기 (가져오기용 원문)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.csvRaw.description",
+      "value": "본문 이미지를 그대로 둡니다. 다시 가져오기할 때 사용"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excelRaw.title",
+      "value": "Excel로 내보내기 (가져오기용 원문)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.excelRaw.description",
+      "value": "본문 이미지를 그대로 둡니다. 다시 가져오기할 때 사용"
+    },
+    {
+      "key": "export.imagePlaceholder",
+      "value": "이미지"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.title",
+      "value": "데이터 검증 결과"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.titleSuccess",
+      "value": "데이터 검증 완료"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.summary",
+      "value": "검증 요약"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.errors",
+      "value": "해결이 필요한 오류 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warnings",
+      "value": "권장 사항 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.close",
+      "value": "닫기"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.gotoError",
+      "value": "오류 위치로 이동"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.rows",
+      "value": "{count}개 행"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.folders",
+      "value": "{count}개 폴더"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.testcases",
+      "value": "{count}개 테스트케이스"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.errorCount",
+      "value": "{count}개 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warningCount",
+      "value": "{count}개 경고"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.column",
+      "value": "컬럼"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.row",
+      "value": "행"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.successMessage",
+      "value": "모든 데이터가 유효합니다! 저장할 준비가 완료되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.nameRequired",
+      "value": "{row}번 행: 이름은 필수 입력 항목입니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.duplicateFolder",
+      "value": "{row}번 행: 폴더명 \"{name}\"이 중복됩니다. 폴더명은 고유해야 합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.duplicateTestCase",
+      "value": "{row}번 행: 테스트케이스명 \"{name}\"이 같은 폴더에서 중복됩니다. 같은 폴더 내에서 테스트케이스명은 고유해야 합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.circularReference",
+      "value": "{row}번 행: \"{name}\"이 자기 자신을 상위폴더로 지정했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.error.missingParentFolder",
+      "value": "{row}번 행: 상위폴더 \"{parent}\"을 찾을 수 없습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.invalidType",
+      "value": "{row}번 행: 타입 \"{type}\"이 표준 형식이 아닙니다. '폴더' 또는 '테스트케이스'를 사용하세요."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.invalidParentType",
+      "value": "{row}번 행: \"{parent}\"은 폴더가 아닙니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.missingExpectedResult",
+      "value": "{row}번 행: Step {step}의 예상 결과가 비어있습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.warning.noSteps",
+      "value": "{row}번 행: 테스트케이스에 실행 단계가 정의되지 않았습니다."
+    },
+    {
+      "key": "testcase.form.button.add",
+      "value": "새 케이스 추가"
+    },
+    {
+      "key": "testcase.form.button.edit",
+      "value": "수정"
+    },
+    {
+      "key": "testcase.form.button.more",
+      "value": "더보기"
+    },
+    {
+      "key": "testcase.form.owner",
+      "value": "소유자"
+    },
+    {
+      "key": "testcase.form.linkItems",
+      "value": "연결 항목"
+    },
+    {
+      "key": "testcase.form.linkSummary.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testcase.form.linkSummary.rag",
+      "value": "RAG"
+    },
+    {
+      "key": "testcase.form.linkSummary.linkedTestCases",
+      "value": "연결 케이스"
+    },
+    {
+      "key": "testcase.form.linkSummary.junit",
+      "value": "JUnit"
+    },
+    {
+      "key": "testcase.form.updatedByShort",
+      "value": "수정"
+    },
+    {
+      "key": "testcase.form.identity",
+      "value": "식별 정보"
+    },
+    {
+      "key": "testcase.form.copy",
+      "value": "복사"
+    },
+    {
+      "key": "testcase.form.copied",
+      "value": "복사됨"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.changeParent",
+      "value": "다른 폴더를 상위폴더로 지정하거나 상위폴더 필드를 비워두세요."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.createParentFolder",
+      "value": "\"{parent}\" 폴더를 먼저 생성하거나 올바른 폴더명/ID를 입력하세요."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.addExpectedResult",
+      "value": "각 스텝에 대한 예상 결과를 입력하면 테스트의 명확성이 향상됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.suggestion.addSteps",
+      "value": "최소 하나 이상의 테스트 단계를 추가하세요."
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.name",
+      "value": "이름"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.type",
+      "value": "타입"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.parentFolder",
+      "value": "상위폴더"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.step",
+      "value": "Step {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.validation.columnName.expected",
+      "value": "Expected {number}"
+    },
+    {
+      "key": "testcase.spreadsheet.fallback.title",
+      "value": "향상된 스프레드시트 모드"
+    },
+    {
+      "key": "testcase.spreadsheet.fallback.description",
+      "value": "모든 기능이 정상적으로 작동합니다. 셀 편집, 복사/붙여넣기, 일괄 저장을 지원합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.error.title",
+      "value": "스프레드시트 로딩 오류"
+    },
+    {
+      "key": "testcase.spreadsheet.error.description",
+      "value": "react-datasheet-grid를 로드하는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.placeholder.columnInput",
+      "value": "{title} 입력..."
+    },
+    {
+      "key": "testcase.spreadsheet.message.saveError",
+      "value": "저장 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.message.refreshSuccess",
+      "value": "최신 데이터로 새로고침되었습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.message.refreshError",
+      "value": "새로고침 중 오류가 발생했습니다: {error}"
+    },
+    {
+      "key": "testcase.spreadsheet.message.noChanges",
+      "value": "변경된 항목이 없습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.message.batchSaveSuccess",
+      "value": "✅ 배치 저장 완료: 폴더 {folderCount}개, 테스트케이스 {testCaseCount}개"
+    },
+    {
+      "key": "testcase.spreadsheet.message.batchSavePartialFailure",
+      "value": "⚠️ 배치 저장 부분 실패:\n✅ 성공: {successCount}개\n❌ 실패: {failureCount}개\n\n"
+    },
+    {
+      "key": "testcase.spreadsheet.message.failureDetails",
+      "value": "실패 내역:\n"
+    },
+    {
+      "key": "testcase.spreadsheet.message.moreErrors",
+      "value": "... 외 {count}개 오류\n"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.addStep",
+      "value": "스텝 추가 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.removeStep",
+      "value": "스텝 제거 ({count}개)"
+    },
+    {
+      "key": "testcase.spreadsheet.stepMenu.settings",
+      "value": "스텝 수 직접 설정..."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.title",
+      "value": "스텝 수 설정"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.description",
+      "value": "테스트케이스의 스텝 수를 설정하세요. 기존 데이터는 유지됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.label",
+      "value": "스텝 수"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.helper",
+      "value": "1개부터 10개까지 설정 가능합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testcase.spreadsheet.stepDialog.apply",
+      "value": "적용"
+    },
+    {
+      "key": "testcase.spreadsheet.footer.info",
+      "value": "* react-datasheet-grid 기반 고급 스프레드시트 • {count}개 스텝 • 줄바꿈 및 고급 편집 지원"
+    },
+    {
+      "key": "testcase.spreadsheet.footer.warning",
+      "value": "⚠️ 변경사항을 저장하지 않으면 손실될 수 있습니다."
+    },
+    {
+      "key": "testcase.spreadsheet.status.lineBreakSupport",
+      "value": "줄바꿈 지원"
+    },
+    {
+      "key": "testcase.advancedGrid.title",
+      "value": "고급 스프레드시트"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.title",
+      "value": "고급 스프레드시트"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.description",
+      "value": "고급 스프레드시트 모드: 줄바꿈과 고급 편집 기능이 지원되는 스프레드시트입니다."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.tooltip",
+      "value": "고급 스프레드시트 (줄바꿈 지원, react-datasheet-grid)"
+    },
+    {
+      "key": "testPlan.tab.label",
+      "value": "테스트 플랜"
+    },
+    {
+      "key": "testPlan.list.title",
+      "value": "테스트 플랜 목록"
+    },
+    {
+      "key": "testPlan.list.add",
+      "value": "테스트 플랜 추가"
+    },
+    {
+      "key": "testPlan.list.table.name",
+      "value": "이름"
+    },
+    {
+      "key": "testPlan.list.table.description",
+      "value": "설명"
+    },
+    {
+      "key": "testPlan.list.table.testcaseCount",
+      "value": "테스트케이스 수"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "value": "자동화 테스트"
+    },
+    {
+      "key": "testPlan.list.table.createdAt",
+      "value": "생성일"
+    },
+    {
+      "key": "testPlan.list.table.execute",
+      "value": "실행 및 결과"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "value": "자동화 테스트 연결"
+    },
+    {
+      "key": "testPlan.list.table.edit",
+      "value": "수정"
+    },
+    {
+      "key": "testPlan.list.table.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testPlan.list.empty.message",
+      "value": "등록된 테스트 플랜이 없습니다."
+    },
+    {
+      "key": "testPlan.form.title.create",
+      "value": "새 테스트 플랜 생성"
+    },
+    {
+      "key": "testPlan.form.title.edit",
+      "value": "테스트 플랜 수정"
+    },
+    {
+      "key": "testPlan.form.title.view",
+      "value": "테스트 플랜"
+    },
+    {
+      "key": "testPlan.workspace.executionActions",
+      "value": "실행 메뉴"
+    },
+    {
+      "key": "testPlan.form.planName",
+      "value": "플랜 이름"
+    },
+    {
+      "key": "testPlan.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "testPlan.form.testcaseSelection",
+      "value": "테스트케이스 선택"
+    },
+    {
+      "key": "testPlan.form.selectedCount",
+      "value": "{count}개 선택됨"
+    },
+    {
+      "key": "testPlan.form.projectSelectFirst",
+      "value": "프로젝트를 먼저 선택해주세요"
+    },
+    {
+      "key": "testPlan.form.button.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testPlan.form.button.save",
+      "value": "저장"
+    },
+    {
+      "key": "testPlan.form.button.processing",
+      "value": "처리 중..."
+    },
+    {
+      "key": "testPlan.validation.nameRequired",
+      "value": "테스트 플랜 이름을 입력해주세요"
+    },
+    {
+      "key": "testPlan.validation.testcaseRequired",
+      "value": "최소 하나 이상의 테스트케이스를 선택해야 합니다"
+    },
+    {
+      "key": "testPlan.error.saveFailed",
+      "value": "저장 중 오류가 발생했습니다: "
+    },
+    {
+      "key": "testPlan.execution.dialog.title",
+      "value": "테스트 실행 - {planName}"
+    },
+    {
+      "key": "testPlan.execution.button.newExecution",
+      "value": "새 실행 생성"
+    },
+    {
+      "key": "testPlan.execution.empty.message",
+      "value": "이 테스트 플랜의 실행 이력이 없습니다."
+    },
+    {
+      "key": "testPlan.execution.progress",
+      "value": "진행률:"
+    },
+    {
+      "key": "testPlan.execution.action.edit",
+      "value": "수정"
+    },
+    {
+      "key": "testPlan.execution.action.view",
+      "value": "전체화면 보기"
+    },
+    {
+      "key": "testPlan.execution.dialog.close",
+      "value": "닫기"
+    },
+    {
+      "key": "testPlan.execution.list.createdAt",
+      "value": "생성일: {date}"
+    },
+    {
+      "key": "testPlan.delete.dialog.title",
+      "value": "테스트 플랜 삭제"
+    },
+    {
+      "key": "testPlan.delete.dialog.message",
+      "value": "정말로 이 테스트 플랜을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "testPlan.delete.button.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "testPlan.delete.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testPlan.selector.label",
+      "value": "테스트 플랜 선택"
+    },
+    {
+      "key": "testPlan.selector.all",
+      "value": "전체"
+    },
+    {
+      "key": "testPlan.selector.caseCount",
+      "value": "{count}개 케이스"
+    },
+    {
+      "key": "testPlan.selector.selected",
+      "value": "선택된 플랜: {planName}"
+    },
+    {
+      "key": "testPlan.selector.testcaseCount",
+      "value": "({count}개 테스트케이스)"
+    },
+    {
+      "key": "testPlan.status.notStarted",
+      "value": "시작 전"
+    },
+    {
+      "key": "testPlan.status.inProgress",
+      "value": "진행 중"
+    },
+    {
+      "key": "testPlan.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "testPlan.list.table.automationCount",
+      "value": "자동화 테스트"
+    },
+    {
+      "key": "testPlan.list.table.linkAutomated",
+      "value": "자동화 테스트 연결"
+    },
+    {
+      "key": "testPlan.execution.automated.title",
+      "value": "연결된 자동화 테스트"
+    },
+    {
+      "key": "testPlan.execution.automated.empty",
+      "value": "연결된 자동화 테스트가 없습니다."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.ariaLabel",
+      "value": "고급 스프레드시트 모드"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.status",
+      "value": "🚀 고급 스프레드시트 - 줄바꿈과 다중 선택을 지원합니다."
+    },
+    {
+      "key": "attachments.loading",
+      "value": "첨부파일을 불러오는 중..."
+    },
+    {
+      "key": "attachments.empty",
+      "value": "첨부파일이 없습니다."
+    },
+    {
+      "key": "attachments.title",
+      "value": "첨부파일"
+    },
+    {
+      "key": "attachments.button.download",
+      "value": "다운로드"
+    },
+    {
+      "key": "attachments.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "attachments.delete.title",
+      "value": "첨부파일 삭제"
+    },
+    {
+      "key": "attachments.delete.message",
+      "value": "다음 파일을 삭제하시겠습니까?"
+    },
+    {
+      "key": "attachments.delete.warning",
+      "value": "삭제된 파일은 복구할 수 없습니다."
+    },
+    {
+      "key": "attachments.error.loadFailed",
+      "value": "첨부파일 목록을 불러올 수 없습니다."
+    },
+    {
+      "key": "attachments.error.loadError",
+      "value": "첨부파일 목록을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachments.error.downloadError",
+      "value": "파일 다운로드 중 오류가 발생했습니다."
+    },
+    {
+      "key": "attachments.error.deleteError",
+      "value": "파일 삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "common.button.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "common.button.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "common.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testcase.inputMode.title",
+      "value": "입력 모드 선택"
+    },
+    {
+      "key": "testcase.inputMode.form.title",
+      "value": "개별 폼"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.title",
+      "value": "스프레드시트"
+    },
+    {
+      "key": "testcase.viewMode.title",
+      "value": "보기 모드 선택"
+    },
+    {
+      "key": "testcase.viewMode.edit",
+      "value": "편집"
+    },
+    {
+      "key": "testcase.viewMode.view",
+      "value": "보기"
+    },
+    {
+      "key": "testcase.tree.automated",
+      "value": "자동화"
+    },
+    {
+      "key": "testcase.tree.automationFilter.title",
+      "value": "자동화 여부"
+    },
+    {
+      "key": "testcase.tree.automationFilter.all",
+      "value": "전체"
+    },
+    {
+      "key": "testcase.tree.automationFilter.automated",
+      "value": "자동화"
+    },
+    {
+      "key": "testcase.tree.automationFilter.manual",
+      "value": "수동"
+    },
+    {
+      "key": "testcase.tree.hiddenChecked",
+      "value": "필터 밖에서 선택된 케이스 {count}건도 함께 저장됩니다"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.title",
+      "value": "고급 스프레드시트"
+    },
+    {
+      "key": "testcase.inputMode.form.description",
+      "value": "개별 폼 모드: 테스트케이스를 하나씩 상세하게 입력할 수 있습니다."
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.description",
+      "value": "스프레드시트 모드: 여러 테스트케이스를 한 번에 일괄 입력할 수 있습니다."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.description",
+      "value": "고급 스프레드시트 모드: 줄바꿈과 고급 편집 기능이 지원되는 스프레드시트입니다."
+    },
+    {
+      "key": "testcase.inputMode.form.tooltip",
+      "value": "개별 폼으로 상세 입력 (기존 방식)"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.tooltip",
+      "value": "스프레드시트로 일괄 입력 (기본 버전)"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.tooltip",
+      "value": "고급 스프레드시트 (줄바꿈 지원, react-datasheet-grid)"
+    },
+    {
+      "key": "testcase.inputMode.form.ariaLabel",
+      "value": "폼 모드"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.ariaLabel",
+      "value": "스프레드시트 모드"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.ariaLabel",
+      "value": "고급 스프레드시트 모드"
+    },
+    {
+      "key": "testcase.inputMode.form.status",
+      "value": "📝 현재 {count}개의 테스트케이스가 있습니다."
+    },
+    {
+      "key": "testcase.inputMode.form.features",
+      "value": "• 모든 필드 지원 • 스텝 제한 없음 • 상세 입력 가능"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.status",
+      "value": "📊 Excel과 유사한 편집 환경을 제공합니다. (기본 버전)"
+    },
+    {
+      "key": "testcase.inputMode.spreadsheet.features",
+      "value": "• 한 화면에서 50개+ 동시 편집 • 스텝 1-10개 동적 관리 • 빠른 일괄 입력"
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.status",
+      "value": "🚀 고급 스프레드시트 - 줄바꿈과 다중 선택을 지원합니다."
+    },
+    {
+      "key": "testcase.inputMode.advancedSpreadsheet.features",
+      "value": "• 셀 내 줄바꿈(Enter) • 다중 선택(Shift+클릭) • 드래그 크기 조정 • 고급 복사/붙여넣기"
+    },
+    {
+      "key": "testcase.inputMode.warning.modeSwitch",
+      "value": "⚠️ 모드 전환 시 현재 편집 중인 데이터는 유지됩니다."
+    },
+    {
+      "key": "junit.dashboard.title",
+      "value": "테스트 결과 대시보드"
+    },
+    {
+      "key": "junit.dashboard.subtitle",
+      "value": "{projectName} - 자동화 테스트 결과 분석"
+    },
+    {
+      "key": "junit.dashboard.upload",
+      "value": "업로드"
+    },
+    {
+      "key": "junit.dashboard.uploading",
+      "value": "업로드 중..."
+    },
+    {
+      "key": "junit.dashboard.uploadResult",
+      "value": "테스트 결과 업로드"
+    },
+    {
+      "key": "junit.dashboard.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "junit.stats.passed",
+      "value": "통과"
+    },
+    {
+      "key": "junit.stats.failed",
+      "value": "실패"
+    },
+    {
+      "key": "junit.stats.error",
+      "value": "에러"
+    },
+    {
+      "key": "junit.stats.skipped",
+      "value": "스킵"
+    },
+    {
+      "key": "junit.stats.total",
+      "value": "전체"
+    },
+    {
+      "key": "junit.stats.successRate",
+      "value": "성공률"
+    },
+    {
+      "key": "junit.stats.passedTests",
+      "value": "통과한 테스트"
+    },
+    {
+      "key": "junit.stats.failedTests",
+      "value": "실패한 테스트"
+    },
+    {
+      "key": "junit.stats.errorTests",
+      "value": "에러 발생"
+    },
+    {
+      "key": "junit.stats.averageSuccessRate",
+      "value": "평균 성공률"
+    },
+    {
+      "key": "junit.tab.overview",
+      "value": "개요"
+    },
+    {
+      "key": "junit.tab.recentResults",
+      "value": "최근 결과"
+    },
+    {
+      "key": "junit.chart.testStatusDistribution",
+      "value": "테스트 상태 분포"
+    },
+    {
+      "key": "junit.chart.recentExecutionResults",
+      "value": "최근 실행 결과"
+    },
+    {
+      "key": "junit.table.executionName",
+      "value": "실행 이름"
+    },
+    {
+      "key": "junit.table.fileName",
+      "value": "파일명"
+    },
+    {
+      "key": "junit.table.totalTests",
+      "value": "총 테스트"
+    },
+    {
+      "key": "junit.table.successRate",
+      "value": "성공률"
+    },
+    {
+      "key": "junit.table.status",
+      "value": "상태"
+    },
+    {
+      "key": "junit.table.uploadTime",
+      "value": "업로드 시간"
+    },
+    {
+      "key": "junit.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "junit.message.selectProject",
+      "value": "프로젝트를 먼저 선택해주세요."
+    },
+    {
+      "key": "junit.upload.dialog.title",
+      "value": "JUnit XML 파일 업로드"
+    },
+    {
+      "key": "junit.upload.dragDrop",
+      "value": "JUnit XML 파일을 드래그하거나 클릭하여 선택"
+    },
+    {
+      "key": "junit.upload.selectFile",
+      "value": "파일 선택"
+    },
+    {
+      "key": "junit.upload.maxSize",
+      "value": "최대 {maxSize}까지 업로드 가능"
+    },
+    {
+      "key": "junit.upload.allowedFormats",
+      "value": "허용 형식: {formats}"
+    },
+    {
+      "key": "junit.upload.executionInfo",
+      "value": "테스트 실행 정보"
+    },
+    {
+      "key": "junit.upload.fileSize",
+      "value": "크기: {size}"
+    },
+    {
+      "key": "junit.date.noInfo",
+      "value": "날짜 정보 없음"
+    },
+    {
+      "key": "junit.date.unknown",
+      "value": "알 수 없는 날짜 형식"
+    },
+    {
+      "key": "junit.date.invalid",
+      "value": "유효하지 않은 날짜"
+    },
+    {
+      "key": "junit.date.error",
+      "value": "날짜 처리 오류"
+    },
+    {
+      "key": "junit.detail.loadingDetail",
+      "value": "테스트 결과 상세 정보를 불러오는 중..."
+    },
+    {
+      "key": "junit.detail.loadFailedDetail",
+      "value": "테스트 결과 상세 정보를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "junit.detail.notFound",
+      "value": "테스트 결과를 찾을 수 없습니다."
+    },
+    {
+      "key": "junit.detail.exportPDF",
+      "value": "PDF 내보내기"
+    },
+    {
+      "key": "junit.detail.exportingPDF",
+      "value": "PDF 생성 중..."
+    },
+    {
+      "key": "junit.detail.exportCSV",
+      "value": "CSV 내보내기"
+    },
+    {
+      "key": "junit.detail.exportingCSV",
+      "value": "CSV 생성 중..."
+    },
+    {
+      "key": "junit.detail.versionManagement",
+      "value": "버전 관리"
+    },
+    {
+      "key": "junit.detail.tab.testCases",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "junit.detail.tab.failedTests",
+      "value": "실패한 테스트"
+    },
+    {
+      "key": "junit.detail.tab.slowTests",
+      "value": "느린 테스트"
+    },
+    {
+      "key": "junit.detail.backToAutomation",
+      "value": "자동화 테스트로 돌아가기"
+    },
+    {
+      "key": "junit.detail.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "junit.detail.linkedTestCases",
+      "value": "연결된 테스트케이스"
+    },
+    {
+      "key": "junit.detail.openLinkedTestCase",
+      "value": "클릭하면 해당 테스트케이스로 이동합니다"
+    },
+    {
+      "key": "junit.detail.noDateInfo",
+      "value": "날짜 정보 없음"
+    },
+    {
+      "key": "junit.detail.unknownDateFormat",
+      "value": "알 수 없는 날짜 형식"
+    },
+    {
+      "key": "junit.detail.invalidDate",
+      "value": "유효하지 않은 날짜"
+    },
+    {
+      "key": "junit.detail.dateProcessingError",
+      "value": "날짜 처리 오류"
+    },
+    {
+      "key": "junit.detail.loadTestCasesFailed",
+      "value": "테스트케이스를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "junit.detail.upload",
+      "value": "업로드"
+    },
+    {
+      "key": "junit.detail.unknownUploader",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "junit.detail.testSuite",
+      "value": "테스트 스위트"
+    },
+    {
+      "key": "junit.detail.testCaseSearch",
+      "value": "테스트케이스 검색..."
+    },
+    {
+      "key": "junit.detail.testName",
+      "value": "테스트명"
+    },
+    {
+      "key": "junit.detail.edit",
+      "value": "수정"
+    },
+    {
+      "key": "junit.detail.original",
+      "value": "원본"
+    },
+    {
+      "key": "junit.detail.failedTestCases",
+      "value": "실패한 테스트케이스"
+    },
+    {
+      "key": "junit.detail.noFailedTests",
+      "value": "실패한 테스트케이스가 없습니다!"
+    },
+    {
+      "key": "junit.detail.failureMessagePreview",
+      "value": "실패 메시지 미리보기:"
+    },
+    {
+      "key": "junit.detail.clickForDetails",
+      "value": "상세 내용을 보려면 테스트명을 클릭하세요"
+    },
+    {
+      "key": "junit.detail.slowestTestsTop",
+      "value": "가장 느린 테스트케이스 (상위 {count}개)"
+    },
+    {
+      "key": "junit.detail.noExecutionTimeData",
+      "value": "실행 시간 데이터가 없습니다."
+    },
+    {
+      "key": "junit.detail.exportPDFAlert",
+      "value": "테스트 결과를 찾을 수 없습니다."
+    },
+    {
+      "key": "junit.detail.exportPDFComplete",
+      "value": "PDF 내보내기 완료"
+    },
+    {
+      "key": "junit.detail.exportPDFFailed",
+      "value": "PDF 내보내기 실패"
+    },
+    {
+      "key": "junit.detail.exportPDFError",
+      "value": "PDF 내보내기 중 오류가 발생했습니다"
+    },
+    {
+      "key": "junit.detail.exportCSVAlert",
+      "value": "내보낼 테스트 결과가 없습니다."
+    },
+    {
+      "key": "junit.detail.exportCSVComplete",
+      "value": "CSV 내보내기 완료"
+    },
+    {
+      "key": "junit.detail.exportCSVFailed",
+      "value": "CSV 내보내기 실패"
+    },
+    {
+      "key": "junit.detail.exportCSVError",
+      "value": "CSV 내보내기 중 오류가 발생했습니다"
+    },
+    {
+      "key": "common.unit.count",
+      "value": "개"
+    },
+    {
+      "key": "common.status",
+      "value": "상태"
+    },
+    {
+      "key": "common.all",
+      "value": "전체"
+    },
+    {
+      "key": "testcase.message.selectProject",
+      "value": "프로젝트를 먼저 선택하세요."
+    },
+    {
+      "key": "testcase.message.selectOrCreate",
+      "value": "테스트케이스를 선택하거나 새로 만드세요."
+    },
+    {
+      "key": "testcase.message.noSelection",
+      "value": "폴더나 테스트케이스를 선택해주세요."
+    },
+    {
+      "key": "junit.testcase.errorOccurred",
+      "value": "오류 발생"
+    },
+    {
+      "key": "junit.testcase.noData",
+      "value": "데이터 없음"
+    },
+    {
+      "key": "junit.testcase.noDetailInfo",
+      "value": "테스트케이스 상세 정보가 없습니다."
+    },
+    {
+      "key": "junit.testcase.stepAction",
+      "value": "수행 동작"
+    },
+    {
+      "key": "junit.testcase.jsonItems",
+      "value": "항목 {n}"
+    },
+    {
+      "key": "junit.testcase.jsonFields",
+      "value": "칸 {n}"
+    },
+    {
+      "key": "junit.testcase.jsonStructured",
+      "value": "구조 보기"
+    },
+    {
+      "key": "junit.testcase.jsonRaw",
+      "value": "원문 보기"
+    },
+    {
+      "key": "junit.testcase.attachments",
+      "value": "첨부"
+    },
+    {
+      "key": "junit.testcase.noAttachments",
+      "value": "이 케이스에 붙은 첨부가 없습니다."
+    },
+    {
+      "key": "junit.testcase.downloadAttachment",
+      "value": "내려받기"
+    },
+    {
+      "key": "junit.testcase.edit",
+      "value": "테스트케이스 편집"
+    },
+    {
+      "key": "junit.testcase.close",
+      "value": "닫기"
+    },
+    {
+      "key": "junit.testcase.previous",
+      "value": "이전 테스트케이스"
+    },
+    {
+      "key": "junit.testcase.next",
+      "value": "다음 테스트케이스"
+    },
+    {
+      "key": "junit.testcase.previousNotes.alert",
+      "value": "이 테스트케이스에 대한 이전 노트가 존재합니다 (실행: {execution}, 일시: {date})"
+    },
+    {
+      "key": "junit.testcase.previousNotes.copyBtn",
+      "value": "현재 노트로 복사"
+    },
+    {
+      "key": "junit.tracelog.noErrorLog",
+      "value": "이 테스트케이스에는 오류 로그가 없습니다."
+    },
+    {
+      "key": "junit.testbody.noOutput",
+      "value": "이 테스트케이스에는 시스템 출력이 없습니다."
+    },
+    {
+      "key": "junit.testbody.fullscreenTitle",
+      "value": "Test Body - {testName}"
+    },
+    {
+      "key": "recentResults.status.notRun",
+      "value": "미실행"
+    },
+    {
+      "key": "recentResults.status.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "recentResults.message.noResults",
+      "value": "최근 테스트 결과가 없습니다."
+    },
+    {
+      "key": "recentResults.title.withCount",
+      "value": "최근 테스트 결과 ({count}개)"
+    },
+    {
+      "key": "recentResults.button.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "recentResults.label.project",
+      "value": "프로젝트:"
+    },
+    {
+      "key": "recentResults.label.execution",
+      "value": "실행:"
+    },
+    {
+      "key": "recentResults.label.executor",
+      "value": "실행자:"
+    },
+    {
+      "key": "recentResults.label.notes",
+      "value": "메모:"
+    },
+    {
+      "key": "recentResults.testcase.fallback",
+      "value": "테스트케이스 {id}"
+    },
+    {
+      "key": "junit.table.recentTestExecutionResults",
+      "value": "최근 테스트 실행 결과"
+    },
+    {
+      "key": "junit.fallback.noName",
+      "value": "(이름 없음)"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "value": "테스트 결과를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "junit.confirm.deleteResult",
+      "value": "정말로 이 테스트 결과를 삭제하시겠습니까?"
+    },
+    {
+      "key": "junit.comment.fileNameExtraction",
+      "value": "파일명에서 실행 이름 추출"
+    },
+    {
+      "key": "junit.status.uploading",
+      "value": "업로드중"
+    },
+    {
+      "key": "junit.status.parsing",
+      "value": "파싱중"
+    },
+    {
+      "key": "junit.status.completed",
+      "value": "완료"
+    },
+    {
+      "key": "junit.status.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "junit.placeholder.executionName",
+      "value": "실행 이름 (예: Sprint 24 Integration Tests)"
+    },
+    {
+      "key": "profile.title",
+      "value": "사용자 프로필"
+    },
+    {
+      "key": "profile.tabs.basicInfo",
+      "value": "기본 정보"
+    },
+    {
+      "key": "profile.tabs.password",
+      "value": "비밀번호"
+    },
+    {
+      "key": "profile.tabs.language",
+      "value": "언어 설정"
+    },
+    {
+      "key": "profile.tabs.jira",
+      "value": "JIRA 설정"
+    },
+    {
+      "key": "profile.form.name",
+      "value": "이름"
+    },
+    {
+      "key": "profile.form.email",
+      "value": "이메일"
+    },
+    {
+      "key": "profile.validation.allRequired",
+      "value": "이름과 이메일을 모두 입력하세요."
+    },
+    {
+      "key": "profile.success.updated",
+      "value": "정보가 성공적으로 변경되었습니다."
+    },
+    {
+      "key": "profile.error.updateFailed",
+      "value": "정보 변경에 실패했습니다."
+    },
+    {
+      "key": "language.settings.title",
+      "value": "언어 설정"
+    },
+    {
+      "key": "language.settings.description",
+      "value": "선호하는 언어를 선택하면 전체 애플리케이션에서 해당 언어로 표시됩니다."
+    },
+    {
+      "key": "language.interface",
+      "value": "인터페이스 언어"
+    },
+    {
+      "key": "language.helperText",
+      "value": "변경된 언어는 즉시 적용되며 자동으로 저장됩니다."
+    },
+    {
+      "key": "language.current",
+      "value": "현재 언어"
+    },
+    {
+      "key": "language.korean",
+      "value": "한국어"
+    },
+    {
+      "key": "language.english",
+      "value": "English"
+    },
+    {
+      "key": "profile.jira.settings.title",
+      "value": "JIRA 통합 설정"
+    },
+    {
+      "key": "profile.jira.settings.description",
+      "value": "JIRA와 연동하여 테스트 결과를 자동으로 이슈에 코멘트로 추가할 수 있습니다."
+    },
+    {
+      "key": "profile.jira.button.configure",
+      "value": "설정 수정"
+    },
+    {
+      "key": "profile.jira.button.delete",
+      "value": "설정 삭제"
+    },
+    {
+      "key": "profile.jira.confirm.delete",
+      "value": "JIRA 설정을 삭제하시겠습니까?"
+    },
+    {
+      "key": "profile.jira.success.saved",
+      "value": "JIRA 설정이 저장되었습니다."
+    },
+    {
+      "key": "profile.jira.success.deleted",
+      "value": "JIRA 설정이 삭제되었습니다."
+    },
+    {
+      "key": "profile.jira.error.saveFailed",
+      "value": "JIRA 설정 저장에 실패했습니다."
+    },
+    {
+      "key": "profile.jira.error.deleteFailed",
+      "value": "JIRA 설정 삭제 실패"
+    },
+    {
+      "key": "profile.jira.error.network",
+      "value": "네트워크 연결을 확인해주세요."
+    },
+    {
+      "key": "profile.jira.error.authentication",
+      "value": "로그인이 만료되었습니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "profile.jira.error.encryption",
+      "value": "서버 설정에 문제가 있습니다. 관리자에게 문의하세요."
+    },
+    {
+      "key": "password.requirements.title",
+      "value": "비밀번호 요구사항:"
+    },
+    {
+      "key": "password.requirements.length",
+      "value": "8-100자 길이"
+    },
+    {
+      "key": "password.requirements.letter",
+      "value": "영문 포함"
+    },
+    {
+      "key": "rag.testcase.preview.title",
+      "value": "✨ AI 생성 테스트케이스"
+    },
+    {
+      "key": "rag.testcase.addButton",
+      "value": "테스트케이스 추가"
+    },
+    {
+      "key": "rag.testcase.addToProject",
+      "value": "테스트케이스로 추가"
+    },
+    {
+      "key": "rag.testcase.created",
+      "value": "생성 완료"
+    },
+    {
+      "key": "rag.testcase.creating",
+      "value": "생성 중..."
+    },
+    {
+      "key": "rag.testcase.createSuccess",
+      "value": "테스트케이스가 성공적으로 생성되었습니다!"
+    },
+    {
+      "key": "rag.testcase.createError",
+      "value": "테스트케이스 생성에 실패했습니다."
+    },
+    {
+      "key": "rag.testcase.dialog.title",
+      "value": "테스트케이스 추가"
+    },
+    {
+      "key": "testcase.form.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testcase.form.tagsPlaceholder",
+      "value": "태그를 입력하고 Enter를 누르세요"
+    },
+    {
+      "key": "testcase.helper.tags",
+      "value": "여러 태그를 입력할 수 있습니다"
+    },
+    {
+      "key": "testcase.form.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testcase.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "testcase.priority.medium",
+      "value": "보통"
+    },
+    {
+      "key": "testcase.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "testcase.form.linkedDocuments",
+      "value": "연결된 RAG 문서"
+    },
+    {
+      "key": "testcase.form.linkedDocumentsPlaceholder",
+      "value": "RAG 문서를 선택하세요"
+    },
+    {
+      "key": "testcase.helper.linkedDocuments",
+      "value": "RAG 문서를 연결하면 AI가 참고할 수 있습니다"
+    },
+    {
+      "key": "testcase.form.linkedTestCases",
+      "value": "연결된 테스트케이스"
+    },
+    {
+      "key": "testcase.form.linkedTestCasesPlaceholder",
+      "value": "연결할 테스트케이스를 선택하세요"
+    },
+    {
+      "key": "testcase.helper.linkedTestCases",
+      "value": "이 자동화 케이스와 연관된 다른 테스트케이스를 연결합니다"
+    },
+    {
+      "key": "testcase.form.linkedByTestCases",
+      "value": "이 테스트케이스를 연결한 케이스"
+    },
+    {
+      "key": "testcase.form.linkedJunitCases",
+      "value": "연결된 자동화(JUnit) 케이스"
+    },
+    {
+      "key": "testcase.form.linkedJunitCasesPlaceholder",
+      "value": "자동화 JUnit 케이스를 검색·선택하세요"
+    },
+    {
+      "key": "testcase.helper.linkedJunitCases",
+      "value": "이 테스트케이스를 자동화한 실제 JUnit 케이스를 연결합니다 (동일 XML 재업로드 시 다시 연결 필요)"
+    },
+    {
+      "key": "testcase.helper.openLinkedTestCase",
+      "value": "클릭하면 해당 테스트케이스로 이동합니다"
+    },
+    {
+      "key": "testcase.helper.openLinkedJunitCase",
+      "value": "클릭하면 해당 JUnit 결과로 이동합니다"
+    },
+    {
+      "key": "testcase.helper.markdownSupported",
+      "value": "Markdown 문법을 사용할 수 있습니다."
+    },
+    {
+      "key": "junit.sections.statistics",
+      "value": "통계 개요"
+    },
+    {
+      "key": "junit.sections.charts",
+      "value": "차트 분석"
+    },
+    {
+      "key": "junit.sections.list",
+      "value": "테스트 실행 목록"
+    },
+    {
+      "key": "junit.dashboard.list.fileName",
+      "value": "파일명"
+    },
+    {
+      "key": "junit.dashboard.list.testPlan",
+      "value": "테스트 플랜"
+    },
+    {
+      "key": "junit.dashboard.list.executionName",
+      "value": "실행 이름"
+    },
+    {
+      "key": "junit.empty.noResults",
+      "value": "테스트 결과가 없습니다"
+    },
+    {
+      "key": "junit.empty.uploadPrompt",
+      "value": "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요."
+    },
+    {
+      "key": "junit.empty.firstUpload",
+      "value": "첫 번째 테스트 결과 업로드"
+    },
+    {
+      "key": "testcase.versionHistory.title",
+      "value": "테스트케이스 버전 히스토리"
+    },
+    {
+      "key": "testcase.versionHistory.error.fetchFailed",
+      "value": "버전 히스토리 조회에 실패했습니다."
+    },
+    {
+      "key": "testcase.versionHistory.error.fetchError",
+      "value": "버전 히스토리 조회 실패:"
+    },
+    {
+      "key": "testcase.versionHistory.error.restoreFailed",
+      "value": "버전 복원에 실패했습니다."
+    },
+    {
+      "key": "testcase.versionHistory.error.restoreError",
+      "value": "버전 복원 실패:"
+    },
+    {
+      "key": "testcase.versionHistory.error.viewFailed",
+      "value": "버전 상세 조회에 실패했습니다."
+    },
+    {
+      "key": "testcase.versionHistory.error.viewError",
+      "value": "버전 상세 조회 실패:"
+    },
+    {
+      "key": "testcase.versionHistory.empty",
+      "value": "버전 히스토리가 없습니다."
+    },
+    {
+      "key": "testcase.versionHistory.changeType.create",
+      "value": "생성"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.update",
+      "value": "수정"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.manualSave",
+      "value": "수동 저장"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.restore",
+      "value": "복원"
+    },
+    {
+      "key": "testcase.versionHistory.changeType.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "testcase.versionHistory.current",
+      "value": "현재"
+    },
+    {
+      "key": "testcase.versionHistory.changeSummary.empty",
+      "value": "변경 내용 없음"
+    },
+    {
+      "key": "testcase.versionHistory.creator.unknown",
+      "value": "알 수 없음"
+    },
+    {
+      "key": "testcase.versionHistory.time.unknown",
+      "value": "시간 정보 없음"
+    },
+    {
+      "key": "testcase.version.summary.initial",
+      "value": "초기 테스트케이스 생성"
+    },
+    {
+      "key": "testcase.version.summary.restored_to",
+      "value": "v{version} 으로 복원"
+    },
+    {
+      "key": "testcase.version.summary.steps_updated",
+      "value": "테스트 단계 변경 ({count})"
+    },
+    {
+      "key": "testcase.version.field.folder",
+      "value": "폴더"
+    },
+    {
+      "key": "testcase.version.label.initial",
+      "value": "초기 버전"
+    },
+    {
+      "key": "testcase.versionHistory.action.view",
+      "value": "상세 보기"
+    },
+    {
+      "key": "testcase.versionHistory.action.restore",
+      "value": "이 버전으로 복원"
+    },
+    {
+      "key": "testcase.versionHistory.action.compare",
+      "value": "다음 버전과 비교"
+    },
+    {
+      "key": "testcase.versionDetail.title",
+      "value": "버전 상세 정보"
+    },
+    {
+      "key": "testcase.versionDetail.section.basic",
+      "value": "기본 정보"
+    },
+    {
+      "key": "testcase.versionDetail.section.steps",
+      "value": "테스트 스텝"
+    },
+    {
+      "key": "testcase.versionDetail.section.version",
+      "value": "버전 정보"
+    },
+    {
+      "key": "testcase.versionDetail.field.name",
+      "value": "이름:"
+    },
+    {
+      "key": "testcase.versionDetail.field.description",
+      "value": "설명:"
+    },
+    {
+      "key": "testcase.versionDetail.field.preCondition",
+      "value": "사전 조건:"
+    },
+    {
+      "key": "testcase.versionDetail.field.expectedResults",
+      "value": "예상 결과:"
+    },
+    {
+      "key": "testcase.versionDetail.field.priority",
+      "value": "우선순위:"
+    },
+    {
+      "key": "testcase.versionDetail.field.versionNumber",
+      "value": "버전 번호:"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeType",
+      "value": "변경 유형:"
+    },
+    {
+      "key": "testcase.versionDetail.field.changeSummary",
+      "value": "변경 요약:"
+    },
+    {
+      "key": "testcase.versionDetail.field.creator",
+      "value": "생성자:"
+    },
+    {
+      "key": "testcase.versionDetail.field.createdAt",
+      "value": "생성 시간:"
+    },
+    {
+      "key": "testcase.versionDetail.field.none",
+      "value": "없음"
+    },
+    {
+      "key": "testcase.versionDetail.step.number",
+      "value": "단계"
+    },
+    {
+      "key": "testcase.versionDetail.step.expectedResult",
+      "value": "예상 결과:"
+    },
+    {
+      "key": "testcase.versionDetail.button.close",
+      "value": "닫기"
+    },
+    {
+      "key": "testcase.version.status.current",
+      "value": "최신 버전"
+    },
+    {
+      "key": "testcase.version.status.outdated",
+      "value": "이전 버전"
+    },
+    {
+      "key": "testcase.version.status.draft",
+      "value": "임시 저장"
+    },
+    {
+      "key": "testcase.version.status.none",
+      "value": "버전 없음"
+    },
+    {
+      "key": "testcase.version.tooltip.current",
+      "value": "현재 최신 버전입니다"
+    },
+    {
+      "key": "testcase.version.tooltip.outdated",
+      "value": "더 새로운 버전이 있습니다"
+    },
+    {
+      "key": "testcase.version.tooltip.draft",
+      "value": "임시 저장된 버전입니다"
+    },
+    {
+      "key": "testcase.version.tooltip.none",
+      "value": "버전이 생성되지 않았습니다"
+    },
+    {
+      "key": "testcase.version.menu.history",
+      "value": "버전 히스토리"
+    },
+    {
+      "key": "testcase.version.menu.createNew",
+      "value": "새 버전 생성"
+    },
+    {
+      "key": "testcase.version.menu.restore",
+      "value": "이 버전으로 복원"
+    },
+    {
+      "key": "testcase.version.menu.restoreDescription",
+      "value": "현재 버전으로 설정"
+    },
+    {
+      "key": "testcase.version.noChanges",
+      "value": "변경 내용 없음"
+    },
+    {
+      "key": "testResult.export.pdf.title",
+      "value": "테스트 결과 리포트"
+    },
+    {
+      "key": "testResult.export.pdf.summary.plan",
+      "value": "Plan"
+    },
+    {
+      "key": "testResult.export.pdf.summary.execution",
+      "value": "실행명"
+    },
+    {
+      "key": "testcase.bulkOps.dialog.selectedCount",
+      "value": "선택된 항목: {count}개"
+    },
+    {
+      "key": "testcase.bulkOps.dialog.moreItems",
+      "value": "외 {count}개"
+    },
+    {
+      "key": "testcase.bulkOps.operation.label",
+      "value": "작업 유형"
+    },
+    {
+      "key": "testcase.bulkOps.operation.update",
+      "value": "속성 일괄 수정"
+    },
+    {
+      "key": "testcase.bulkOps.operation.copy",
+      "value": "복사"
+    },
+    {
+      "key": "testcase.bulkOps.operation.move",
+      "value": "이동"
+    },
+    {
+      "key": "testcase.bulkOps.operation.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testcase.bulkOps.description.update",
+      "value": "선택된 테스트케이스들의 속성을 일괄 수정합니다."
+    },
+    {
+      "key": "testcase.bulkOps.description.delete",
+      "value": "선택된 테스트케이스들을 완전히 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "testcase.bulkOps.description.move",
+      "value": "선택된 테스트케이스들을 다른 프로젝트 또는 폴더로 이동합니다."
+    },
+    {
+      "key": "testcase.bulkOps.description.copy",
+      "value": "선택된 테스트케이스들을 다른 프로젝트 또는 폴더에 복사합니다."
+    },
+    {
+      "key": "testcase.bulkOps.field.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testcase.bulkOps.field.type",
+      "value": "유형"
+    },
+    {
+      "key": "testcase.bulkOps.field.description",
+      "value": "설명 (기존 내용에 추가)"
+    },
+    {
+      "key": "testcase.bulkOps.field.targetProject",
+      "value": "대상 프로젝트"
+    },
+    {
+      "key": "testcase.bulkOps.field.targetFolder",
+      "value": "대상 폴더 (선택사항)"
+    },
+    {
+      "key": "testcase.bulkOps.field.rootFolder",
+      "value": "루트 폴더"
+    },
+    {
+      "key": "testcase.bulkOps.option.noChange",
+      "value": "변경하지 않음"
+    },
+    {
+      "key": "testcase.bulkOps.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "testcase.bulkOps.priority.medium",
+      "value": "보통"
+    },
+    {
+      "key": "testcase.bulkOps.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "testcase.bulkOps.type.testcase",
+      "value": "테스트케이스"
+    },
+    {
+      "key": "testcase.bulkOps.type.folder",
+      "value": "폴더"
+    },
+    {
+      "key": "testcase.bulkOps.placeholder.description",
+      "value": "이 내용이 기존 설명에 추가됩니다..."
+    },
+    {
+      "key": "testcase.bulkOps.error.selectOperation",
+      "value": "작업 유형을 선택해주세요."
+    },
+    {
+      "key": "testcase.bulkOps.error.selectProject",
+      "value": "대상 프로젝트를 선택해주세요."
+    },
+    {
+      "key": "testcase.bulkOps.error.confirmDelete",
+      "value": "삭제 확인을 체크해주세요."
+    },
+    {
+      "key": "testcase.bulkOps.error.unknownOperation",
+      "value": "알 수 없는 작업 유형입니다."
+    },
+    {
+      "key": "testcase.bulkOps.error.executionFailed",
+      "value": "작업 실행 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.bulkOps.confirm.deleteMessage",
+      "value": "선택된 테스트케이스들을 완전히 삭제할 것을 확인합니다."
+    },
+    {
+      "key": "testcase.bulkOps.status.processing",
+      "value": "처리 중..."
+    },
+    {
+      "key": "testcase.bulkOps.button.execute",
+      "value": "실행"
+    },
+    {
+      "key": "testcase.spreadsheet.button.insertAbove",
+      "value": "위에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.button.insertBelow",
+      "value": "아래에 추가"
+    },
+    {
+      "key": "testcase.spreadsheet.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testcase.spreadsheet.column.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testcase.spreadsheet.column.tags",
+      "value": "태그"
+    },
+    {
+      "key": "testcase.inputMode.title",
+      "value": "입력 모드 선택"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.title",
+      "value": "사용법"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.expand",
+      "value": "펼치기"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.collapse",
+      "value": "접기"
+    },
+    {
+      "key": "testcase.spreadsheet.usage.basicUsage",
+      "value": "Excel과 같이 셀을 클릭하여 직접 편집하세요. Tab/Enter로 다음 셀로 이동, Ctrl+C/V로 복사/붙여넣기가 가능합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.folderFunction",
+      "value": "폴더 기능: \"폴더 추가\" 버튼을 클릭하거나 이름 셀에 \"📁 폴더명\" 형태로 입력하면 폴더가 생성됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.usage.stepManagement",
+      "value": "스텝 관리: ⚙️ 버튼을 클릭하여 스텝 수를 조정할 수 있습니다 (최대 10개)."
+    },
+    {
+      "key": "profile.tabs.apiToken",
+      "value": "API 토큰"
+    },
+    {
+      "key": "profile.apiToken.title",
+      "value": "서비스 API 토큰"
+    },
+    {
+      "key": "profile.apiToken.description1",
+      "value": "서비스 API 토큰은 외부 시스템(예: Jira Forge 앱)에서 이 서비스에 접근할 때 사용합니다."
+    },
+    {
+      "key": "profile.apiToken.description2",
+      "value": "토큰은 발급 시 한 번만 표시되므로 안전한 곳에 보관하세요."
+    },
+    {
+      "key": "profile.apiToken.description3",
+      "value": "사용자당 최대 10개까지 발급 가능합니다."
+    },
+    {
+      "key": "profile.apiToken.new.title",
+      "value": "새 API 토큰 발급"
+    },
+    {
+      "key": "profile.apiToken.new.label",
+      "value": "토큰 이름"
+    },
+    {
+      "key": "profile.apiToken.new.placeholder",
+      "value": "예: Jira Integration, CI/CD Pipeline"
+    },
+    {
+      "key": "profile.apiToken.new.button",
+      "value": "발급"
+    },
+    {
+      "key": "profile.apiToken.list.title",
+      "value": "내 API 토큰 목록"
+    },
+    {
+      "key": "profile.apiToken.list.refresh",
+      "value": "목록 새로고침"
+    },
+    {
+      "key": "profile.apiToken.list.empty",
+      "value": "발급된 API 토큰이 없습니다."
+    },
+    {
+      "key": "profile.apiToken.table.name",
+      "value": "이름"
+    },
+    {
+      "key": "profile.apiToken.table.key",
+      "value": "키 (발급 시 1회만 표시)"
+    },
+    {
+      "key": "profile.apiToken.table.status",
+      "value": "상태"
+    },
+    {
+      "key": "profile.apiToken.table.expiry",
+      "value": "만료일"
+    },
+    {
+      "key": "profile.apiToken.table.created",
+      "value": "생성일"
+    },
+    {
+      "key": "profile.apiToken.table.actions",
+      "value": "관리"
+    },
+    {
+      "key": "profile.apiToken.status.active",
+      "value": "활성"
+    },
+    {
+      "key": "profile.apiToken.status.inactive",
+      "value": "비활성"
+    },
+    {
+      "key": "profile.apiToken.status.expired",
+      "value": "만료됨"
+    },
+    {
+      "key": "profile.apiToken.tooltip.delete",
+      "value": "삭제(비활성화)"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.title",
+      "value": "API 토큰 발급 완료"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.warning",
+      "value": "이 토큰은 지금만 확인할 수 있습니다. 창을 닫으면 토큰 전체를 다시 볼 수 없으니 안전한 곳에 저장해 주세요."
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.name",
+      "value": "토큰 이름: {name}"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.expiry",
+      "value": "만료일: {date}"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.tokenLabel",
+      "value": "발급된 토큰:"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copyTooltip",
+      "value": "클립보드에 복사"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copiedTooltip",
+      "value": "복사됨!"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copyButton",
+      "value": "토큰 전체 복사"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.copySuccess",
+      "value": "복사 완료!"
+    },
+    {
+      "key": "profile.apiToken.dialog.revealed.close",
+      "value": "확인 (닫기)"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.warning",
+      "value": "삭제한 토큰은 즉시 사용이 중단됩니다."
+    },
+    {
+      "key": "testcase.spreadsheet.footer.stepInfo",
+      "value": "* 현재 {maxSteps}개 스텝으로 설정되어 있습니다. 최대 10개 스텝까지 확장 가능합니다."
+    },
+    {
+      "key": "testcase.spreadsheet.export.pdf.title",
+      "value": "PDF 내보내기(상세)"
+    },
+    {
+      "key": "testcase.spreadsheet.export.pdf.description",
+      "value": "테스트결과 입력 화면 형식 (.pdf)"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.confirm",
+      "value": "{name} 토큰을 비활성화하시겠습니까?"
+    },
+    {
+      "key": "profile.apiToken.dialog.delete.button",
+      "value": "삭제"
+    },
+    {
+      "key": "profile.apiToken.message.loadFailed",
+      "value": "API 키 목록을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "profile.apiToken.message.nameRequired",
+      "value": "키 이름을 입력하세요."
+    },
+    {
+      "key": "profile.apiToken.message.generateFailed",
+      "value": "API 키 발급에 실패했습니다."
+    },
+    {
+      "key": "profile.apiToken.message.generateError",
+      "value": "API 키 발급 중 오류가 발생했습니다."
+    },
+    {
+      "key": "profile.apiToken.message.deleteSuccess",
+      "value": "API 키가 비활성화되었습니다."
+    },
+    {
+      "key": "profile.apiToken.message.deleteFailed",
+      "value": "삭제에 실패했습니다."
+    },
+    {
+      "key": "profile.apiToken.message.deleteError",
+      "value": "API 키 삭제 중 오류가 발생했습니다."
+    },
+    {
+      "key": "testcase.notes.copy",
+      "value": "노트 복사"
+    },
+    {
+      "key": "testcase.notes.copy_message",
+      "value": "노트가 클립보드에 복사되었습니다."
+    },
+    {
+      "key": "testcase.markdown.bold",
+      "value": "굵게"
+    },
+    {
+      "key": "testcase.markdown.italic",
+      "value": "기울임"
+    },
+    {
+      "key": "testcase.markdown.code",
+      "value": "코드"
+    },
+    {
+      "key": "testcase.markdown.heading",
+      "value": "제목"
+    },
+    {
+      "key": "testcase.markdown.quote",
+      "value": "인용"
+    },
+    {
+      "key": "testcase.markdown.bulletList",
+      "value": "목록"
+    },
+    {
+      "key": "testcase.markdown.orderedList",
+      "value": "번호 목록"
+    },
+    {
+      "key": "testcase.markdown.taskList",
+      "value": "체크리스트"
+    },
+    {
+      "key": "testcase.markdown.table",
+      "value": "표 넣기"
+    },
+    {
+      "key": "testcase.tree.selectedCount",
+      "value": "선택"
+    },
+    {
+      "key": "testcase.notes.edit",
+      "value": "비고 수정"
+    },
+    {
+      "key": "testcase.notes.viewOnly",
+      "value": "보기 모드"
+    },
+    {
+      "key": "testcase.notes.fullscreen",
+      "value": "전체화면"
+    },
+    {
+      "key": "testcase.notes.exitFullscreen",
+      "value": "전체화면 나가기"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.label",
+      "value": "출력 방향"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.portrait",
+      "value": "세로 (Portrait)"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.landscape",
+      "value": "가로 (Landscape)"
+    },
+    {
+      "key": "testcase.io.title",
+      "value": "테스트케이스 Import / Export"
+    },
+    {
+      "key": "testcase.io.tab.import",
+      "value": "📥 가져오기 (Import)"
+    },
+    {
+      "key": "testcase.io.tab.export",
+      "value": "📤 내보내기 (Export)"
+    },
+    {
+      "key": "testcase.io.import.format.label",
+      "value": "1. 형식 선택"
+    },
+    {
+      "key": "testcase.io.import.sample.label",
+      "value": "2. 샘플 파일"
+    },
+    {
+      "key": "testcase.io.import.sample.download",
+      "value": "{filename} 다운로드"
+    },
+    {
+      "key": "testcase.io.import.sample.desc",
+      "value": "샘플을 참고하여 데이터를 입력한 후 업로드하세요"
+    },
+    {
+      "key": "testcase.io.import.upload.label",
+      "value": "3. 파일 업로드"
+    },
+    {
+      "key": "testcase.io.import.dropzone.prompt",
+      "value": "파일을 여기에 드래그하거나 클릭하여 선택"
+    },
+    {
+      "key": "testcase.io.import.dropzone.accept",
+      "value": "지원 형식: {formats}"
+    },
+    {
+      "key": "testcase.io.import.validation.label",
+      "value": "4. 데이터 검증"
+    },
+    {
+      "key": "testcase.io.import.validation.button",
+      "value": "🔍 검증하기"
+    },
+    {
+      "key": "testcase.io.import.validation.status",
+      "value": "검증 중..."
+    },
+    {
+      "key": "testcase.io.import.success",
+      "value": "✅ Import 완료: {count}개 테스트케이스가 추가되었습니다."
+    },
+    {
+      "key": "testcase.io.status.importing",
+      "value": "가져오는 중..."
+    },
+    {
+      "key": "testcase.io.button.import",
+      "value": "가져오기 실행"
+    },
+    {
+      "key": "testcase.io.button.import.count",
+      "value": "가져오기 실행 ({count}개)"
+    },
+    {
+      "key": "testcase.io.button.reimport",
+      "value": "다시 가져오기"
+    },
+    {
+      "key": "testcase.io.export.format.label",
+      "value": "1. 내보내기 형식 선택"
+    },
+    {
+      "key": "testcase.io.export.success.google",
+      "value": "Google Sheets에 내보내기 완료!"
+    },
+    {
+      "key": "testcase.io.export.success.file",
+      "value": "파일 다운로드가 시작되었습니다."
+    },
+    {
+      "key": "testcase.io.export.tip",
+      "value": "💡 내보낸 파일은 다시 Import 가능한 형식으로 생성됩니다. (라운드트립 호환)"
+    },
+    {
+      "key": "testcase.io.status.exporting",
+      "value": "내보내는 중..."
+    },
+    {
+      "key": "testcase.io.button.export",
+      "value": "내보내기"
+    },
+    {
+      "key": "testcase.io.google.connect.label",
+      "value": "2. Google Sheets 연결"
+    },
+    {
+      "key": "testcase.io.google.url.label",
+      "value": "Google Sheets URL 또는 ID"
+    },
+    {
+      "key": "testcase.io.google.url.placeholder",
+      "value": "https://docs.google.com/spreadsheets/d/..."
+    },
+    {
+      "key": "testcase.io.google.sheet.label",
+      "value": "시트 이름"
+    },
+    {
+      "key": "testcase.io.export.format.csv",
+      "value": "CSV (가져오기 가능)"
+    },
+    {
+      "key": "testcase.io.export.format.excel",
+      "value": "Excel (가져오기 가능)"
+    },
+    {
+      "key": "testcase.io.export.format.json",
+      "value": "JSON (가져오기 가능)"
+    },
+    {
+      "key": "testcase.io.validation.totalRows",
+      "value": "총 {count}행"
+    },
+    {
+      "key": "testcase.io.validation.validRows",
+      "value": "✅ 유효 {count}행"
+    },
+    {
+      "key": "testcase.io.validation.invalidRows",
+      "value": "❌ 오류 {count}행"
+    },
+    {
+      "key": "testcase.io.validation.errorList",
+      "value": "오류 목록"
+    },
+    {
+      "key": "testcase.io.validation.preview",
+      "value": "미리보기 (최대 20행)"
+    },
+    {
+      "key": "testcase.io.validation.errorMessage",
+      "value": "오류 메시지"
+    },
+    {
+      "key": "testcase.io.validation.steps",
+      "value": "스텝"
+    },
+    {
+      "key": "testcase.tree.parentFolder",
+      "value": "상위 폴더"
+    },
+    {
+      "key": "common.excel",
+      "value": "Excel (.xlsx)"
+    },
+    {
+      "key": "common.googleSheets",
+      "value": "Google Sheets"
+    },
+    {
+      "key": "common.field",
+      "value": "필드"
+    },
+    {
+      "key": "common.value",
+      "value": "값"
+    },
+    {
+      "key": "common.emptyValue",
+      "value": "빈 값"
+    },
+    {
+      "key": "common.spreadsheet.row",
+      "value": "행"
+    },
+    {
+      "key": "common.settings",
+      "value": "설정으로 이동"
+    },
+    {
+      "key": "testExecution.error.alreadyCompleted",
+      "value": "이미 완료된 테스트 실행입니다. 결과를 입력하거나 수정할 수 없습니다."
+    }
+  ]
+}

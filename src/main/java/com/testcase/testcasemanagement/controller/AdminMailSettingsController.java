@@ -13,13 +13,14 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.security.Principal;
-import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/admin/mail-settings")
@@ -58,7 +59,7 @@ public class AdminMailSettingsController {
                     examples = @ExampleObject(value = "{\"message\": \"관리자 권한이 필요합니다.\"}")))
       })
   @GetMapping
-  public ResponseEntity<?> getMailSettings() {
+  public ResponseEntity<MailSettingsDto> getMailSettings() {
     log.info("메일 설정 조회 요청");
 
     Optional<MailSettingsDto> settings = mailSettingsService.getCurrentSettings();
@@ -89,7 +90,7 @@ public class AdminMailSettingsController {
                     examples = @ExampleObject(value = "{\"message\": \"Gmail 주소만 지원됩니다.\"}")))
       })
   @PostMapping
-  public ResponseEntity<?> saveMailSettings(
+  public ResponseEntity<MailSettingsResult> saveMailSettings(
       @Parameter(description = "메일 설정 정보", required = true) @Valid @RequestBody
           MailSettingsDto mailSettingsDto,
       Principal principal) {
@@ -100,16 +101,12 @@ public class AdminMailSettingsController {
       MailSettingsDto savedSettings =
           mailSettingsService.saveSettings(mailSettingsDto, principal.getName());
 
-      return ResponseEntity.ok(
-          Map.of("message", "메일 설정이 성공적으로 저장되었습니다.", "settings", savedSettings));
+      return ResponseEntity.ok(new MailSettingsResult("메일 설정이 성공적으로 저장되었습니다.", savedSettings));
 
     } catch (IllegalArgumentException e) {
       log.warn("메일 설정 저장 실패 - 검증 오류: {}", e.getMessage());
-      return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-    } catch (Exception e) {
-      log.error("메일 설정 저장 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("message", "An error occurred while saving mail settings."));
+      // 검증 실패다. 전역 처리기에 IllegalArgumentException 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -120,7 +117,7 @@ public class AdminMailSettingsController {
         @ApiResponse(responseCode = "400", description = "잘못된 요청 데이터")
       })
   @PutMapping
-  public ResponseEntity<?> updateMailSettings(
+  public ResponseEntity<MailSettingsResult> updateMailSettings(
       @Valid @RequestBody MailSettingsDto mailSettingsDto, Principal principal) {
 
     try {
@@ -129,16 +126,12 @@ public class AdminMailSettingsController {
       MailSettingsDto updatedSettings =
           mailSettingsService.updateSettings(mailSettingsDto, principal.getName());
 
-      return ResponseEntity.ok(
-          Map.of("message", "메일 설정이 성공적으로 업데이트되었습니다.", "settings", updatedSettings));
+      return ResponseEntity.ok(new MailSettingsResult("메일 설정이 성공적으로 업데이트되었습니다.", updatedSettings));
 
     } catch (IllegalArgumentException e) {
       log.warn("메일 설정 업데이트 실패 - 검증 오류: {}", e.getMessage());
-      return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-    } catch (Exception e) {
-      log.error("메일 설정 업데이트 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("message", "An error occurred while updating mail settings."));
+      // 검증 실패다. 전역 처리기에 IllegalArgumentException 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -150,7 +143,7 @@ public class AdminMailSettingsController {
         @ApiResponse(responseCode = "500", description = "메일 발송 실패")
       })
   @PostMapping("/test")
-  public ResponseEntity<?> testMailSettings(
+  public ResponseEntity<TestMailResult> testMailSettings(
       @Parameter(description = "테스트 메일 수신자", required = true) @RequestParam String testRecipient,
       Principal principal) {
 
@@ -159,66 +152,57 @@ public class AdminMailSettingsController {
 
       mailSettingsService.testMailSettings(testRecipient, principal.getName());
 
-      return ResponseEntity.ok(
-          Map.of("message", "테스트 메일이 성공적으로 발송되었습니다.", "recipient", testRecipient));
+      return ResponseEntity.ok(new TestMailResult("테스트 메일이 성공적으로 발송되었습니다.", testRecipient));
 
     } catch (org.springframework.mail.MailAuthenticationException e) {
       log.error("메일 테스트 발송 인증 실패", e);
-      return ResponseEntity.badRequest()
-          .body(
-              Map.of(
-                  "message",
-                  "Mail server authentication failed. (Authentication failed)\n\n"
-                      + "Cause: Gmail requires a 16-character 'app password' instead of the regular"
-                      + " password.\n"
-                      + "Action: Refer to the Gmail setup guide and check your app password"
-                      + " again."));
+      // 외부 SMTP 인증 실패다. 관리자가 앱 비밀번호를 고칠 수 있게 400 과 안내 문구를 지킨다.
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST,
+          "Mail server authentication failed. (Authentication failed)\n\n"
+              + "Cause: Gmail requires a 16-character 'app password' instead of the regular"
+              + " password.\n"
+              + "Action: Refer to the Gmail setup guide and check your app password"
+              + " again.");
     } catch (IllegalStateException e) {
+      // 메일 설정이 없거나 꺼져 있는 상태다. 전역 처리기에 처리기가 없어 400 을 여기서 지킨다.
       log.warn("메일 테스트 발송 상태 오류: {}", e.getMessage());
-      return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     } catch (Exception e) {
+      // 외부 SMTP 발송 실패를 흡수한다. 관리자가 설정을 고칠 수 있도록 원인을 문구에 그대로 싣는다.
       log.error("메일 테스트 발송 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(
-              Map.of(
-                  "message", "An error occurred while sending the test mail: " + e.getMessage()));
+      throw new ResponseStatusException(
+          HttpStatus.INTERNAL_SERVER_ERROR,
+          "An error occurred while sending the test mail: " + e.getMessage());
     }
   }
 
   @Operation(summary = "메일 기능 비활성화", description = "메일 기능을 비활성화합니다.")
   @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "메일 기능 비활성화 성공")})
   @PostMapping("/disable")
-  public ResponseEntity<?> disableMailSettings(Principal principal) {
-    try {
-      log.info("메일 설정 비활성화 요청 - 사용자: {}", principal.getName());
+  public ResponseEntity<MessageResult> disableMailSettings(Principal principal) {
+    log.info("메일 설정 비활성화 요청 - 사용자: {}", principal.getName());
 
-      boolean success = mailSettingsService.disableMailSettings(principal.getName());
+    boolean success = mailSettingsService.disableMailSettings(principal.getName());
 
-      if (success) {
-        return ResponseEntity.ok(Map.of("message", "메일 기능이 성공적으로 비활성화되었습니다."));
-      } else {
-        return ResponseEntity.badRequest()
-            .body(Map.of("message", "There are no mail settings to disable."));
-      }
-
-    } catch (Exception e) {
-      log.error("메일 설정 비활성화 실패", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("message", "An error occurred while disabling mail settings."));
+    if (success) {
+      return ResponseEntity.ok(new MessageResult("메일 기능이 성공적으로 비활성화되었습니다."));
     }
+    throw new ResponseStatusException(
+        HttpStatus.BAD_REQUEST, "There are no mail settings to disable.");
   }
 
   @Operation(summary = "Gmail 설정 가이드 조회", description = "Gmail 앱 비밀번호 설정 방법에 대한 가이드를 제공합니다.")
   @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "설정 가이드 조회 성공")})
   @GetMapping("/guide")
-  public ResponseEntity<?> getGmailGuide() {
+  public ResponseEntity<GmailGuide> getGmailGuide() {
     return ResponseEntity.ok(
-        Map.of(
-            "title", "Gmail 앱 비밀번호 설정 가이드",
-            "steps", getGmailSetupSteps(),
-            "requirements", getGmailRequirements(),
-            "troubleshooting", getTroubleshootingTips(),
-            "warnings", getSecurityWarnings()));
+        new GmailGuide(
+            "Gmail 앱 비밀번호 설정 가이드",
+            getGmailSetupSteps(),
+            getGmailRequirements(),
+            getTroubleshootingTips(),
+            getSecurityWarnings()));
   }
 
   /** 기본 메일 설정 반환 */
@@ -281,4 +265,21 @@ public class AdminMailSettingsController {
       "정기적으로 보안 설정을 검토하세요"
     };
   }
+
+  /** 저장·업데이트 응답. 필드 이름은 기존 Map 키와 같다. */
+  public record MailSettingsResult(String message, MailSettingsDto settings) {}
+
+  /** 테스트 메일 발송 응답. */
+  public record TestMailResult(String message, String recipient) {}
+
+  /** 메시지만 담는 응답. */
+  public record MessageResult(String message) {}
+
+  /** Gmail 설정 가이드 응답. */
+  public record GmailGuide(
+      String title,
+      String[] steps,
+      String[] requirements,
+      String[] troubleshooting,
+      String[] warnings) {}
 }

@@ -21,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /** ICT-209: 테스트 결과 편집 컨트롤러 테스트 결과 편집 기능을 위한 REST API 엔드포인트 */
 @Tag(name = "Test Result - Editing", description = "테스트 결과 수정 API")
@@ -53,10 +54,7 @@ public class TestResultEditController {
       return ResponseEntity.status(HttpStatus.CREATED).body(edit);
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for creating edit: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to create edit", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -78,10 +76,7 @@ public class TestResultEditController {
       return ResponseEntity.ok(edit);
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for updating edit: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to update edit: {}", editId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -104,10 +99,7 @@ public class TestResultEditController {
       return ResponseEntity.ok(edit);
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for edit approval: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to process edit approval: {}", editId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -131,10 +123,7 @@ public class TestResultEditController {
       }
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for applying edit: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to apply edit: {}", editId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -154,10 +143,7 @@ public class TestResultEditController {
       return ResponseEntity.ok(edit);
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for reverting edit: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to revert edit: {}", editId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -177,10 +163,7 @@ public class TestResultEditController {
       return ResponseEntity.noContent().build();
     } catch (IllegalArgumentException e) {
       log.warn("Invalid request for deleting edit: {}", e.getMessage());
-      return ResponseEntity.badRequest().build();
-    } catch (Exception e) {
-      log.error("Failed to delete edit: {}", editId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
@@ -209,29 +192,23 @@ public class TestResultEditController {
         testExecutionId,
         page);
 
-    try {
-      TestResultEditDto.EditFilterDto filter =
-          TestResultEditDto.EditFilterDto.builder()
-              .projectId(projectId)
-              .testExecutionId(testExecutionId)
-              .editedByUserId(editedByUserId)
-              .editStatus(editStatus != null ? TestResultEdit.EditStatus.valueOf(editStatus) : null)
-              .activeOnly(activeOnly)
-              .fromDate(fromDate != null ? LocalDateTime.parse(fromDate) : null)
-              .toDate(toDate != null ? LocalDateTime.parse(toDate) : null)
-              .page(page)
-              .size(size)
-              .sortBy(sortBy)
-              .sortDirection(sortDirection)
-              .build();
+    TestResultEditDto.EditFilterDto filter =
+        TestResultEditDto.EditFilterDto.builder()
+            .projectId(projectId)
+            .testExecutionId(testExecutionId)
+            .editedByUserId(editedByUserId)
+            .editStatus(editStatus != null ? TestResultEdit.EditStatus.valueOf(editStatus) : null)
+            .activeOnly(activeOnly)
+            .fromDate(fromDate != null ? LocalDateTime.parse(fromDate) : null)
+            .toDate(toDate != null ? LocalDateTime.parse(toDate) : null)
+            .page(page)
+            .size(size)
+            .sortBy(sortBy)
+            .sortDirection(sortDirection)
+            .build();
 
-      Page<TestResultEditDto> edits = editService.getEdits(filter);
-      return ResponseEntity.ok(edits);
-
-    } catch (Exception e) {
-      log.error("Failed to get edits", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    Page<TestResultEditDto> edits = editService.getEdits(filter);
+    return ResponseEntity.ok(edits);
   }
 
   /** 특정 테스트 결과의 편집 이력 조회 */
@@ -242,13 +219,8 @@ public class TestResultEditController {
 
     log.debug("Getting edit history for test result: {}", testResultId);
 
-    try {
-      List<TestResultEditDto> history = editService.getEditHistory(testResultId);
-      return ResponseEntity.ok(history);
-    } catch (Exception e) {
-      log.error("Failed to get edit history for test result: {}", testResultId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    List<TestResultEditDto> history = editService.getEditHistory(testResultId);
+    return ResponseEntity.ok(history);
   }
 
   /** 특정 테스트 결과의 활성 편집본 조회 */
@@ -259,17 +231,12 @@ public class TestResultEditController {
 
     log.debug("Getting active edit for test result: {}", testResultId);
 
-    try {
-      Optional<TestResultEditDto> activeEdit = editService.getActiveEdit(testResultId);
+    Optional<TestResultEditDto> activeEdit = editService.getActiveEdit(testResultId);
 
-      if (activeEdit.isPresent()) {
-        return ResponseEntity.ok(activeEdit.get());
-      } else {
-        return ResponseEntity.notFound().build();
-      }
-    } catch (Exception e) {
-      log.error("Failed to get active edit for test result: {}", testResultId, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    if (activeEdit.isPresent()) {
+      return ResponseEntity.ok(activeEdit.get());
+    } else {
+      return ResponseEntity.notFound().build();
     }
   }
 
@@ -281,15 +248,10 @@ public class TestResultEditController {
 
     log.debug("Getting edit statistics for user: {}", authentication.getName());
 
-    try {
-      String userId = getCurrentUserId(authentication);
-      TestResultEditDto.EditStatisticsDto statistics = editService.getEditStatistics(userId);
+    String userId = getCurrentUserId(authentication);
+    TestResultEditDto.EditStatisticsDto statistics = editService.getEditStatistics(userId);
 
-      return ResponseEntity.ok(statistics);
-    } catch (Exception e) {
-      log.error("Failed to get edit statistics", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    return ResponseEntity.ok(statistics);
   }
 
   /** 승인 대기 중인 편집본 목록 조회 (관리자/승인권한자용) */
@@ -304,38 +266,32 @@ public class TestResultEditController {
 
     log.debug("Getting pending approvals for user: {}", authentication.getName());
 
-    try {
-      String currentUserId = getCurrentUserId(authentication);
+    String currentUserId = getCurrentUserId(authentication);
 
-      TestResultEditDto.EditFilterDto filter =
-          TestResultEditDto.EditFilterDto.builder()
-              .editStatus(TestResultEdit.EditStatus.PENDING)
-              .page(page)
-              .size(size)
-              .sortBy("createdAt")
-              .sortDirection("ASC")
-              .build();
+    TestResultEditDto.EditFilterDto filter =
+        TestResultEditDto.EditFilterDto.builder()
+            .editStatus(TestResultEdit.EditStatus.PENDING)
+            .page(page)
+            .size(size)
+            .sortBy("createdAt")
+            .sortDirection("ASC")
+            .build();
 
-      Page<TestResultEditDto> pendingEdits = editService.getEdits(filter);
+    Page<TestResultEditDto> pendingEdits = editService.getEdits(filter);
 
-      // 자신의 편집본은 제외 (자가 승인 방지).
-      // 주의: Page.map은 원소 변환이라 제거가 안 된다. 기존 map(→null)은 본인 편집본을 null 원소로 남겨
-      //   (1) 자가 승인 방지가 무효화되고 (2) 직렬화/소비 시 NPE를 유발했다.
-      //   content를 필터링해 새 Page로 재구성한다. (정확한 total 반영은 서비스 쿼리단 필터가 P1 과제)
-      List<TestResultEditDto> visibleEdits =
-          pendingEdits.getContent().stream()
-              .filter(edit -> !currentUserId.equals(edit.getEditedByUserId()))
-              .collect(java.util.stream.Collectors.toList());
-      Page<TestResultEditDto> filteredEdits =
-          new org.springframework.data.domain.PageImpl<>(
-              visibleEdits, pendingEdits.getPageable(), pendingEdits.getTotalElements());
+    // 자신의 편집본은 제외 (자가 승인 방지).
+    // 주의: Page.map은 원소 변환이라 제거가 안 된다. 기존 map(→null)은 본인 편집본을 null 원소로 남겨
+    //   (1) 자가 승인 방지가 무효화되고 (2) 직렬화/소비 시 NPE를 유발했다.
+    //   content를 필터링해 새 Page로 재구성한다. (정확한 total 반영은 서비스 쿼리단 필터가 P1 과제)
+    List<TestResultEditDto> visibleEdits =
+        pendingEdits.getContent().stream()
+            .filter(edit -> !currentUserId.equals(edit.getEditedByUserId()))
+            .collect(java.util.stream.Collectors.toList());
+    Page<TestResultEditDto> filteredEdits =
+        new org.springframework.data.domain.PageImpl<>(
+            visibleEdits, pendingEdits.getPageable(), pendingEdits.getTotalElements());
 
-      return ResponseEntity.ok(filteredEdits);
-
-    } catch (Exception e) {
-      log.error("Failed to get pending approvals", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    return ResponseEntity.ok(filteredEdits);
   }
 
   /** 사용자별 편집본 목록 조회 */
@@ -349,60 +305,52 @@ public class TestResultEditController {
 
     log.debug("Getting my edits for user: {}", authentication.getName());
 
-    try {
-      String userId = getCurrentUserId(authentication);
+    String userId = getCurrentUserId(authentication);
 
-      TestResultEditDto.EditFilterDto filter =
-          TestResultEditDto.EditFilterDto.builder()
-              .editedByUserId(userId)
-              .editStatus(editStatus != null ? TestResultEdit.EditStatus.valueOf(editStatus) : null)
-              .page(page)
-              .size(size)
-              .sortBy("createdAt")
-              .sortDirection("DESC")
-              .build();
+    TestResultEditDto.EditFilterDto filter =
+        TestResultEditDto.EditFilterDto.builder()
+            .editedByUserId(userId)
+            .editStatus(editStatus != null ? TestResultEdit.EditStatus.valueOf(editStatus) : null)
+            .page(page)
+            .size(size)
+            .sortBy("createdAt")
+            .sortDirection("DESC")
+            .build();
 
-      Page<TestResultEditDto> myEdits = editService.getEdits(filter);
-      return ResponseEntity.ok(myEdits);
-
-    } catch (Exception e) {
-      log.error("Failed to get my edits", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    Page<TestResultEditDto> myEdits = editService.getEdits(filter);
+    return ResponseEntity.ok(myEdits);
   }
 
   /** 편집 상태 정보 조회 (프론트엔드 UI용) */
   @Operation(summary = "편집 상태 정보 조회", description = "편집 상태 코드 및 권한 정보를 조회합니다.")
   @GetMapping("/status-info")
-  public ResponseEntity<Map<String, Object>> getEditStatusInfo() {
+  public ResponseEntity<EditStatusInfo> getEditStatusInfo() {
 
-    try {
-      Map<String, Object> statusInfo =
-          Map.of(
-              "editStatuses", Arrays.asList(TestResultEdit.EditStatus.values()),
-              "editStatusDescriptions",
-                  Map.of(
-                      "DRAFT", "임시저장 - 편집 중인 상태",
-                      "PENDING", "승인 대기 - 검토 요청됨",
-                      "APPROVED", "승인됨 - 적용 가능",
-                      "APPLIED", "적용됨 - 현재 활성",
-                      "REJECTED", "거부됨 - 수정 필요",
-                      "REVERTED", "되돌림 - 이전 상태로 복원"),
-              "permissions",
-                  Map.of(
-                      "canCreate", true,
-                      "canEdit", "작성자만 가능 (DRAFT 상태)",
-                      "canApprove", "다른 사용자의 편집본만 승인 가능",
-                      "canApply", "승인된 편집본만 적용 가능",
-                      "canRevert", "적용된 편집본만 되돌리기 가능",
-                      "canDelete", "작성자만 가능 (DRAFT 상태)"));
+    EditStatusInfo statusInfo =
+        new EditStatusInfo(
+            Arrays.asList(TestResultEdit.EditStatus.values()),
+            Map.of(
+                "DRAFT",
+                "임시저장 - 편집 중인 상태",
+                "PENDING",
+                "승인 대기 - 검토 요청됨",
+                "APPROVED",
+                "승인됨 - 적용 가능",
+                "APPLIED",
+                "적용됨 - 현재 활성",
+                "REJECTED",
+                "거부됨 - 수정 필요",
+                "REVERTED",
+                "되돌림 - 이전 상태로 복원"),
+            Map.of(
+                "canCreate", true,
+                "canEdit", "작성자만 가능 (DRAFT 상태)",
+                "canApprove", "다른 사용자의 편집본만 승인 가능",
+                "canApply", "승인된 편집본만 적용 가능",
+                "canRevert", "적용된 편집본만 되돌리기 가능",
+                "canDelete", "작성자만 가능 (DRAFT 상태)"));
 
-      return ResponseEntity.ok(statusInfo);
-
-    } catch (Exception e) {
-      log.error("Failed to get edit status info", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-    }
+    return ResponseEntity.ok(statusInfo);
   }
 
   /** 인증 정보에서 사용자 ID 추출 */
@@ -411,4 +359,10 @@ public class TestResultEditController {
     // 현재는 사용자명을 ID로 사용 (임시)
     return authentication.getName();
   }
+
+  /** 편집 상태 안내 응답. 필드 이름은 원래 Map 키와 같다(ICT-520). */
+  public record EditStatusInfo(
+      List<TestResultEdit.EditStatus> editStatuses,
+      Map<String, String> editStatusDescriptions,
+      Map<String, Object> permissions) {}
 }

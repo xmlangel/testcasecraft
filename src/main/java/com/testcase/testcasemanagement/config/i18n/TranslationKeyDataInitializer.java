@@ -1,6 +1,8 @@
 // src/main/java/com/testcase/testcasemanagement/config/i18n/TranslationKeyDataInitializer.java
 package com.testcase.testcasemanagement.config.i18n;
 
+import com.testcase.testcasemanagement.util.ExportLabels;
+import com.testcase.testcasemanagement.util.JiraCommentLabels;
 import com.testcase.testcasemanagement.config.i18n.keys.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -14,32 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class TranslationKeyDataInitializer {
 
-  private final AuthKeysInitializer authKeysInitializer;
-  private final CommonKeysInitializer commonKeysInitializer;
-  private final DashboardKeysInitializer dashboardKeysInitializer;
-  private final OrganizationKeysInitializer organizationKeysInitializer;
-  private final ProjectKeysInitializer projectKeysInitializer;
-  private final TestCaseKeysInitializer testCaseKeysInitializer;
-  private final TestExecutionKeysInitializer testExecutionKeysInitializer;
-  private final TestPlanKeysInitializer testPlanKeysInitializer;
-  private final TestResultKeysInitializer testResultKeysInitializer;
-  private final UserManagementKeysInitializer userManagementKeysInitializer;
-  private final MailKeysInitializer mailKeysInitializer;
-  private final RAGKeysInitializer ragKeysInitializer;
-  private final AttachmentKeysInitializer attachmentKeysInitializer;
-  private final SchedulerKeysInitializer schedulerKeysInitializer;
-  private final ExploratorySessionKeysInitializer exploratorySessionKeysInitializer;
+  /** ICT-519: 번역 시드 JSON(classpath:i18n/seed/) 적재기. */
+  private final I18nSeedFileLoader seedFiles;
 
-  // 리팩토링된 번역 키 초기화 클래스들 (TranslationKeysInitializer 분리)
-  private final TranslationManagementKeysInitializer translationManagementKeysInitializer;
-  private final JiraIntegrationKeysInitializer jiraIntegrationKeysInitializer;
-  private final ExtendedUIKeysInitializer extendedUIKeysInitializer;
-  private final GoogleKeysInitializer googleKeysInitializer;
-
-  // 2026-06-06 i18n 전수 감사 누락분
-  private final I18nGapKeysInitializer i18nGapKeysInitializer;
-  // 2026-06-06 하드코딩 한국어 t() 래핑 신설 키
-  private final I18nHardcodedKeysInitializer i18nHardcodedKeysInitializer;
+  // 아래는 저장소를 직접 쓰는 옛 형태라 JSON 으로 옮기지 않았다(ICT-519 범위 밖).
   // 2026-06-09 즐겨찾기/개인 북마크 기능
   private final BookmarkKeysInitializer bookmarkKeysInitializer;
   private final ProjectSettingsKeysInitializer projectSettingsKeysInitializer;
@@ -70,32 +50,37 @@ public class TranslationKeyDataInitializer {
   public void initialize() {
     log.info("번역 키 데이터 초기화 중...");
 
-    step("authKeysInitializer", authKeysInitializer::initialize);
-    step("commonKeysInitializer", commonKeysInitializer::initialize);
-    step("dashboardKeysInitializer", dashboardKeysInitializer::initialize);
-    step("organizationKeysInitializer", organizationKeysInitializer::initialize);
-    step("projectKeysInitializer", projectKeysInitializer::initialize);
-    step("testCaseKeysInitializer", testCaseKeysInitializer::initialize);
-    step("testExecutionKeysInitializer", testExecutionKeysInitializer::initialize);
-    step("testPlanKeysInitializer", testPlanKeysInitializer::initialize);
-    step("testResultKeysInitializer", testResultKeysInitializer::initialize);
-    step("userManagementKeysInitializer", userManagementKeysInitializer::initialize);
-    step("mailKeysInitializer", mailKeysInitializer::initialize);
-    step("ragKeysInitializer", ragKeysInitializer::initialize);
-    step("attachmentKeysInitializer", attachmentKeysInitializer::initialize);
-    step("schedulerKeysInitializer", schedulerKeysInitializer::initialize);
-    step("exploratorySessionKeysInitializer", exploratorySessionKeysInitializer::initialize);
+    step("authKeysInitializer", () -> seedFiles.keys("auth"));
+    step("commonKeysInitializer", () -> seedFiles.keys("common"));
+    step("dashboardKeysInitializer", () -> seedFiles.keys("dashboard"));
+    step("organizationKeysInitializer", () -> seedFiles.keys("organization"));
+    step("projectKeysInitializer", () -> seedFiles.keys("project"));
+    step("testCaseKeysInitializer", () -> seedFiles.keys("test-case"));
+    step("testExecutionKeysInitializer", () -> seedFiles.keys("test-execution"));
+    step("testPlanKeysInitializer", () -> seedFiles.keys("test-plan"));
+    step("testResultKeysInitializer", () -> {
+          seedFiles.keys("test-result");
+          seedFiles.labelTableKeys(ExportLabels.TABLE, "testResult");
+        });
+    step("userManagementKeysInitializer", () -> seedFiles.keys("user-management"));
+    step("mailKeysInitializer", () -> seedFiles.keys("mail"));
+    step("ragKeysInitializer", () -> seedFiles.keys("rag"));
+    step("attachmentKeysInitializer", () -> seedFiles.keys("attachment"));
+    step("schedulerKeysInitializer", () -> seedFiles.keys("scheduler"));
+    step("exploratorySessionKeysInitializer", () -> seedFiles.keys("exploratory-session"));
 
-    // 리팩토링된 번역 키 초기화 (기존 TranslationKeysInitializer 대체)
-    step("translationManagementKeysInitializer", translationManagementKeysInitializer::initialize);
-    step("jiraIntegrationKeysInitializer", jiraIntegrationKeysInitializer::initialize);
-    step("extendedUIKeysInitializer", extendedUIKeysInitializer::initialize);
-    step("googleKeysInitializer", googleKeysInitializer::initialize);
+    step("translationManagementKeysInitializer", () -> seedFiles.keys("translation-management"));
+    step("jiraIntegrationKeysInitializer", () -> {
+          seedFiles.keys("jira-integration");
+          seedFiles.labelTableKeys(JiraCommentLabels.TABLE, "jira");
+        });
+    step("extendedUIKeysInitializer", () -> seedFiles.keys("extended-ui"));
+    step("googleKeysInitializer", () -> seedFiles.keys("google"));
 
     // 2026-06-06 i18n 전수 감사 누락분 (481건)
-    step("i18nGapKeysInitializer", i18nGapKeysInitializer::initialize);
+    step("i18nGapKeysInitializer", () -> seedFiles.keys("i18n-gap"));
     // 2026-06-06 하드코딩 래핑 신설 키 (712건)
-    step("i18nHardcodedKeysInitializer", i18nHardcodedKeysInitializer::initialize);
+    step("i18nHardcodedKeysInitializer", () -> seedFiles.keys("i18n-hardcoded"));
 
     // 2026-06-09 즐겨찾기/개인 북마크 기능
     step("bookmarkKeysInitializer", bookmarkKeysInitializer::initialize);

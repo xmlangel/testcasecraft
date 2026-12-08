@@ -1,6 +1,7 @@
 // src/main/java/com/testcase/testcasemanagement/controller/UserManagementController.java
 package com.testcase.testcasemanagement.controller;
 
+import com.testcase.testcasemanagement.dto.EmailVerificationDto;
 import com.testcase.testcasemanagement.dto.UserDto;
 import com.testcase.testcasemanagement.service.EmailVerificationService;
 import com.testcase.testcasemanagement.service.UserManagementService;
@@ -14,7 +15,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -23,6 +23,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * 사용자 관리 API 컨트롤러 (관리자용)
@@ -1019,37 +1020,29 @@ public class UserManagementController {
         @ApiResponse(responseCode = "404", description = "사용자를 찾을 수 없음")
       })
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> sendVerificationEmail(
+  public ResponseEntity<EmailVerificationDto.CommonResponse> sendVerificationEmail(
       @Parameter(description = "인증 이메일을 보낼 사용자 ID", required = true) @PathVariable String userId,
       Authentication authentication,
       jakarta.servlet.http.HttpServletRequest request) {
 
     log.info("Admin {} sending verification email to user: {}", authentication.getName(), userId);
 
-    try {
-      UserDto.Response userDto = userManagementService.getUserById(userId);
-      if (userDto == null) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-            .body(Map.of("message", "User not found."));
-      }
+    UserDto.Response userDto = userManagementService.getUserById(userId);
+    if (userDto == null) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
+    }
 
-      // Extract base URL from request
-      String baseUrl =
-          request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
+    // Extract base URL from request
+    String baseUrl =
+        request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
 
-      var result =
-          emailVerificationService.createVerificationToken(userId, userDto.getEmail(), baseUrl);
+    var result =
+        emailVerificationService.createVerificationToken(userId, userDto.getEmail(), baseUrl);
 
-      if (result.isSuccess()) {
-        return ResponseEntity.ok(result);
-      } else {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
-      }
-
-    } catch (Exception e) {
-      log.error("Failed to send verification email", e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(Map.of("message", "An error occurred while sending the email."));
+    if (result.isSuccess()) {
+      return ResponseEntity.ok(result);
+    } else {
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
     }
   }
 }

@@ -1,8 +1,8 @@
 // src/main/java/com/testcase/testcasemanagement/controller/AuditLogController.java
 package com.testcase.testcasemanagement.controller;
 
+import com.testcase.testcasemanagement.audit.AuditLogQueryService;
 import com.testcase.testcasemanagement.model.AuditLog;
-import com.testcase.testcasemanagement.repository.AuditLogRepository;
 import com.testcase.testcasemanagement.security.GroupSecurityService;
 import com.testcase.testcasemanagement.security.OrganizationSecurityService;
 import com.testcase.testcasemanagement.security.ProjectSecurityService;
@@ -14,9 +14,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /** 감사 로그 조회 컨트롤러 Spring Security @PreAuthorize를 통한 메서드 레벨 보안 적용 */
 @Tag(name = "Admin - Audit Log", description = "감사 로그 API")
@@ -25,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "*")
 public class AuditLogController {
 
-  @Autowired private AuditLogRepository auditLogRepository;
+  @Autowired private AuditLogQueryService auditLogQueryService;
 
   @Autowired private OrganizationSecurityService organizationSecurityService;
 
@@ -42,7 +44,7 @@ public class AuditLogController {
   public ResponseEntity<List<AuditLog>> getRecentLogs(
       @RequestParam(defaultValue = "50") int limit) {
     Pageable pageable = PageRequest.of(0, Math.min(limit, 1000));
-    List<AuditLog> logs = auditLogRepository.findRecentLogs(pageable);
+    List<AuditLog> logs = auditLogQueryService.findRecentLogs(pageable);
     return ResponseEntity.ok(logs);
   }
 
@@ -66,7 +68,8 @@ public class AuditLogController {
     }
 
     Pageable pageable = PageRequest.of(0, Math.min(limit, 1000));
-    List<AuditLog> logs = auditLogRepository.findRecentLogsByEntity(entityType, entityId, pageable);
+    List<AuditLog> logs =
+        auditLogQueryService.findRecentLogsByEntity(entityType, entityId, pageable);
     return ResponseEntity.ok(logs);
   }
 
@@ -78,7 +81,7 @@ public class AuditLogController {
   public ResponseEntity<List<AuditLog>> getOrganizationLogs(
       @PathVariable String organizationId, @RequestParam(defaultValue = "50") int limit) {
 
-    List<AuditLog> logs = auditLogRepository.findOrganizationLogs(organizationId);
+    List<AuditLog> logs = auditLogQueryService.findOrganizationLogs(organizationId);
 
     // 결과 제한
     if (logs.size() > limit) {
@@ -95,7 +98,7 @@ public class AuditLogController {
   public ResponseEntity<List<AuditLog>> getProjectLogs(
       @PathVariable String projectId, @RequestParam(defaultValue = "50") int limit) {
 
-    List<AuditLog> logs = auditLogRepository.findProjectLogs(projectId);
+    List<AuditLog> logs = auditLogQueryService.findProjectLogs(projectId);
 
     // 결과 제한
     if (logs.size() > limit) {
@@ -112,7 +115,7 @@ public class AuditLogController {
   public ResponseEntity<List<AuditLog>> getGroupLogs(
       @PathVariable String groupId, @RequestParam(defaultValue = "50") int limit) {
 
-    List<AuditLog> logs = auditLogRepository.findGroupLogs(groupId);
+    List<AuditLog> logs = auditLogQueryService.findGroupLogs(groupId);
 
     // 결과 제한
     if (logs.size() > limit) {
@@ -135,7 +138,7 @@ public class AuditLogController {
     }
 
     Pageable pageable = PageRequest.of(0, Math.min(limit, 1000));
-    List<AuditLog> logs = auditLogRepository.findRecentLogsByUser(currentUserId, pageable);
+    List<AuditLog> logs = auditLogQueryService.findRecentLogsByUser(currentUserId, pageable);
     return ResponseEntity.ok(logs);
   }
 
@@ -147,7 +150,7 @@ public class AuditLogController {
       @PathVariable String userId, @RequestParam(defaultValue = "50") int limit) {
 
     Pageable pageable = PageRequest.of(0, Math.min(limit, 1000));
-    List<AuditLog> logs = auditLogRepository.findRecentLogsByUser(userId, pageable);
+    List<AuditLog> logs = auditLogQueryService.findRecentLogsByUser(userId, pageable);
     return ResponseEntity.ok(logs);
   }
 
@@ -156,7 +159,7 @@ public class AuditLogController {
   @GetMapping("/statistics/actions")
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<List<Object[]>> getActionStatistics() {
-    List<Object[]> statistics = auditLogRepository.getActionStatistics();
+    List<Object[]> statistics = auditLogQueryService.getActionStatistics();
     return ResponseEntity.ok(statistics);
   }
 
@@ -165,7 +168,7 @@ public class AuditLogController {
   @GetMapping("/statistics/entity-types")
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<List<Object[]>> getEntityTypeStatistics() {
-    List<Object[]> statistics = auditLogRepository.getEntityTypeStatistics();
+    List<Object[]> statistics = auditLogQueryService.getEntityTypeStatistics();
     return ResponseEntity.ok(statistics);
   }
 
@@ -174,7 +177,7 @@ public class AuditLogController {
   @GetMapping("/statistics/user-activities")
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<List<Object[]>> getUserActivityStatistics() {
-    List<Object[]> statistics = auditLogRepository.getUserActivityStatistics();
+    List<Object[]> statistics = auditLogQueryService.getUserActivityStatistics();
     return ResponseEntity.ok(statistics);
   }
 
@@ -185,7 +188,7 @@ public class AuditLogController {
   public ResponseEntity<List<AuditLog>> searchLogs(
       @RequestParam String keyword, @RequestParam(defaultValue = "100") int limit) {
 
-    List<AuditLog> logs = auditLogRepository.searchByKeyword(keyword);
+    List<AuditLog> logs = auditLogQueryService.searchByKeyword(keyword);
 
     // 결과 제한
     if (logs.size() > limit) {
@@ -208,7 +211,7 @@ public class AuditLogController {
       LocalDateTime start = LocalDateTime.parse(startDate);
       LocalDateTime end = LocalDateTime.parse(endDate);
 
-      List<AuditLog> logs = auditLogRepository.findByTimestampBetween(start, end);
+      List<AuditLog> logs = auditLogQueryService.findByTimestampBetween(start, end);
 
       // 결과 제한
       if (logs.size() > limit) {
@@ -217,7 +220,8 @@ public class AuditLogController {
 
       return ResponseEntity.ok(logs);
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body(null);
+      // 날짜 형식이 잘못되면 400 을 돌려 왔다. 상태 코드를 지키고 빈 본문 대신 ErrorResponse 형식으로 알린다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid date range.");
     }
   }
 

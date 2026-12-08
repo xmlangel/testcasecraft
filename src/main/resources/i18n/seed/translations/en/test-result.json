@@ -1,0 +1,1043 @@
+{
+  "language": "en",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "testResult.mainPage.title",
+      "value": "Test Results"
+    },
+    {
+      "key": "testResult.mainPage.description",
+      "value": "Analyze and manage all test results of the project in an integrated way."
+    },
+    {
+      "key": "testResult.tab.statistics",
+      "value": "Statistics"
+    },
+    {
+      "key": "testResult.tab.statisticsFull",
+      "value": "Statistics Dashboard"
+    },
+    {
+      "key": "testResult.tab.statisticsDescription",
+      "value": "Visualize Pass/Fail/NotRun/Blocked result distribution at a glance"
+    },
+    {
+      "key": "testResult.tab.table",
+      "value": "Table"
+    },
+    {
+      "key": "testResult.tab.tableFull",
+      "value": "Detailed Table"
+    },
+    {
+      "key": "testResult.tab.tableDescription",
+      "value": "View all test results in detailed table format"
+    },
+    {
+      "key": "testResult.form.title",
+      "value": "Enter Test Result"
+    },
+    {
+      "key": "testResult.form.testResult",
+      "value": "Test Result"
+    },
+    {
+      "key": "testResult.form.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testResult.form.testSteps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testResult.form.expectedResult",
+      "value": "Expected Result"
+    },
+    {
+      "key": "testResult.form.postCondition",
+      "value": "Post Condition"
+    },
+    {
+      "key": "testResult.form.automationStatus",
+      "value": "Automation Status"
+    },
+    {
+      "key": "testResult.form.automated",
+      "value": "Automated"
+    },
+    {
+      "key": "testResult.form.manual",
+      "value": "Manual"
+    },
+    {
+      "key": "testResult.form.executionType",
+      "value": "Execution Type"
+    },
+    {
+      "key": "testResult.form.tags",
+      "value": "Tags"
+    },
+    {
+      "key": "testResult.form.testTechnique",
+      "value": "Test Technique"
+    },
+    {
+      "key": "testResult.form.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testResult.form.notesPlaceholder",
+      "value": "Notes ({length}/10,000)"
+    },
+    {
+      "key": "testResult.form.notesHelp",
+      "value": "Please record any special findings or additional information from the test process."
+    },
+    {
+      "key": "testResult.form.notesLimitWarning",
+      "value": "{remaining} characters remaining"
+    },
+    {
+      "key": "testResult.form.notesLimitError",
+      "value": "Exceeded 10,000 characters. Please attach long content as a file."
+    },
+    {
+      "key": "testResult.form.notesFileRecommendation",
+      "value": "For long content, file attachment is recommended."
+    },
+    {
+      "key": "testResult.form.mode.text",
+      "value": "Text"
+    },
+    {
+      "key": "testResult.badge.latest",
+      "value": "Latest Result"
+    },
+    {
+      "key": "testResult.badge.latestShort",
+      "value": "LATEST"
+    },
+    {
+      "key": "testResult.statistics.latestSuccessRate",
+      "value": "Latest Success Rate"
+    },
+    {
+      "key": "testResult.statistics.totalCaseCount",
+      "value": "Total Case Count"
+    },
+    {
+      "key": "testResult.statistics.totalExecutionCount",
+      "value": "Total Execution Count"
+    },
+    {
+      "key": "testResult.pieChart.totalCaseCount",
+      "value": "Total TestCase Count"
+    },
+    {
+      "key": "testResult.pieChart.totalExecutionCount",
+      "value": "Total Execution Count"
+    },
+    {
+      "key": "testResult.filteredCases.failTitle",
+      "value": "Failed Test Cases"
+    },
+    {
+      "key": "testResult.filteredCases.notRunTitle",
+      "value": "Not Run Test Cases"
+    },
+    {
+      "key": "testResult.filteredCases.goToResult",
+      "value": "View Detailed Result"
+    },
+    {
+      "key": "testResult.filteredCases.goToExecution",
+      "value": "Go to Execution"
+    },
+    {
+      "key": "testResult.filteredCases.goToExecutionList",
+      "value": "Go to Execution List"
+    },
+    {
+      "key": "testResult.form.mode.markdown",
+      "value": "Markdown"
+    },
+    {
+      "key": "testResult.form.fileAttachment",
+      "value": "File Attachment"
+    },
+    {
+      "key": "testResult.form.fileSelect",
+      "value": "Select Files"
+    },
+    {
+      "key": "testResult.form.fileUploading",
+      "value": "Uploading..."
+    },
+    {
+      "key": "testResult.form.jiraIntegration",
+      "value": "JIRA Issue Integration"
+    },
+    {
+      "key": "testResult.form.jiraComment",
+      "value": "JIRA Comment"
+    },
+    {
+      "key": "testResult.jira.connectionCheckFailed",
+      "value": "JIRA connection check failed:"
+    },
+    {
+      "key": "testResult.jira.detectedIssues",
+      "value": "Detected Issues"
+    },
+    {
+      "key": "testResult.file.sizeError",
+      "value": "File size must be 10MB or less"
+    },
+    {
+      "key": "testResult.file.typeError",
+      "value": "File type not allowed"
+    },
+    {
+      "key": "testResult.file.saveToViewAttachments",
+      "value": "Save test result to view attachments."
+    },
+    {
+      "key": "testResult.error.saveFailed",
+      "value": "Failed to save result."
+    },
+    {
+      "key": "testResult.error.testCaseLoadFailed",
+      "value": "Failed to load test case."
+    },
+    {
+      "key": "testResult.error.resultRequired",
+      "value": "Please select a test result."
+    },
+    {
+      "key": "testResult.status.pass",
+      "value": "Pass"
+    },
+    {
+      "key": "testResult.status.fail",
+      "value": "Fail"
+    },
+    {
+      "key": "testResult.status.blocked",
+      "value": "Blocked"
+    },
+    {
+      "key": "testResult.status.notRun",
+      "value": "Not Run"
+    },
+    {
+      "key": "testResult.chart.total",
+      "value": "Total test cases: {total}"
+    },
+    {
+      "key": "testResult.status.pass",
+      "value": "Pass"
+    },
+    {
+      "key": "testResult.status.fail",
+      "value": "Fail"
+    },
+    {
+      "key": "testResult.status.blocked",
+      "value": "Blocked"
+    },
+    {
+      "key": "testResult.status.notRun",
+      "value": "Not Run"
+    },
+    {
+      "key": "testResult.status.skipped",
+      "value": "Skipped"
+    },
+    {
+      "key": "testResult.button.jiraStatusCheck",
+      "value": "Check JIRA Status"
+    },
+    {
+      "key": "testResult.button.column",
+      "value": "Column"
+    },
+    {
+      "key": "testResult.button.order",
+      "value": "Order"
+    },
+    {
+      "key": "testResult.button.export",
+      "value": "Export"
+    },
+    {
+      "key": "testResult.button.viewDetail",
+      "value": "View Details"
+    },
+    {
+      "key": "testResult.button.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testResult.columnMenu.title",
+      "value": "Column Display Settings"
+    },
+    {
+      "key": "testResult.columnMenu.description",
+      "value": "Select columns to display"
+    },
+    {
+      "key": "testResult.columnMenu.showAll",
+      "value": "Show All"
+    },
+    {
+      "key": "testResult.columnMenu.showEssential",
+      "value": "Show Essential Only"
+    },
+    {
+      "key": "testResult.columnMenu.required",
+      "value": "Required Column"
+    },
+    {
+      "key": "testResult.columnMenu.summary",
+      "value": "Displaying {visible}/{total} columns"
+    },
+    {
+      "key": "testResult.columnMenu.tip",
+      "value": "Tip: Test Case and Result are always displayed as required columns"
+    },
+    {
+      "key": "testResult.tooltip.noPreCondition",
+      "value": "No precondition"
+    },
+    {
+      "key": "testResult.tooltip.noPostCondition",
+      "value": "No post-condition"
+    },
+    {
+      "key": "testResult.steps.empty",
+      "value": "No steps"
+    },
+    {
+      "key": "testResult.steps.description",
+      "value": "Description"
+    },
+    {
+      "key": "testResult.steps.title",
+      "value": "Step results"
+    },
+    {
+      "key": "testResult.steps.step",
+      "value": "Step"
+    },
+    {
+      "key": "testResult.steps.result",
+      "value": "Result"
+    },
+    {
+      "key": "testResult.steps.actualResult",
+      "value": "Actual result"
+    },
+    {
+      "key": "testResult.steps.actualResultPlaceholder",
+      "value": "What you observed, or a note"
+    },
+    {
+      "key": "testResult.steps.actualResultTooLong",
+      "value": "Actual result can be up to {max} characters."
+    },
+    {
+      "key": "testResult.steps.passAll",
+      "value": "Pass all steps"
+    },
+    {
+      "key": "testResult.steps.passAllMemoHelp",
+      "value": "What you enter is added to the notes."
+    },
+    {
+      "key": "testResult.steps.passAllConfirm",
+      "value": "Apply Pass"
+    },
+    {
+      "key": "testResult.steps.enteredCount",
+      "value": "{entered}/{total} entered"
+    },
+    {
+      "key": "testResult.column.stepResults",
+      "value": "Step results"
+    },
+    {
+      "key": "testResult.column.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testResult.column.testCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResult.column.result",
+      "value": "Result"
+    },
+    {
+      "key": "testResult.column.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testResult.column.postCondition",
+      "value": "Post Condition"
+    },
+    {
+      "key": "testResult.column.steps",
+      "value": "Step Info"
+    },
+    {
+      "key": "testResult.column.linkedDocuments",
+      "value": "Linked RAG Docs"
+    },
+    {
+      "key": "testResult.column.linkedDocCount",
+      "value": "{count} docs"
+    },
+    {
+      "key": "testResult.column.jiraStatus",
+      "value": "JIRA Status"
+    },
+    {
+      "key": "testResult.chart.percentageView",
+      "value": "Percentage View"
+    },
+    {
+      "key": "testResult.chart.tooltip",
+      "value": "Compare results by test plan or executor."
+    },
+    {
+      "key": "testResult.chart.yAxisCount",
+      "value": "Count"
+    },
+    {
+      "key": "testResult.chart.yAxisPercent",
+      "value": "Percentage (%)"
+    },
+    {
+      "key": "testResult.chart.compareItems",
+      "value": "Total {count} items compared"
+    },
+    {
+      "key": "testResult.chart.loadingData",
+      "value": "Loading chart data..."
+    },
+    {
+      "key": "testResult.chart.noCompareData",
+      "value": "No data to compare."
+    },
+    {
+      "key": "testResult.statistics.title",
+      "value": "Test Result Statistics"
+    },
+    {
+      "key": "testResult.statistics.loading",
+      "value": "Loading..."
+    },
+    {
+      "key": "testResult.statistics.error",
+      "value": "Error: {error}"
+    },
+    {
+      "key": "testResult.statistics.noData",
+      "value": "No data"
+    },
+    {
+      "key": "testResult.statistics.successRate",
+      "value": "Success Rate"
+    },
+    {
+      "key": "testResult.statistics.totalTests",
+      "value": "Total Tests"
+    },
+    {
+      "key": "testResult.pieChart.title",
+      "value": "Test Result Distribution"
+    },
+    {
+      "key": "testResult.pieChart.loading",
+      "value": "Loading chart data..."
+    },
+    {
+      "key": "testResult.pieChart.noData",
+      "value": "No chart data available."
+    },
+    {
+      "key": "testResult.pieChart.count",
+      "value": "Count"
+    },
+    {
+      "key": "testResult.pieChart.percentage",
+      "value": "Percentage"
+    },
+    {
+      "key": "testResult.pieChart.totalTestCases",
+      "value": "Total test cases: {total}"
+    },
+    {
+      "key": "testResult.filter.title",
+      "value": "Statistics Filter"
+    },
+    {
+      "key": "testResult.filter.applied",
+      "value": "{count} applied"
+    },
+    {
+      "key": "testResult.filter.refresh",
+      "value": "Refresh"
+    },
+    {
+      "key": "testResult.filter.refreshTooltip",
+      "value": "Refresh data"
+    },
+    {
+      "key": "testResult.filter.apply",
+      "value": "Apply Filter"
+    },
+    {
+      "key": "testResult.filter.clear",
+      "value": "Clear"
+    },
+    {
+      "key": "testResult.filter.clearTooltip",
+      "value": "Clear all filters"
+    },
+    {
+      "key": "testResult.filter.testPlan",
+      "value": "Test Plan"
+    },
+    {
+      "key": "testResult.filter.allPlans",
+      "value": "All Plans"
+    },
+    {
+      "key": "testResult.filter.testExecution",
+      "value": "Test Execution"
+    },
+    {
+      "key": "testResult.filter.allExecutions",
+      "value": "All Executions"
+    },
+    {
+      "key": "testResult.filter.allView",
+      "value": "All"
+    },
+    {
+      "key": "testResult.filter.errorLoadPlans",
+      "value": "Unable to load test plan list."
+    },
+    {
+      "key": "testResult.filter.period",
+      "value": "Period"
+    },
+    {
+      "key": "testResult.filter.allPeriod",
+      "value": "All Time"
+    },
+    {
+      "key": "testResult.filter.today",
+      "value": "Today"
+    },
+    {
+      "key": "testResult.filter.week",
+      "value": "Last Week"
+    },
+    {
+      "key": "testResult.filter.month",
+      "value": "Last Month"
+    },
+    {
+      "key": "testResult.filter.quarter",
+      "value": "Last 3 Months"
+    },
+    {
+      "key": "testResult.filter.viewType",
+      "value": "View Type"
+    },
+    {
+      "key": "testResult.filter.overviewView",
+      "value": "Overview"
+    },
+    {
+      "key": "testResult.filter.planView",
+      "value": "By Plan"
+    },
+    {
+      "key": "testResult.filter.executorView",
+      "value": "By Executor"
+    },
+    {
+      "key": "testResult.filter.activeFilters",
+      "value": "Active filters:"
+    },
+    {
+      "key": "testResult.filter.planPrefix",
+      "value": "Plan:"
+    },
+    {
+      "key": "testResult.filter.executionPrefix",
+      "value": "Execution:"
+    },
+    {
+      "key": "testResult.filter.periodPrefix",
+      "value": "Period:"
+    },
+    {
+      "key": "testResult.filter.showLatestOnly",
+      "value": "Show Latest Only"
+    },
+    {
+      "key": "testResult.column.folder",
+      "value": "Folder"
+    },
+    {
+      "key": "testResult.column.testCase",
+      "value": "Test Case"
+    },
+    {
+      "key": "testResult.column.result",
+      "value": "Result"
+    },
+    {
+      "key": "testResult.column.preCondition",
+      "value": "Precondition"
+    },
+    {
+      "key": "testResult.column.steps",
+      "value": "Step Information"
+    },
+    {
+      "key": "testResult.column.expectedResults",
+      "value": "Expected Results"
+    },
+    {
+      "key": "testResult.column.executor",
+      "value": "Executor"
+    },
+    {
+      "key": "testResult.column.notes",
+      "value": "Notes"
+    },
+    {
+      "key": "testResult.column.attachments",
+      "value": "Attachments"
+    },
+    {
+      "key": "testResult.column.executedDate",
+      "value": "Executed Date"
+    },
+    {
+      "key": "testResult.column.jiraStatus",
+      "value": "JIRA Status"
+    },
+    {
+      "key": "testResult.button.edit",
+      "value": "Edit"
+    },
+    {
+      "key": "testResult.button.viewDetail",
+      "value": "View Details"
+    },
+    {
+      "key": "testResult.button.viewAttachments",
+      "value": "View Attachments"
+    },
+    {
+      "key": "testResult.button.columnSettings",
+      "value": "Column Settings"
+    },
+    {
+      "key": "testResult.button.changeOrder",
+      "value": "Change Order"
+    },
+    {
+      "key": "testResult.button.reset",
+      "value": "Reset"
+    },
+    {
+      "key": "testResult.button.column",
+      "value": "Column"
+    },
+    {
+      "key": "testResult.button.order",
+      "value": "Order"
+    },
+    {
+      "key": "testResult.button.export",
+      "value": "Export"
+    },
+    {
+      "key": "testResult.tooltip.noPreCondition",
+      "value": "No precondition"
+    },
+    {
+      "key": "testResult.tooltip.noExpectedResults",
+      "value": "No expected results"
+    },
+    {
+      "key": "testResult.tooltip.multipleJiraIds",
+      "value": "Total {count} JIRA IDs"
+    },
+    {
+      "key": "testResult.status.unknown",
+      "value": "Unknown"
+    },
+    {
+      "key": "testResult.status.filtered",
+      "value": "Filtered"
+    },
+    {
+      "key": "testResult.title.detailList",
+      "value": "Test Results Detail List"
+    },
+    {
+      "key": "testResult.count.results",
+      "value": "{count} test results{filtered}"
+    },
+    {
+      "key": "testResult.error.loadFailure",
+      "value": "Unable to load test results"
+    },
+    {
+      "key": "testResult.defaultValue.root",
+      "value": "Root"
+    },
+    {
+      "key": "testResult.defaultValue.unknownTestCase",
+      "value": "Unknown Test Case"
+    },
+    {
+      "key": "testResult.defaultValue.system",
+      "value": "System"
+    },
+    {
+      "key": "testResult.steps.empty",
+      "value": "No steps"
+    },
+    {
+      "key": "testResult.steps.description",
+      "value": "Description"
+    },
+    {
+      "key": "testResult.steps.expectedResult",
+      "value": "Expected Result"
+    },
+    {
+      "key": "testResult.dialog.attachmentsTitle",
+      "value": "Test Result Attachments"
+    },
+    {
+      "key": "testResult.status.pass",
+      "value": "Pass"
+    },
+    {
+      "key": "testResult.status.fail",
+      "value": "Fail"
+    },
+    {
+      "key": "testResult.status.blocked",
+      "value": "Blocked"
+    },
+    {
+      "key": "testResult.status.notRun",
+      "value": "Not Run"
+    },
+    {
+      "key": "testResult.status.skipped",
+      "value": "Skipped"
+    },
+    {
+      "key": "testResult.export.dialog.title",
+      "value": "Export Test Results"
+    },
+    {
+      "key": "testResult.export.section.format",
+      "value": "📄 Select Export Format"
+    },
+    {
+      "key": "testResult.export.section.info",
+      "value": "📋 Export Information"
+    },
+    {
+      "key": "testResult.export.format.excel.title",
+      "value": "Excel (.xlsx)"
+    },
+    {
+      "key": "testResult.export.format.excel.description",
+      "value": "Includes formatting and charts, optimal for business reports"
+    },
+    {
+      "key": "testResult.export.format.excel.feature1",
+      "value": "Statistical charts included"
+    },
+    {
+      "key": "testResult.export.format.excel.feature2",
+      "value": "Formatting preserved"
+    },
+    {
+      "key": "testResult.export.format.excel.feature3",
+      "value": "Filtering enabled"
+    },
+    {
+      "key": "testResult.export.format.excel.alert",
+      "value": "💡 Excel format includes statistical charts and summary sheets separately."
+    },
+    {
+      "key": "testResult.export.format.pdf.title",
+      "value": "PDF (.pdf)"
+    },
+    {
+      "key": "testResult.export.format.pdf.description",
+      "value": "For printing and sharing, fixed layout"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature1",
+      "value": "Print optimized"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature2",
+      "value": "Fixed layout"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature3",
+      "value": "Universal compatibility"
+    },
+    {
+      "key": "testResult.export.format.pdf.alert",
+      "value": "🖨️ PDF is optimized for A4 paper and great for printing."
+    },
+    {
+      "key": "testResult.export.format.csv.title",
+      "value": "CSV (.csv)"
+    },
+    {
+      "key": "testResult.export.format.csv.description",
+      "value": "For data analysis, lightweight file size"
+    },
+    {
+      "key": "testResult.export.format.csv.feature1",
+      "value": "Data analysis optimized"
+    },
+    {
+      "key": "testResult.export.format.csv.feature2",
+      "value": "Lightweight size"
+    },
+    {
+      "key": "testResult.export.format.csv.feature3",
+      "value": "Excellent compatibility"
+    },
+    {
+      "key": "testResult.export.format.csv.alert",
+      "value": "📈 CSV contains data only; open with Excel or Google Sheets."
+    },
+    {
+      "key": "testResult.export.format.html.title",
+      "value": "HTML (.html)"
+    },
+    {
+      "key": "testResult.export.format.html.description",
+      "value": "Web report, keeps current theme · open directly in a browser"
+    },
+    {
+      "key": "testResult.export.format.html.feature1",
+      "value": "Report layout"
+    },
+    {
+      "key": "testResult.export.format.html.feature2",
+      "value": "Light/Dark theme"
+    },
+    {
+      "key": "testResult.export.format.html.feature3",
+      "value": "Single-file sharing"
+    },
+    {
+      "key": "testResult.export.html.footer",
+      "value": "Generated by TestCaseCraft - Professional QA Reporting | Powered by TestCaseCraft"
+    },
+    {
+      "key": "testResult.export.info.totalRows",
+      "value": "📊 Total Data Count:"
+    },
+    {
+      "key": "testResult.export.info.totalRowsValue",
+      "value": "{count} rows"
+    },
+    {
+      "key": "testResult.export.info.columns",
+      "value": "🔍 Visible Columns:"
+    },
+    {
+      "key": "testResult.export.info.columnsValue",
+      "value": "{count} columns"
+    },
+    {
+      "key": "testResult.export.info.columnsList",
+      "value": "📂 Columns to Export:"
+    },
+    {
+      "key": "testResult.export.footer.prefix.label",
+      "value": "Footer Branding (Optional)"
+    },
+    {
+      "key": "testResult.export.footer.prefix.placeholder",
+      "value": "Enter company name, etc. (e.g., TestCaseCraft)"
+    },
+    {
+      "key": "testResult.export.footer.prefix.description",
+      "value": "Enter the branding text to be displayed at the bottom of the report."
+    },
+    {
+      "key": "testResult.export.progress.message",
+      "value": "Generating file... Please wait"
+    },
+    {
+      "key": "testResult.export.button.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testResult.export.button.export",
+      "value": "Export {format}"
+    },
+    {
+      "key": "testResult.export.button.exporting",
+      "value": "Generating..."
+    },
+    {
+      "key": "testResult.export.error.noProject",
+      "value": "No project selected."
+    },
+    {
+      "key": "testResult.export.error.failed",
+      "value": "An error occurred while exporting the file: {message}"
+    },
+    {
+      "key": "testResult.export.error.response",
+      "value": "Export failed: {status} {statusText}"
+    },
+    {
+      "key": "testResult.orderDialog.title",
+      "value": "Change Column Order"
+    },
+    {
+      "key": "testResult.orderDialog.description",
+      "value": "Use the up/down arrow buttons to change the column order"
+    },
+    {
+      "key": "testResult.orderDialog.visible",
+      "value": "Visible"
+    },
+    {
+      "key": "testResult.orderDialog.hidden",
+      "value": "Hidden"
+    },
+    {
+      "key": "testResult.orderDialog.cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "testResult.orderDialog.apply",
+      "value": "Apply Order"
+    },
+    {
+      "key": "testResult.dialog.attachmentsTitle",
+      "value": "Test Result Attachments"
+    },
+    {
+      "key": "testResult.detailReport.searchPlaceholder",
+      "value": "Test case name, folder path, executor, etc."
+    },
+    {
+      "key": "testResult.form.title",
+      "value": "Test Result Input"
+    },
+    {
+      "key": "testResult.pieChart.title",
+      "value": "Test Result Pie Chart"
+    },
+    {
+      "key": "testResult.error.testCaseLoadFailed",
+      "value": "Failed to load test cases"
+    },
+    {
+      "key": "testResult.error.saveFailed",
+      "value": "Save failed"
+    },
+    {
+      "key": "testResult.error.resultRequired",
+      "value": "Test result is required"
+    },
+    {
+      "key": "testResult.pieChart.loading",
+      "value": "Loading chart..."
+    },
+    {
+      "key": "testResult.pieChart.noData",
+      "value": "No chart data"
+    },
+    {
+      "key": "testResult.pieChart.count",
+      "value": "Count"
+    },
+    {
+      "key": "testResult.pieChart.percentage",
+      "value": "Percentage"
+    },
+    {
+      "key": "testResult.pieChart.totalTestCases",
+      "value": "Total Test Cases"
+    },
+    {
+      "key": "testResult.statistics.noData",
+      "value": "No statistics data"
+    },
+    {
+      "key": "testResult.form.preCondition",
+      "value": "Pre-condition"
+    },
+    {
+      "key": "testResult.form.testSteps",
+      "value": "Test Steps"
+    },
+    {
+      "key": "testResult.form.expectedResult",
+      "value": "Expected Result"
+    },
+    {
+      "key": "testResult.form.testResult",
+      "value": "Test Result"
+    },
+    {
+      "key": "testResult.form.notesLimitError",
+      "value": "Notes must be within 10,000 characters"
+    },
+    {
+      "key": "testResult.form.notesHelp",
+      "value": "Enter any special notes or additional information during test execution"
+    },
+    {
+      "key": "testResult.form.fileAttachment",
+      "value": "File Attachment"
+    },
+    {
+      "key": "testResult.form.fileUploading",
+      "value": "Uploading file..."
+    },
+    {
+      "key": "testResult.form.fileSelect",
+      "value": "Select File"
+    },
+    {
+      "key": "testResult.form.jiraIntegration",
+      "value": "JIRA Integration"
+    },
+    {
+      "key": "testResult.form.jiraComment",
+      "value": "JIRA Comment"
+    }
+  ]
+}

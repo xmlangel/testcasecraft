@@ -8,9 +8,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @Tag(name = "Google Config", description = "사용자별 Google 서비스 계정 설정 API")
 @RestController
@@ -22,10 +24,10 @@ public class GoogleConfigController {
 
   @Operation(summary = "내 Google 설정 조회")
   @GetMapping("/my")
-  public ResponseEntity<?> getMyConfig(Authentication authentication) {
+  public ResponseEntity<GoogleConfig> getMyConfig(Authentication authentication) {
     if (authentication == null) {
       log.warn("인증 정보가 없습니다.");
-      return ResponseEntity.status(401).body(Map.of("message", "Authentication required."));
+      throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required.");
     }
 
     String userId = authentication.getName();
@@ -50,38 +52,35 @@ public class GoogleConfigController {
 
   @Operation(summary = "Google 설정 저장/업데이트")
   @PostMapping
-  public ResponseEntity<?> saveConfig(
-      Authentication authentication, @RequestBody Map<String, String> request) {
+  public ResponseEntity<GoogleConfig> saveConfig(
+      Authentication authentication, @RequestBody Map<String, String> request) throws Exception {
     String userId = authentication.getName();
     String jsonKeyContent = request.get("jsonKeyContent");
 
     if (jsonKeyContent == null || jsonKeyContent.trim().isEmpty()) {
-      return ResponseEntity.badRequest().body(Map.of("message", "JSON key content is required."));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "JSON key content is required.");
     }
 
     try {
       GoogleConfig saved = googleConfigService.saveConfig(userId, jsonKeyContent);
       return ResponseEntity.ok(saved);
     } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-    } catch (Exception e) {
-      log.error("Google 설정 저장 실패: ", e);
-      return ResponseEntity.internalServerError()
-          .body(Map.of("message", "A server error occurred while saving the configuration."));
+      // 서비스 계정 키 JSON 검증 실패다. 전역 처리기에 처리기가 없어 400 과 문구를 여기서 지킨다.
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
     }
   }
 
   @Operation(summary = "Google 설정 삭제 (연동 해제)")
   @DeleteMapping("/my")
-  public ResponseEntity<?> deleteMyConfig(Authentication authentication) {
+  public ResponseEntity<MessageResult> deleteMyConfig(Authentication authentication) {
     String userId = authentication.getName();
     googleConfigService.deleteConfig(userId);
-    return ResponseEntity.ok(Map.of("message", "Google 설정이 삭제되었습니다."));
+    return ResponseEntity.ok(new MessageResult("Google 설정이 삭제되었습니다."));
   }
 
   @Operation(summary = "마지막 사용 Google Sheets 정보 업데이트")
   @PatchMapping("/last-used")
-  public ResponseEntity<?> updateLastUsedSheet(
+  public ResponseEntity<MessageResult> updateLastUsedSheet(
       Authentication authentication, @RequestBody Map<String, String> request) {
     String userId = authentication.getName();
     String type = request.get("type");
@@ -89,15 +88,18 @@ public class GoogleConfigController {
     String sheetName = request.get("sheetName");
 
     if (spreadsheetId == null || spreadsheetId.trim().isEmpty()) {
-      return ResponseEntity.badRequest().body(Map.of("message", "Spreadsheet ID is required."));
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Spreadsheet ID is required.");
     }
 
     if (type == null || (!type.equals("import") && !type.equals("export"))) {
-      return ResponseEntity.badRequest()
-          .body(Map.of("message", "A valid Type (import/export) must be specified."));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "A valid Type (import/export) must be specified.");
     }
 
     googleConfigService.updateLastUsedSheet(userId, type, spreadsheetId, sheetName);
-    return ResponseEntity.ok(Map.of("message", "마지막 사용 정보가 업데이트되었습니다."));
+    return ResponseEntity.ok(new MessageResult("마지막 사용 정보가 업데이트되었습니다."));
   }
+
+  /** 메시지만 담는 응답. 필드 이름은 기존 Map 키와 같다. */
+  public record MessageResult(String message) {}
 }

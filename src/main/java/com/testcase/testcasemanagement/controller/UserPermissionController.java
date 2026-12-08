@@ -6,13 +6,14 @@ import com.testcase.testcasemanagement.model.AuditLog;
 import com.testcase.testcasemanagement.model.OrganizationUser.OrganizationRole;
 import com.testcase.testcasemanagement.model.ProjectUser.ProjectRole;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.CsvPermissionService;
 import com.testcase.testcasemanagement.service.PermissionConflictService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import com.testcase.testcasemanagement.service.UserPermissionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,13 +34,16 @@ import org.springframework.web.multipart.MultipartFile;
 @CrossOrigin(origins = {"${cors.allowed-origins:http://localhost:3000}"})
 public class UserPermissionController {
 
+  private static final org.slf4j.Logger log =
+      org.slf4j.LoggerFactory.getLogger(UserPermissionController.class);
+
   @Autowired private UserPermissionService userPermissionService;
 
   @Autowired private CsvPermissionService csvPermissionService;
 
   @Autowired private PermissionConflictService permissionConflictService;
 
-  @Autowired private UserRepository userRepository;
+  @Autowired private UserAccountService userAccountService;
 
   /** 특정 사용자의 권한 정보 조회 */
   @Operation(summary = "특정 사용자의 권한 정보 조회", description = "특정 사용자가 가진 모든 조직 및 프로젝트 권한을 조회합니다.")
@@ -57,7 +61,7 @@ public class UserPermissionController {
     String username = authentication.getName();
     // username으로 User를 조회하여 userId (UUID) 획득
     User user =
-        userRepository
+        userAccountService
             .findByUsername(username)
             .orElseThrow(() -> new RuntimeException("User not found: " + username));
 
@@ -353,35 +357,28 @@ public class UserPermissionController {
 
   /** 에러 처리 - 권한 부족 */
   @ExceptionHandler(SecurityException.class)
-  public ResponseEntity<Map<String, String>> handleSecurityException(SecurityException e) {
+  public ResponseEntity<ErrorResponse> handleSecurityException(SecurityException e) {
     return ResponseEntity.status(403)
-        .body(Map.of("error", "Insufficient permissions", "message", e.getMessage()));
+        .body(
+            new ErrorResponse(
+                "INSUFFICIENT_PERMISSIONS", e.getMessage(), LocalDateTime.now(), null));
   }
 
   /** CSV 파일 업로드 및 권한 변경 미리보기 */
   @Operation(summary = "CSV 파일 업로드 및 권한 변경 미리보기", description = "CSV 파일로 권한 변경 내용을 업로드하고 검증합니다.")
   @PostMapping("/csv-upload")
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<Map<String, Object>> uploadCsvFile(
-      @RequestParam("file") MultipartFile file) {
-    try {
-      if (file.isEmpty()) {
-        return ResponseEntity.badRequest().body(Map.of("error", "The file is empty."));
-      }
-
-      List<BulkPermissionChangeDto> changes = csvPermissionService.parseCsvFile(file);
-      Map<String, Object> result = csvPermissionService.validateAndProcessCsv(changes);
-
-      return ResponseEntity.ok(result);
-    } catch (IOException e) {
-      return ResponseEntity.status(500)
-          .body(
-              Map.of(
-                  "error",
-                  "An error occurred while processing the file.",
-                  "message",
-                  e.getMessage()));
+  public ResponseEntity<Map<String, Object>> uploadCsvFile(@RequestParam("file") MultipartFile file)
+      throws IOException {
+    if (file.isEmpty()) {
+      // 아래 로컬 RuntimeException 처리기가 400 ErrorResponse 로 내려 준다.
+      throw new IllegalArgumentException("The file is empty.");
     }
+
+    List<BulkPermissionChangeDto> changes = csvPermissionService.parseCsvFile(file);
+    Map<String, Object> result = csvPermissionService.validateAndProcessCsv(changes);
+
+    return ResponseEntity.ok(result);
   }
 
   /** CSV 템플릿 다운로드 */
@@ -416,13 +413,9 @@ public class UserPermissionController {
               "processedCount",
               String.valueOf(validatedChanges.size())));
     } catch (Exception e) {
-      return ResponseEntity.status(500)
-          .body(
-              Map.of(
-                  "error",
-                  "An error occurred while processing the permission changes.",
-                  "message",
-                  e.getMessage()));
+      // 이 컨트롤러의 로컬 RuntimeException 처리기가 400 을 주므로, 지우면 처리 실패가 500 에서 400 으로 바뀐다.
+      // 500 을 지키고 본문만 ErrorResponse 로 맞춘다. 예외 원문은 본문에 싣지 않는다.
+      throw new PermissionChangeFailedException(e);
     }
   }
 
@@ -432,16 +425,35 @@ public class UserPermissionController {
    * 가려짐). 더 구체적인 이 핸들러가 AccessDeniedException(및 하위 AuthorizationDeniedException)을 먼저 잡아 403 을 준다.
    */
   @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
-  public ResponseEntity<Map<String, String>> handleAccessDenied(
+  public ResponseEntity<ErrorResponse> handleAccessDenied(
       org.springframework.security.access.AccessDeniedException e) {
     return ResponseEntity.status(403)
-        .body(Map.of("error", "Access denied", "message", "Access denied."));
+        .body(new ErrorResponse("ACCESS_DENIED", "Access denied.", LocalDateTime.now(), null));
+  }
+
+  /** CSV 기반 권한 변경 실패. 로컬 RuntimeException 처리기보다 먼저 잡혀 500 으로 나간다. */
+  static class PermissionChangeFailedException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    PermissionChangeFailedException(Throwable cause) {
+      super("An error occurred while processing the permission changes.", cause);
+    }
+  }
+
+  @ExceptionHandler(PermissionChangeFailedException.class)
+  public ResponseEntity<ErrorResponse> handlePermissionChangeFailed(
+      PermissionChangeFailedException e) {
+    log.error("CSV 기반 권한 변경 실패", e.getCause());
+    return ResponseEntity.status(500)
+        .body(
+            new ErrorResponse(
+                "PERMISSION_CHANGE_FAILED", e.getMessage(), LocalDateTime.now(), null));
   }
 
   /** 에러 처리 - 일반 런타임 에러 */
   @ExceptionHandler(RuntimeException.class)
-  public ResponseEntity<Map<String, String>> handleRuntimeException(RuntimeException e) {
+  public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException e) {
     return ResponseEntity.status(400)
-        .body(Map.of("error", "Request failed", "message", e.getMessage()));
+        .body(new ErrorResponse("REQUEST_FAILED", e.getMessage(), LocalDateTime.now(), null));
   }
 }

@@ -1,20 +1,20 @@
 package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.dto.TestCaseAttachmentDto;
+import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.TestCaseAttachment;
 import com.testcase.testcasemanagement.model.User;
-import com.testcase.testcasemanagement.repository.UserRepository;
 import com.testcase.testcasemanagement.service.I18nService;
 import com.testcase.testcasemanagement.service.TestCaseFileStorageService;
+import com.testcase.testcasemanagement.service.UserAccountService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
-import java.util.HashMap;
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
@@ -27,6 +27,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 /** ICT-386: 테스트케이스 첨부파일 관리 API 컨트롤러 (i18n 적용) */
 @Slf4j
@@ -37,7 +38,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class TestCaseAttachmentController {
 
   private final TestCaseFileStorageService fileStorageService;
-  private final UserRepository userRepository;
+  private final UserAccountService userAccountService;
   private final I18nService i18nService;
 
   // 기본 언어: 한국어
@@ -56,56 +57,47 @@ public class TestCaseAttachmentController {
         @ApiResponse(responseCode = "413", description = "파일 크기 초과"),
         @ApiResponse(responseCode = "500", description = "서버 오류")
       })
-  public ResponseEntity<?> uploadFile(
+  public ResponseEntity<MessageAttachmentResult> uploadFile(
       @PathVariable String testCaseId,
       @RequestParam("file") MultipartFile file,
       @RequestParam(value = "description", required = false) String description,
       @AuthenticationPrincipal UserDetails userDetails) {
-
-    try {
-      User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
-      if (currentUser == null) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-            .body(
-                createErrorResponse(
-                    i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG)));
-      }
-
-      TestCaseAttachmentDto attachmentDto =
-          fileStorageService.uploadFile(testCaseId, file, currentUser, description);
-
-      log.info(
-          "테스트케이스 파일 업로드 성공: {} by {} (테스트케이스 ID: {})",
-          file.getOriginalFilename(),
-          currentUser.getUsername(),
-          testCaseId);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put(
-          "message", i18nService.getTranslation("attachment.success.upload", DEFAULT_LANG));
-      response.put("attachment", attachmentDto);
-
-      return ResponseEntity.ok(response);
-
-    } catch (IllegalArgumentException e) {
-      log.warn("파일 업로드 검증 실패: {}", e.getMessage());
-      return ResponseEntity.badRequest().body(createErrorResponse(e.getMessage()));
-
-    } catch (IOException e) {
-      log.error("파일 업로드 중 IO 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.upload.io", DEFAULT_LANG)));
-
-    } catch (Exception e) {
-      log.error("파일 업로드 중 예상치 못한 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.upload.general", DEFAULT_LANG)));
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
+    if (currentUser == null) {
+      throw new ResponseStatusException(
+          HttpStatus.UNAUTHORIZED,
+          i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG));
     }
+
+    TestCaseAttachmentDto attachmentDto;
+    try {
+      attachmentDto = fileStorageService.uploadFile(testCaseId, file, currentUser, description);
+    } catch (IllegalArgumentException e) {
+      // 업로드 검증 실패(빈 파일·크기 초과·허용하지 않는 형식). 전역 처리기에는 이 예외 처리기가 없어 500 이
+      // 되므로 원래 상태 코드 400 과 검증 문구를 지키려고 변환한다.
+      log.warn("파일 업로드 검증 실패: {}", e.getMessage());
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+    } catch (IOException e) {
+      // 저장소 IO 오류. 화면(TestCaseAttachments.jsx)이 오류 본문의 message 를 그대로 보여 주므로
+      // 원래 500 과 번역 문구를 유지한다. 전역 500 처리기는 메시지를 숨긴다.
+      log.error("파일 업로드 중 IO 오류: {}", e.getMessage(), e);
+      throw new ResponseStatusException(
+          HttpStatus.INTERNAL_SERVER_ERROR,
+          i18nService.getTranslation("attachment.error.upload.io", DEFAULT_LANG),
+          e);
+    }
+
+    log.info(
+        "테스트케이스 파일 업로드 성공: {} by {} (테스트케이스 ID: {})",
+        file.getOriginalFilename(),
+        currentUser.getUsername(),
+        testCaseId);
+
+    return ResponseEntity.ok(
+        new MessageAttachmentResult(
+            true,
+            i18nService.getTranslation("attachment.success.upload", DEFAULT_LANG),
+            attachmentDto));
   }
 
   /** 전체 첨부파일 목록 조회 (관리자용) */
@@ -120,69 +112,38 @@ public class TestCaseAttachmentController {
         @ApiResponse(responseCode = "401", description = "인증 실패"),
         @ApiResponse(responseCode = "500", description = "서버 오류")
       })
-  public ResponseEntity<?> getAllAttachments(
+  public ResponseEntity<AdminAttachmentListResult> getAllAttachments(
       @Parameter(description = "활성 파일만 조회 (기본값: true)")
           @RequestParam(value = "activeOnly", defaultValue = "true")
           boolean activeOnly,
       @AuthenticationPrincipal UserDetails userDetails) {
+    List<TestCaseAttachmentDto> attachments;
 
-    try {
-      List<TestCaseAttachmentDto> attachments;
-
-      if (activeOnly) {
-        attachments = fileStorageService.getAllActiveAttachments();
-      } else {
-        attachments = fileStorageService.getAllAttachments();
-      }
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("attachments", attachments);
-      response.put("count", attachments.size());
-      response.put("activeOnly", activeOnly);
-
-      log.info(
-          "전체 첨부파일 목록 조회 by {} - 총 {}개 (activeOnly: {})",
-          userDetails.getUsername(),
-          attachments.size(),
-          activeOnly);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      log.error("전체 첨부파일 목록 조회 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.list.failed", DEFAULT_LANG)));
+    if (activeOnly) {
+      attachments = fileStorageService.getAllActiveAttachments();
+    } else {
+      attachments = fileStorageService.getAllAttachments();
     }
+
+    log.info(
+        "전체 첨부파일 목록 조회 by {} - 총 {}개 (activeOnly: {})",
+        userDetails.getUsername(),
+        attachments.size(),
+        activeOnly);
+
+    return ResponseEntity.ok(
+        new AdminAttachmentListResult(true, attachments, attachments.size(), activeOnly));
   }
 
   /** 테스트케이스별 첨부파일 목록 조회 */
   @PreAuthorize("@projectSecurityService.canAccessTestCase(#testCaseId)")
   @GetMapping("/testcase/{testCaseId}")
   @Operation(summary = "첨부파일 목록 조회")
-  public ResponseEntity<?> getAttachmentsByTestCase(
+  public ResponseEntity<AttachmentListResult> getAttachmentsByTestCase(
       @PathVariable String testCaseId, @AuthenticationPrincipal UserDetails userDetails) {
-
-    try {
-      List<TestCaseAttachmentDto> attachments =
-          fileStorageService.getAttachmentsByTestCaseId(testCaseId);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("attachments", attachments);
-      response.put("count", attachments.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      log.error("첨부파일 목록 조회 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.list.failed", DEFAULT_LANG)));
-    }
+    List<TestCaseAttachmentDto> attachments =
+        fileStorageService.getAttachmentsByTestCaseId(testCaseId);
+    return ResponseEntity.ok(new AttachmentListResult(true, attachments, attachments.size()));
   }
 
   /** 파일 다운로드 */
@@ -190,266 +151,185 @@ public class TestCaseAttachmentController {
   @GetMapping("/{attachmentId}/download")
   @Operation(summary = "파일 다운로드")
   public ResponseEntity<Resource> downloadFile(
-      @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
-
+      @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails)
+      throws IOException {
+    TestCaseAttachmentDto attachmentInfo;
+    Resource resource;
     try {
-      TestCaseAttachmentDto attachmentInfo = fileStorageService.getAttachmentInfo(attachmentId);
-      Resource resource = fileStorageService.loadFileAsResource(attachmentId);
-
-      HttpHeaders headers = new HttpHeaders();
-      headers.add(
-          HttpHeaders.CONTENT_DISPOSITION,
-          "attachment; filename=\"" + attachmentInfo.getOriginalFileName() + "\"");
-      headers.add(
-          HttpHeaders.CONTENT_TYPE,
-          attachmentInfo.getMimeType() != null
-              ? attachmentInfo.getMimeType()
-              : MediaType.APPLICATION_OCTET_STREAM_VALUE);
-      headers.add(HttpHeaders.CONTENT_LENGTH, String.valueOf(attachmentInfo.getFileSize()));
-
-      log.info(
-          "테스트케이스 파일 다운로드: {} by {}",
-          attachmentInfo.getOriginalFileName(),
-          userDetails.getUsername());
-
-      return ResponseEntity.ok().headers(headers).body(resource);
-
+      attachmentInfo = fileStorageService.getAttachmentInfo(attachmentId);
+      resource = fileStorageService.loadFileAsResource(attachmentId);
     } catch (IllegalArgumentException e) {
+      // 첨부가 없다. 화면(TestCaseAttachments.jsx)이 404·410 을 "삭제된 첨부" 로 분기하므로 404 를 지킨다.
       log.warn("파일 다운로드 요청 오류: {}", e.getMessage());
-      return ResponseEntity.notFound().build();
-
+      throw new ResourceNotFoundException(
+          i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG));
     } catch (IllegalStateException e) {
       // 이미 삭제된(비활성) 첨부를 가리키는 오래된 목록에서 온 요청 — 서버 오류가 아니다.
       // 스택트레이스 없이 410 으로 답해 클라이언트가 목록을 갱신하도록 한다.
       log.warn("다운로드할 수 없는 첨부파일 요청: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.GONE).build();
-
-    } catch (IOException e) {
-      log.error("파일 다운로드 중 IO 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-
-    } catch (Exception e) {
-      log.error("파일 다운로드 중 예상치 못한 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.GONE, "Attachment is no longer available.");
     }
+
+    HttpHeaders headers = new HttpHeaders();
+    headers.add(
+        HttpHeaders.CONTENT_DISPOSITION,
+        "attachment; filename=\"" + attachmentInfo.getOriginalFileName() + "\"");
+    headers.add(
+        HttpHeaders.CONTENT_TYPE,
+        attachmentInfo.getMimeType() != null
+            ? attachmentInfo.getMimeType()
+            : MediaType.APPLICATION_OCTET_STREAM_VALUE);
+    headers.add(HttpHeaders.CONTENT_LENGTH, String.valueOf(attachmentInfo.getFileSize()));
+
+    log.info(
+        "테스트케이스 파일 다운로드: {} by {}",
+        attachmentInfo.getOriginalFileName(),
+        userDetails.getUsername());
+
+    return ResponseEntity.ok().headers(headers).body(resource);
   }
 
   /** 공개 토큰 기반 파일 다운로드 (이미지 인라인 삽입용) */
   @GetMapping("/public/{attachmentId}")
   @Operation(summary = "공개 토큰으로 파일 다운로드")
   public ResponseEntity<Resource> downloadFileWithToken(
-      @PathVariable String attachmentId, @RequestParam("token") String token) {
-
+      @PathVariable String attachmentId, @RequestParam("token") String token) throws IOException {
+    TestCaseAttachment attachment;
+    Resource resource;
     try {
       // 공개 토큰은 인증 자격이므로 평문으로 로깅하지 않는다
       log.debug("공개 토큰을 이용한 파일 다운로드 시도: attachmentId={}", attachmentId);
-      TestCaseAttachment attachment =
-          fileStorageService.getAttachmentByPublicToken(attachmentId, token);
+      attachment = fileStorageService.getAttachmentByPublicToken(attachmentId, token);
       log.debug(
           "첨부파일 정보 조회 성공: fileName={}, mimeType={}",
           attachment.getOriginalFileName(),
           attachment.getMimeType());
-      Resource resource = fileStorageService.loadFileAsResource(attachment);
-
-      HttpHeaders headers = new HttpHeaders();
-      headers.add(
-          HttpHeaders.CONTENT_DISPOSITION,
-          "inline; filename=\"" + attachment.getOriginalFileName() + "\"");
-      headers.add(
-          HttpHeaders.CONTENT_TYPE,
-          attachment.getMimeType() != null
-              ? attachment.getMimeType()
-              : MediaType.APPLICATION_OCTET_STREAM_VALUE);
-      headers.add(HttpHeaders.CONTENT_LENGTH, String.valueOf(attachment.getFileSize()));
-
-      log.info("공개 토큰을 통한 첨부파일 다운로드: {}", attachment.getOriginalFileName());
-
-      return ResponseEntity.ok().headers(headers).body(resource);
-
+      resource = fileStorageService.loadFileAsResource(attachment);
     } catch (IllegalArgumentException e) {
+      // 첨부가 없거나 토큰이 비었다. 원래 상태 코드 404 를 지킨다.
       log.warn("공개 다운로드 토큰 오류: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-
+      throw new ResourceNotFoundException(
+          i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG));
     } catch (IllegalStateException e) {
+      // 토큰이 맞지 않거나 공개할 수 없는 첨부다. 원래 상태 코드 403 을 지킨다.
       log.error("파일 다운로드 권한 오류 (403 Forbidden): {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-
-    } catch (IOException e) {
-      log.error("공개 다운로드 중 IO 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-
-    } catch (Exception e) {
-      log.error("공개 다운로드 중 예상치 못한 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Download is not permitted.");
     }
+
+    HttpHeaders headers = new HttpHeaders();
+    headers.add(
+        HttpHeaders.CONTENT_DISPOSITION,
+        "inline; filename=\"" + attachment.getOriginalFileName() + "\"");
+    headers.add(
+        HttpHeaders.CONTENT_TYPE,
+        attachment.getMimeType() != null
+            ? attachment.getMimeType()
+            : MediaType.APPLICATION_OCTET_STREAM_VALUE);
+    headers.add(HttpHeaders.CONTENT_LENGTH, String.valueOf(attachment.getFileSize()));
+
+    log.info("공개 토큰을 통한 첨부파일 다운로드: {}", attachment.getOriginalFileName());
+
+    return ResponseEntity.ok().headers(headers).body(resource);
   }
 
   /** 첨부파일 정보 조회 */
   @PreAuthorize("@projectSecurityService.canAccessTestCaseAttachment(#attachmentId)")
   @GetMapping("/{attachmentId}")
   @Operation(summary = "첨부파일 정보 조회")
-  public ResponseEntity<?> getAttachmentInfo(
+  public ResponseEntity<AttachmentResult> getAttachmentInfo(
       @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
-
+    TestCaseAttachmentDto attachmentInfo;
     try {
-      TestCaseAttachmentDto attachmentInfo = fileStorageService.getAttachmentInfo(attachmentId);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("attachment", attachmentInfo);
-
-      return ResponseEntity.ok(response);
-
+      attachmentInfo = fileStorageService.getAttachmentInfo(attachmentId);
     } catch (IllegalArgumentException e) {
+      // 첨부가 없다. 전역 처리기에 이 예외 처리기가 없어 500 이 되므로 원래 404 를 지키려고 변환한다.
       log.warn("첨부파일 정보 조회 오류: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.NOT_FOUND)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG)));
-
-    } catch (Exception e) {
-      log.error("첨부파일 정보 조회 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.info.failed", DEFAULT_LANG)));
+      throw new ResourceNotFoundException(
+          i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG));
     }
+    return ResponseEntity.ok(new AttachmentResult(true, attachmentInfo));
   }
 
   /** 첨부파일 삭제 */
   @PreAuthorize("@projectSecurityService.canEditTestCaseAttachment(#attachmentId)")
   @DeleteMapping("/{attachmentId}")
   @Operation(summary = "첨부파일 삭제")
-  public ResponseEntity<?> deleteAttachment(
+  public ResponseEntity<MessageResult> deleteAttachment(
       @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
+    if (currentUser == null) {
+      throw new ResponseStatusException(
+          HttpStatus.UNAUTHORIZED,
+          i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG));
+    }
 
     try {
-      User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
-      if (currentUser == null) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-            .body(
-                createErrorResponse(
-                    i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG)));
-      }
-
       fileStorageService.deleteAttachment(attachmentId, currentUser);
-
-      log.info("테스트케이스 첨부파일 삭제 완료: {} by {}", attachmentId, currentUser.getUsername());
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put(
-          "message", i18nService.getTranslation("attachment.success.delete", DEFAULT_LANG));
-
-      return ResponseEntity.ok(response);
-
     } catch (IllegalArgumentException e) {
+      // 첨부가 없다. 전역 처리기에 이 예외 처리기가 없어 500 이 되므로 원래 404 를 지키려고 변환한다.
       log.warn("첨부파일 삭제 요청 오류: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.NOT_FOUND)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG)));
-
-    } catch (Exception e) {
-      log.error("첨부파일 삭제 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.delete.failed", DEFAULT_LANG)));
+      throw new ResourceNotFoundException(
+          i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG));
     }
+
+    log.info("테스트케이스 첨부파일 삭제 완료: {} by {}", attachmentId, currentUser.getUsername());
+
+    return ResponseEntity.ok(
+        new MessageResult(
+            true, i18nService.getTranslation("attachment.success.delete", DEFAULT_LANG)));
   }
 
   /** 사용자별 첨부파일 목록 조회 */
   @GetMapping("/user/my")
   @Operation(summary = "내 첨부파일 목록")
-  public ResponseEntity<?> getMyAttachments(@AuthenticationPrincipal UserDetails userDetails) {
-
-    try {
-      User currentUser = userRepository.findByUsername(userDetails.getUsername()).orElse(null);
-      if (currentUser == null) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-            .body(
-                createErrorResponse(
-                    i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG)));
-      }
-
-      List<TestCaseAttachmentDto> attachments =
-          fileStorageService.getAttachmentsByUser(currentUser.getId());
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("attachments", attachments);
-      response.put("count", attachments.size());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      log.error("사용자 첨부파일 목록 조회 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.list.failed", DEFAULT_LANG)));
+  public ResponseEntity<AttachmentListResult> getMyAttachments(
+      @AuthenticationPrincipal UserDetails userDetails) {
+    User currentUser = userAccountService.findByUsername(userDetails.getUsername()).orElse(null);
+    if (currentUser == null) {
+      throw new ResponseStatusException(
+          HttpStatus.UNAUTHORIZED,
+          i18nService.getTranslation("attachment.error.auth.failed", DEFAULT_LANG));
     }
+
+    List<TestCaseAttachmentDto> attachments =
+        fileStorageService.getAttachmentsByUser(currentUser.getId());
+
+    return ResponseEntity.ok(new AttachmentListResult(true, attachments, attachments.size()));
   }
 
   /** 스토리지 정보 조회 (관리자용) */
   @PreAuthorize("hasRole('ADMIN')")
   @GetMapping("/admin/storage-info")
   @Operation(summary = "스토리지 정보 조회")
-  public ResponseEntity<?> getStorageInfo(@AuthenticationPrincipal UserDetails userDetails) {
-
-    try {
-      TestCaseFileStorageService.StorageInfo storageInfo = fileStorageService.getStorageInfo();
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("storageInfo", storageInfo);
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      log.error("스토리지 정보 조회 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.storage.failed", DEFAULT_LANG)));
-    }
+  public ResponseEntity<StorageInfoResult> getStorageInfo(
+      @AuthenticationPrincipal UserDetails userDetails) {
+    TestCaseFileStorageService.StorageInfo storageInfo = fileStorageService.getStorageInfo();
+    return ResponseEntity.ok(new StorageInfoResult(true, storageInfo));
   }
 
   /** 첨부파일 사용 상태 업데이트 (인라인 이미지 추적용) */
   @PreAuthorize("@projectSecurityService.canEditTestCaseAttachment(#attachmentId)")
   @PatchMapping("/{attachmentId}/mark-used")
   @Operation(summary = "첨부파일 사용 상태 업데이트", description = "이미지가 본문에 삽입되었음을 표시합니다.")
-  public ResponseEntity<?> markAttachmentAsUsed(
+  public ResponseEntity<MessageAttachmentResult> markAttachmentAsUsed(
       @PathVariable String attachmentId, @AuthenticationPrincipal UserDetails userDetails) {
-
+    TestCaseAttachmentDto updatedAttachment;
     try {
-      TestCaseAttachmentDto updatedAttachment = fileStorageService.markAsUsed(attachmentId);
-
-      log.info("첨부파일 사용 상태 업데이트 완료: {} by {}", attachmentId, userDetails.getUsername());
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put(
-          "message", i18nService.getTranslation("attachment.success.markused", DEFAULT_LANG));
-      response.put("attachment", updatedAttachment);
-
-      return ResponseEntity.ok(response);
-
+      updatedAttachment = fileStorageService.markAsUsed(attachmentId);
     } catch (IllegalArgumentException e) {
+      // 첨부가 없다. 전역 처리기에 이 예외 처리기가 없어 500 이 되므로 원래 404 를 지키려고 변환한다.
       log.warn("첨부파일 사용 상태 업데이트 오류: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.NOT_FOUND)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG)));
-
-    } catch (Exception e) {
-      log.error("첨부파일 사용 상태 업데이트 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(
-              createErrorResponse(
-                  i18nService.getTranslation("attachment.error.markused.failed", DEFAULT_LANG)));
+      throw new ResourceNotFoundException(
+          i18nService.getTranslation("attachment.error.notfound", DEFAULT_LANG));
     }
+
+    log.info("첨부파일 사용 상태 업데이트 완료: {} by {}", attachmentId, userDetails.getUsername());
+
+    return ResponseEntity.ok(
+        new MessageAttachmentResult(
+            true,
+            i18nService.getTranslation("attachment.success.markused", DEFAULT_LANG),
+            updatedAttachment));
   }
 
   /** 미사용 첨부파일 정리 (관리자용) */
@@ -482,52 +362,66 @@ public class TestCaseAttachmentController {
         @ApiResponse(responseCode = "401", description = "인증 실패"),
         @ApiResponse(responseCode = "500", description = "서버 오류")
       })
-  public ResponseEntity<?> cleanupUnusedAttachments(
+  public ResponseEntity<CleanupResponse> cleanupUnusedAttachments(
       @Parameter(description = "생성일 기준 일수 (0=모든 미사용 파일, 기본값: 7일)")
           @RequestParam(value = "daysOld", defaultValue = "7")
           int daysOld,
       @AuthenticationPrincipal UserDetails userDetails) {
-
-    try {
-      if (daysOld < 0 || daysOld > 365) {
-        return ResponseEntity.badRequest()
-            .body(createErrorResponse("daysOld must be between 0 and 365."));
-      }
-
-      TestCaseFileStorageService.CleanupResult result =
-          fileStorageService.cleanupUnusedAttachments(daysOld);
-
-      Map<String, Object> response = new HashMap<>();
-      response.put("success", true);
-      response.put("message", String.format("미사용 첨부파일 정리 완료 (기준: %d일)", daysOld));
-      response.put("deletedCount", result.getDeletedCount());
-      response.put("failedCount", result.getFailedCount());
-      response.put("freedSpaceBytes", result.getFreedSpaceBytes());
-      response.put("freedSpaceFormatted", result.getFreedSpaceFormatted());
-      response.put("cutoffDate", result.getCutoffDate());
-
-      log.info(
-          "미사용 첨부파일 정리 API 호출 by {} - 삭제: {}, 실패: {}, 확보 공간: {}",
-          userDetails.getUsername(),
-          result.getDeletedCount(),
-          result.getFailedCount(),
-          result.getFreedSpaceFormatted());
-
-      return ResponseEntity.ok(response);
-
-    } catch (Exception e) {
-      log.error("미사용 첨부파일 정리 중 오류: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body(createErrorResponse("An error occurred while cleaning up unused attachments."));
+    if (daysOld < 0 || daysOld > 365) {
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "daysOld must be between 0 and 365.");
     }
+
+    TestCaseFileStorageService.CleanupResult result =
+        fileStorageService.cleanupUnusedAttachments(daysOld);
+
+    log.info(
+        "미사용 첨부파일 정리 API 호출 by {} - 삭제: {}, 실패: {}, 확보 공간: {}",
+        userDetails.getUsername(),
+        result.getDeletedCount(),
+        result.getFailedCount(),
+        result.getFreedSpaceFormatted());
+
+    return ResponseEntity.ok(
+        new CleanupResponse(
+            true,
+            String.format("미사용 첨부파일 정리 완료 (기준: %d일)", daysOld),
+            result.getDeletedCount(),
+            result.getFailedCount(),
+            result.getFreedSpaceBytes(),
+            result.getFreedSpaceFormatted(),
+            result.getCutoffDate()));
   }
 
-  /** 에러 응답 생성 헬퍼 메서드 */
-  private Map<String, Object> createErrorResponse(String message) {
-    Map<String, Object> errorResponse = new HashMap<>();
-    errorResponse.put("success", false);
-    errorResponse.put("message", message);
-    errorResponse.put("timestamp", System.currentTimeMillis());
-    return errorResponse;
-  }
+  /** 업로드·사용 표시 성공 응답 */
+  public record MessageAttachmentResult(
+      boolean success, String message, TestCaseAttachmentDto attachment) {}
+
+  /** 첨부 목록 응답 */
+  public record AttachmentListResult(
+      boolean success, List<TestCaseAttachmentDto> attachments, int count) {}
+
+  /** 관리자 전체 목록 응답 */
+  public record AdminAttachmentListResult(
+      boolean success, List<TestCaseAttachmentDto> attachments, int count, boolean activeOnly) {}
+
+  /** 첨부 정보 응답 */
+  public record AttachmentResult(boolean success, TestCaseAttachmentDto attachment) {}
+
+  /** 메시지만 담은 성공 응답 */
+  public record MessageResult(boolean success, String message) {}
+
+  /** 스토리지 정보 응답 */
+  public record StorageInfoResult(
+      boolean success, TestCaseFileStorageService.StorageInfo storageInfo) {}
+
+  /** 미사용 첨부 정리 응답 */
+  public record CleanupResponse(
+      boolean success,
+      String message,
+      int deletedCount,
+      int failedCount,
+      long freedSpaceBytes,
+      String freedSpaceFormatted,
+      LocalDateTime cutoffDate) {}
 }

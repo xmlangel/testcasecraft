@@ -1,0 +1,1756 @@
+{
+  "entries": [
+    {
+      "key": "testResult.mainPage.title",
+      "category": "testResult",
+      "description": "테스트 결과 페이지 제목",
+      "defaultValue": "테스트 결과"
+    },
+    {
+      "key": "testResult.mainPage.description",
+      "category": "testResult",
+      "description": "테스트 결과 페이지 설명",
+      "defaultValue": "프로젝트의 모든 테스트 결과를 통합하여 분석하고 관리할 수 있습니다."
+    },
+    {
+      "key": "testResult.tab.statistics",
+      "category": "testResult",
+      "description": "통계 탭",
+      "defaultValue": "통계"
+    },
+    {
+      "key": "testResult.tab.statisticsFull",
+      "category": "testResult",
+      "description": "통계 대시보드 탭",
+      "defaultValue": "통계 대시보드"
+    },
+    {
+      "key": "testResult.tab.statisticsDescription",
+      "category": "testResult",
+      "description": "통계 탭 설명",
+      "defaultValue": "테스트 결과의 통계를 차트와 그래프로 확인할 수 있습니다."
+    },
+    {
+      "key": "testResult.tab.table",
+      "category": "testResult",
+      "description": "테이블 탭",
+      "defaultValue": "테이블"
+    },
+    {
+      "key": "testResult.tab.tableFull",
+      "category": "testResult",
+      "description": "상세 테이블 탭",
+      "defaultValue": "상세 테이블"
+    },
+    {
+      "key": "testResult.tab.tableDescription",
+      "category": "testResult",
+      "description": "테이블 탭 설명",
+      "defaultValue": "모든 테스트 결과를 상세한 테이블 형태로 확인할 수 있습니다."
+    },
+    {
+      "key": "testCaseResult.page.title",
+      "category": "testResult",
+      "description": "테스트케이스 결과 페이지 제목",
+      "defaultValue": "테스트 케이스 결과"
+    },
+    {
+      "key": "testResult.form.title",
+      "category": "testResult",
+      "description": "테스트 결과 폼 제목",
+      "defaultValue": "테스트 결과 입력"
+    },
+    {
+      "key": "testResult.form.testResult",
+      "category": "testResult",
+      "description": "테스트 결과",
+      "defaultValue": "테스트 결과"
+    },
+    {
+      "key": "testResult.form.preCondition",
+      "category": "testResult",
+      "description": "사전 조건",
+      "defaultValue": "사전 조건"
+    },
+    {
+      "key": "testResult.form.testSteps",
+      "category": "testResult",
+      "description": "테스트 단계",
+      "defaultValue": "테스트 단계"
+    },
+    {
+      "key": "testResult.form.expectedResult",
+      "category": "testResult",
+      "description": "예상 결과",
+      "defaultValue": "예상 결과"
+    },
+    {
+      "key": "testResult.form.postCondition",
+      "category": "testResult",
+      "description": "사후 조건",
+      "defaultValue": "사후조건"
+    },
+    {
+      "key": "testResult.form.automationStatus",
+      "category": "testResult",
+      "description": "자동화 여부",
+      "defaultValue": "자동화 여부"
+    },
+    {
+      "key": "testResult.form.automated",
+      "category": "testResult",
+      "description": "자동화",
+      "defaultValue": "자동화"
+    },
+    {
+      "key": "testResult.form.manual",
+      "category": "testResult",
+      "description": "수동",
+      "defaultValue": "수동"
+    },
+    {
+      "key": "testResult.form.executionType",
+      "category": "testResult",
+      "description": "실행 타입",
+      "defaultValue": "실행 타입"
+    },
+    {
+      "key": "testResult.form.tags",
+      "category": "testResult",
+      "description": "태그",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "testResult.form.testTechnique",
+      "category": "testResult",
+      "description": "테스트 기법",
+      "defaultValue": "테스트 기법"
+    },
+    {
+      "key": "testResult.form.notes",
+      "category": "testResult",
+      "description": "비고",
+      "defaultValue": "비고 ({current}/{max})"
+    },
+    {
+      "key": "testResult.form.notesPlaceholder",
+      "category": "testResult",
+      "description": "비고 입력란",
+      "defaultValue": "테스트 결과에 대한 추가 정보를 입력하세요"
+    },
+    {
+      "key": "testResult.form.notesHelp",
+      "category": "testResult",
+      "description": "비고 도움말",
+      "defaultValue": "테스트 과정에서 발견한 특이사항이나 추가 정보를 기록해주세요."
+    },
+    {
+      "key": "testResult.form.notesLimitWarning",
+      "category": "testResult",
+      "description": "비고 글자수 경고",
+      "defaultValue": "{remaining}자 남음"
+    },
+    {
+      "key": "testResult.form.notesLimitError",
+      "category": "testResult",
+      "description": "비고 글자수 오류",
+      "defaultValue": "10,000자를 초과했습니다. 긴 내용은 파일로 첨부해주세요."
+    },
+    {
+      "key": "testResult.form.notesFileRecommendation",
+      "category": "testResult",
+      "description": "비고 파일 첨부 권장 메시지",
+      "defaultValue": "긴 내용은 파일 첨부를 권장합니다."
+    },
+    {
+      "key": "testResult.badge.latest",
+      "category": "testResult",
+      "description": "최신 결과 배지 툴팁",
+      "defaultValue": "최신 결과"
+    },
+    {
+      "key": "testResult.badge.latestShort",
+      "category": "testResult",
+      "description": "최신 결과 배지 라벨",
+      "defaultValue": "LATEST"
+    },
+    {
+      "key": "testResult.statistics.latestSuccessRate",
+      "category": "testResult",
+      "description": "최근 성공률",
+      "defaultValue": "최종 성공률"
+    },
+    {
+      "key": "testResult.statistics.totalCaseCount",
+      "category": "testResult",
+      "description": "전체 케이스 수",
+      "defaultValue": "전체 케이스"
+    },
+    {
+      "key": "testResult.statistics.totalExecutionCount",
+      "category": "testResult",
+      "description": "누적 수행 횟수",
+      "defaultValue": "누적 수행 횟수"
+    },
+    {
+      "key": "testResult.pieChart.totalCaseCount",
+      "category": "testResult",
+      "description": "파이차트 전체 케이스 수",
+      "defaultValue": "전체 테스트케이스"
+    },
+    {
+      "key": "testResult.pieChart.totalExecutionCount",
+      "category": "testResult",
+      "description": "파이차트 누적 수행 횟수",
+      "defaultValue": "누적 수행 횟수"
+    },
+    {
+      "key": "testResult.form.mode.text",
+      "category": "testResult",
+      "description": "텍스트 모드",
+      "defaultValue": "텍스트"
+    },
+    {
+      "key": "testResult.form.mode.markdown",
+      "category": "testResult",
+      "description": "Markdown 모드",
+      "defaultValue": "Markdown"
+    },
+    {
+      "key": "testResult.form.fileAttachment",
+      "category": "testResult",
+      "description": "파일 첨부",
+      "defaultValue": "파일 첨부"
+    },
+    {
+      "key": "testResult.form.fileSelect",
+      "category": "testResult",
+      "description": "파일 선택",
+      "defaultValue": "파일 선택"
+    },
+    {
+      "key": "testResult.form.fileUploading",
+      "category": "testResult",
+      "description": "파일 업로드 중",
+      "defaultValue": "업로드 중..."
+    },
+    {
+      "key": "testResult.form.jiraIntegration",
+      "category": "testResult",
+      "description": "JIRA 연동",
+      "defaultValue": "JIRA 연동"
+    },
+    {
+      "key": "testResult.form.jiraComment",
+      "category": "testResult",
+      "description": "JIRA 코멘트",
+      "defaultValue": "JIRA 코멘트로 추가"
+    },
+    {
+      "key": "testResult.jira.connectionCheckFailed",
+      "category": "testResult",
+      "description": "JIRA 연결 실패",
+      "defaultValue": "JIRA 연결 상태 확인 실패:"
+    },
+    {
+      "key": "testResult.jira.detectedIssues",
+      "category": "testResult",
+      "description": "감지된 이슈",
+      "defaultValue": "감지된 이슈"
+    },
+    {
+      "key": "testResult.file.sizeError",
+      "category": "testResult",
+      "description": "파일 크기 오류",
+      "defaultValue": "파일 크기는 10MB 이하여야 합니다"
+    },
+    {
+      "key": "testResult.file.typeError",
+      "category": "testResult",
+      "description": "파일 형식 오류",
+      "defaultValue": "허용되지 않은 파일 형식입니다"
+    },
+    {
+      "key": "testResult.file.saveToViewAttachments",
+      "category": "testResult",
+      "description": "첨부파일 저장 안내",
+      "defaultValue": "테스트 결과를 저장하면 첨부파일을 확인할 수 있습니다."
+    },
+    {
+      "key": "testResult.error.saveFailed",
+      "category": "testResult",
+      "description": "저장 실패",
+      "defaultValue": "결과 저장에 실패했습니다."
+    },
+    {
+      "key": "testResult.error.testCaseLoadFailed",
+      "category": "testResult",
+      "description": "테스트케이스 로드 실패",
+      "defaultValue": "테스트케이스를 불러오지 못했습니다."
+    },
+    {
+      "key": "testResult.error.resultRequired",
+      "category": "testResult",
+      "description": "결과 필수",
+      "defaultValue": "테스트 결과를 선택해주세요."
+    },
+    {
+      "key": "common.button.save",
+      "category": "common",
+      "description": "저장 버튼",
+      "defaultValue": "저장"
+    },
+    {
+      "key": "common.button.cancel",
+      "category": "common",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "common.button.close",
+      "category": "common",
+      "description": "닫기 버튼",
+      "defaultValue": "닫기"
+    },
+    {
+      "key": "common.button.refresh",
+      "category": "common",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "common.button.retry",
+      "category": "common",
+      "description": "다시 시도 버튼",
+      "defaultValue": "다시 시도"
+    },
+    {
+      "key": "testResult.status.pass",
+      "category": "testResult",
+      "description": "성공 상태",
+      "defaultValue": "성공"
+    },
+    {
+      "key": "testResult.status.fail",
+      "category": "testResult",
+      "description": "실패 상태",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "testResult.status.blocked",
+      "category": "testResult",
+      "description": "차단됨 상태",
+      "defaultValue": "차단됨"
+    },
+    {
+      "key": "testResult.status.notRun",
+      "category": "testResult",
+      "description": "미실행 상태",
+      "defaultValue": "미실행"
+    },
+    {
+      "key": "testResult.status.skipped",
+      "category": "testResult",
+      "description": "건너뜀 상태",
+      "defaultValue": "건너뜀"
+    },
+    {
+      "key": "testResult.button.jiraStatusCheck",
+      "category": "testResult",
+      "description": "JIRA 상태 체크 버튼",
+      "defaultValue": "JIRA 상태 체크"
+    },
+    {
+      "key": "testResult.button.column",
+      "category": "testResult",
+      "description": "컬럼 버튼",
+      "defaultValue": "컬럼"
+    },
+    {
+      "key": "testResult.button.order",
+      "category": "testResult",
+      "description": "순서 버튼",
+      "defaultValue": "순서"
+    },
+    {
+      "key": "testResult.button.export",
+      "category": "testResult",
+      "description": "내보내기 버튼",
+      "defaultValue": "내보내기"
+    },
+    {
+      "key": "testResult.button.viewDetail",
+      "category": "testResult",
+      "description": "상세보기 버튼",
+      "defaultValue": "상세보기"
+    },
+    {
+      "key": "testResult.button.edit",
+      "category": "testResult",
+      "description": "편집 버튼",
+      "defaultValue": "편집"
+    },
+    {
+      "key": "testResult.columnMenu.title",
+      "category": "testResult",
+      "description": "컬럼 설정 제목",
+      "defaultValue": "컬럼 표시 설정"
+    },
+    {
+      "key": "testResult.columnMenu.description",
+      "category": "testResult",
+      "description": "컬럼 설정 설명",
+      "defaultValue": "표시할 컬럼을 선택해주세요"
+    },
+    {
+      "key": "testResult.columnMenu.showAll",
+      "category": "testResult",
+      "description": "전체 표시 버튼",
+      "defaultValue": "전체 표시"
+    },
+    {
+      "key": "testResult.columnMenu.showEssential",
+      "category": "testResult",
+      "description": "필수만 표시 버튼",
+      "defaultValue": "필수만 표시"
+    },
+    {
+      "key": "testResult.columnMenu.required",
+      "category": "testResult",
+      "description": "필수 컬럼 라벨",
+      "defaultValue": "필수 컬럼"
+    },
+    {
+      "key": "testResult.columnMenu.summary",
+      "category": "testResult",
+      "description": "컬럼 요약",
+      "defaultValue": "표시 중: {visible}/{total}개 컬럼"
+    },
+    {
+      "key": "testResult.columnMenu.tip",
+      "category": "testResult",
+      "description": "컬럼 설정 팁",
+      "defaultValue": "팁: 테스트케이스와 결과는 필수 컬럼으로 항상 표시됩니다"
+    },
+    {
+      "key": "testResult.tooltip.noPreCondition",
+      "category": "testResult",
+      "description": "사전조건 없음 툴팁",
+      "defaultValue": "사전설정 없음"
+    },
+    {
+      "key": "testResult.tooltip.noPostCondition",
+      "category": "testResult",
+      "description": "사후조건 없음 툴팁",
+      "defaultValue": "사후조건 없음"
+    },
+    {
+      "key": "testResult.steps.empty",
+      "category": "testResult",
+      "description": "스텝 없음",
+      "defaultValue": "스텝 없음"
+    },
+    {
+      "key": "testResult.steps.description",
+      "category": "testResult",
+      "description": "스텝 설명 라벨",
+      "defaultValue": "설명"
+    },
+    {
+      "key": "testResult.steps.title",
+      "category": "testResult",
+      "description": "스텝 결과 제목",
+      "defaultValue": "스텝 결과"
+    },
+    {
+      "key": "testResult.steps.step",
+      "category": "testResult",
+      "description": "스텝 열",
+      "defaultValue": "스텝"
+    },
+    {
+      "key": "testResult.steps.result",
+      "category": "testResult",
+      "description": "스텝 결과 열",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testResult.steps.actualResult",
+      "category": "testResult",
+      "description": "스텝 실제 결과 열",
+      "defaultValue": "실제 결과"
+    },
+    {
+      "key": "testResult.steps.actualResultPlaceholder",
+      "category": "testResult",
+      "description": "실제 결과 입력 안내",
+      "defaultValue": "관찰한 내용이나 메모"
+    },
+    {
+      "key": "testResult.steps.actualResultTooLong",
+      "category": "testResult",
+      "description": "실제 결과 글자 수 초과 안내",
+      "defaultValue": "실제 결과는 {max}자까지 저장할 수 있습니다."
+    },
+    {
+      "key": "testResult.steps.passAll",
+      "category": "testResult",
+      "description": "모든 스텝 Pass 버튼",
+      "defaultValue": "모든 스텝 Pass"
+    },
+    {
+      "key": "testResult.steps.passAllMemoHelp",
+      "category": "testResult",
+      "description": "모든 스텝 Pass 메모 안내",
+      "defaultValue": "입력한 내용은 노트에 기록됩니다."
+    },
+    {
+      "key": "testResult.steps.passAllConfirm",
+      "category": "testResult",
+      "description": "모든 스텝 Pass 적용 버튼",
+      "defaultValue": "Pass 적용"
+    },
+    {
+      "key": "testResult.steps.enteredCount",
+      "category": "testResult",
+      "description": "입력한 스텝 수",
+      "defaultValue": "{entered}/{total} 입력"
+    },
+    {
+      "key": "testResult.column.stepResults",
+      "category": "testResult",
+      "description": "스텝 결과 컬럼",
+      "defaultValue": "스텝 결과"
+    },
+    {
+      "key": "testResult.column.folder",
+      "category": "testResult",
+      "description": "폴더 컬럼",
+      "defaultValue": "폴더"
+    },
+    {
+      "key": "testResult.column.testCase",
+      "category": "testResult",
+      "description": "테스트케이스 컬럼",
+      "defaultValue": "테스트케이스"
+    },
+    {
+      "key": "testResult.column.result",
+      "category": "testResult",
+      "description": "결과 컬럼",
+      "defaultValue": "결과"
+    },
+    {
+      "key": "testResult.column.preCondition",
+      "category": "testResult",
+      "description": "사전조건 컬럼",
+      "defaultValue": "사전설정"
+    },
+    {
+      "key": "testResult.column.postCondition",
+      "category": "testResult",
+      "description": "사후조건 컬럼",
+      "defaultValue": "사후 조건"
+    },
+    {
+      "key": "testResult.column.steps",
+      "category": "testResult",
+      "description": "스텝 정보 컬럼",
+      "defaultValue": "스텝 정보"
+    },
+    {
+      "key": "testResult.column.linkedDocuments",
+      "category": "testResult",
+      "description": "연결된 문서 컬럼",
+      "defaultValue": "연결된 RAG 문서"
+    },
+    {
+      "key": "testResult.column.linkedDocCount",
+      "category": "testResult",
+      "description": "연결된 문서 개수",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "testResult.chart.total",
+      "category": "testResult",
+      "description": "차트 총계",
+      "defaultValue": "총 테스트 케이스: {total}건"
+    },
+    {
+      "key": "testResult.chart.percentageView",
+      "category": "testResult",
+      "description": "퍼센트 보기",
+      "defaultValue": "퍼센트 보기"
+    },
+    {
+      "key": "testResult.chart.tooltip",
+      "category": "testResult",
+      "description": "차트 툴팁",
+      "defaultValue": "테스트 플랜별 또는 실행자별 결과를 비교합니다."
+    },
+    {
+      "key": "testResult.chart.yAxisCount",
+      "category": "testResult",
+      "description": "Y축 개수",
+      "defaultValue": "개수 (건)"
+    },
+    {
+      "key": "testResult.chart.yAxisPercent",
+      "category": "testResult",
+      "description": "Y축 비율",
+      "defaultValue": "비율 (%)"
+    },
+    {
+      "key": "testResult.chart.compareItems",
+      "category": "testResult",
+      "description": "비교 항목",
+      "defaultValue": "총 {count}개 항목 비교"
+    },
+    {
+      "key": "testResult.chart.loadingData",
+      "category": "testResult",
+      "description": "차트 데이터 로딩",
+      "defaultValue": "차트 데이터를 불러오는 중..."
+    },
+    {
+      "key": "testResult.chart.noCompareData",
+      "category": "testResult",
+      "description": "비교 데이터 없음",
+      "defaultValue": "비교할 데이터가 없습니다."
+    },
+    {
+      "key": "testResult.statistics.title",
+      "category": "testResult",
+      "description": "통계 제목",
+      "defaultValue": "테스트 결과 통계"
+    },
+    {
+      "key": "testResult.statistics.loading",
+      "category": "testResult",
+      "description": "통계 로딩",
+      "defaultValue": "로딩 중..."
+    },
+    {
+      "key": "testResult.statistics.error",
+      "category": "testResult",
+      "description": "통계 에러",
+      "defaultValue": "에러: {error}"
+    },
+    {
+      "key": "testResult.statistics.noData",
+      "category": "testResult",
+      "description": "통계 데이터 없음",
+      "defaultValue": "데이터 없음"
+    },
+    {
+      "key": "testResult.statistics.successRate",
+      "category": "testResult",
+      "description": "성공률",
+      "defaultValue": "성공률"
+    },
+    {
+      "key": "testResult.statistics.totalTests",
+      "category": "testResult",
+      "description": "총 테스트",
+      "defaultValue": "총 테스트"
+    },
+    {
+      "key": "testResult.pieChart.title",
+      "category": "testResult",
+      "description": "파이차트 제목",
+      "defaultValue": "테스트 결과 분포"
+    },
+    {
+      "key": "testResult.pieChart.loading",
+      "category": "testResult",
+      "description": "파이차트 로딩",
+      "defaultValue": "차트 데이터를 불러오는 중..."
+    },
+    {
+      "key": "testResult.pieChart.noData",
+      "category": "testResult",
+      "description": "파이차트 데이터 없음",
+      "defaultValue": "차트 데이터가 없습니다."
+    },
+    {
+      "key": "testResult.pieChart.count",
+      "category": "testResult",
+      "description": "개수",
+      "defaultValue": "개수"
+    },
+    {
+      "key": "testResult.pieChart.percentage",
+      "category": "testResult",
+      "description": "비율",
+      "defaultValue": "비율"
+    },
+    {
+      "key": "testResult.pieChart.totalTestCases",
+      "category": "testResult",
+      "description": "총 테스트케이스",
+      "defaultValue": "총 테스트 케이스: {total}건"
+    },
+    {
+      "key": "testResult.filteredCases.failTitle",
+      "category": "testResult",
+      "description": "실패 케이스 다이얼로그 제목",
+      "defaultValue": "실패 테스트 케이스"
+    },
+    {
+      "key": "testResult.filteredCases.notRunTitle",
+      "category": "testResult",
+      "description": "미실행 케이스 다이얼로그 제목",
+      "defaultValue": "미실행 테스트 케이스"
+    },
+    {
+      "key": "testResult.filteredCases.goToResult",
+      "category": "testResult",
+      "description": "결과 상세 보기 버튼 툴팁",
+      "defaultValue": "결과 상세 보기"
+    },
+    {
+      "key": "testResult.filteredCases.goToExecution",
+      "category": "testResult",
+      "description": "실행으로 이동 버튼 툴팁",
+      "defaultValue": "실행으로 이동"
+    },
+    {
+      "key": "testResult.filteredCases.goToExecutionList",
+      "category": "testResult",
+      "description": "실행 목록으로 이동 버튼 툴팁",
+      "defaultValue": "실행 목록으로 이동"
+    },
+    {
+      "key": "testResult.filter.title",
+      "category": "testResult",
+      "description": "필터 제목",
+      "defaultValue": "통계 필터"
+    },
+    {
+      "key": "testResult.filter.applied",
+      "category": "testResult",
+      "description": "필터 적용됨",
+      "defaultValue": "{count}개 적용"
+    },
+    {
+      "key": "testResult.filter.refresh",
+      "category": "testResult",
+      "description": "새로고침",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "testResult.filter.refreshTooltip",
+      "category": "testResult",
+      "description": "새로고침 툴팁",
+      "defaultValue": "데이터 새로고침"
+    },
+    {
+      "key": "testResult.filter.apply",
+      "category": "testResult",
+      "description": "필터 적용",
+      "defaultValue": "필터 적용"
+    },
+    {
+      "key": "testResult.filter.clear",
+      "category": "testResult",
+      "description": "초기화",
+      "defaultValue": "초기화"
+    },
+    {
+      "key": "testResult.filter.clearTooltip",
+      "category": "testResult",
+      "description": "초기화 툴팁",
+      "defaultValue": "모든 필터 초기화"
+    },
+    {
+      "key": "testResult.filter.testPlan",
+      "category": "testResult",
+      "description": "테스트 플랜",
+      "defaultValue": "테스트 플랜"
+    },
+    {
+      "key": "testResult.filter.allPlans",
+      "category": "testResult",
+      "description": "전체 플랜",
+      "defaultValue": "전체 플랜"
+    },
+    {
+      "key": "testResult.filter.testExecution",
+      "category": "testResult",
+      "description": "테스트 실행",
+      "defaultValue": "테스트 실행"
+    },
+    {
+      "key": "testResult.filter.allExecutions",
+      "category": "testResult",
+      "description": "전체 실행",
+      "defaultValue": "전체 실행"
+    },
+    {
+      "key": "testResult.filter.allView",
+      "category": "testResult",
+      "description": "전체 보기",
+      "defaultValue": "전체 보기"
+    },
+    {
+      "key": "testResult.filter.errorLoadPlans",
+      "category": "testResult",
+      "description": "플랜 로드 오류",
+      "defaultValue": "테스트 플랜 목록을 불러올 수 없습니다."
+    },
+    {
+      "key": "testResult.filter.period",
+      "category": "testResult",
+      "description": "기간",
+      "defaultValue": "기간"
+    },
+    {
+      "key": "testResult.filter.allPeriod",
+      "category": "testResult",
+      "description": "전체 기간",
+      "defaultValue": "전체 기간"
+    },
+    {
+      "key": "testResult.filter.today",
+      "category": "testResult",
+      "description": "오늘",
+      "defaultValue": "오늘"
+    },
+    {
+      "key": "testResult.filter.week",
+      "category": "testResult",
+      "description": "최근 1주",
+      "defaultValue": "최근 1주"
+    },
+    {
+      "key": "testResult.filter.month",
+      "category": "testResult",
+      "description": "최근 1개월",
+      "defaultValue": "최근 1개월"
+    },
+    {
+      "key": "testResult.filter.quarter",
+      "category": "testResult",
+      "description": "최근 3개월",
+      "defaultValue": "최근 3개월"
+    },
+    {
+      "key": "testResult.filter.viewType",
+      "category": "testResult",
+      "description": "보기 형태",
+      "defaultValue": "보기 형태"
+    },
+    {
+      "key": "testResult.filter.overviewView",
+      "category": "testResult",
+      "description": "전체 개요",
+      "defaultValue": "전체 개요"
+    },
+    {
+      "key": "testResult.filter.planView",
+      "category": "testResult",
+      "description": "플랜별 비교",
+      "defaultValue": "플랜별 비교"
+    },
+    {
+      "key": "testResult.filter.executorView",
+      "category": "testResult",
+      "description": "실행자별 비교",
+      "defaultValue": "실행자별 비교"
+    },
+    {
+      "key": "testResult.filter.activeFilters",
+      "category": "testResult",
+      "description": "적용 중인 필터",
+      "defaultValue": "적용 중인 필터:"
+    },
+    {
+      "key": "testResult.filter.planPrefix",
+      "category": "testResult",
+      "description": "플랜 접두사",
+      "defaultValue": "플랜:"
+    },
+    {
+      "key": "testResult.filter.executionPrefix",
+      "category": "testResult",
+      "description": "실행 접두사",
+      "defaultValue": "실행:"
+    },
+    {
+      "key": "testResult.filter.periodPrefix",
+      "category": "testResult",
+      "description": "기간 접두사",
+      "defaultValue": "기간:"
+    },
+    {
+      "key": "jira.summary.title",
+      "category": "jira",
+      "description": "JIRA 상태 요약 제목",
+      "defaultValue": "JIRA 상태 요약"
+    },
+    {
+      "key": "jira.summary.error",
+      "category": "jira",
+      "description": "JIRA 에러",
+      "defaultValue": "JIRA 상태 정보를 불러오는데 실패했습니다: {error}"
+    },
+    {
+      "key": "jira.summary.noData",
+      "category": "jira",
+      "description": "JIRA 데이터 없음",
+      "defaultValue": "연결된 JIRA 이슈가 없습니다."
+    },
+    {
+      "key": "jira.summary.filterAll",
+      "category": "jira",
+      "description": "전체 필터",
+      "defaultValue": "전체"
+    },
+    {
+      "key": "jira.summary.filterFailed",
+      "category": "jira",
+      "description": "실패 필터",
+      "defaultValue": "실패"
+    },
+    {
+      "key": "jira.summary.filterPassed",
+      "category": "jira",
+      "description": "통과 필터",
+      "defaultValue": "통과"
+    },
+    {
+      "key": "jira.summary.refresh",
+      "category": "jira",
+      "description": "새로고침",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "jira.summary.testResult",
+      "category": "jira",
+      "description": "테스트 결과",
+      "defaultValue": "테스트 결과 ({count}개)"
+    },
+    {
+      "key": "jira.summary.latestTest",
+      "category": "jira",
+      "description": "최근 테스트",
+      "defaultValue": "최근 테스트:"
+    },
+    {
+      "key": "jira.summary.executionTime",
+      "category": "jira",
+      "description": "실행 시간",
+      "defaultValue": "실행 시간:"
+    },
+    {
+      "key": "jira.summary.sync",
+      "category": "jira",
+      "description": "동기화",
+      "defaultValue": "동기화:"
+    },
+    {
+      "key": "jira.summary.summaryStats",
+      "category": "jira",
+      "description": "요약 통계",
+      "defaultValue": "요약 통계"
+    },
+    {
+      "key": "jira.summary.totalIssues",
+      "category": "jira",
+      "description": "전체 이슈",
+      "defaultValue": "전체 이슈"
+    },
+    {
+      "key": "jira.summary.hasFailed",
+      "category": "jira",
+      "description": "실패 포함",
+      "defaultValue": "실패 포함"
+    },
+    {
+      "key": "jira.status.connectionStatus",
+      "category": "jira",
+      "description": "JIRA 연결 상태",
+      "defaultValue": "JIRA 연결 상태"
+    },
+    {
+      "key": "jira.status.notConfigured",
+      "category": "jira",
+      "description": "JIRA 미설정",
+      "defaultValue": "JIRA 미설정"
+    },
+    {
+      "key": "jira.messages.noConfig",
+      "category": "jira",
+      "description": "JIRA 설정 없음 메시지",
+      "defaultValue": "JIRA 설정이 없습니다. 설정 페이지에서 JIRA 서버 정보를 등록해주세요."
+    },
+    {
+      "key": "common.buttons.refresh",
+      "category": "common",
+      "description": "새로고침 버튼",
+      "defaultValue": "새로고침"
+    },
+    {
+      "key": "testResultDashboard.chart.planComparison",
+      "category": "testResult",
+      "description": "테스트 플랜별 결과 비교",
+      "defaultValue": "테스트 플랜별 결과 비교"
+    },
+    {
+      "key": "testResultDashboard.chart.executorComparison",
+      "category": "testResult",
+      "description": "실행자별 결과 비교",
+      "defaultValue": "실행자별 결과 비교"
+    },
+    {
+      "key": "testResultDashboard.summary.title",
+      "category": "testResult",
+      "description": "통계 요약 제목",
+      "defaultValue": "통계 요약"
+    },
+    {
+      "key": "testResultDashboard.summary.executionRate",
+      "category": "testResult",
+      "description": "실행률",
+      "defaultValue": "실행률"
+    },
+    {
+      "key": "testResultDashboard.summary.successRate",
+      "category": "testResult",
+      "description": "성공률",
+      "defaultValue": "성공률"
+    },
+    {
+      "key": "testResultDashboard.summary.jiraLinkRate",
+      "category": "testResult",
+      "description": "JIRA 연동률",
+      "defaultValue": "JIRA 연동률"
+    },
+    {
+      "key": "testResultDashboard.summary.lastUpdated",
+      "category": "testResult",
+      "description": "최종 업데이트",
+      "defaultValue": "최종 업데이트"
+    },
+    {
+      "key": "testResultDashboard.summary.unknown",
+      "category": "testResult",
+      "description": "알 수 없음",
+      "defaultValue": "알 수 없음"
+    },
+    {
+      "key": "testTrendAnalysis.error.comparisonLoadFailed",
+      "category": "testResult",
+      "description": "비교 데이터 로드 실패",
+      "defaultValue": "비교 데이터를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testTrendAnalysis.error.trendLoadFailed",
+      "category": "testResult",
+      "description": "추이 데이터 로드 실패",
+      "defaultValue": "추이 데이터를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "testTrendAnalysis.loading.trendData",
+      "category": "testResult",
+      "description": "추이 데이터 로딩",
+      "defaultValue": "추이 데이터를 불러오는 중..."
+    },
+    {
+      "key": "testTrendAnalysis.noData.title",
+      "category": "testResult",
+      "description": "추이 데이터 없음 제목",
+      "defaultValue": "추이 데이터가 없습니다"
+    },
+    {
+      "key": "testTrendAnalysis.noData.description",
+      "category": "testResult",
+      "description": "추이 데이터 없음 설명",
+      "defaultValue": "선택한 기간 동안의 테스트 실행 기록이 없습니다."
+    },
+    {
+      "key": "testTrendAnalysis.period.label",
+      "category": "testResult",
+      "description": "기간 라벨",
+      "defaultValue": "기간"
+    },
+    {
+      "key": "testTrendAnalysis.period.last7days",
+      "category": "testResult",
+      "description": "최근 7일",
+      "defaultValue": "최근 7일"
+    },
+    {
+      "key": "testTrendAnalysis.period.last15days",
+      "category": "testResult",
+      "description": "최근 15일",
+      "defaultValue": "최근 15일"
+    },
+    {
+      "key": "testTrendAnalysis.period.last30days",
+      "category": "testResult",
+      "description": "최근 30일",
+      "defaultValue": "최근 30일"
+    },
+    {
+      "key": "testTrendAnalysis.period.last60days",
+      "category": "testResult",
+      "description": "최근 60일",
+      "defaultValue": "최근 60일"
+    },
+    {
+      "key": "testTrendAnalysis.period.last90days",
+      "category": "testResult",
+      "description": "최근 90일",
+      "defaultValue": "최근 90일"
+    },
+    {
+      "key": "testTrendAnalysis.chartType.line",
+      "category": "testResult",
+      "description": "라인 차트",
+      "defaultValue": "라인"
+    },
+    {
+      "key": "testTrendAnalysis.chartType.area",
+      "category": "testResult",
+      "description": "영역 차트",
+      "defaultValue": "영역"
+    },
+    {
+      "key": "testTrendAnalysis.summary.avgSuccessRate",
+      "category": "testResult",
+      "description": "평균 성공률",
+      "defaultValue": "평균 성공률"
+    },
+    {
+      "key": "testTrendAnalysis.summary.avgCompletionRate",
+      "category": "testResult",
+      "description": "평균 완료율",
+      "defaultValue": "평균 완료율"
+    },
+    {
+      "key": "testTrendAnalysis.summary.dataPoints",
+      "category": "testResult",
+      "description": "데이터 포인트",
+      "defaultValue": "데이터 포인트"
+    },
+    {
+      "key": "testTrendAnalysis.summary.successRateChange",
+      "category": "testResult",
+      "description": "성공률 변화",
+      "defaultValue": "성공률 변화"
+    },
+    {
+      "key": "testTrendAnalysis.chart.overallTrend",
+      "category": "testResult",
+      "description": "전체 추이",
+      "defaultValue": "테스트 결과 변화 추이"
+    },
+    {
+      "key": "testTrendAnalysis.chart.testPlanComparison",
+      "category": "testResult",
+      "description": "테스트 플랜 비교",
+      "defaultValue": "테스트 플랜별 결과 비교"
+    },
+    {
+      "key": "testTrendAnalysis.chart.assigneeComparison",
+      "category": "testResult",
+      "description": "실행자 비교",
+      "defaultValue": "실행자별 결과 비교"
+    },
+    {
+      "key": "testTrendAnalysis.chart.successAndCompletionRate",
+      "category": "testResult",
+      "description": "성공률 및 완료율 추이",
+      "defaultValue": "성공률 및 완료율 추이"
+    },
+    {
+      "key": "testTrendAnalysis.chart.successRate",
+      "category": "testResult",
+      "description": "성공률",
+      "defaultValue": "성공률"
+    },
+    {
+      "key": "testTrendAnalysis.chart.completionRate",
+      "category": "testResult",
+      "description": "완료율",
+      "defaultValue": "완료율"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.overallSuccessRate",
+      "category": "testResult",
+      "description": "전체 성공률",
+      "defaultValue": "전체 성공률"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.plan",
+      "category": "testResult",
+      "description": "플랜",
+      "defaultValue": "Plan"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.user",
+      "category": "testResult",
+      "description": "사용자",
+      "defaultValue": "User"
+    },
+    {
+      "key": "testTrendAnalysis.tooltip.unit",
+      "category": "testResult",
+      "description": "건",
+      "defaultValue": "건"
+    },
+    {
+      "key": "testTrendAnalysis.legend.overallSuccessRate",
+      "category": "testResult",
+      "description": "전체 성공률",
+      "defaultValue": "전체 성공률"
+    },
+    {
+      "key": "testTrendAnalysis.legend.plan",
+      "category": "testResult",
+      "description": "플랜",
+      "defaultValue": "Plan"
+    },
+    {
+      "key": "testTrendAnalysis.legend.user",
+      "category": "testResult",
+      "description": "사용자",
+      "defaultValue": "User"
+    },
+    {
+      "key": "testTrendAnalysis.prompt.selectTestPlan",
+      "category": "testResult",
+      "description": "테스트 플랜 선택 프롬프트",
+      "defaultValue": "비교할 테스트 플랜을 선택해주세요"
+    },
+    {
+      "key": "testTrendAnalysis.prompt.selectAssignee",
+      "category": "testResult",
+      "description": "실행자 선택 프롬프트",
+      "defaultValue": "비교할 실행자를 선택해주세요"
+    },
+    {
+      "key": "testResult.filter.showLatestOnly",
+      "category": "testResult",
+      "description": "최신 결과만 보기 필터",
+      "defaultValue": "최신 결과만 보기"
+    },
+    {
+      "key": "testResult.orderDialog.title",
+      "category": "testResult",
+      "description": "컬럼 순서 변경 다이얼로그 제목",
+      "defaultValue": "컬럼 순서 변경"
+    },
+    {
+      "key": "testResult.orderDialog.description",
+      "category": "testResult",
+      "description": "컬럼 순서 변경 다이얼로그 설명",
+      "defaultValue": "위/아래 화살표 버튼을 사용하여 컬럼 순서를 변경하세요"
+    },
+    {
+      "key": "testResult.orderDialog.visible",
+      "category": "testResult",
+      "description": "표시 상태 라벨",
+      "defaultValue": "표시"
+    },
+    {
+      "key": "testResult.orderDialog.hidden",
+      "category": "testResult",
+      "description": "숨김 상태 라벨",
+      "defaultValue": "숨김"
+    },
+    {
+      "key": "testResult.orderDialog.cancel",
+      "category": "testResult",
+      "description": "컬럼 순서 변경 취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testResult.orderDialog.apply",
+      "category": "testResult",
+      "description": "컬럼 순서 변경 적용 버튼",
+      "defaultValue": "순서 적용"
+    },
+    {
+      "key": "testResult.export.dialog.title",
+      "category": "testResult",
+      "description": "내보내기 다이얼로그 제목",
+      "defaultValue": "테스트 결과 내보내기"
+    },
+    {
+      "key": "testResult.export.section.format",
+      "category": "testResult",
+      "description": "형식 선택 섹션 제목",
+      "defaultValue": "📄 내보내기 형식 선택"
+    },
+    {
+      "key": "testResult.export.section.info",
+      "category": "testResult",
+      "description": "정보 섹션 제목",
+      "defaultValue": "📋 내보내기 정보"
+    },
+    {
+      "key": "testResult.export.format.excel.title",
+      "category": "testResult",
+      "description": "Excel 형식 제목",
+      "defaultValue": "Excel (.xlsx)"
+    },
+    {
+      "key": "testResult.export.format.excel.description",
+      "category": "testResult",
+      "description": "Excel 형식 설명",
+      "defaultValue": "서식과 차트 포함, 업무용 보고서에 최적"
+    },
+    {
+      "key": "testResult.export.format.excel.feature1",
+      "category": "testResult",
+      "description": "Excel 기능1",
+      "defaultValue": "통계 차트 포함"
+    },
+    {
+      "key": "testResult.export.format.excel.feature2",
+      "category": "testResult",
+      "description": "Excel 기능2",
+      "defaultValue": "서식 유지"
+    },
+    {
+      "key": "testResult.export.format.excel.feature3",
+      "category": "testResult",
+      "description": "Excel 기능3",
+      "defaultValue": "필터링 가능"
+    },
+    {
+      "key": "testResult.export.format.excel.alert",
+      "category": "testResult",
+      "description": "Excel 알림 메시지",
+      "defaultValue": "💡 Excel 형식에는 통계 차트와 요약 시트가 별도로 포함됩니다."
+    },
+    {
+      "key": "testResult.export.format.pdf.title",
+      "category": "testResult",
+      "description": "PDF 형식 제목",
+      "defaultValue": "PDF (.pdf)"
+    },
+    {
+      "key": "testResult.export.format.pdf.description",
+      "category": "testResult",
+      "description": "PDF 형식 설명",
+      "defaultValue": "인쇄 및 공유용, 레이아웃 고정"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature1",
+      "category": "testResult",
+      "description": "PDF 기능1",
+      "defaultValue": "인쇄 최적화"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature2",
+      "category": "testResult",
+      "description": "PDF 기능2",
+      "defaultValue": "레이아웃 고정"
+    },
+    {
+      "key": "testResult.export.format.pdf.feature3",
+      "category": "testResult",
+      "description": "PDF 기능3",
+      "defaultValue": "범용 호환성"
+    },
+    {
+      "key": "testResult.export.format.pdf.alert",
+      "category": "testResult",
+      "description": "PDF 알림 메시지",
+      "defaultValue": "🖨️ PDF는 A4 용지에 최적화되어 인쇄하기 좋습니다."
+    },
+    {
+      "key": "testResult.export.format.csv.title",
+      "category": "testResult",
+      "description": "CSV 형식 제목",
+      "defaultValue": "CSV (.csv)"
+    },
+    {
+      "key": "testResult.export.format.csv.description",
+      "category": "testResult",
+      "description": "CSV 형식 설명",
+      "defaultValue": "데이터 분석용, 가벼운 파일 크기"
+    },
+    {
+      "key": "testResult.export.format.csv.feature1",
+      "category": "testResult",
+      "description": "CSV 기능1",
+      "defaultValue": "데이터 분석 최적"
+    },
+    {
+      "key": "testResult.export.format.csv.feature2",
+      "category": "testResult",
+      "description": "CSV 기능2",
+      "defaultValue": "가벼운 용량"
+    },
+    {
+      "key": "testResult.export.format.csv.feature3",
+      "category": "testResult",
+      "description": "CSV 기능3",
+      "defaultValue": "호환성 우수"
+    },
+    {
+      "key": "testResult.export.format.csv.alert",
+      "category": "testResult",
+      "description": "CSV 알림 메시지",
+      "defaultValue": "📈 CSV는 데이터만 포함되며, Excel이나 Google Sheets에서 열어보세요."
+    },
+    {
+      "key": "testResult.export.format.html.title",
+      "category": "testResult",
+      "description": "HTML 형식 제목",
+      "defaultValue": "HTML (.html)"
+    },
+    {
+      "key": "testResult.export.format.html.description",
+      "category": "testResult",
+      "description": "HTML 형식 설명",
+      "defaultValue": "웹 리포트, 현재 테마 유지 · 브라우저에서 바로 열람"
+    },
+    {
+      "key": "testResult.export.format.html.feature1",
+      "category": "testResult",
+      "description": "HTML 기능1",
+      "defaultValue": "리포트 레이아웃"
+    },
+    {
+      "key": "testResult.export.format.html.feature2",
+      "category": "testResult",
+      "description": "HTML 기능2",
+      "defaultValue": "라이트/다크 테마"
+    },
+    {
+      "key": "testResult.export.format.html.feature3",
+      "category": "testResult",
+      "description": "HTML 기능3",
+      "defaultValue": "단일 파일 공유"
+    },
+    {
+      "key": "testResult.export.html.footer",
+      "category": "testResult",
+      "description": "HTML 리포트 푸터 문구",
+      "defaultValue": "Generated by TestCaseCraft - Professional QA Reporting | Powered by TestCaseCraft"
+    },
+    {
+      "key": "testResult.export.info.totalRows",
+      "category": "testResult",
+      "description": "총 데이터 건수 라벨",
+      "defaultValue": "📊 총 데이터 건수:"
+    },
+    {
+      "key": "testResult.export.info.totalRowsValue",
+      "category": "testResult",
+      "description": "총 데이터 건수 값",
+      "defaultValue": "{count}건"
+    },
+    {
+      "key": "testResult.export.info.columns",
+      "category": "testResult",
+      "description": "표시 컬럼 수 라벨",
+      "defaultValue": "🔍 표시 컬럼 수:"
+    },
+    {
+      "key": "testResult.export.info.columnsValue",
+      "category": "testResult",
+      "description": "표시 컬럼 수 값",
+      "defaultValue": "{count}개"
+    },
+    {
+      "key": "testResult.export.info.columnsList",
+      "category": "testResult",
+      "description": "내보낼 컬럼 리스트 라벨",
+      "defaultValue": "📂 내보낼 컬럼:"
+    },
+    {
+      "key": "testResult.export.footer.prefix.label",
+      "category": "testResult",
+      "description": "푸터 브랜딩 문구",
+      "defaultValue": "푸터 브랜딩 문구 (선택사항)"
+    },
+    {
+      "key": "testResult.export.footer.prefix.placeholder",
+      "category": "testResult",
+      "description": "푸터 브랜딩 문구 입력란",
+      "defaultValue": "회사명 등을 입력하세요 (예: TestCaseCraft)"
+    },
+    {
+      "key": "testResult.export.footer.prefix.description",
+      "category": "testResult",
+      "description": "푸터 브랜딩 문구 설명",
+      "defaultValue": "리포트 하단에 표시될 브랜딩 문구를 입력하세요."
+    },
+    {
+      "key": "testResult.export.progress.message",
+      "category": "testResult",
+      "description": "내보내기 진행 메시지",
+      "defaultValue": "파일을 생성하고 있습니다... 잠시만 기다려주세요"
+    },
+    {
+      "key": "testResult.export.button.cancel",
+      "category": "testResult",
+      "description": "취소 버튼",
+      "defaultValue": "취소"
+    },
+    {
+      "key": "testResult.export.button.export",
+      "category": "testResult",
+      "description": "내보내기 버튼",
+      "defaultValue": "{format} 내보내기"
+    },
+    {
+      "key": "testResult.export.button.exporting",
+      "category": "testResult",
+      "description": "내보내는 중 버튼",
+      "defaultValue": "생성 중..."
+    },
+    {
+      "key": "testResult.export.pdf.orientation.label",
+      "category": "testResult",
+      "description": "PDF 출력 방향 라벨",
+      "defaultValue": "출력 방향"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.portrait",
+      "category": "testResult",
+      "description": "PDF 세로 방향",
+      "defaultValue": "세로 (Portrait)"
+    },
+    {
+      "key": "testResult.export.pdf.orientation.landscape",
+      "category": "testResult",
+      "description": "PDF 가로 방향",
+      "defaultValue": "가로 (Landscape)"
+    },
+    {
+      "key": "testResult.export.pdf.title",
+      "category": "testResult",
+      "description": "PDF 리포트 메인 타이틀",
+      "defaultValue": "테스트 결과 리포트"
+    },
+    {
+      "key": "testResult.export.pdf.summary.plan",
+      "category": "testResult",
+      "description": "PDF 리포트 Plan 라벨",
+      "defaultValue": "Plan"
+    },
+    {
+      "key": "testResult.export.pdf.summary.execution",
+      "category": "testResult",
+      "description": "PDF 리포트 실행명 라벨",
+      "defaultValue": "실행명"
+    },
+    {
+      "key": "testResult.export.error.noProject",
+      "category": "testResult",
+      "description": "프로젝트 미선택 오류",
+      "defaultValue": "프로젝트가 선택되지 않았습니다."
+    },
+    {
+      "key": "testResult.export.error.failed",
+      "category": "testResult",
+      "description": "내보내기 실패 오류",
+      "defaultValue": "파일 내보내기 중 오류가 발생했습니다: {message}"
+    },
+    {
+      "key": "testResult.export.error.response",
+      "category": "testResult",
+      "description": "응답 오류",
+      "defaultValue": "내보내기 실패: {status} {statusText}"
+    },
+    {
+      "key": "junit.empty.noResults",
+      "category": "testResult",
+      "description": "테스트 결과 없음 메시지",
+      "defaultValue": "테스트 결과가 없습니다"
+    },
+    {
+      "key": "junit.empty.uploadPrompt",
+      "category": "testResult",
+      "description": "업로드 안내 메시지",
+      "defaultValue": "JUnit XML 파일을 업로드하여 테스트 결과를 분석해보세요."
+    },
+    {
+      "key": "junit.empty.firstUpload",
+      "category": "testResult",
+      "description": "첫 업로드 버튼",
+      "defaultValue": "첫 번째 테스트 결과 업로드"
+    },
+    {
+      "key": "junit.upload.fileSize",
+      "category": "testResult",
+      "description": "파일 크기 라벨",
+      "defaultValue": "크기"
+    },
+    {
+      "key": "junit.upload.changeFile",
+      "category": "testResult",
+      "description": "파일 변경 버튼",
+      "defaultValue": "다른 파일 선택"
+    },
+    {
+      "key": "junit.upload.executionInfo",
+      "category": "testResult",
+      "description": "실행 정보 라벨",
+      "defaultValue": "테스트 실행 정보"
+    },
+    {
+      "key": "junit.placeholder.description",
+      "category": "testResult",
+      "description": "설명 입력란",
+      "defaultValue": "설명 (선택사항)"
+    },
+    {
+      "key": "junit.upload.uploadingFile",
+      "category": "testResult",
+      "description": "파일 업로드 중 메시지",
+      "defaultValue": "\"{fileName}\" 업로드 중..."
+    },
+    {
+      "key": "junit.upload.max",
+      "category": "testResult",
+      "description": "최대 라벨",
+      "defaultValue": "최대"
+    },
+    {
+      "key": "junit.detail.upload",
+      "category": "testResult",
+      "description": "업로드 라벨",
+      "defaultValue": "업로드"
+    },
+    {
+      "key": "junit.detail.unknownUploader",
+      "category": "testResult",
+      "description": "알 수 없는 업로더",
+      "defaultValue": "알 수 없음"
+    },
+    {
+      "key": "junit.editor.title",
+      "category": "testResult",
+      "description": "에디터 제목",
+      "defaultValue": "테스트 케이스 편집"
+    },
+    {
+      "key": "junit.editor.viewMode",
+      "category": "testResult",
+      "description": "보기 모드",
+      "defaultValue": "(보기 모드)"
+    },
+    {
+      "key": "junit.editor.editMode",
+      "category": "testResult",
+      "description": "편집 모드",
+      "defaultValue": "(편집 모드)"
+    },
+    {
+      "key": "junit.editor.viewOriginalData",
+      "category": "testResult",
+      "description": "원본 데이터 보기 툴팁",
+      "defaultValue": "원본 데이터 보기"
+    },
+    {
+      "key": "junit.editor.editHistory",
+      "category": "testResult",
+      "description": "편집 이력 툴팁",
+      "defaultValue": "편집 이력"
+    },
+    {
+      "key": "junit.editor.status.passedDesc",
+      "category": "testResult",
+      "description": "통과 상태 설명",
+      "defaultValue": "테스트가 성공적으로 통과했습니다"
+    },
+    {
+      "key": "junit.editor.status.failedDesc",
+      "category": "testResult",
+      "description": "실패 상태 설명",
+      "defaultValue": "테스트가 실패했습니다"
+    },
+    {
+      "key": "junit.editor.status.errorDesc",
+      "category": "testResult",
+      "description": "오류 상태 설명",
+      "defaultValue": "테스트 실행 중 오류가 발생했습니다"
+    },
+    {
+      "key": "junit.editor.status.skippedDesc",
+      "category": "testResult",
+      "description": "건너뛴 상태 설명",
+      "defaultValue": "테스트가 건너뛰어졌습니다"
+    },
+    {
+      "key": "junit.editor.priority.high",
+      "category": "testResult",
+      "description": "높은 우선순위",
+      "defaultValue": "높음"
+    },
+    {
+      "key": "junit.editor.priority.medium",
+      "category": "testResult",
+      "description": "보통 우선순위",
+      "defaultValue": "보통"
+    },
+    {
+      "key": "junit.editor.priority.low",
+      "category": "testResult",
+      "description": "낮은 우선순위",
+      "defaultValue": "낮음"
+    },
+    {
+      "key": "junit.editor.tags",
+      "category": "testResult",
+      "description": "태그 라벨",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "junit.editor.tagsPlaceholder",
+      "category": "testResult",
+      "description": "태그 입력란",
+      "defaultValue": "쉼표로 구분하여 입력 (예: 버그, 회귀테스트, API)"
+    },
+    {
+      "key": "junit.editor.tagsHelp",
+      "category": "testResult",
+      "description": "태그 도움말",
+      "defaultValue": "쉼표로 구분하여 여러 태그를 입력할 수 있습니다"
+    },
+    {
+      "key": "junit.editor.notes",
+      "category": "testResult",
+      "description": "노트 라벨",
+      "defaultValue": "노트"
+    },
+    {
+      "key": "junit.editor.notesPlaceholder",
+      "category": "testResult",
+      "description": "노트 입력란",
+      "defaultValue": "테스트 케이스에 대한 추가 메모를 입력하세요"
+    },
+    {
+      "key": "junit.editor.preview",
+      "category": "testResult",
+      "description": "미리보기 제목",
+      "defaultValue": "미리보기"
+    },
+    {
+      "key": "junit.editor.saving",
+      "category": "testResult",
+      "description": "저장 중",
+      "defaultValue": "저장 중..."
+    },
+    {
+      "key": "junit.editor.error.noTestCase",
+      "category": "testResult",
+      "description": "테스트 케이스 없음 오류",
+      "defaultValue": "테스트 케이스를 찾을 수 없습니다"
+    },
+    {
+      "key": "junit.editor.error.saveFailed",
+      "category": "testResult",
+      "description": "저장 실패 오류",
+      "defaultValue": "테스트 케이스 저장에 실패했습니다"
+    }
+  ]
+}

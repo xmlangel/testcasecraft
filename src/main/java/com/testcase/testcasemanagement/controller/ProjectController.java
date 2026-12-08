@@ -7,12 +7,8 @@ import com.testcase.testcasemanagement.mapper.ProjectMapper;
 import com.testcase.testcasemanagement.model.Organization;
 import com.testcase.testcasemanagement.model.Project;
 import com.testcase.testcasemanagement.model.ProjectUser;
-import com.testcase.testcasemanagement.repository.OrganizationUserRepository;
-import com.testcase.testcasemanagement.repository.ProjectUserRepository;
-import com.testcase.testcasemanagement.repository.TestCaseRepository;
-import com.testcase.testcasemanagement.repository.TestExecutionRepository;
-import com.testcase.testcasemanagement.repository.TestPlanRepository;
 import com.testcase.testcasemanagement.service.OrganizationService;
+import com.testcase.testcasemanagement.service.ProjectCountQueryService;
 import com.testcase.testcasemanagement.service.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -35,6 +31,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * 프로젝트 관리 API 컨트롤러
@@ -53,15 +50,7 @@ public class ProjectController {
 
   @Autowired private OrganizationService organizationService;
 
-  @Autowired private TestCaseRepository testCaseRepository;
-
-  @Autowired private TestPlanRepository testPlanRepository;
-
-  @Autowired private TestExecutionRepository testExecutionRepository;
-
-  @Autowired private ProjectUserRepository projectUserRepository;
-
-  @Autowired private OrganizationUserRepository organizationUserRepository;
+  @Autowired private ProjectCountQueryService projectCountQueryService;
 
   /** 전체 프로젝트 목록 조회 */
   @Operation(
@@ -163,17 +152,19 @@ public class ProjectController {
 
     // 배치 카운트 조회 (N+1 문제 해결)
     Map<String, Long> testCaseCounts =
-        convertToCountMap(testCaseRepository.countTestCasesOnlyByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestCasesOnlyByProjectIds(projectIds));
     Map<String, Long> testPlanCounts =
-        convertToCountMap(testPlanRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestPlansByProjectIds(projectIds));
     Map<String, Long> testExecutionCounts =
-        convertToCountMap(testExecutionRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countTestExecutionsByProjectIds(projectIds));
     Map<String, Long> projectMemberCounts =
-        convertToCountMap(projectUserRepository.countByProjectIds(projectIds));
+        convertToCountMap(projectCountQueryService.countProjectMembersByProjectIds(projectIds));
     Map<String, Long> organizationMemberCounts =
         organizationIds.isEmpty()
             ? Map.of()
-            : convertToCountMap(organizationUserRepository.countByOrganizationIds(organizationIds));
+            : convertToCountMap(
+                projectCountQueryService.countOrganizationMembersByOrganizationIds(
+                    organizationIds));
 
     // DTO 변환
     List<ProjectWithTestCaseCountDto> dtos =
@@ -300,7 +291,7 @@ public class ProjectController {
       })
   @PostMapping(value = "")
   @PreAuthorize("hasRole('ADMIN') or hasRole('MANAGER') or hasRole('TESTER') or hasRole('USER')")
-  public ResponseEntity<?> createProject(
+  public ResponseEntity<ProjectDto> createProject(
       @io.swagger.v3.oas.annotations.parameters.RequestBody(
               description =
                   """
@@ -374,12 +365,10 @@ public class ProjectController {
     // 생성 엔드포인트에 기존 프로젝트 id가 실리면 saveProject가 update로 분기해
     // 임의 인증 사용자가 타 프로젝트를 덮어쓸 수 있다(하이재킹). 생성 경로에서는 id를 허용하지 않는다.
     if (projectDto.getId() != null && !projectDto.getId().trim().isEmpty()) {
-      return ResponseEntity.badRequest()
-          .body(
-              Map.of(
-                  "error",
-                  "The project creation request must not include an id. Use PUT /api/projects/{id}"
-                      + " to update."));
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST,
+          "The project creation request must not include an id. Use PUT /api/projects/{id}"
+              + " to update.");
     }
 
     // 기존 수동 코드 필드 검증 로직 제거
@@ -398,9 +387,10 @@ public class ProjectController {
         project.setOrganization(organization);
         log.debug("Organization 설정 완료: " + organization.getName()); // 디버그 로그
       } catch (Exception e) {
+        // 없는 조직 ID 는 클라이언트 입력 오류라 400 으로 알려 왔다. 상태 코드와 문구를 지키고 본문 형식만 맞춘다.
         log.debug("Organization 설정 실패: " + e.getMessage()); // 디버그 로그
-        return ResponseEntity.badRequest()
-            .body(Map.of("error", "Invalid organization ID: " + projectDto.getOrganizationId()));
+        throw new ResponseStatusException(
+            HttpStatus.BAD_REQUEST, "Invalid organization ID: " + projectDto.getOrganizationId());
       }
     }
 
@@ -849,7 +839,7 @@ public class ProjectController {
                 project -> {
                   // 폴더를 빼고 케이스만 센다 (ICT-512)
                   long testCaseCount =
-                      testCaseRepository.countTestCasesOnlyByProjectId(project.getId());
+                      projectCountQueryService.countTestCasesOnlyByProjectId(project.getId());
                   return new ProjectWithTestCaseCountDto(project, testCaseCount);
                 })
             .collect(Collectors.toList());

@@ -35,37 +35,30 @@ public class JiraBatchController {
   @Operation(summary = "배치 코멘트 추가", description = "여러 JIRA 이슈에 코멘트를 일괄 추가합니다.")
   @PostMapping("/comments")
   @PreAuthorize("hasRole('USER')")
-  public ResponseEntity<?> batchAddComments(
+  public ResponseEntity<BatchResponseDto> batchAddComments(
       Authentication authentication, @Valid @RequestBody BatchCommentRequestDto request) {
 
-    try {
-      String userId = authentication.getName();
-      log.info("배치 코멘트 요청: userId={}, 요청수={}", userId, request.getComments().size());
+    String userId = authentication.getName();
+    log.info("배치 코멘트 요청: userId={}, 요청수={}", userId, request.getComments().size());
 
-      List<BatchCommentRequest> batchRequests =
-          request.getComments().stream()
-              .map(dto -> new BatchCommentRequest(dto.getIssueKey(), dto.getComment()))
-              .toList();
+    List<BatchCommentRequest> batchRequests =
+        request.getComments().stream()
+            .map(dto -> new BatchCommentRequest(dto.getIssueKey(), dto.getComment()))
+            .toList();
 
-      BatchOperationResult result = batchProcessingService.batchAddComments(userId, batchRequests);
+    BatchOperationResult result = batchProcessingService.batchAddComments(userId, batchRequests);
 
-      if (result.isSuccess()) {
-        return ResponseEntity.ok(
-            BatchResponseDto.success(
-                result.getOperationId(),
-                "배치 코멘트 추가 완료",
-                result.getResults(),
-                result.getSuccessCount(),
-                result.getFailureCount()));
-      } else {
-        return ResponseEntity.badRequest()
-            .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
-      }
-
-    } catch (Exception e) {
-      log.error("배치 코멘트 추가 API 오류: userId={}", authentication.getName(), e);
-      return ResponseEntity.internalServerError()
-          .body(BatchResponseDto.error(null, "A server error occurred during batch processing."));
+    if (result.isSuccess()) {
+      return ResponseEntity.ok(
+          BatchResponseDto.success(
+              result.getOperationId(),
+              "배치 코멘트 추가 완료",
+              result.getResults(),
+              result.getSuccessCount(),
+              result.getFailureCount()));
+    } else {
+      return ResponseEntity.badRequest()
+          .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
     }
   }
 
@@ -73,30 +66,24 @@ public class JiraBatchController {
   @Operation(summary = "배치 프로젝트 조회", description = "여러 사용자의 JIRA 프로젝트 목록을 일괄 조회합니다. (관리자 전용)")
   @PostMapping("/projects")
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> batchGetProjects(@Valid @RequestBody BatchProjectRequestDto request) {
+  public ResponseEntity<BatchResponseDto> batchGetProjects(
+      @Valid @RequestBody BatchProjectRequestDto request) {
 
-    try {
-      log.info("배치 프로젝트 조회 요청: 사용자수={}", request.getUserIds().size());
+    log.info("배치 프로젝트 조회 요청: 사용자수={}", request.getUserIds().size());
 
-      BatchOperationResult result = batchProcessingService.batchGetProjects(request.getUserIds());
+    BatchOperationResult result = batchProcessingService.batchGetProjects(request.getUserIds());
 
-      if (result.isSuccess()) {
-        return ResponseEntity.ok(
-            BatchResponseDto.success(
-                result.getOperationId(),
-                "배치 프로젝트 조회 완료",
-                result.getResults(),
-                result.getSuccessCount(),
-                result.getFailureCount()));
-      } else {
-        return ResponseEntity.badRequest()
-            .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
-      }
-
-    } catch (Exception e) {
-      log.error("배치 프로젝트 조회 API 오류", e);
-      return ResponseEntity.internalServerError()
-          .body(BatchResponseDto.error(null, "A server error occurred during batch processing."));
+    if (result.isSuccess()) {
+      return ResponseEntity.ok(
+          BatchResponseDto.success(
+              result.getOperationId(),
+              "배치 프로젝트 조회 완료",
+              result.getResults(),
+              result.getSuccessCount(),
+              result.getFailureCount()));
+    } else {
+      return ResponseEntity.badRequest()
+          .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
     }
   }
 
@@ -104,32 +91,25 @@ public class JiraBatchController {
   @Operation(summary = "배치 연결 테스트", description = "여러 JIRA 설정의 연결 상태를 일괄 테스트합니다. (관리자 전용)")
   @PostMapping("/connection-test")
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> batchTestConnections(
+  public ResponseEntity<BatchResponseDto> batchTestConnections(
       @Valid @RequestBody BatchConnectionTestRequestDto request) {
 
-    try {
-      log.info("배치 연결 테스트 요청: 설정수={}", request.getConfigIds().size());
+    log.info("배치 연결 테스트 요청: 설정수={}", request.getConfigIds().size());
 
-      BatchOperationResult result =
-          batchProcessingService.batchTestConnections(request.getConfigIds());
+    BatchOperationResult result =
+        batchProcessingService.batchTestConnections(request.getConfigIds());
 
-      if (result.isSuccess()) {
-        return ResponseEntity.ok(
-            BatchResponseDto.success(
-                result.getOperationId(),
-                "배치 연결 테스트 완료",
-                result.getResults(),
-                result.getSuccessCount(),
-                result.getFailureCount()));
-      } else {
-        return ResponseEntity.badRequest()
-            .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
-      }
-
-    } catch (Exception e) {
-      log.error("배치 연결 테스트 API 오류", e);
-      return ResponseEntity.internalServerError()
-          .body(BatchResponseDto.error(null, "A server error occurred during batch processing."));
+    if (result.isSuccess()) {
+      return ResponseEntity.ok(
+          BatchResponseDto.success(
+              result.getOperationId(),
+              "배치 연결 테스트 완료",
+              result.getResults(),
+              result.getSuccessCount(),
+              result.getFailureCount()));
+    } else {
+      return ResponseEntity.badRequest()
+          .body(BatchResponseDto.error(result.getOperationId(), result.getErrorMessage()));
     }
   }
 
@@ -137,55 +117,22 @@ public class JiraBatchController {
   @Operation(summary = "배치 작업 통계 조회", description = "JIRA 배치 작업의 실행 통계를 조회합니다. (관리자 전용)")
   @GetMapping("/stats")
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> getBatchOperationStats() {
+  public ResponseEntity<BatchStatsResponse> getBatchOperationStats() {
 
-    try {
-      Map<String, BatchOperationStats> stats = batchProcessingService.getBatchOperationStats();
+    Map<String, BatchOperationStats> stats = batchProcessingService.getBatchOperationStats();
 
-      return ResponseEntity.ok(
-          Map.of(
-              "success",
-              true,
-              "message",
-              "배치 작업 통계 조회 성공",
-              "data",
-              stats,
-              "totalOperations",
-              stats.size()));
-
-    } catch (Exception e) {
-      log.error("배치 작업 통계 조회 API 오류", e);
-      return ResponseEntity.internalServerError()
-          .body(
-              Map.of(
-                  "success",
-                  false,
-                  "message",
-                  "A server error occurred while retrieving statistics."));
-    }
+    return ResponseEntity.ok(new BatchStatsResponse(true, "배치 작업 통계 조회 성공", stats, stats.size()));
   }
 
   /** 오래된 배치 작업 통계 정리 (관리자용) */
   @Operation(summary = "오래된 통계 정리", description = "오래된 배치 작업 통계 데이터를 정리합니다. (관리자 전용)")
   @DeleteMapping("/stats/cleanup")
   @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> cleanupOldStats() {
+  public ResponseEntity<MessageResult> cleanupOldStats() {
 
-    try {
-      batchProcessingService.cleanupOldStats();
+    batchProcessingService.cleanupOldStats();
 
-      return ResponseEntity.ok(Map.of("success", true, "message", "오래된 배치 작업 통계 정리 완료"));
-
-    } catch (Exception e) {
-      log.error("배치 통계 정리 API 오류", e);
-      return ResponseEntity.internalServerError()
-          .body(
-              Map.of(
-                  "success",
-                  false,
-                  "message",
-                  "A server error occurred while cleaning up statistics."));
-    }
+    return ResponseEntity.ok(new MessageResult(true, "오래된 배치 작업 통계 정리 완료"));
   }
 
   // Request/Response DTOs
@@ -310,4 +257,14 @@ public class JiraBatchController {
       return failureCount;
     }
   }
+
+  /** 배치 작업 통계 응답. 필드 이름은 기존 Map 키와 같다. */
+  public record BatchStatsResponse(
+      boolean success,
+      String message,
+      Map<String, BatchOperationStats> data,
+      int totalOperations) {}
+
+  /** 성공 여부와 메시지만 담는 응답. */
+  public record MessageResult(boolean success, String message) {}
 }

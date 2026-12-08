@@ -1,0 +1,1263 @@
+{
+  "language": "ko",
+  "createdBy": "system",
+  "updateExisting": true,
+  "entries": [
+    {
+      "key": "password.requirements.digit",
+      "value": "숫자 포함"
+    },
+    {
+      "key": "password.requirements.special",
+      "value": "특수문자 포함"
+    },
+    {
+      "key": "password.requirements.combination",
+      "value": "2가지 이상 조합"
+    },
+    {
+      "key": "password.success.changed",
+      "value": "비밀번호가 성공적으로 변경되었습니다."
+    },
+    {
+      "key": "password.error.changeFailed",
+      "value": "비밀번호 변경 중 오류가 발생했습니다."
+    },
+    {
+      "key": "password.validation.newRequired",
+      "value": "새 비밀번호를 입력해주세요"
+    },
+    {
+      "key": "password.validation.confirmRequired",
+      "value": "비밀번호 확인을 입력해주세요"
+    },
+    {
+      "key": "password.validation.sameAsCurrent",
+      "value": "새 비밀번호는 현재 비밀번호와 달라야 합니다"
+    },
+    {
+      "key": "button.close",
+      "value": "닫기"
+    },
+    {
+      "key": "button.save",
+      "value": "저장"
+    },
+    {
+      "key": "organization.management.title",
+      "value": "조직 관리"
+    },
+    {
+      "key": "organization.buttons.createNew",
+      "value": "새 조직 생성"
+    },
+    {
+      "key": "organization.buttons.view",
+      "value": "조직 보기"
+    },
+    {
+      "key": "organization.buttons.edit",
+      "value": "조직 수정"
+    },
+    {
+      "key": "organization.buttons.invite",
+      "value": "멤버 초대"
+    },
+    {
+      "key": "organization.buttons.createProject",
+      "value": "프로젝트 생성"
+    },
+    {
+      "key": "organization.buttons.firstOrganization",
+      "value": "첫 번째 조직 생성"
+    },
+    {
+      "key": "organization.buttons.firstProject",
+      "value": "첫 번째 프로젝트 생성"
+    },
+    {
+      "key": "organization.buttons.inviteMember",
+      "value": "멤버 초대"
+    },
+    {
+      "key": "organization.buttons.removeMember",
+      "value": "멤버 제거"
+    },
+    {
+      "key": "organization.buttons.backToList",
+      "value": "조직 목록으로"
+    },
+    {
+      "key": "organization.buttons.transferOwnership",
+      "value": "소유권 이전"
+    },
+    {
+      "key": "organization.buttons.transfer",
+      "value": "이전"
+    },
+    {
+      "key": "organization.messages.noOrganizations",
+      "value": "조직이 없습니다"
+    },
+    {
+      "key": "organization.messages.noProjects",
+      "value": "이 조직에는 아직 프로젝트가 없습니다."
+    },
+    {
+      "key": "organization.messages.createHint",
+      "value": "새 조직을 생성하여 프로젝트와 팀을 관리해보세요."
+    },
+    {
+      "key": "organization.messages.joinHint",
+      "value": "조직에 참가하려면 시스템 관리자에게 문의하세요."
+    },
+    {
+      "key": "organization.messages.accessDenied",
+      "value": "현재 사용자는 어떤 조직에도 속해있지 않습니다. 시스템 관리자에게 문의하여 조직 멤버로 추가되거나 새 조직을 생성하세요."
+    },
+    {
+      "key": "organization.messages.canCreateNew",
+      "value": "기존 조직에 접근할 수 없지만, 새로운 조직을 생성할 수 있습니다."
+    },
+    {
+      "key": "organization.messages.noAccessContact",
+      "value": "현재 참가 가능한 조직이 없습니다. 시스템 관리자에게 문의하세요."
+    },
+    {
+      "key": "organization.form.name",
+      "value": "조직 이름"
+    },
+    {
+      "key": "organization.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "organization.form.descriptionPlaceholder",
+      "value": "조직에 대한 설명을 입력하세요..."
+    },
+    {
+      "key": "organization.form.nameRequired",
+      "value": "조직 이름을 입력해주세요."
+    },
+    {
+      "key": "organization.form.projectNameRequired",
+      "value": "프로젝트 이름을 입력해주세요."
+    },
+    {
+      "key": "organization.form.usernameRequired",
+      "value": "사용자명을 입력해주세요."
+    },
+    {
+      "key": "organization.form.username",
+      "value": "사용자명"
+    },
+    {
+      "key": "organization.form.role",
+      "value": "역할"
+    },
+    {
+      "key": "organization.form.projectCode",
+      "value": "프로젝트 코드"
+    },
+    {
+      "key": "organization.form.projectName",
+      "value": "프로젝트 이름"
+    },
+    {
+      "key": "organization.form.projectDescription",
+      "value": "프로젝트 설명"
+    },
+    {
+      "key": "organization.form.projectCodePlaceholder",
+      "value": "예: WEB_APP_TEST"
+    },
+    {
+      "key": "organization.form.projectNamePlaceholder",
+      "value": "예: 웹 애플리케이션 테스트"
+    },
+    {
+      "key": "organization.form.projectDescriptionPlaceholder",
+      "value": "프로젝트에 대한 간단한 설명을 입력하세요..."
+    },
+    {
+      "key": "organization.form.projectCodeHelp",
+      "value": "영문, 숫자, 언더스코어(_), 하이픈(-)만 사용 가능"
+    },
+    {
+      "key": "organization.form.namePlaceholder",
+      "value": "조직 이름을 입력하세요..."
+    },
+    {
+      "key": "organization.form.projectCodeRequired",
+      "value": "프로젝트 코드를 입력해주세요."
+    },
+    {
+      "key": "organization.dialog.create.title",
+      "value": "새 조직 생성"
+    },
+    {
+      "key": "organization.dialog.edit.title",
+      "value": "조직 수정"
+    },
+    {
+      "key": "organization.dialog.delete.title",
+      "value": "조직 삭제 확인"
+    },
+    {
+      "key": "organization.dialog.invite.title",
+      "value": "멤버 초대"
+    },
+    {
+      "key": "organization.dialog.createProject.title",
+      "value": "프로젝트 생성"
+    },
+    {
+      "key": "organization.dialog.createProject.info",
+      "value": "'{organizationName}' 조직에 새 프로젝트가 생성됩니다."
+    },
+    {
+      "key": "organization.dialog.transferOwnership.title",
+      "value": "소유권 이전"
+    },
+    {
+      "key": "organization.dialog.transferOwnership.warning",
+      "value": "조직의 소유권을 {name}님에게 이전하시겠습니까? 이 작업은 되돌릴 수 없으며, 귀하는 관리자 권한으로 변경됩니다."
+    },
+    {
+      "key": "organization.dialog.transferOwnership.newOwner",
+      "value": "새로운 소유자"
+    },
+    {
+      "key": "organization.dialog.delete.message",
+      "value": "조직을 정말 삭제하시겠습니까?"
+    },
+    {
+      "key": "organization.dialog.delete.warning",
+      "value": "이 작업은 되돌릴 수 없습니다. 조직에 속한 모든 프로젝트와 데이터도 함께 삭제됩니다."
+    },
+    {
+      "key": "organization.table.user",
+      "value": "사용자"
+    },
+    {
+      "key": "organization.table.role",
+      "value": "역할"
+    },
+    {
+      "key": "organization.table.joinDate",
+      "value": "가입일"
+    },
+    {
+      "key": "organization.table.actions",
+      "value": "작업"
+    },
+    {
+      "key": "organization.project.noDescription",
+      "value": "설명 없음"
+    },
+    {
+      "key": "organization.project.organizationLabel",
+      "value": "소속 조직"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.projects",
+      "value": "프로젝트"
+    },
+    {
+      "key": "organization.dashboard.charts.projectDistribution.members",
+      "value": "멤버"
+    },
+    {
+      "key": "organization.tabs.members",
+      "value": "멤버"
+    },
+    {
+      "key": "organization.tabs.projects",
+      "value": "프로젝트"
+    },
+    {
+      "key": "organization.role.member",
+      "value": "멤버"
+    },
+    {
+      "key": "organization.role.admin",
+      "value": "관리자"
+    },
+    {
+      "key": "organization.role.owner",
+      "value": "소유자"
+    },
+    {
+      "key": "organization.error.notFound",
+      "value": "조직을 찾을 수 없습니다."
+    },
+    {
+      "key": "organization.error.idNotProvided",
+      "value": "조직 ID가 제공되지 않았습니다."
+    },
+    {
+      "key": "organization.error.dataLoadFailed",
+      "value": "조직 데이터를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "organization.error.infoLoadFailed",
+      "value": "조직 정보를 불러오는데 실패했습니다."
+    },
+    {
+      "key": "organization.error.editDialogFailed",
+      "value": "수정 다이얼로그를 여는데 실패했습니다."
+    },
+    {
+      "key": "organization.error.selectMember",
+      "value": "이전할 멤버를 선택해주세요."
+    },
+    {
+      "key": "organization.error.accessDenied",
+      "value": "조직 접근 권한 없음"
+    },
+    {
+      "key": "organization.error.authRequired",
+      "value": "인증 필요"
+    },
+    {
+      "key": "organization.error.resourceNotFound",
+      "value": "리소스 없음"
+    },
+    {
+      "key": "organization.error.general",
+      "value": "오류 발생"
+    },
+    {
+      "key": "organization.error.authDescription",
+      "value": "로그인이 필요합니다. 다시 로그인해주세요."
+    },
+    {
+      "key": "organization.error.notFoundDescription",
+      "value": "요청한 리소스를 찾을 수 없습니다."
+    },
+    {
+      "key": "organization.error.generalDescription",
+      "value": "문제가 지속되면 시스템 관리자에게 문의하세요."
+    },
+    {
+      "key": "organization.error.problemOccurred",
+      "value": "문제가 발생했습니다"
+    },
+    {
+      "key": "organization.error.occurredAt",
+      "value": "발생 시간: {date}"
+    },
+    {
+      "key": "user.role.admin",
+      "value": "시스템 관리자"
+    },
+    {
+      "key": "user.role.manager",
+      "value": "프로젝트 관리자"
+    },
+    {
+      "key": "user.role.tester",
+      "value": "테스터"
+    },
+    {
+      "key": "user.role.user",
+      "value": "일반 사용자"
+    },
+    {
+      "key": "user.role.admin.description",
+      "value": "모든 시스템 기능 접근 가능"
+    },
+    {
+      "key": "user.role.manager.description",
+      "value": "프로젝트 관리 및 팀 리더십"
+    },
+    {
+      "key": "user.role.tester.description",
+      "value": "테스트케이스 작성 및 실행"
+    },
+    {
+      "key": "user.role.user.description",
+      "value": "기본적인 시스템 사용"
+    },
+    {
+      "key": "mail.manager.title",
+      "value": "메일 설정 관리"
+    },
+    {
+      "key": "mail.manager.currentSettings",
+      "value": "현재 메일 설정"
+    },
+    {
+      "key": "mail.manager.subheader",
+      "value": "시스템 이메일 발송 설정 상태"
+    },
+    {
+      "key": "mail.manager.notConfigured",
+      "value": "메일 설정이 구성되지 않았습니다. 새 설정을 추가해주세요."
+    },
+    {
+      "key": "mail.status.enabled",
+      "value": "메일 기능"
+    },
+    {
+      "key": "mail.status.active",
+      "value": "활성"
+    },
+    {
+      "key": "mail.status.inactive",
+      "value": "비활성"
+    },
+    {
+      "key": "mail.status.activatedStatus",
+      "value": "활성화됨"
+    },
+    {
+      "key": "mail.status.deactivatedStatus",
+      "value": "비활성화됨"
+    },
+    {
+      "key": "mail.smtp.server",
+      "value": "SMTP 서버"
+    },
+    {
+      "key": "password.validation.minLength",
+      "value": "최소 8자 이상이어야 합니다"
+    },
+    {
+      "key": "password.validation.maxLength",
+      "value": "최대 100자까지 입력 가능합니다"
+    },
+    {
+      "key": "password.validation.complexity",
+      "value": "영문, 숫자, 특수문자 중 최소 2가지를 포함해야 합니다"
+    },
+    {
+      "key": "password.validation.mismatch",
+      "value": "새 비밀번호와 일치하지 않습니다"
+    },
+    {
+      "key": "password.validation.currentRequired",
+      "value": "현재 비밀번호를 입력해주세요"
+    },
+    {
+      "key": "password.change.title",
+      "value": "비밀번호 변경"
+    },
+    {
+      "key": "password.change.description",
+      "value": "보안을 위해 정기적으로 비밀번호를 변경해주세요."
+    },
+    {
+      "key": "password.form.current",
+      "value": "현재 비밀번호"
+    },
+    {
+      "key": "password.form.new",
+      "value": "새 비밀번호"
+    },
+    {
+      "key": "password.form.confirm",
+      "value": "새 비밀번호 확인"
+    },
+    {
+      "key": "password.placeholder.current",
+      "value": "현재 사용 중인 비밀번호를 입력하세요"
+    },
+    {
+      "key": "password.placeholder.new",
+      "value": "새로운 비밀번호를 입력하세요 (8자 이상)"
+    },
+    {
+      "key": "password.placeholder.confirm",
+      "value": "새 비밀번호를 다시 입력하세요"
+    },
+    {
+      "key": "password.button.change",
+      "value": "비밀번호 변경"
+    },
+    {
+      "key": "password.button.changing",
+      "value": "변경 중..."
+    },
+    {
+      "key": "profile.title",
+      "value": "사용자 프로필"
+    },
+    {
+      "key": "profile.tabs.basicInfo",
+      "value": "기본 정보"
+    },
+    {
+      "key": "profile.tabs.password",
+      "value": "비밀번호"
+    },
+    {
+      "key": "profile.tabs.language",
+      "value": "언어 설정"
+    },
+    {
+      "key": "profile.tabs.googleConfig",
+      "value": "Google Sheets 설정"
+    },
+    {
+      "key": "profile.tabs.jira",
+      "value": "JIRA 설정"
+    },
+    {
+      "key": "profile.form.username",
+      "value": "사용자명"
+    },
+    {
+      "key": "profile.form.usernameHelper",
+      "value": "사용자명은 변경할 수 없습니다."
+    },
+    {
+      "key": "profile.form.name",
+      "value": "이름"
+    },
+    {
+      "key": "profile.form.email",
+      "value": "이메일"
+    },
+    {
+      "key": "profile.form.role",
+      "value": "역할"
+    },
+    {
+      "key": "role.admin",
+      "value": "시스템 관리자"
+    },
+    {
+      "key": "role.manager",
+      "value": "관리자"
+    },
+    {
+      "key": "role.tester",
+      "value": "테스터"
+    },
+    {
+      "key": "role.user",
+      "value": "일반 사용자"
+    },
+    {
+      "key": "profile.success.updated",
+      "value": "정보가 성공적으로 변경되었습니다."
+    },
+    {
+      "key": "profile.error.updateFailed",
+      "value": "정보 변경에 실패했습니다."
+    },
+    {
+      "key": "button.close",
+      "value": "닫기"
+    },
+    {
+      "key": "button.save",
+      "value": "저장"
+    },
+    {
+      "key": "profile.validation.allRequired",
+      "value": "이름과 이메일을 모두 입력해주세요."
+    },
+    {
+      "key": "userDetail.loading",
+      "value": "사용자 정보를 불러오는 중..."
+    },
+    {
+      "key": "userDetail.title",
+      "value": "사용자 정보"
+    },
+    {
+      "key": "userDetail.notFound",
+      "value": "사용자 정보를 찾을 수 없습니다."
+    },
+    {
+      "key": "userDetail.editCancel.title",
+      "value": "편집 취소"
+    },
+    {
+      "key": "userDetail.editCancel.message",
+      "value": "편집 중인 내용이 있습니다. 저장하지 않고 닫으시겠습니까?"
+    },
+    {
+      "key": "userDetail.validation.required",
+      "value": "이름과 이메일은 필수 입력 항목입니다."
+    },
+    {
+      "key": "userDetail.validation.emailFormat",
+      "value": "올바른 이메일 형식을 입력해주세요."
+    },
+    {
+      "key": "userDetail.error.saveError",
+      "value": "저장 중 오류가 발생했습니다."
+    },
+    {
+      "key": "userDetail.section.basicInfo",
+      "value": "기본 정보"
+    },
+    {
+      "key": "userDetail.button.close",
+      "value": "닫기"
+    },
+    {
+      "key": "common.unauthorized.title",
+      "value": "로그인이 필요합니다"
+    },
+    {
+      "key": "common.unauthorized.message",
+      "value": "이 페이지에 접근하려면 로그인이 필요합니다."
+    },
+    {
+      "key": "project.messages.noParticipatingProjects",
+      "value": "참여 중인 프로젝트가 없습니다"
+    },
+    {
+      "key": "project.messages.needInvitation",
+      "value": "프로젝트에 참여하려면 초대가 필요합니다."
+    },
+    {
+      "key": "project.messages.requestInvitation",
+      "value": "프로젝트 관리자에게 초대를 요청하세요."
+    },
+    {
+      "key": "common.unauthorized.backToProjects",
+      "value": "프로젝트 선택으로 돌아가기"
+    },
+    {
+      "key": "common.buttons.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "common.actions.view",
+      "value": "보기"
+    },
+    {
+      "key": "userDetail.status.active",
+      "value": "활성"
+    },
+    {
+      "key": "userDetail.status.inactive",
+      "value": "비활성"
+    },
+    {
+      "key": "userDetail.tooltip.save",
+      "value": "저장"
+    },
+    {
+      "key": "userDetail.tooltip.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "userDetail.tooltip.edit",
+      "value": "편집"
+    },
+    {
+      "key": "userDetail.tooltip.passwordChange",
+      "value": "비밀번호 변경"
+    },
+    {
+      "key": "userDetail.form.name",
+      "value": "이름"
+    },
+    {
+      "key": "userDetail.form.email",
+      "value": "이메일"
+    },
+    {
+      "key": "userDetail.form.role",
+      "value": "역할"
+    },
+    {
+      "key": "userDetail.form.accountActive",
+      "value": "계정 활성화"
+    },
+    {
+      "key": "project.dialog.transferTitle",
+      "value": "프로젝트 조직 이전"
+    },
+    {
+      "key": "project.dialog.transferDescription",
+      "value": "'<strong>{projectName}</strong>' 프로젝트를 다른 조직으로 이전하거나 독립 프로젝트로 만들 수 있습니다."
+    },
+    {
+      "key": "project.dialog.forceDeleteTitle",
+      "value": "프로젝트 강제 삭제 확인"
+    },
+    {
+      "key": "project.dialog.forceDeleteConfirm",
+      "value": "'<strong>{projectName}</strong>' 프로젝트를 정말 강제 삭제하시겠습니까?"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningTitle",
+      "value": "⚠️ 강제 삭제 경고"
+    },
+    {
+      "key": "project.dialog.forceDeleteWarningMessage",
+      "value": "연결된 모든 테스트 플랜, 테스트케이스, 실행 이력이 함께 삭제됩니다! 이 작업은 되돌릴 수 없습니다."
+    },
+    {
+      "key": "project.dialog.deleteConfirm",
+      "value": "'<strong>{projectName}</strong>' 프로젝트를 정말 삭제하시겠습니까?"
+    },
+    {
+      "key": "project.dialog.deleteWarningMessage",
+      "value": "이 작업은 되돌릴 수 없습니다. 프로젝트에 속한 모든 테스트케이스와 데이터도 함께 삭제됩니다."
+    },
+    {
+      "key": "mail.guide.dialog.title",
+      "value": "Gmail 앱 비밀번호 설정 가이드"
+    },
+    {
+      "key": "mail.guide.requirements.header",
+      "value": "📋 필수 요구사항"
+    },
+    {
+      "key": "mail.guide.sections.stepGuide",
+      "value": "🔧 단계별 설정 방법"
+    },
+    {
+      "key": "mail.guide.sections.troubleshooting",
+      "value": "🔍 문제 해결"
+    },
+    {
+      "key": "mail.guide.sections.security",
+      "value": "🔒 보안 주의사항"
+    },
+    {
+      "key": "attachments.button.download",
+      "value": "다운로드"
+    },
+    {
+      "key": "attachments.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "testcase.tree.button.refresh",
+      "value": "리프레시"
+    },
+    {
+      "key": "testcase.tree.button.saveOrder",
+      "value": "순서 저장"
+    },
+    {
+      "key": "testcase.tree.button.editOrder",
+      "value": "순서 편집"
+    },
+    {
+      "key": "project.tooltips.testCaseCount",
+      "value": "테스트케이스 수"
+    },
+    {
+      "key": "project.tooltips.memberCount",
+      "value": "멤버 수"
+    },
+    {
+      "key": "project.tooltips.automationTestCount",
+      "value": "자동화 테스트 결과 수"
+    },
+    {
+      "key": "testcase.form.stepNumber",
+      "value": "No."
+    },
+    {
+      "key": "testcase.form.step",
+      "value": "Step"
+    },
+    {
+      "key": "testcase.form.stepDescription",
+      "value": "Step 설명"
+    },
+    {
+      "key": "recentResults.button.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "userList.button.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "userList.button.export",
+      "value": "데이터 내보내기"
+    },
+    {
+      "key": "userList.button.reset",
+      "value": "초기화"
+    },
+    {
+      "key": "junit.dashboard.uploadResult",
+      "value": "결과 업로드"
+    },
+    {
+      "key": "junit.table.uploadTime",
+      "value": "업로드 시간"
+    },
+    {
+      "key": "junit.dashboard.uploading",
+      "value": "업로드 중..."
+    },
+    {
+      "key": "junit.dashboard.upload",
+      "value": "업로드"
+    },
+    {
+      "key": "common.button.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "common.button.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "common.button.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "common.button.save",
+      "value": "저장"
+    },
+    {
+      "key": "organization.form.descriptionPlaceholder",
+      "value": "조직에 대한 설명을 입력하세요"
+    },
+    {
+      "key": "junit.placeholder.executionName",
+      "value": "실행 이름을 입력하세요"
+    },
+    {
+      "key": "junit.editor.userDescriptionPlaceholder",
+      "value": "이 테스트케이스에 대한 상세한 설명을 입력하세요..."
+    },
+    {
+      "key": "testcase.advancedFilter.searchPlaceholder",
+      "value": "테스트케이스 이름, 설명, 단계 내용 검색..."
+    },
+    {
+      "key": "preset.name.placeholder",
+      "value": "예: 내 테스트케이스"
+    },
+    {
+      "key": "common.unauthorized.title",
+      "value": "권한 없음"
+    },
+    {
+      "key": "common.unauthorized.message",
+      "value": "이 페이지에 접근할 권한이 없습니다"
+    },
+    {
+      "key": "common.loading",
+      "value": "로딩 중..."
+    },
+    {
+      "key": "common.all",
+      "value": "전체"
+    },
+    {
+      "key": "common.status",
+      "value": "상태"
+    },
+    {
+      "key": "organization.dashboard.title",
+      "value": "조직 대시보드"
+    },
+    {
+      "key": "organization.management.title",
+      "value": "조직 관리"
+    },
+    {
+      "key": "organization.dialog.edit.title",
+      "value": "조직 수정"
+    },
+    {
+      "key": "organization.dialog.create.title",
+      "value": "조직 생성"
+    },
+    {
+      "key": "organization.form.name",
+      "value": "조직명"
+    },
+    {
+      "key": "organization.dialog.delete.title",
+      "value": "조직 삭제"
+    },
+    {
+      "key": "organization.dialog.delete.message",
+      "value": "조직을 삭제하시겠습니까?"
+    },
+    {
+      "key": "organization.dialog.invite.title",
+      "value": "멤버 초대"
+    },
+    {
+      "key": "organization.dialog.createProject.title",
+      "value": "프로젝트 생성"
+    },
+    {
+      "key": "junit.dashboard.title",
+      "value": "JUnit 대시보드"
+    },
+    {
+      "key": "junit.table.status",
+      "value": "상태"
+    },
+    {
+      "key": "junit.upload.dialog.title",
+      "value": "JUnit 결과 업로드"
+    },
+    {
+      "key": "testCaseResult.page.title",
+      "value": "테스트케이스 결과"
+    },
+    {
+      "key": "dashboard.title",
+      "value": "대시보드"
+    },
+    {
+      "key": "dashboard.noData.message",
+      "value": "표시할 데이터가 없습니다"
+    },
+    {
+      "key": "junit.error.loadFailed",
+      "value": "JUnit 결과 로드 실패"
+    },
+    {
+      "key": "dashboard.error.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "dashboard.error.goToLogin",
+      "value": "로그인으로 이동"
+    },
+    {
+      "key": "dashboard.error.details",
+      "value": "상세 정보"
+    },
+    {
+      "key": "junit.stats.error",
+      "value": "에러"
+    },
+    {
+      "key": "junit.stats.errorTests",
+      "value": "에러 테스트"
+    },
+    {
+      "key": "junit.stats.successRate",
+      "value": "성공률"
+    },
+    {
+      "key": "junit.stats.failed",
+      "value": "실패"
+    },
+    {
+      "key": "organization.form.nameRequired",
+      "value": "조직명은 필수입니다"
+    },
+    {
+      "key": "organization.buttons.createNew",
+      "value": "새 조직 만들기"
+    },
+    {
+      "key": "organization.buttons.firstOrganization",
+      "value": "첫 번째 조직 만들기"
+    },
+    {
+      "key": "organization.buttons.view",
+      "value": "보기"
+    },
+    {
+      "key": "common.buttons.edit",
+      "value": "수정"
+    },
+    {
+      "key": "common.buttons.delete",
+      "value": "삭제"
+    },
+    {
+      "key": "common.buttons.cancel",
+      "value": "취소"
+    },
+    {
+      "key": "common.buttons.create",
+      "value": "생성"
+    },
+    {
+      "key": "organization.dialog.delete.warning",
+      "value": "이 작업은 되돌릴 수 없습니다"
+    },
+    {
+      "key": "organization.form.description",
+      "value": "설명"
+    },
+    {
+      "key": "project.form.name",
+      "value": "프로젝트명"
+    },
+    {
+      "key": "project.form.description",
+      "value": "프로젝트 설명"
+    },
+    {
+      "key": "testCase.form.priority",
+      "value": "우선순위"
+    },
+    {
+      "key": "testCase.priority.high",
+      "value": "높음"
+    },
+    {
+      "key": "testCase.priority.medium",
+      "value": "보통"
+    },
+    {
+      "key": "testCase.priority.low",
+      "value": "낮음"
+    },
+    {
+      "key": "timezone.settings.title",
+      "value": "시간대 설정"
+    },
+    {
+      "key": "timezone.settings.description",
+      "value": "시간대를 설정하면 모든 시간이 선택한 시간대로 표시됩니다."
+    },
+    {
+      "key": "timezone.label",
+      "value": "시간대"
+    },
+    {
+      "key": "timezone.helperText",
+      "value": "기본 시간대는 UTC입니다. 변경 사항은 저장 버튼을 눌러야 적용됩니다."
+    },
+    {
+      "key": "timezone.current",
+      "value": "현재 시간대"
+    },
+    {
+      "key": "timezone.utc",
+      "value": "UTC (UTC+0)"
+    },
+    {
+      "key": "timezone.seoul",
+      "value": "서울 (UTC+9)"
+    },
+    {
+      "key": "timezone.newYork",
+      "value": "뉴욕 (UTC-5/-4)"
+    },
+    {
+      "key": "timezone.losAngeles",
+      "value": "로스앤젤레스 (UTC-8/-7)"
+    },
+    {
+      "key": "timezone.london",
+      "value": "런던 (UTC+0/+1)"
+    },
+    {
+      "key": "timezone.paris",
+      "value": "파리 (UTC+1/+2)"
+    },
+    {
+      "key": "timezone.tokyo",
+      "value": "도쿄 (UTC+9)"
+    },
+    {
+      "key": "timezone.shanghai",
+      "value": "상하이 (UTC+8)"
+    },
+    {
+      "key": "timezone.singapore",
+      "value": "싱가포르 (UTC+8)"
+    },
+    {
+      "key": "timezone.hongKong",
+      "value": "홍콩 (UTC+8)"
+    },
+    {
+      "key": "timezone.sydney",
+      "value": "시드니 (UTC+10/+11)"
+    },
+    {
+      "key": "organization.dashboard.tabs.performanceMetrics",
+      "value": "성능 메트릭"
+    },
+    {
+      "key": "performance.title",
+      "value": "시스템 성능 메트릭"
+    },
+    {
+      "key": "performance.lastUpdated",
+      "value": "최근 업데이트: {time}"
+    },
+    {
+      "key": "performance.refresh",
+      "value": "새로고침"
+    },
+    {
+      "key": "performance.systemResources",
+      "value": "시스템 리소스"
+    },
+    {
+      "key": "performance.cpu",
+      "value": "CPU 사용률"
+    },
+    {
+      "key": "performance.memory",
+      "value": "메모리 사용률"
+    },
+    {
+      "key": "performance.disk",
+      "value": "디스크 사용률"
+    },
+    {
+      "key": "performance.cache",
+      "value": "캐시 성능"
+    },
+    {
+      "key": "performance.cache.project",
+      "value": "프로젝트 캐시"
+    },
+    {
+      "key": "performance.cache.testcase",
+      "value": "테스트케이스 캐시"
+    },
+    {
+      "key": "performance.cache.hitRate",
+      "value": "적중률"
+    },
+    {
+      "key": "performance.cache.hit",
+      "value": "적중"
+    },
+    {
+      "key": "performance.cache.miss",
+      "value": "누락"
+    },
+    {
+      "key": "performance.application",
+      "value": "애플리케이션 성능"
+    },
+    {
+      "key": "performance.avgResponseTime",
+      "value": "평균 응답 시간"
+    },
+    {
+      "key": "performance.requestsPerSecond",
+      "value": "초당 요청 수"
+    },
+    {
+      "key": "performance.activeConnections",
+      "value": "활성 연결"
+    },
+    {
+      "key": "performance.usage",
+      "value": "사용량 요약"
+    },
+    {
+      "key": "performance.usage.todayVisits",
+      "value": "오늘 방문"
+    },
+    {
+      "key": "performance.usage.uniqueVisitors",
+      "value": "오늘 고유 방문자"
+    },
+    {
+      "key": "performance.usage.activeSessions",
+      "value": "활성 세션"
+    },
+    {
+      "key": "performance.usage.recentMinutes",
+      "value": "최근 {minutes}분 기준"
+    },
+    {
+      "key": "performance.usage.topPages",
+      "value": "상위 페이지"
+    },
+    {
+      "key": "performance.usage.totalAccumulated",
+      "value": "누적 {total}"
+    },
+    {
+      "key": "performance.usage.dailySummary",
+      "value": "일별 방문 요약"
+    },
+    {
+      "key": "performance.usage.uniqueCount",
+      "value": "고유 {count}"
+    },
+    {
+      "key": "performance.error.loadFailed",
+      "value": "성능 메트릭을 불러오는데 실패했습니다."
+    },
+    {
+      "key": "performance.button.retry",
+      "value": "다시 시도"
+    },
+    {
+      "key": "profile.version.title",
+      "value": "버전 정보"
+    },
+    {
+      "key": "profile.version.backend",
+      "value": "백엔드"
+    },
+    {
+      "key": "profile.version.frontend",
+      "value": "프론트엔드"
+    },
+    {
+      "key": "profile.version.rag",
+      "value": "RAG 서비스"
+    },
+    {
+      "key": "profile.version.loading",
+      "value": "버전 정보 로딩 중..."
+    },
+    {
+      "key": "profile.version.error",
+      "value": "버전 정보를 불러올 수 없습니다."
+    },
+    {
+      "key": "profile.form.emailVerification",
+      "value": "이메일 인증 상태"
+    },
+    {
+      "key": "profile.email.verified",
+      "value": "인증 완료"
+    },
+    {
+      "key": "profile.email.notVerified",
+      "value": "미인증"
+    },
+    {
+      "key": "profile.email.sendButton",
+      "value": "인증 이메일 발송"
+    },
+    {
+      "key": "profile.email.sent",
+      "value": "인증 이메일이 발송되었습니다. 이메일을 확인하세요."
+    },
+    {
+      "key": "profile.email.failed",
+      "value": "이메일 발송에 실패했습니다."
+    },
+    {
+      "key": "profile.email.error",
+      "value": "이메일 발송 중 오류가 발생했습니다."
+    },
+    {
+      "key": "profile.email.helper",
+      "value": "이메일을 인증하면 알림 및 비밀번호 재설정 기능을 사용할 수 있습니다."
+    },
+    {
+      "key": "profile.refresh.button",
+      "value": "상태 새로고침"
+    },
+    {
+      "key": "profile.refresh.success",
+      "value": "사용자 정보를 새로고침했습니다."
+    },
+    {
+      "key": "profile.refresh.error",
+      "value": "사용자 정보 새로고침에 실패했습니다."
+    }
+  ]
+}
