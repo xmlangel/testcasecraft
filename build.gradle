@@ -151,7 +151,7 @@ processResources {
 }
 
 group = 'com.testcase'
-version = '1.0.140-SNAPSHOT'
+version = '1.0.141-SNAPSHOT'
 base {
     archivesName = 'TestCaseCraft'
 }
