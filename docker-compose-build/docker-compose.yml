@@ -87,7 +87,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "wget -q -O /dev/null http://localhost:${SERVER_PORT}/actuator/health || wget -q --no-check-certificate -O /dev/null https://localhost:${SERVER_PORT}/actuator/health || exit 1",
+          "wget -q -O /dev/null http://localhost:${SERVER_PORT}/actuator/health/readiness || wget -q --no-check-certificate -O /dev/null https://localhost:${SERVER_PORT}/actuator/health/readiness || exit 1",
         ]
       interval: 30s
       timeout: 10s

@@ -253,7 +253,7 @@ public class JiraConfigService {
       }
 
       // 연결 테스트 수행
-      JiraConfigDto.ConnectionStatusDto status = jiraApiService.testConnection(testConfig);
+      JiraConfigDto.ConnectionStatusDto status = jiraApiService.testConnection(testConfig, false);
 
       // 결과 null 체크
       if (status == null) {
