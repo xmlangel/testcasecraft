@@ -60,8 +60,8 @@ USER appuser
 # 하드코딩된 80/443 으로는 항상 실패해서, compose 가 healthcheck 를 덮어쓰지 않는
 # 단독 실행(docker run)에서는 컨테이너가 영구 unhealthy 로 남았다.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD wget -q -O /dev/null "http://localhost:${SERVER_PORT:-8080}/actuator/health" || \
-    wget -q --no-check-certificate -O /dev/null "https://localhost:${SERVER_PORT:-8080}/actuator/health" || exit 1
+    CMD wget -q -O /dev/null "http://localhost:${SERVER_PORT:-8080}/actuator/health/readiness" || \
+    wget -q --no-check-certificate -O /dev/null "https://localhost:${SERVER_PORT:-8080}/actuator/health/readiness" || exit 1
 
 # Use dumb-init for proper signal handling; entrypoint generates/persists
 # JWT_SECRET when not provided (see docker-entrypoint.sh)

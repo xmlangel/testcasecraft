@@ -158,6 +158,14 @@ management:
     health:
       show-details: when-authorized
       show-components: when-authorized
+      # 컨테이너 헬스체크는 /actuator/health/readiness 를 본다. 전체 /actuator/health 에는
+      # 외부 Jira 연동 상태(jiraMonitoringService) 같은 외부 의존 지표가 섞여 있어, 외부 장애로
+      # 컨테이너가 unhealthy 가 되는 일을 막는다(2026-12-14 운영 1.0.141 사례).
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
     scheduledtasks:
       enabled: true
 

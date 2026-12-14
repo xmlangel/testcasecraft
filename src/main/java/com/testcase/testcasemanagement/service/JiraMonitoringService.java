@@ -141,8 +141,9 @@ public class JiraMonitoringService implements HealthIndicator {
   public void recordError(String errorMessage, Exception exception) {
     if (!monitoringEnabled) return;
 
+    // 오류 한 건으로 곧바로 DOWN 으로 바꾸지 않는다. 상태 판정은 성공률 기준(updateSystemHealth)으로만 한다.
+    // 예전에는 여기서 systemHealthy=false 로 바꿔, 실패 한 번이면 성공률이 90% 를 넘을 때까지 DOWN 이 유지됐다.
     this.lastErrorMessage = errorMessage;
-    this.systemHealthy = false;
 
     log.error("JIRA 시스템 에러 기록: {}", errorMessage, exception);
 
