@@ -1,0 +1,3686 @@
+{
+  "classes": {
+    "ADT_LOG": {
+      "table": "audit_logs",
+      "attributes": {
+        "ADT_LOG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "JOB_CD": {
+          "column": "action",
+          "type": "character varying"
+        },
+        "JOB_DTL": {
+          "column": "details",
+          "type": "text"
+        },
+        "ENTT_ID": {
+          "column": "entity_id",
+          "type": "character varying"
+        },
+        "ENTT_TYPE": {
+          "column": "entity_type",
+          "type": "character varying"
+        },
+        "RCRD_DT": {
+          "column": "timestamp",
+          "type": "timestamp without time zone"
+        },
+        "PRFM_PRSN_ID": {
+          "column": "performed_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "BKMK_ARTCL": {
+      "table": "bookmark_items",
+      "attributes": {
+        "BKMK_ARTCL_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "MEMO": {
+          "column": "note",
+          "type": "character varying"
+        },
+        "BKMK_CLCTN_ID": {
+          "column": "collection_id",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "BKMK_CLCTN": {
+      "table": "bookmark_collections",
+      "attributes": {
+        "BKMK_CLCTN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "DFLT_CLCTN_YN": {
+          "column": "is_default",
+          "type": "boolean"
+        },
+        "CLCTN_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "DAILY_VST_SMRY": {
+      "table": "daily_visit_summaries",
+      "attributes": {
+        "DAILY_VST_SMRY_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "TOT_VST_CNT": {
+          "column": "total_visits",
+          "type": "bigint"
+        },
+        "UNQ_VST_PRSN_CNT": {
+          "column": "unique_visitors",
+          "type": "bigint"
+        },
+        "VST_YMD": {
+          "column": "visit_date",
+          "type": "date"
+        }
+      }
+    },
+    "DSPLY_ID_CHG_HSTRY": {
+      "table": "display_id_history",
+      "attributes": {
+        "DSPLY_ID_CHG_HSTRY_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CHG_DT": {
+          "column": "changed_at",
+          "type": "timestamp without time zone"
+        },
+        "CHG_RSN": {
+          "column": "changed_reason",
+          "type": "character varying"
+        },
+        "NEW_DSPLY_ID": {
+          "column": "new_display_id",
+          "type": "character varying"
+        },
+        "PREV_DSPLY_ID": {
+          "column": "old_display_id",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "test_case_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "EMAIL_CERT_TKN": {
+      "table": "email_verification_tokens",
+      "attributes": {
+        "EMAIL_CERT_TKN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "EMAIL_ADDR": {
+          "column": "email",
+          "type": "character varying"
+        },
+        "EXPRY_DT": {
+          "column": "expires_at",
+          "type": "timestamp without time zone"
+        },
+        "USE_YN": {
+          "column": "is_used",
+          "type": "boolean"
+        },
+        "VRFC_TKN": {
+          "column": "token",
+          "type": "character varying"
+        },
+        "USE_DT": {
+          "column": "used_at",
+          "type": "timestamp without time zone"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "GOOGLE_CNFG": {
+      "table": "google_config",
+      "attributes": {
+        "GOOGLE_CNFG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CLNT_EMAIL": {
+          "column": "client_email",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "ENCPT_JSON_KEY": {
+          "column": "encrypted_json_key",
+          "type": "text"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "LAST_EXPORT_SHT_NM": {
+          "column": "last_export_sheet_name",
+          "type": "character varying"
+        },
+        "LAST_EXPORT_SPRDST_ID": {
+          "column": "last_export_spreadsheet_id",
+          "type": "character varying"
+        },
+        "LAST_IMPRT_SHT_NM": {
+          "column": "last_import_sheet_name",
+          "type": "character varying"
+        },
+        "LAST_IMPRT_SPRDST_ID": {
+          "column": "last_import_spreadsheet_id",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "GROUP": {
+      "table": "groups",
+      "attributes": {
+        "GROUP_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "GROUP_DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "GROUP_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "ORG_ID": {
+          "column": "organization_id",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "GROUP_MBR": {
+      "table": "group_members",
+      "attributes": {
+        "GROUP_MBR_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "GROUP_ROLE_CD": {
+          "column": "role_in_group",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "GROUP_ID": {
+          "column": "group_id",
+          "type": "character varying"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "JIRA_LNKG_CNFG": {
+      "table": "jira_config",
+      "attributes": {
+        "CNFG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CNNCT_VRFC_YN": {
+          "column": "connection_verified",
+          "type": "boolean"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "ENCPT_API_TKN": {
+          "column": "encrypted_api_token",
+          "type": "text"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "LAST_CNNCT_ERR": {
+          "column": "last_connection_error",
+          "type": "text"
+        },
+        "LAST_CNNCT_TST_DT": {
+          "column": "last_connection_test",
+          "type": "timestamp without time zone"
+        },
+        "SRVR_URL": {
+          "column": "server_url",
+          "type": "character varying"
+        },
+        "TST_PRJCT_KEY": {
+          "column": "test_project_key",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        },
+        "USER_NM": {
+          "column": "username",
+          "type": "character varying"
+        }
+      }
+    },
+    "JUNIT_ATOM_TST_CS": {
+      "table": "junit_test_cases",
+      "attributes": {
+        "JUNIT_ATOM_TST_CS_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "ATCH_FILE_LIST": {
+          "column": "attachments",
+          "type": "text"
+        },
+        "CLS_NM": {
+          "column": "class_name",
+          "type": "character varying"
+        },
+        "FAIL_ERR_MSG": {
+          "column": "failure_message",
+          "type": "text"
+        },
+        "FAIL_ERR_TYPE": {
+          "column": "failure_type",
+          "type": "character varying"
+        },
+        "FNL_MDFCN_DT": {
+          "column": "last_modified_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_MTHD_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "PRTY_CD": {
+          "column": "priority",
+          "type": "character varying"
+        },
+        "SKIP_MSG": {
+          "column": "skip_message",
+          "type": "text"
+        },
+        "STCK_TRC": {
+          "column": "stack_trace",
+          "type": "text"
+        },
+        "TST_STTS_CD": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "STD_ERR_LOG": {
+          "column": "system_err",
+          "type": "text"
+        },
+        "STD_OTPT_LOG": {
+          "column": "system_out",
+          "type": "text"
+        },
+        "TAG_LIST": {
+          "column": "tags",
+          "type": "character varying"
+        },
+        "TST_EXCN_HR": {
+          "column": "time",
+          "type": "double precision"
+        },
+        "USER_DFN_DESC": {
+          "column": "user_description",
+          "type": "text"
+        },
+        "USER_DFN_MEMO": {
+          "column": "user_notes",
+          "type": "text"
+        },
+        "USER_DFN_STTS": {
+          "column": "user_status",
+          "type": "character varying"
+        },
+        "USER_DFN_TITLE": {
+          "column": "user_title",
+          "type": "character varying"
+        },
+        "JUNIT_ATOM_TST_ST_ID": {
+          "column": "junit_test_suite_id",
+          "type": "character varying"
+        },
+        "FNL_MDFCN_PRSN_ID": {
+          "column": "last_modified_by",
+          "type": "character varying"
+        },
+        "ACTL_RSLT": {
+          "column": "actual_result",
+          "type": "text"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_result",
+          "type": "text"
+        },
+        "TST_STP": {
+          "column": "test_steps",
+          "type": "text"
+        },
+        "ADD_PROP": {
+          "column": "properties",
+          "type": "text"
+        }
+      }
+    },
+    "JUNIT_ATOM_TST_CS_ATCH": {
+      "table": "junit_case_attachments",
+      "attributes": {
+        "JUNIT_ATOM_TST_CS_ATCH_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "FILE_PATH": {
+          "column": "file_path",
+          "type": "character varying"
+        },
+        "FILE_SZ": {
+          "column": "file_size",
+          "type": "bigint"
+        },
+        "MIME_TYPE": {
+          "column": "mime_type",
+          "type": "character varying"
+        },
+        "ORGNL_FILE_NM": {
+          "column": "original_file_name",
+          "type": "character varying"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "STRG_FILE_NM": {
+          "column": "stored_file_name",
+          "type": "character varying"
+        },
+        "JUNIT_ATOM_TST_CS_ID": {
+          "column": "junit_test_case_id",
+          "type": "character varying"
+        },
+        "UPLD_PRSN_ID": {
+          "column": "uploaded_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "JUNIT_ATOM_TST_RSLT": {
+      "table": "junit_test_results",
+      "attributes": {
+        "JUNIT_ATOM_TST_RSLT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "ERR_MSG": {
+          "column": "error_message",
+          "type": "text"
+        },
+        "ERR_TST_CNT": {
+          "column": "errors",
+          "type": "integer"
+        },
+        "FAIL_TST_CNT": {
+          "column": "failures",
+          "type": "integer"
+        },
+        "FILE_CHKSM": {
+          "column": "file_checksum",
+          "type": "character varying"
+        },
+        "FILE_NM": {
+          "column": "file_name",
+          "type": "character varying"
+        },
+        "FILE_SZ": {
+          "column": "file_size",
+          "type": "bigint"
+        },
+        "EDIT_PSBL_YN": {
+          "column": "is_editable",
+          "type": "boolean"
+        },
+        "FNL_MDFCN_DT": {
+          "column": "last_modified_at",
+          "type": "timestamp without time zone"
+        },
+        "ORGNL_FILE_PATH": {
+          "column": "original_file_path",
+          "type": "character varying"
+        },
+        "PRSNG_DT": {
+          "column": "parsed_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "SKIP_TST_CNT": {
+          "column": "skipped",
+          "type": "integer"
+        },
+        "PROC_STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "TST_EXCN_NM": {
+          "column": "test_execution_name",
+          "type": "character varying"
+        },
+        "WHL_TST_CNT": {
+          "column": "total_tests",
+          "type": "integer"
+        },
+        "WHL_EXCN_HR": {
+          "column": "total_time",
+          "type": "double precision"
+        },
+        "UPLD_DT": {
+          "column": "uploaded_at",
+          "type": "timestamp without time zone"
+        },
+        "FNL_MDFCN_PRSN": {
+          "column": "last_modified_by",
+          "type": "character varying"
+        },
+        "UPLD_PRSN": {
+          "column": "uploaded_by",
+          "type": "character varying"
+        },
+        "TST_PLAN_ID": {
+          "column": "test_plan_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "JUNIT_ATOM_TST_ST": {
+      "table": "junit_test_suites",
+      "attributes": {
+        "JUNIT_ATOM_TST_ST_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "ERR_TST_CNT": {
+          "column": "errors",
+          "type": "integer"
+        },
+        "FAIL_TST_CNT": {
+          "column": "failures",
+          "type": "integer"
+        },
+        "HOST_NM": {
+          "column": "hostname",
+          "type": "character varying"
+        },
+        "FNL_MDFCN_DT": {
+          "column": "last_modified_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_ST_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "PKG_NM": {
+          "column": "package_name",
+          "type": "character varying"
+        },
+        "SKIP_TST_CNT": {
+          "column": "skipped",
+          "type": "integer"
+        },
+        "STD_ERR_LOG": {
+          "column": "system_err",
+          "type": "text"
+        },
+        "STD_OTPT_LOG": {
+          "column": "system_out",
+          "type": "text"
+        },
+        "TAG_LIST": {
+          "column": "tags",
+          "type": "character varying"
+        },
+        "WHL_TST_CNT": {
+          "column": "tests",
+          "type": "integer"
+        },
+        "TST_ST_EXCN_HR": {
+          "column": "time",
+          "type": "double precision"
+        },
+        "TST_ST_EXCN_DT": {
+          "column": "timestamp",
+          "type": "timestamp without time zone"
+        },
+        "USER_DFN_MEMO": {
+          "column": "user_notes",
+          "type": "text"
+        },
+        "JUNIT_ATOM_TST_RSLT_ID": {
+          "column": "junit_test_result_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "LANG": {
+      "table": "languages",
+      "attributes": {
+        "LANG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "LANG_CD": {
+          "column": "code",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "DFLT_LANG_YN": {
+          "column": "is_default",
+          "type": "boolean"
+        },
+        "LANG_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "NTVLNG_NM": {
+          "column": "native_name",
+          "type": "character varying"
+        },
+        "DSPLY_SEQ": {
+          "column": "sort_order",
+          "type": "integer"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        }
+      }
+    },
+    "LLM_ANLS_TMPLT": {
+      "table": "llm_template",
+      "attributes": {
+        "TMPLT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "BTCH_CHNK_CNT": {
+          "column": "chunk_batch_size",
+          "type": "integer"
+        },
+        "CRT_PRSN_ID": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_date",
+          "type": "timestamp without time zone"
+        },
+        "FNL_MDFCN_PRSN_ID": {
+          "column": "last_modified_by",
+          "type": "character varying"
+        },
+        "FNL_MDFCN_DT": {
+          "column": "last_modified_date",
+          "type": "timestamp without time zone"
+        },
+        "MAX_TKN_CNT": {
+          "column": "max_tokens",
+          "type": "integer"
+        },
+        "BTCH_PST_PAUSE_YN": {
+          "column": "pause_after_batch",
+          "type": "boolean"
+        },
+        "PRMPT_TMPLT": {
+          "column": "prompt_template",
+          "type": "character varying"
+        },
+        "TP": {
+          "column": "temperature",
+          "type": "double precision"
+        }
+      }
+    },
+    "LLM_CNFG": {
+      "table": "llm_config",
+      "attributes": {
+        "CNFG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "API_URL": {
+          "column": "api_url",
+          "type": "character varying"
+        },
+        "CNNCT_VRFC_YN": {
+          "column": "connection_verified",
+          "type": "boolean"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "ENCPT_API_KEY": {
+          "column": "encrypted_api_key",
+          "type": "text"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "DFLT_CNFG_YN": {
+          "column": "is_default",
+          "type": "boolean"
+        },
+        "LAST_CNNCT_ERR": {
+          "column": "last_connection_error",
+          "type": "text"
+        },
+        "LAST_CNNCT_TST_DT": {
+          "column": "last_connection_test",
+          "type": "timestamp without time zone"
+        },
+        "MDL_NM": {
+          "column": "model_name",
+          "type": "character varying"
+        },
+        "CNFG_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "LLM_PRVDR": {
+          "column": "provider",
+          "type": "character varying"
+        },
+        "TST_CS_TMPLT": {
+          "column": "test_case_template",
+          "type": "text"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "ANLS_MDL_NM": {
+          "column": "analysis_model_name",
+          "type": "character varying"
+        }
+      }
+    },
+    "MAIL_CNFG": {
+      "table": "mail_settings",
+      "attributes": {
+        "MAIL_CNFG_ID": {
+          "column": "id",
+          "type": "bigint"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "SEND_PRSN_NM": {
+          "column": "from_name",
+          "type": "character varying"
+        },
+        "MAIL_ENBL_YN": {
+          "column": "mail_enabled",
+          "type": "boolean"
+        },
+        "PSWRD": {
+          "column": "password",
+          "type": "character varying"
+        },
+        "SMTP_HOST": {
+          "column": "smtp_host",
+          "type": "character varying"
+        },
+        "SMTP_PORT": {
+          "column": "smtp_port",
+          "type": "integer"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "MDFCN_PRSN": {
+          "column": "updated_by",
+          "type": "character varying"
+        },
+        "CERT_USE_YN": {
+          "column": "use_auth",
+          "type": "boolean"
+        },
+        "TLS_USE_YN": {
+          "column": "use_tls",
+          "type": "boolean"
+        },
+        "USER_NM": {
+          "column": "username",
+          "type": "character varying"
+        }
+      }
+    },
+    "ORG": {
+      "table": "organizations",
+      "attributes": {
+        "ORG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "ORG_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        }
+      }
+    },
+    "ORG_MBR": {
+      "table": "organization_users",
+      "attributes": {
+        "ORG_USER_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "ORG_ROLE_CD": {
+          "column": "role_in_organization",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "ORG_ID": {
+          "column": "organization_id",
+          "type": "character varying"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "OTSD_AGNT_CNNCT": {
+      "table": "agent_connections",
+      "attributes": {
+        "OTSD_AGNT_CNNCT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "AGNT_VER": {
+          "column": "agent_version",
+          "type": "character varying"
+        },
+        "BRWSR_URL": {
+          "column": "browser_url",
+          "type": "character varying"
+        },
+        "CNNCT_VRFC_YN": {
+          "column": "connection_verified",
+          "type": "boolean"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DFLT_PRFL_ID": {
+          "column": "default_profile",
+          "type": "character varying"
+        },
+        "CERT_TKN": {
+          "column": "encrypted_token",
+          "type": "text"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "LAST_CNNCT_ERR": {
+          "column": "last_connection_error",
+          "type": "text"
+        },
+        "LAST_CNNCT_TST_DT": {
+          "column": "last_connection_test",
+          "type": "timestamp without time zone"
+        },
+        "AGNT_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "SRVR_URL": {
+          "column": "server_url",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "MDFCN_PRSN_NM": {
+          "column": "updated_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "PAGE_VST_IDCT": {
+      "table": "page_visit_metrics",
+      "attributes": {
+        "PAGE_VST_IDCT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "TDY_VST_CNT": {
+          "column": "daily_count",
+          "type": "bigint"
+        },
+        "PAGE_PATH": {
+          "column": "page_path",
+          "type": "character varying"
+        },
+        "CUM_VST_CNT": {
+          "column": "total_count",
+          "type": "bigint"
+        },
+        "VST_YMD": {
+          "column": "visit_date",
+          "type": "date"
+        }
+      }
+    },
+    "PRJCT": {
+      "table": "projects",
+      "attributes": {
+        "PRJCT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "PRJCT_CD": {
+          "column": "code",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "createdat",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "DSPLY_SEQ": {
+          "column": "display_order",
+          "type": "integer"
+        },
+        "PRJCT_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updatedat",
+          "type": "timestamp without time zone"
+        },
+        "ORG_ID": {
+          "column": "organization_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "PRJCT_MBR": {
+      "table": "project_users",
+      "attributes": {
+        "PRJCT_USER_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ROLE_CD": {
+          "column": "role_in_project",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RAG_CHAT_CTGR": {
+      "table": "rag_chat_categories",
+      "attributes": {
+        "RAG_CHAT_CTGR_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "COLOR": {
+          "column": "color",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "CTGR_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RAG_CHAT_MSG": {
+      "table": "rag_chat_messages",
+      "attributes": {
+        "MSG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "MSG_CN": {
+          "column": "content",
+          "type": "text"
+        },
+        "CNTXT_SNPSHT": {
+          "column": "context_snapshot",
+          "type": "text"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "EDIT_DT": {
+          "column": "edited_at",
+          "type": "timestamp without time zone"
+        },
+        "EDIT_PRSN": {
+          "column": "edited_by",
+          "type": "character varying"
+        },
+        "EMBDNG_MSG_ID": {
+          "column": "embedding_message_id",
+          "type": "character varying"
+        },
+        "EMBDNG_STTS_CD": {
+          "column": "embedding_status",
+          "type": "character varying"
+        },
+        "INDX_ERR_MSG": {
+          "column": "error_message",
+          "type": "text"
+        },
+        "LLM_MDL": {
+          "column": "llm_model",
+          "type": "character varying"
+        },
+        "LLM_PRVDR": {
+          "column": "llm_provider",
+          "type": "character varying"
+        },
+        "META_DATA": {
+          "column": "metadata_json",
+          "type": "text"
+        },
+        "PRNT_MSG_ID": {
+          "column": "parent_message_id",
+          "type": "character varying"
+        },
+        "MSG_ROLE": {
+          "column": "role",
+          "type": "character varying"
+        },
+        "TP_PRMTR": {
+          "column": "temperature",
+          "type": "double precision"
+        },
+        "USE_TKN": {
+          "column": "tokens_used",
+          "type": "integer"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "MDFCN_PRSN": {
+          "column": "updated_by",
+          "type": "character varying"
+        },
+        "CHAT_THRD_ID": {
+          "column": "thread_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RAG_CHAT_THRD": {
+      "table": "rag_chat_threads",
+      "attributes": {
+        "THRD_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "ARCHV_YN": {
+          "column": "archived",
+          "type": "boolean"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "TITLE": {
+          "column": "title",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "MDFCN_PRSN": {
+          "column": "updated_by",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RAG_CHAT_THRD_CTGR_CNNCT": {
+      "table": "rag_chat_thread_categories",
+      "attributes": {
+        "RAG_CHAT_THRD_ID": {
+          "column": "thread_id",
+          "type": "character varying"
+        },
+        "RAG_CHAT_CTGR_ID": {
+          "column": "category_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RAG_GLBL_DOC_RQST": {
+      "table": "rag_global_document_requests",
+      "attributes": {
+        "RAG_GLBL_DOC_RQST_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DOC_ID": {
+          "column": "document_id",
+          "type": "uuid"
+        },
+        "DOC_NM": {
+          "column": "document_name",
+          "type": "character varying"
+        },
+        "PROC_DT": {
+          "column": "processed_at",
+          "type": "timestamp without time zone"
+        },
+        "PROC_PRSN_NM": {
+          "column": "processed_by",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "uuid"
+        },
+        "RQST_MSG": {
+          "column": "request_message",
+          "type": "text"
+        },
+        "RQST_PRSN_NM": {
+          "column": "requested_by",
+          "type": "character varying"
+        },
+        "RSPNS_MSG": {
+          "column": "response_message",
+          "type": "text"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        }
+      }
+    },
+    "RFRSH_TKN": {
+      "table": "refresh_tokens",
+      "attributes": {
+        "RFRSH_TKN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "EXPRY_DT": {
+          "column": "expiry_date",
+          "type": "timestamp without time zone"
+        },
+        "RVK_YN": {
+          "column": "is_revoked",
+          "type": "boolean"
+        },
+        "TKN_VL": {
+          "column": "token",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RQRMNT": {
+      "table": "requirements",
+      "attributes": {
+        "RQRMNT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN_NM": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DSPLY_SEQ": {
+          "column": "display_order",
+          "type": "integer"
+        },
+        "DOC_ID": {
+          "column": "doc_id",
+          "type": "character varying"
+        },
+        "PRDCTD_CVRG": {
+          "column": "expected_coverage",
+          "type": "integer"
+        },
+        "SCOPE": {
+          "column": "scope",
+          "type": "text"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "TITLE": {
+          "column": "title",
+          "type": "character varying"
+        },
+        "TYPE": {
+          "column": "type",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "RQRMNT_DTLS_ID": {
+          "column": "spec_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RQRMNT_DTLS": {
+      "table": "requirement_specs",
+      "attributes": {
+        "RQRMNT_DTLS_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DSPLY_SEQ": {
+          "column": "display_order",
+          "type": "integer"
+        },
+        "DOC_ID": {
+          "column": "doc_id",
+          "type": "character varying"
+        },
+        "UP_DTLS_ID": {
+          "column": "parent_id",
+          "type": "character varying"
+        },
+        "SCOPE": {
+          "column": "scope",
+          "type": "text"
+        },
+        "TITLE": {
+          "column": "title",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "RQRMNT_REL": {
+      "table": "requirement_relations",
+      "attributes": {
+        "RQRMNT_REL_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DPRTR_RQRMNT_ID": {
+          "column": "source_id",
+          "type": "character varying"
+        },
+        "TRGT_RQRMNT_ID": {
+          "column": "target_id",
+          "type": "character varying"
+        },
+        "REL_TYPE_CD": {
+          "column": "type",
+          "type": "character varying"
+        }
+      }
+    },
+    "RQRMNT_TST_CS_CNNCT": {
+      "table": "requirement_test_case_links",
+      "attributes": {
+        "RQRMNT_TST_CS_CNNCT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "RQRMNT_ID": {
+          "column": "requirement_id",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "test_case_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "SCHDLR_CNFG": {
+      "table": "scheduler_config",
+      "attributes": {
+        "SCHDLR_CNFG_ID": {
+          "column": "id",
+          "type": "bigint"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_date",
+          "type": "timestamp without time zone"
+        },
+        "CRON_EXPRSN": {
+          "column": "cron_expression",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "ENBL_YN": {
+          "column": "enabled",
+          "type": "boolean"
+        },
+        "FIX_DELAY": {
+          "column": "fixed_delay_ms",
+          "type": "bigint"
+        },
+        "FIX_CYC": {
+          "column": "fixed_rate_ms",
+          "type": "bigint"
+        },
+        "LAST_EXCN_STTS": {
+          "column": "last_execution_status",
+          "type": "character varying"
+        },
+        "LAST_EXCN_DT": {
+          "column": "last_execution_time",
+          "type": "timestamp without time zone"
+        },
+        "LAST_MDFCN_PRSN": {
+          "column": "last_modified_by",
+          "type": "character varying"
+        },
+        "LAST_MDFCN_DT": {
+          "column": "last_modified_date",
+          "type": "timestamp without time zone"
+        },
+        "SCHD_TYPE": {
+          "column": "schedule_type",
+          "type": "character varying"
+        },
+        "JOB_KEY": {
+          "column": "task_key",
+          "type": "character varying"
+        },
+        "JOB_NM": {
+          "column": "task_name",
+          "type": "character varying"
+        }
+      }
+    },
+    "SRVC_API_KEY": {
+      "table": "service_api_keys",
+      "attributes": {
+        "SRVC_API_KEY_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "API_KEY_HASH": {
+          "column": "api_key",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN_NM": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "EXPRY_DT": {
+          "column": "expires_at",
+          "type": "timestamp without time zone"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "KEY_NM": {
+          "column": "name",
+          "type": "character varying"
+        }
+      }
+    },
+    "SYS_CNFG": {
+      "table": "system_settings",
+      "attributes": {
+        "CNFG_KEY": {
+          "column": "setting_key",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "LAST_MDFCN_DT": {
+          "column": "last_modified_date",
+          "type": "timestamp without time zone"
+        },
+        "CNFG_VL": {
+          "column": "setting_value",
+          "type": "text"
+        }
+      }
+    },
+    "TRNSL": {
+      "table": "translations",
+      "attributes": {
+        "TRNSL_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "TRNSL_CNTXT": {
+          "column": "context",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN_NM": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "ENBL_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "FNL_MDFCN_PRSN_NM": {
+          "column": "updated_by",
+          "type": "character varying"
+        },
+        "TRNSL_CN": {
+          "column": "translation_value",
+          "type": "character varying"
+        },
+        "LANG_ID": {
+          "column": "language_id",
+          "type": "character varying"
+        },
+        "TRNSL_KEY_ID": {
+          "column": "translation_key_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TRNSL_KEY": {
+      "table": "translation_keys",
+      "attributes": {
+        "TRNSL_KEY_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CTGR": {
+          "column": "category",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DFLT_VL": {
+          "column": "default_value",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "KEY_NM": {
+          "column": "key_name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        }
+      }
+    },
+    "TST_CHRTR": {
+      "table": "test_charters",
+      "attributes": {
+        "TST_CHRTR_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "TST_AREA": {
+          "column": "areas",
+          "type": "text"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "MSN": {
+          "column": "mission",
+          "type": "text"
+        },
+        "CHRTR_STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "TAG_LIST": {
+          "column": "tags",
+          "type": "text"
+        },
+        "CHRTR_TITLE": {
+          "column": "title",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS": {
+      "table": "testcases",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN_NM": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "DSPLY_ID": {
+          "column": "display_id",
+          "type": "character varying"
+        },
+        "DSPLY_SEQ": {
+          "column": "display_order",
+          "type": "integer"
+        },
+        "EXCN_TYPE": {
+          "column": "execution_type",
+          "type": "character varying"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_results",
+          "type": "text"
+        },
+        "ATOM_YN": {
+          "column": "is_automated",
+          "type": "boolean"
+        },
+        "TST_CS_NM": {
+          "column": "name",
+          "type": "text"
+        },
+        "UP_FLDR_ID": {
+          "column": "parent_id",
+          "type": "character varying"
+        },
+        "PSTCND": {
+          "column": "post_condition",
+          "type": "text"
+        },
+        "PRCNDT": {
+          "column": "pre_condition",
+          "type": "text"
+        },
+        "PRTY_CD": {
+          "column": "priority",
+          "type": "character varying"
+        },
+        "SQNC_ID": {
+          "column": "sequential_id",
+          "type": "integer"
+        },
+        "TST_TECHNI": {
+          "column": "test_technique",
+          "type": "text"
+        },
+        "TYPE_CD": {
+          "column": "type",
+          "type": "text"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "MDFCN_PRSN_NM": {
+          "column": "updated_by",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "OPTMS_LOCK_VER": {
+          "column": "version",
+          "type": "bigint"
+        }
+      }
+    },
+    "TST_CS_ATCH": {
+      "table": "test_case_attachments",
+      "attributes": {
+        "TST_CS_ATCH_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "FILE_PATH": {
+          "column": "file_path",
+          "type": "character varying"
+        },
+        "FILE_SZ": {
+          "column": "file_size",
+          "type": "bigint"
+        },
+        "BODY_USE_YN": {
+          "column": "is_used_in_content",
+          "type": "boolean"
+        },
+        "MIME_TYPE": {
+          "column": "mime_type",
+          "type": "character varying"
+        },
+        "ORGNL_FILE_NM": {
+          "column": "original_file_name",
+          "type": "character varying"
+        },
+        "PBLC_ACCS_TKN": {
+          "column": "public_access_token",
+          "type": "character varying"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "STRG_FILE_NM": {
+          "column": "stored_file_name",
+          "type": "character varying"
+        },
+        "BODY_INSRT_DT": {
+          "column": "used_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_CS_ID": {
+          "column": "test_case_id",
+          "type": "character varying"
+        },
+        "UPLD_PRSN_ID": {
+          "column": "uploaded_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_CNNCT_DOC": {
+      "table": "testcase_linked_documents",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "DOC_ID": {
+          "column": "document_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_CNNCT_JUNIT_CS": {
+      "table": "testcase_linked_junit_cases",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "JUNIT_ATOM_TST_CS_ID": {
+          "column": "junit_test_case_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_MOVE_ADT_LOG": {
+      "table": "tc_move_audit_log",
+      "attributes": {
+        "TST_CS_MOVE_ADT_LOG_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "BTCH_GROUP_ID": {
+          "column": "batch_group_id",
+          "type": "character varying"
+        },
+        "MOVE_BFR_SEQ": {
+          "column": "from_display_order",
+          "type": "integer"
+        },
+        "MOVE_BFR_PRNT_ID": {
+          "column": "from_parent_id",
+          "type": "character varying"
+        },
+        "MOVE_DT": {
+          "column": "moved_at",
+          "type": "timestamp without time zone"
+        },
+        "MOVE_PRSN": {
+          "column": "moved_by",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "RQST_TYPE": {
+          "column": "request_kind",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "MOVE_PST_SEQ": {
+          "column": "to_display_order",
+          "type": "integer"
+        },
+        "MOVE_PST_PRNT_ID": {
+          "column": "to_parent_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_MTL_CNNCT": {
+      "table": "testcase_linked_test_cases",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "CNNCT_TST_CS_ID": {
+          "column": "linked_test_case_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_TAG": {
+      "table": "testcase_tags",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "TAG_NM": {
+          "column": "tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_CS_VER": {
+      "table": "testcase_versions",
+      "attributes": {
+        "VER_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CHG_SMRY": {
+          "column": "change_summary",
+          "type": "text"
+        },
+        "CHG_TYPE": {
+          "column": "change_type",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_PRSN_ID": {
+          "column": "created_by",
+          "type": "character varying"
+        },
+        "CRT_PRSN_NM": {
+          "column": "created_by_name",
+          "type": "character varying"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "DSPLY_ID": {
+          "column": "display_id",
+          "type": "character varying"
+        },
+        "DSPLY_SEQ": {
+          "column": "display_order",
+          "type": "integer"
+        },
+        "EXCN_TYPE": {
+          "column": "execution_type",
+          "type": "character varying"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_results",
+          "type": "text"
+        },
+        "ATOM_YN": {
+          "column": "is_automated",
+          "type": "boolean"
+        },
+        "CUR_VER_YN": {
+          "column": "is_current_version",
+          "type": "boolean"
+        },
+        "NM": {
+          "column": "name",
+          "type": "text"
+        },
+        "ORGNL_MDFCN_DT": {
+          "column": "original_updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRNT_ID": {
+          "column": "parent_id",
+          "type": "character varying"
+        },
+        "PSTCND": {
+          "column": "post_condition",
+          "type": "text"
+        },
+        "PRCNDT": {
+          "column": "pre_condition",
+          "type": "text"
+        },
+        "PRTY": {
+          "column": "priority",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "SQNC_NO": {
+          "column": "sequential_id",
+          "type": "integer"
+        },
+        "TST_STP": {
+          "column": "steps_json",
+          "type": "text"
+        },
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "TST_TECHNI": {
+          "column": "test_technique",
+          "type": "text"
+        },
+        "TYPE": {
+          "column": "type",
+          "type": "text"
+        },
+        "USE_TMS": {
+          "column": "usage_count",
+          "type": "integer"
+        },
+        "VER_DESC": {
+          "column": "version_description",
+          "type": "text"
+        },
+        "VER_LBL": {
+          "column": "version_label",
+          "type": "character varying"
+        },
+        "VER_NO": {
+          "column": "version_number",
+          "type": "integer"
+        },
+        "VER_TAG": {
+          "column": "version_tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_EXCN": {
+      "table": "test_executions",
+      "attributes": {
+        "EXCN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "END_DT": {
+          "column": "end_date",
+          "type": "timestamp without time zone"
+        },
+        "EXCN_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "BGNG_DT": {
+          "column": "start_date",
+          "type": "timestamp without time zone"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "TST_PLAN_ID": {
+          "column": "test_plan_id",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "QA_OVRVW": {
+          "column": "qa_summary",
+          "type": "text"
+        },
+        "QA_OVRVW_MDFCN_DT": {
+          "column": "qa_summary_updated_at",
+          "type": "timestamp without time zone"
+        },
+        "QA_OVRVW_MDFCN_PRSN": {
+          "column": "qa_summary_updated_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_EXCN_TAG": {
+      "table": "test_execution_tags",
+      "attributes": {
+        "TST_EXCN_ID": {
+          "column": "test_execution_id",
+          "type": "character varying"
+        },
+        "TAG": {
+          "column": "tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_PLAN": {
+      "table": "test_plans",
+      "attributes": {
+        "TST_PLAN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "PLAN_DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "TST_PLAN_NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_PLAN_CS": {
+      "table": "test_plan_cases",
+      "attributes": {
+        "TST_PLAN_ID": {
+          "column": "test_plan_id",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "test_case_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_RSLT": {
+      "table": "test_results",
+      "attributes": {
+        "TST_RSLT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "TST_EXCN_DT": {
+          "column": "executed_at",
+          "type": "timestamp without time zone"
+        },
+        "JIRA_CMNT_ID": {
+          "column": "jira_comment_id",
+          "type": "character varying"
+        },
+        "JIRA_ISSUE_KEY": {
+          "column": "jira_issue_key",
+          "type": "character varying"
+        },
+        "JIRA_ISSUE_URL": {
+          "column": "jira_issue_url",
+          "type": "character varying"
+        },
+        "JIRA_SYNC_ERR": {
+          "column": "jira_sync_error",
+          "type": "text"
+        },
+        "JIRA_SYNC_STTS": {
+          "column": "jira_sync_status",
+          "type": "character varying"
+        },
+        "FNL_JIRA_SYNC_ATMPT_DT": {
+          "column": "last_jira_sync_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_RSLT_MEMO": {
+          "column": "notes",
+          "type": "text"
+        },
+        "TST_RSLT_STTS": {
+          "column": "result",
+          "type": "character varying"
+        },
+        "TST_CS_ID": {
+          "column": "test_case_id",
+          "type": "character varying"
+        },
+        "EXCN_PRSN_ID": {
+          "column": "executed_by",
+          "type": "character varying"
+        },
+        "TST_EXCN_ID": {
+          "column": "test_execution_id",
+          "type": "character varying"
+        },
+        "JIRA_ISSUE_STTS": {
+          "column": "jira_status",
+          "type": "character varying"
+        },
+        "JIRA_STTS_FNL_UPDT_DT": {
+          "column": "jira_status_updated_at",
+          "type": "timestamp without time zone"
+        }
+      }
+    },
+    "TST_RSLT_ATCH": {
+      "table": "test_result_attachments",
+      "attributes": {
+        "TST_RSLT_ATCH_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "FILE_PATH": {
+          "column": "file_path",
+          "type": "character varying"
+        },
+        "FILE_SZ": {
+          "column": "file_size",
+          "type": "bigint"
+        },
+        "MIME_TYPE": {
+          "column": "mime_type",
+          "type": "character varying"
+        },
+        "ORGNL_FILE_NM": {
+          "column": "original_file_name",
+          "type": "character varying"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "STRG_FILE_NM": {
+          "column": "stored_file_name",
+          "type": "character varying"
+        },
+        "TST_RSLT_ID": {
+          "column": "test_result_id",
+          "type": "character varying"
+        },
+        "UPLD_PRSN": {
+          "column": "uploaded_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_RSLT_EDIT": {
+      "table": "test_result_edits",
+      "attributes": {
+        "EDIT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "ADD_TAG": {
+          "column": "added_tags",
+          "type": "text"
+        },
+        "APLY_DT": {
+          "column": "applied_at",
+          "type": "timestamp without time zone"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "EDIT_RSN": {
+          "column": "edit_reason",
+          "type": "text"
+        },
+        "EDIT_STTS": {
+          "column": "edit_status",
+          "type": "character varying"
+        },
+        "EDIT_VER": {
+          "column": "edit_version",
+          "type": "integer"
+        },
+        "EDIT_JIRA_ISSUE_KEY": {
+          "column": "edited_jira_issue_key",
+          "type": "character varying"
+        },
+        "EDIT_JIRA_ISSUE_URL": {
+          "column": "edited_jira_issue_url",
+          "type": "character varying"
+        },
+        "EDIT_MEMO": {
+          "column": "edited_notes",
+          "type": "text"
+        },
+        "EDIT_RSLT": {
+          "column": "edited_result",
+          "type": "character varying"
+        },
+        "EDIT_TST_CS_NM": {
+          "column": "edited_test_case_name",
+          "type": "character varying"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "ORGNL_SNPSHT": {
+          "column": "original_snapshot",
+          "type": "text"
+        },
+        "APRV_PRSN": {
+          "column": "approved_by",
+          "type": "character varying"
+        },
+        "EDIT_PRSN": {
+          "column": "edited_by",
+          "type": "character varying"
+        },
+        "ORGNL_TST_RSLT_ID": {
+          "column": "original_test_result_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_RSLT_STP": {
+      "table": "test_result_steps",
+      "attributes": {
+        "TST_RSLT_ID": {
+          "column": "test_result_id",
+          "type": "character varying"
+        },
+        "STP_NO": {
+          "column": "step_number",
+          "type": "integer"
+        },
+        "STP_DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_result",
+          "type": "text"
+        },
+        "ACTL_RSLT": {
+          "column": "actual_result",
+          "type": "text"
+        },
+        "RSLT": {
+          "column": "result",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_RSLT_TAG": {
+      "table": "test_result_tags",
+      "attributes": {
+        "TST_RSLT_ID": {
+          "column": "test_result_id",
+          "type": "character varying"
+        },
+        "TAG_VL": {
+          "column": "tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN": {
+      "table": "test_sessions",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "DFC_INVSTG_RATIO": {
+          "column": "bug_investigation_pct",
+          "type": "integer"
+        },
+        "CHRTR_MSN_SNPSHT": {
+          "column": "charter_snapshot_mission",
+          "type": "text"
+        },
+        "CHRTR_TITLE_SNPSHT": {
+          "column": "charter_snapshot_title",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "SN_END_DT": {
+          "column": "ended_at",
+          "type": "timestamp without time zone"
+        },
+        "ENV_SMRY": {
+          "column": "environment_summary",
+          "type": "text"
+        },
+        "INTRPT_HR": {
+          "column": "interrupted_minutes",
+          "type": "integer"
+        },
+        "TST_LEAD_ID": {
+          "column": "lead_id",
+          "type": "character varying"
+        },
+        "TST_LEAD_NM": {
+          "column": "lead_name",
+          "type": "character varying"
+        },
+        "NET_PRGRS_HR": {
+          "column": "net_duration_minutes",
+          "type": "integer"
+        },
+        "PRDCT_VER": {
+          "column": "product_version",
+          "type": "character varying"
+        },
+        "RVW_CMNT": {
+          "column": "review_comment",
+          "type": "text"
+        },
+        "EXMN_DT": {
+          "column": "reviewed_at",
+          "type": "timestamp without time zone"
+        },
+        "CNFG_AND_MNG_RATIO": {
+          "column": "setup_admin_pct",
+          "type": "integer"
+        },
+        "SN_BGNG_DT": {
+          "column": "started_at",
+          "type": "timestamp without time zone"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "SBMT_DT": {
+          "column": "submitted_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_EXCN_RATIO": {
+          "column": "test_execution_pct",
+          "type": "integer"
+        },
+        "TSTR_ID": {
+          "column": "tester_id",
+          "type": "character varying"
+        },
+        "TSTR_NM": {
+          "column": "tester_name",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_CHRTR_ID": {
+          "column": "charter_id",
+          "type": "character varying"
+        },
+        "PRJCT_ID": {
+          "column": "project_id",
+          "type": "character varying"
+        },
+        "ACHV": {
+          "column": "achievement",
+          "type": "integer"
+        },
+        "ACTVT_NOTE": {
+          "column": "activity_notes",
+          "type": "text"
+        },
+        "BLCKR": {
+          "column": "blockers",
+          "type": "text"
+        },
+        "DFC_SMRY": {
+          "column": "bug_headline",
+          "type": "character varying"
+        },
+        "CVRG_NOTE": {
+          "column": "coverage_notes",
+          "type": "text"
+        },
+        "EVL": {
+          "column": "evaluation",
+          "type": "text"
+        },
+        "FLOW_NOTE": {
+          "column": "flow_notes",
+          "type": "text"
+        },
+        "NEXT_CHRTR": {
+          "column": "next_charter",
+          "type": "text"
+        },
+        "ORCL_NOTE": {
+          "column": "oracle_notes",
+          "type": "text"
+        },
+        "UNRSLV_QSTN": {
+          "column": "remaining_questions",
+          "type": "text"
+        },
+        "TST_DATA": {
+          "column": "test_data",
+          "type": "text"
+        },
+        "SN_TITLE": {
+          "column": "title",
+          "type": "character varying"
+        },
+        "JIRA_ISSUE_KEY": {
+          "column": "jira_issue_key",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_APRV": {
+      "table": "test_session_approvals",
+      "attributes": {
+        "APRV_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CMNT": {
+          "column": "comment",
+          "type": "text"
+        },
+        "DCSN_DT": {
+          "column": "decided_at",
+          "type": "timestamp without time zone"
+        },
+        "APRV_DCSN": {
+          "column": "decision",
+          "type": "character varying"
+        },
+        "TST_LEAD_USER_NM": {
+          "column": "lead_id",
+          "type": "character varying"
+        },
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_AREA_TAG": {
+      "table": "test_session_area_tags",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "AREA_TAG_NM": {
+          "column": "tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_ATCH": {
+      "table": "test_session_attachments",
+      "attributes": {
+        "TST_SN_ATCH_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "DESC": {
+          "column": "description",
+          "type": "character varying"
+        },
+        "FILE_PATH": {
+          "column": "file_path",
+          "type": "character varying"
+        },
+        "FILE_SZ": {
+          "column": "file_size",
+          "type": "bigint"
+        },
+        "BODY_USE_YN": {
+          "column": "is_used_in_content",
+          "type": "boolean"
+        },
+        "MIME_TYPE": {
+          "column": "mime_type",
+          "type": "character varying"
+        },
+        "ORGNL_FILE_NM": {
+          "column": "original_file_name",
+          "type": "character varying"
+        },
+        "PBLC_ACCS_TKN": {
+          "column": "public_access_token",
+          "type": "character varying"
+        },
+        "STTS": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "STRG_FILE_NM": {
+          "column": "stored_file_name",
+          "type": "character varying"
+        },
+        "BODY_INSRT_DT": {
+          "column": "used_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "UPLD_PRSN_ID": {
+          "column": "uploaded_by",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_DFC": {
+      "table": "test_session_bugs",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "DFC_DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "JIRA_ISSUE_KEY": {
+          "column": "jira_issue_key",
+          "type": "character varying"
+        },
+        "SVRTY": {
+          "column": "severity",
+          "type": "character varying"
+        },
+        "DFC_TITLE": {
+          "column": "title",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_INTRPT": {
+      "table": "test_session_interruptions",
+      "attributes": {
+        "TST_SN_INTRPT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "INTRPT_END_DT": {
+          "column": "ended_at",
+          "type": "timestamp without time zone"
+        },
+        "INTRPT_RSN": {
+          "column": "reason",
+          "type": "text"
+        },
+        "INTRPT_BGNG_DT": {
+          "column": "started_at",
+          "type": "timestamp without time zone"
+        },
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_NOTE": {
+      "table": "test_session_notes",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "MEMO_CN": {
+          "column": "content",
+          "type": "text"
+        },
+        "MEMO_TITLE": {
+          "column": "title",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_STRTG_TAG": {
+      "table": "test_session_strategy_tags",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "STRTG_TAG_NM": {
+          "column": "tag",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_SN_TST": {
+      "table": "test_session_tests",
+      "attributes": {
+        "TST_SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_result",
+          "type": "text"
+        },
+        "TST_RSLT": {
+          "column": "status",
+          "type": "character varying"
+        },
+        "TST_STP": {
+          "column": "steps",
+          "type": "text"
+        },
+        "TST_TITLE": {
+          "column": "title",
+          "type": "character varying"
+        }
+      }
+    },
+    "TST_STP": {
+      "table": "testcasesteps",
+      "attributes": {
+        "TST_CS_ID": {
+          "column": "testcase_id",
+          "type": "character varying"
+        },
+        "STP_DESC": {
+          "column": "description",
+          "type": "text"
+        },
+        "EXPT_RSLT": {
+          "column": "expected_result",
+          "type": "text"
+        },
+        "STP_NO": {
+          "column": "step_number",
+          "type": "integer"
+        },
+        "STP_SEQ": {
+          "column": "step_order",
+          "type": "integer"
+        }
+      }
+    },
+    "USER": {
+      "table": "users",
+      "attributes": {
+        "USER_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "CRT_DT": {
+          "column": "created_at",
+          "type": "timestamp without time zone"
+        },
+        "EMAIL": {
+          "column": "email",
+          "type": "character varying"
+        },
+        "ACTV_YN": {
+          "column": "is_active",
+          "type": "boolean"
+        },
+        "NM": {
+          "column": "name",
+          "type": "character varying"
+        },
+        "PSWRD": {
+          "column": "password",
+          "type": "text"
+        },
+        "PRFR_LANG": {
+          "column": "preferred_language",
+          "type": "character varying"
+        },
+        "ROLE": {
+          "column": "role",
+          "type": "character varying"
+        },
+        "TMZN": {
+          "column": "timezone",
+          "type": "character varying"
+        },
+        "MDFCN_DT": {
+          "column": "updated_at",
+          "type": "timestamp without time zone"
+        },
+        "USER_NM": {
+          "column": "username",
+          "type": "character varying"
+        },
+        "EMAIL_CERT_YN": {
+          "column": "email_verified",
+          "type": "boolean"
+        },
+        "UI_ENV_CNFG": {
+          "column": "ui_preferences",
+          "type": "text"
+        }
+      }
+    },
+    "USER_ACTVT": {
+      "table": "user_activities",
+      "attributes": {
+        "USER_ACTVT_ID": {
+          "column": "id",
+          "type": "character varying"
+        },
+        "ACTVT_CLSF": {
+          "column": "activity_category",
+          "type": "character varying"
+        },
+        "ACTVT_TYPE": {
+          "column": "activity_type",
+          "type": "character varying"
+        },
+        "ABNM_ACTVT_DTCT": {
+          "column": "anomaly_detected",
+          "type": "boolean"
+        },
+        "DTL_INFO": {
+          "column": "details",
+          "type": "text"
+        },
+        "DRTN_HR": {
+          "column": "duration_ms",
+          "type": "bigint"
+        },
+        "ERR_MSG": {
+          "column": "error_message",
+          "type": "character varying"
+        },
+        "IP_ADDR": {
+          "column": "ip_address",
+          "type": "character varying"
+        },
+        "SCS_YN": {
+          "column": "is_successful",
+          "type": "boolean"
+        },
+        "RSKLVL_SCORE": {
+          "column": "risk_score",
+          "type": "integer"
+        },
+        "SN_ID": {
+          "column": "session_id",
+          "type": "character varying"
+        },
+        "TRGT_ENTT_ID": {
+          "column": "target_entity_id",
+          "type": "character varying"
+        },
+        "TRGT_ENTT_NM": {
+          "column": "target_entity_name",
+          "type": "character varying"
+        },
+        "TRGT_ENTT_TYPE": {
+          "column": "target_entity_type",
+          "type": "character varying"
+        },
+        "RCRD_DT": {
+          "column": "timestamp",
+          "type": "timestamp without time zone"
+        },
+        "USER_AGNT": {
+          "column": "user_agent",
+          "type": "character varying"
+        },
+        "USER_ID": {
+          "column": "user_id",
+          "type": "character varying"
+        }
+      }
+    }
+  },
+  "relations": {
+    "fkfjgfym8eun9crhntjcevkkjgg": {
+      "source": "TST_SN_ATCH",
+      "table": "test_session_attachments",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkin918m5wj6f85pefuo4tqp6ob": {
+      "source": "TST_SN",
+      "table": "test_sessions",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fknr9qg33qt2ovmv29g4vc3gtdx": {
+      "source": "GROUP_MBR",
+      "table": "group_members",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkrt0lkaurop2uahrle1f74eiv3": {
+      "source": "TST_CS_MTL_CNNCT",
+      "table": "testcase_linked_test_cases",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkaw8h3q66ipgxy0ooemkpgd95o": {
+      "source": "TST_SN_DFC",
+      "table": "test_session_bugs",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkskwsf2ykfwrpytmswshfqpdbn": {
+      "source": "TST_PLAN",
+      "table": "test_plans",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkbfspm8ygqo14cjswr2db2560c": {
+      "source": "TST_RSLT_EDIT",
+      "table": "test_result_edits",
+      "column": "original_test_result_id",
+      "target": "TST_RSLT",
+      "refTable": "test_results",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkbe7yq8t74yxeoarmxlxevoped": {
+      "source": "USER_ACTVT",
+      "table": "user_activities",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkp6r4kpv6a4ecwrcumurrtoetf": {
+      "source": "TST_RSLT_EDIT",
+      "table": "test_result_edits",
+      "column": "edited_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fks0tisc703gsvktb9lp740s8te": {
+      "source": "TST_CS_ATCH",
+      "table": "test_case_attachments",
+      "column": "test_case_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkqmqh3kwx05h7h413yfyaq0x1p": {
+      "source": "RQRMNT",
+      "table": "requirements",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkoo5w5dlgbpp4a4kiyuo35fr1l": {
+      "source": "TRNSL",
+      "table": "translations",
+      "column": "translation_key_id",
+      "target": "TRNSL_KEY",
+      "refTable": "translation_keys",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkhl8b0oik1x8fvvnfmog4tdlro": {
+      "source": "RAG_CHAT_THRD",
+      "table": "rag_chat_threads",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkc9anxac6kxn059pop5ek4njh4": {
+      "source": "TST_RSLT_ATCH",
+      "table": "test_result_attachments",
+      "column": "test_result_id",
+      "target": "TST_RSLT",
+      "refTable": "test_results",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkc5reallwapj9w8rpy09v8eoqr": {
+      "source": "TST_EXCN",
+      "table": "test_executions",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkem3cimphs32yi8fr3hiiv28l3": {
+      "source": "TST_SN_TST",
+      "table": "test_session_tests",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkbavdouapmvhqi9gv0yjwmfcxr": {
+      "source": "TST_SN",
+      "table": "test_sessions",
+      "column": "charter_id",
+      "target": "TST_CHRTR",
+      "refTable": "test_charters",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkjrmpcosixp95oap1fmeel6925": {
+      "source": "TST_RSLT_EDIT",
+      "table": "test_result_edits",
+      "column": "approved_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkgr9vrgn2he31tm4a15fjaqgp4": {
+      "source": "TST_CS_ATCH",
+      "table": "test_case_attachments",
+      "column": "uploaded_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkntlh0q13n8sru60w6kwwwptiv": {
+      "source": "RQRMNT_DTLS",
+      "table": "requirement_specs",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkoxbc48e9pu5cvcmettjp01rib": {
+      "source": "TST_CS_CNNCT_JUNIT_CS",
+      "table": "testcase_linked_junit_cases",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkorcc7411dr7hdftkdguvs54pr": {
+      "source": "TST_PLAN_CS",
+      "table": "test_plan_cases",
+      "column": "test_plan_id",
+      "target": "TST_PLAN",
+      "refTable": "test_plans",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkjbwnv4rlr5wubvr3canpunsq2": {
+      "source": "BKMK_ARTCL",
+      "table": "bookmark_items",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk1njbvl4av0126wd1wqqbvjbyr": {
+      "source": "JUNIT_ATOM_TST_CS",
+      "table": "junit_test_cases",
+      "column": "last_modified_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk6cyqspnvar6wqw0xsglu2w13v": {
+      "source": "TST_EXCN_TAG",
+      "table": "test_execution_tags",
+      "column": "test_execution_id",
+      "target": "TST_EXCN",
+      "refTable": "test_executions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk3gwrleyyq6prcnqekmkobbimd": {
+      "source": "PRJCT",
+      "table": "projects",
+      "column": "organization_id",
+      "target": "ORG",
+      "refTable": "organizations",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkeu45h9fc2ssru1cjsxu3r7kjj": {
+      "source": "TST_RSLT_TAG",
+      "table": "test_result_tags",
+      "column": "test_result_id",
+      "target": "TST_RSLT",
+      "refTable": "test_results",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk2908y7ts0kv8apnycerk7cnx9": {
+      "source": "TST_SN_APRV",
+      "table": "test_session_approvals",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkfgyolvm45mrf602bvng326u05": {
+      "source": "TST_CS_CNNCT_DOC",
+      "table": "testcase_linked_documents",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk4mm8q9r78448h1x4etolp92xi": {
+      "source": "JUNIT_ATOM_TST_RSLT",
+      "table": "junit_test_results",
+      "column": "last_modified_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkj4yu9xx3eq1ut6t724g47650u": {
+      "source": "BKMK_CLCTN",
+      "table": "bookmark_collections",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkha1g0iy6apiqu3fp5qhva56si": {
+      "source": "GOOGLE_CNFG",
+      "table": "google_config",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk8vnmsr3j1o1mc77cblda0y7wr": {
+      "source": "RAG_CHAT_MSG",
+      "table": "rag_chat_messages",
+      "column": "thread_id",
+      "target": "RAG_CHAT_THRD",
+      "refTable": "rag_chat_threads",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkonjalmr7kf8970g8gu7ymueer": {
+      "source": "ADT_LOG",
+      "table": "audit_logs",
+      "column": "performed_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk95736cmjaur7dheogo12m9hww": {
+      "source": "RAG_CHAT_THRD_CTGR_CNNCT",
+      "table": "rag_chat_thread_categories",
+      "column": "thread_id",
+      "target": "RAG_CHAT_THRD",
+      "refTable": "rag_chat_threads",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk67wqclxhns7skxd83l2i2youi": {
+      "source": "TST_STP",
+      "table": "testcasesteps",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkv2o6v4bwxogwwaimqw28sgo7": {
+      "source": "JIRA_LNKG_CNFG",
+      "table": "jira_config",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk1k4rcsqqn1f8ne1obpr7qv9ls": {
+      "source": "JUNIT_ATOM_TST_ST",
+      "table": "junit_test_suites",
+      "column": "junit_test_result_id",
+      "target": "JUNIT_ATOM_TST_RSLT",
+      "refTable": "junit_test_results",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk76ki50y4r6d59124litwnd17p": {
+      "source": "JUNIT_ATOM_TST_RSLT",
+      "table": "junit_test_results",
+      "column": "uploaded_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkfi6vnmovyu9affdkrw3qnt4y4": {
+      "source": "JUNIT_ATOM_TST_CS_ATCH",
+      "table": "junit_case_attachments",
+      "column": "uploaded_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk26q5mj04wig4o2w6ies3vqg02": {
+      "source": "JUNIT_ATOM_TST_CS",
+      "table": "junit_test_cases",
+      "column": "junit_test_suite_id",
+      "target": "JUNIT_ATOM_TST_ST",
+      "refTable": "junit_test_suites",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk7yim0vro5cvwg60mb8qqbhb91": {
+      "source": "ORG_MBR",
+      "table": "organization_users",
+      "column": "organization_id",
+      "target": "ORG",
+      "refTable": "organizations",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk336ubcs21dc1yh4ea52f8awir": {
+      "source": "TST_RSLT_ATCH",
+      "table": "test_result_attachments",
+      "column": "uploaded_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkspv4h06ktffp9akxny4f4h6x1": {
+      "source": "BKMK_CLCTN",
+      "table": "bookmark_collections",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk6ibell46h2e7iou10f8y8m1i6": {
+      "source": "TST_RSLT",
+      "table": "test_results",
+      "column": "test_execution_id",
+      "target": "TST_EXCN",
+      "refTable": "test_executions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk1lih5y2npsf8u5o3vhdb9y0os": {
+      "source": "RFRSH_TKN",
+      "table": "refresh_tokens",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkkv9vlrye4rmhqjq4qohy2n5a6": {
+      "source": "GROUP_MBR",
+      "table": "group_members",
+      "column": "group_id",
+      "target": "GROUP",
+      "refTable": "groups",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fki1c4mmamlb8keqt74k4lrtwhc": {
+      "source": "EMAIL_CERT_TKN",
+      "table": "email_verification_tokens",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkl3rcleeaeh6dqel18gqwvtofr": {
+      "source": "TST_SN_INTRPT",
+      "table": "test_session_interruptions",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk8w55cu3qmg4yo0vy0b8e3ivk4": {
+      "source": "PRJCT_MBR",
+      "table": "project_users",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkdu66smhy8i0gr9wv11o0awyxr": {
+      "source": "TST_SN_STRTG_TAG",
+      "table": "test_session_strategy_tags",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fku39icg04kxc5ayuyvivdmaec": {
+      "source": "TRNSL",
+      "table": "translations",
+      "column": "language_id",
+      "target": "LANG",
+      "refTable": "languages",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk31649la4w7ommiwsskfrpkm1x": {
+      "source": "GROUP",
+      "table": "groups",
+      "column": "organization_id",
+      "target": "ORG",
+      "refTable": "organizations",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkm7spwjigiuqklr3o80cwv2ivx": {
+      "source": "TST_CHRTR",
+      "table": "test_charters",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkrioy4vonpjm4939bg3fllofod": {
+      "source": "DSPLY_ID_CHG_HSTRY",
+      "table": "display_id_history",
+      "column": "test_case_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkcibm3gaud79x8cx90uufij8er": {
+      "source": "TST_SN_ATCH",
+      "table": "test_session_attachments",
+      "column": "uploaded_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk8mf6vdyl6p8wh3eb6nqjjv28x": {
+      "source": "RAG_CHAT_CTGR",
+      "table": "rag_chat_categories",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkkwid3s2w4fd8nyloqq2yxbl0f": {
+      "source": "RQRMNT",
+      "table": "requirements",
+      "column": "spec_id",
+      "target": "RQRMNT_DTLS",
+      "refTable": "requirement_specs",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkivk4xbarqoj1auuc9lh7p8m8h": {
+      "source": "TST_SN_NOTE",
+      "table": "test_session_notes",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkbavfoy71m27vl6w1w2hcpm2y9": {
+      "source": "JUNIT_ATOM_TST_CS_ATCH",
+      "table": "junit_case_attachments",
+      "column": "junit_test_case_id",
+      "target": "JUNIT_ATOM_TST_CS",
+      "refTable": "junit_test_cases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkn2d9w5xxgord5j4k2963p8o1g": {
+      "source": "PRJCT_MBR",
+      "table": "project_users",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk4q3x5pasfwnxlr2tpc2pwa08o": {
+      "source": "TST_RSLT",
+      "table": "test_results",
+      "column": "executed_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fksqwxier89ajonm7i03tqaqku8": {
+      "source": "TST_SN_AREA_TAG",
+      "table": "test_session_area_tags",
+      "column": "session_id",
+      "target": "TST_SN",
+      "refTable": "test_sessions",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk2xru2oeqn8g1jq3s6olbrx00r": {
+      "source": "TST_CS_TAG",
+      "table": "testcase_tags",
+      "column": "testcase_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fklw37px1u42owhtbry2mda9ujh": {
+      "source": "ORG_MBR",
+      "table": "organization_users",
+      "column": "user_id",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fketqwk03c0h0f4eltfyq1pw90p": {
+      "source": "TST_CS",
+      "table": "testcases",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fk2ov1wnbmphjofoywfjquf191g": {
+      "source": "RAG_CHAT_THRD_CTGR_CNNCT",
+      "table": "rag_chat_thread_categories",
+      "column": "category_id",
+      "target": "RAG_CHAT_CTGR",
+      "refTable": "rag_chat_categories",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fkeyebhhlnkx4kmesoes9kb2kkb": {
+      "source": "GROUP",
+      "table": "groups",
+      "column": "project_id",
+      "target": "PRJCT",
+      "refTable": "projects",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fki7wdsnllr93ye5tov1j9f2e5o": {
+      "source": "BKMK_ARTCL",
+      "table": "bookmark_items",
+      "column": "collection_id",
+      "target": "BKMK_CLCTN",
+      "refTable": "bookmark_collections",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "fklr12rsf792ga9afgx70jui60r": {
+      "source": "TST_RSLT_STP",
+      "table": "test_result_steps",
+      "column": "test_result_id",
+      "target": "TST_RSLT",
+      "refTable": "test_results",
+      "refColumn": "id",
+      "databaseForeignKey": true
+    },
+    "AUG01_TST_RSLT_TST_CS": {
+      "source": "TST_RSLT",
+      "table": "test_results",
+      "column": "test_case_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG02_TST_CS_PARENT": {
+      "source": "TST_CS",
+      "table": "testcases",
+      "column": "parent_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG03_TST_EXCN_TST_PLAN": {
+      "source": "TST_EXCN",
+      "table": "test_executions",
+      "column": "test_plan_id",
+      "target": "TST_PLAN",
+      "refTable": "test_plans",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG04_TST_PLAN_CS_TST_CS": {
+      "source": "TST_PLAN_CS",
+      "table": "test_plan_cases",
+      "column": "test_case_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG05_RQRMNT_LINK_RQRMNT": {
+      "source": "RQRMNT_TST_CS_CNNCT",
+      "table": "requirement_test_case_links",
+      "column": "requirement_id",
+      "target": "RQRMNT",
+      "refTable": "requirements",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG06_RQRMNT_LINK_TST_CS": {
+      "source": "RQRMNT_TST_CS_CNNCT",
+      "table": "requirement_test_case_links",
+      "column": "test_case_id",
+      "target": "TST_CS",
+      "refTable": "testcases",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG07_TST_CS_AUTHOR": {
+      "source": "TST_CS",
+      "table": "testcases",
+      "column": "created_by",
+      "target": "USER",
+      "refTable": "users",
+      "refColumn": "username",
+      "databaseForeignKey": false
+    },
+    "AUG08_RQRMNT_REL_SOURCE": {
+      "source": "RQRMNT_REL",
+      "table": "requirement_relations",
+      "column": "source_id",
+      "target": "RQRMNT",
+      "refTable": "requirements",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    },
+    "AUG09_RQRMNT_REL_TARGET": {
+      "source": "RQRMNT_REL",
+      "table": "requirement_relations",
+      "column": "target_id",
+      "target": "RQRMNT",
+      "refTable": "requirements",
+      "refColumn": "id",
+      "databaseForeignKey": false
+    }
+  }
+}

@@ -142,10 +142,10 @@ public class RagPromptBuilder {
         }
       }
 
-      if (dbContext.containsKey("sqlData")) {
-        prompt.append("\n[시스템 데이터 분석 결과]\n");
-        prompt.append(dbContext.get("sqlData"));
-        prompt.append("\n");
+      if (dbContext.containsKey("queryResult")) {
+        prompt.append("\n[조건 조회 결과]\n");
+        prompt.append(dbContext.get("queryResult"));
+        prompt.append("\n건수는 위의 값을 그대로 답하고 표를 세어 다시 계산하지 마세요. 적용한 조건도 함께 알려 주세요.\n");
       }
 
       prompt.append("==============================\n\n");

@@ -45,9 +45,7 @@ public class RagAnalysisModelTest {
     when(llmClient.chat(any(), any(), anyDouble(), anyInt()))
         .thenReturn(
             new LlmClient.LlmResponse(
-                "{\"needsStatistics\":true,\"searchKeywords\":[],\"justification\":\"분석\"}",
-                100,
-                "model"));
+                "{\"kind\":\"statistics\",\"project_ref\":null,\"unsupported\":[]}", 100, "model"));
 
     analyzer = new RagQueryAnalyzer(clientFactory, configRepository, new ObjectMapper());
   }
@@ -56,7 +54,7 @@ public class RagAnalysisModelTest {
   public void usesAnalysisModelWhenConfigured() {
     config.setAnalysisModelName("분석용-값싼-모델");
 
-    analyzer.analyzeIntent("테스트케이스가 몇 건인가요?", "p-1");
+    analyzer.analyzeIntent("테스트케이스가 몇 건인가요?", new RagProjectScope("p-1", "결제", "PAY"));
 
     assertEquals(capturedModel(), "분석용-값싼-모델", "분석은 지정한 모델로 한다");
     assertEquals(config.getModelName(), "답변용-좋은-모델", "원본 설정을 고치지 않는다");
@@ -67,11 +65,11 @@ public class RagAnalysisModelTest {
     // 지금까지의 동작이다. 설정을 손대지 않은 사용자에게 달라지는 것이 없어야 한다.
     for (String blank : List.of("", "   ")) {
       config.setAnalysisModelName(blank);
-      analyzer.analyzeIntent("몇 건인가요?", "p-1");
+      analyzer.analyzeIntent("몇 건인가요?", new RagProjectScope("p-1", "결제", "PAY"));
       assertEquals(capturedModel(), "답변용-좋은-모델", "빈 값은 없는 것으로 본다");
     }
     config.setAnalysisModelName(null);
-    analyzer.analyzeIntent("몇 건인가요?", "p-1");
+    analyzer.analyzeIntent("몇 건인가요?", new RagProjectScope("p-1", "결제", "PAY"));
     assertEquals(capturedModel(), "답변용-좋은-모델");
   }
 
