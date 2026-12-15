@@ -20,6 +20,7 @@ import {
 } from "@mui/material";
 import { useI18n } from "../../context/I18nContext";
 import apiService from "../../services/apiService.js";
+import MyProjectSearch from "./MyProjectSearch.jsx";
 
 /**
  * ICT-530: 프로필 「내 프로젝트」 탭.
@@ -238,6 +239,14 @@ function MyProjectsTab({ onNavigate }) {
             </TableBody>
           </Table>
         </TableContainer>
+      )}
+
+      {projects.length > 0 && (
+        <MyProjectSearch
+          projects={projects}
+          memberOnly={memberOnly}
+          onNavigate={onNavigate}
+        />
       )}
     </Box>
   );

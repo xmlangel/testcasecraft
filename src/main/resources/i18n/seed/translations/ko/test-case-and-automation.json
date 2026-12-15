@@ -2264,6 +2264,74 @@
       "value": "조직"
     },
     {
+      "key": "profile.myProjects.search.title",
+      "value": "여러 프로젝트에서 찾기"
+    },
+    {
+      "key": "profile.myProjects.search.keyword",
+      "value": "검색어"
+    },
+    {
+      "key": "profile.myProjects.search.author",
+      "value": "작성자"
+    },
+    {
+      "key": "profile.myProjects.search.tag",
+      "value": "태그"
+    },
+    {
+      "key": "profile.myProjects.search.createdFrom",
+      "value": "작성일 시작"
+    },
+    {
+      "key": "profile.myProjects.search.createdTo",
+      "value": "작성일 끝"
+    },
+    {
+      "key": "profile.myProjects.search.projects",
+      "value": "프로젝트(비우면 전체)"
+    },
+    {
+      "key": "profile.myProjects.search.submit",
+      "value": "검색"
+    },
+    {
+      "key": "profile.myProjects.search.reset",
+      "value": "조건 지우기"
+    },
+    {
+      "key": "profile.myProjects.search.failed",
+      "value": "검색하지 못했습니다."
+    },
+    {
+      "key": "profile.myProjects.search.total",
+      "value": "전체 {total}건"
+    },
+    {
+      "key": "profile.myProjects.search.empty",
+      "value": "조건에 맞는 테스트케이스가 없습니다."
+    },
+    {
+      "key": "profile.myProjects.search.column.id",
+      "value": "ID"
+    },
+    {
+      "key": "profile.myProjects.search.column.name",
+      "value": "제목"
+    },
+    {
+      "key": "profile.myProjects.search.column.createdAt",
+      "value": "작성일"
+    },
+    {
+      "key": "profile.myProjects.search.prev",
+      "value": "이전"
+    },
+    {
+      "key": "profile.myProjects.search.next",
+      "value": "다음"
+    },
+    {
       "key": "profile.apiToken.title",
       "value": "서비스 API 토큰"
     },

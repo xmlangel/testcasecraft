@@ -949,6 +949,108 @@
       "defaultValue": "조직"
     },
     {
+      "key": "profile.myProjects.search.title",
+      "category": "profile",
+      "description": "여러 프로젝트 검색 제목",
+      "defaultValue": "여러 프로젝트에서 찾기"
+    },
+    {
+      "key": "profile.myProjects.search.keyword",
+      "category": "profile",
+      "description": "검색어 입력",
+      "defaultValue": "검색어"
+    },
+    {
+      "key": "profile.myProjects.search.author",
+      "category": "profile",
+      "description": "작성자 입력",
+      "defaultValue": "작성자"
+    },
+    {
+      "key": "profile.myProjects.search.tag",
+      "category": "profile",
+      "description": "태그 입력",
+      "defaultValue": "태그"
+    },
+    {
+      "key": "profile.myProjects.search.createdFrom",
+      "category": "profile",
+      "description": "작성일 시작",
+      "defaultValue": "작성일 시작"
+    },
+    {
+      "key": "profile.myProjects.search.createdTo",
+      "category": "profile",
+      "description": "작성일 끝",
+      "defaultValue": "작성일 끝"
+    },
+    {
+      "key": "profile.myProjects.search.projects",
+      "category": "profile",
+      "description": "검색 프로젝트 선택",
+      "defaultValue": "프로젝트(비우면 전체)"
+    },
+    {
+      "key": "profile.myProjects.search.submit",
+      "category": "profile",
+      "description": "검색 버튼",
+      "defaultValue": "검색"
+    },
+    {
+      "key": "profile.myProjects.search.reset",
+      "category": "profile",
+      "description": "조건 지우기 버튼",
+      "defaultValue": "조건 지우기"
+    },
+    {
+      "key": "profile.myProjects.search.failed",
+      "category": "profile",
+      "description": "검색 실패",
+      "defaultValue": "검색하지 못했습니다."
+    },
+    {
+      "key": "profile.myProjects.search.total",
+      "category": "profile",
+      "description": "전체 건수",
+      "defaultValue": "전체 {total}건"
+    },
+    {
+      "key": "profile.myProjects.search.empty",
+      "category": "profile",
+      "description": "검색 결과 없음",
+      "defaultValue": "조건에 맞는 테스트케이스가 없습니다."
+    },
+    {
+      "key": "profile.myProjects.search.column.id",
+      "category": "profile",
+      "description": "ID 열",
+      "defaultValue": "ID"
+    },
+    {
+      "key": "profile.myProjects.search.column.name",
+      "category": "profile",
+      "description": "제목 열",
+      "defaultValue": "제목"
+    },
+    {
+      "key": "profile.myProjects.search.column.createdAt",
+      "category": "profile",
+      "description": "작성일 열",
+      "defaultValue": "작성일"
+    },
+    {
+      "key": "profile.myProjects.search.prev",
+      "category": "profile",
+      "description": "이전 쪽",
+      "defaultValue": "이전"
+    },
+    {
+      "key": "profile.myProjects.search.next",
+      "category": "profile",
+      "description": "다음 쪽",
+      "defaultValue": "다음"
+    },
+    {
       "key": "profile.form.username",
       "category": "profile",
       "description": "사용자명 필드",
