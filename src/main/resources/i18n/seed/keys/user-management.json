@@ -877,6 +877,78 @@
       "defaultValue": "API 토큰"
     },
     {
+      "key": "profile.tabs.myProjects",
+      "category": "profile",
+      "description": "내 프로젝트 탭",
+      "defaultValue": "내 프로젝트"
+    },
+    {
+      "key": "profile.myProjects.title",
+      "category": "profile",
+      "description": "내 프로젝트 탭 제목",
+      "defaultValue": "내가 볼 수 있는 프로젝트"
+    },
+    {
+      "key": "profile.myProjects.summary",
+      "category": "profile",
+      "description": "내 프로젝트 탭 요약",
+      "defaultValue": "프로젝트 {count}개, 테스트 케이스 {testCases}건"
+    },
+    {
+      "key": "profile.myProjects.memberOnly",
+      "category": "profile",
+      "description": "구성원 프로젝트만 보기 스위치",
+      "defaultValue": "내가 구성원인 프로젝트만"
+    },
+    {
+      "key": "profile.myProjects.loadFailed",
+      "category": "profile",
+      "description": "내 프로젝트 목록 조회 실패",
+      "defaultValue": "프로젝트 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "profile.myProjects.empty",
+      "category": "profile",
+      "description": "내 프로젝트 목록 없음",
+      "defaultValue": "볼 수 있는 프로젝트가 없습니다."
+    },
+    {
+      "key": "profile.myProjects.column.name",
+      "category": "profile",
+      "description": "프로젝트 열",
+      "defaultValue": "프로젝트"
+    },
+    {
+      "key": "profile.myProjects.column.code",
+      "category": "profile",
+      "description": "코드 열",
+      "defaultValue": "코드"
+    },
+    {
+      "key": "profile.myProjects.column.role",
+      "category": "profile",
+      "description": "내 역할 열",
+      "defaultValue": "내 역할"
+    },
+    {
+      "key": "profile.myProjects.column.testCaseCount",
+      "category": "profile",
+      "description": "테스트 케이스 수 열",
+      "defaultValue": "테스트 케이스"
+    },
+    {
+      "key": "profile.myProjects.role.adminAccess",
+      "category": "profile",
+      "description": "구성원이 아닌 프로젝트 표시",
+      "defaultValue": "관리자 권한으로 열람"
+    },
+    {
+      "key": "profile.myProjects.role.organization",
+      "category": "profile",
+      "description": "조직 역할 접두어",
+      "defaultValue": "조직"
+    },
+    {
       "key": "profile.form.username",
       "category": "profile",
       "description": "사용자명 필드",

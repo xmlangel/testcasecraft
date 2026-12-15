@@ -2552,6 +2552,54 @@
       "value": "API Token"
     },
     {
+      "key": "profile.tabs.myProjects",
+      "value": "My Projects"
+    },
+    {
+      "key": "profile.myProjects.title",
+      "value": "Projects I can access"
+    },
+    {
+      "key": "profile.myProjects.summary",
+      "value": "{count} projects, {testCases} test cases"
+    },
+    {
+      "key": "profile.myProjects.memberOnly",
+      "value": "Only projects I am a member of"
+    },
+    {
+      "key": "profile.myProjects.loadFailed",
+      "value": "Failed to load projects."
+    },
+    {
+      "key": "profile.myProjects.empty",
+      "value": "No projects available."
+    },
+    {
+      "key": "profile.myProjects.column.name",
+      "value": "Project"
+    },
+    {
+      "key": "profile.myProjects.column.code",
+      "value": "Code"
+    },
+    {
+      "key": "profile.myProjects.column.role",
+      "value": "My role"
+    },
+    {
+      "key": "profile.myProjects.column.testCaseCount",
+      "value": "Test cases"
+    },
+    {
+      "key": "profile.myProjects.role.adminAccess",
+      "value": "Admin access"
+    },
+    {
+      "key": "profile.myProjects.role.organization",
+      "value": "Organization"
+    },
+    {
       "key": "profile.apiToken.title",
       "value": "Service API Token"
     },

@@ -2216,6 +2216,54 @@
       "value": "API 토큰"
     },
     {
+      "key": "profile.tabs.myProjects",
+      "value": "내 프로젝트"
+    },
+    {
+      "key": "profile.myProjects.title",
+      "value": "내가 볼 수 있는 프로젝트"
+    },
+    {
+      "key": "profile.myProjects.summary",
+      "value": "프로젝트 {count}개, 테스트 케이스 {testCases}건"
+    },
+    {
+      "key": "profile.myProjects.memberOnly",
+      "value": "내가 구성원인 프로젝트만"
+    },
+    {
+      "key": "profile.myProjects.loadFailed",
+      "value": "프로젝트 목록을 불러오지 못했습니다."
+    },
+    {
+      "key": "profile.myProjects.empty",
+      "value": "볼 수 있는 프로젝트가 없습니다."
+    },
+    {
+      "key": "profile.myProjects.column.name",
+      "value": "프로젝트"
+    },
+    {
+      "key": "profile.myProjects.column.code",
+      "value": "코드"
+    },
+    {
+      "key": "profile.myProjects.column.role",
+      "value": "내 역할"
+    },
+    {
+      "key": "profile.myProjects.column.testCaseCount",
+      "value": "테스트 케이스"
+    },
+    {
+      "key": "profile.myProjects.role.adminAccess",
+      "value": "관리자 권한으로 열람"
+    },
+    {
+      "key": "profile.myProjects.role.organization",
+      "value": "조직"
+    },
+    {
       "key": "profile.apiToken.title",
       "value": "서비스 API 토큰"
     },
