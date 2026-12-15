@@ -2,7 +2,7 @@
 
 ## [1.0.142] - 2026-12-15
 
-Written: 2026-12-14 14:11 KST, last updated: 2026-12-15 23:33 KST
+Written: 2026-12-14 14:11 KST, last updated: 2026-12-15 23:47 KST
 
 This release stops the state of an external Jira server from marking the testcasecraft container unhealthy. On the 1.0.141 production server, a burst of connection tests against unreachable Jira addresses left the container unhealthy for about four days. Starting with this version, Jira calls go out one at a time.
 
@@ -52,7 +52,7 @@ RAG chat now reads data only from the project you have open. Old RAG documents n
 
 ### Upgrading
 
-- Deploy the app and rag-service together. rag-service needs a newly built image that contains this change. With an older rag-service, old RAG documents are still looked up only in the first 1,000.
+- Deploy app 1.0.142 and rag-service 1.0.14 together. A local `latest` tag is not refreshed automatically, so run `docker compose pull rag-service` first. With an older rag-service, old RAG documents are still looked up only in the first 1,000.
 - Deploying does not remove old RAG documents that have already piled up. Check the count with the cleanup API above, then delete them with `dryRun=false`.
 
 - No database schema changes.
