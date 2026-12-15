@@ -40,7 +40,7 @@ public class RagTestCaseDocumentCleanupService {
   /**
    * 정리 결과.
    *
-   * @param casesToReindex 문서가 모두 지워져 지금 프로젝트로 다시 등록할 케이스 수
+   * @param casesToReindex 지금 프로젝트에 검색되는 문서가 없어 다시 등록할 케이스 수
    * @param started 실제 삭제를 배경에서 시작했는지
    */
   public record Report(
@@ -175,7 +175,16 @@ public class RagTestCaseDocumentCleanupService {
                 RagTestCaseDocumentCleanupService::uploadedAt,
                 Comparator.nullsFirst(Comparator.naturalOrder()))
             .reversed());
+    // 가장 최근 문서가 검색되지 않는 상태면 옛 문서만 지우고 끝낼 수 없다. 케이스를 다시 등록한다.
+    if (!isSearchable(own.get(0))) reindexIds.add(caseId);
     own.stream().skip(1).forEach(d -> targets.add(new Target(d.getId(), caseId, Reason.DUPLICATE)));
+  }
+
+  /** 분석과 임베딩이 모두 끝나야 검색된다. 임베딩 상태를 기록하지 않던 때의 문서는 분석 상태만 본다. */
+  private static boolean isSearchable(RagDocumentResponse doc) {
+    Object embedding = doc.getMetaData() == null ? null : doc.getMetaData().get("embedding_status");
+    return "completed".equalsIgnoreCase(doc.getAnalysisStatus())
+        && (embedding == null || "completed".equalsIgnoreCase(embedding.toString()));
   }
 
   private static LocalDateTime uploadedAt(RagDocumentResponse doc) {

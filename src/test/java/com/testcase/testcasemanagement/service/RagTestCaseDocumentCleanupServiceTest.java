@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 /** ICT-531: 쌓인 테스트케이스 문서 정리 대상 선정과 삭제 조건. */
@@ -73,6 +74,10 @@ public class RagTestCaseDocumentCleanupServiceTest {
   }
 
   private UUID doc(UUID project, String fileName, int day) {
+    return doc(project, fileName, day, "completed", "completed");
+  }
+
+  private UUID doc(UUID project, String fileName, int day, String analysis, String embedding) {
     UUID id = UUID.randomUUID();
     docs.add(
         RagDocumentResponse.builder()
@@ -80,6 +85,8 @@ public class RagTestCaseDocumentCleanupServiceTest {
             .projectId(project)
             .fileName(fileName)
             .uploadDate(T0.plusDays(day))
+            .analysisStatus(analysis)
+            .metaData(embedding == null ? null : Map.of("embedding_status", embedding))
             .build());
     return id;
   }
@@ -118,6 +125,31 @@ public class RagTestCaseDocumentCleanupServiceTest {
     verify(ragService, never()).deleteDocument(newest);
     verify(ragService, times(4)).deleteDocument(any());
     verify(reindexService).reindexAfterCommit(List.of(moved));
+  }
+
+  @DataProvider
+  public Object[][] newestDocumentStates() {
+    return new Object[][] {
+      {"completed", "completed", false},
+      {"completed", null, false},
+      {"completed", "failed", true},
+      {"completed", "pending", true},
+      {"failed", "pending", true},
+      {null, null, true},
+    };
+  }
+
+  @Test(dataProvider = "newestDocumentStates")
+  public void reindexesCaseWhenNewestDocumentIsNotSearchable(
+      String analysis, String embedding, boolean reindexed) {
+    String caseId = UUID.randomUUID().toString();
+    projectOf.put(caseId, P1.toString());
+    UUID old = doc(P1, file(caseId), 1);
+    doc(P1, file(caseId), 2, analysis, embedding);
+
+    Assert.assertEquals(service.cleanup(false).casesToReindex(), reindexed ? 1 : 0);
+    verify(ragService).deleteDocument(old);
+    verify(reindexService).reindexAfterCommit(reindexed ? List.of(caseId) : List.of());
   }
 
   @Test
