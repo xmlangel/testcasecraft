@@ -174,4 +174,41 @@ public class MyProjectSearchServiceTest {
             eq(OntologyQueryService.MAX_LIMIT),
             eq(2 * OntologyQueryService.MAX_LIMIT));
   }
+
+  @Test
+  void readsAllProjectCountPagesWhenGroupedResultIsTruncated() {
+    when(ontologyQueryService.search(
+            argThat(q -> q != null && q.groupBy() == TestCaseQuery.GroupBy.PROJECT),
+            anyCollection(),
+            anyInt(),
+            eq(0)))
+        .thenReturn(
+            new OntologyQueryResult(5, List.of(Map.of("group_key", "p1", "case_count", 3L)), true));
+    when(ontologyQueryService.search(
+            argThat(q -> q != null && q.groupBy() == TestCaseQuery.GroupBy.PROJECT),
+            anyCollection(),
+            anyInt(),
+            eq(OntologyQueryService.MAX_LIMIT)))
+        .thenReturn(
+            new OntologyQueryResult(
+                5, List.of(Map.of("group_key", "p3", "case_count", 2L)), false));
+
+    MyProjectSearchResponse res = service.search(request(null, false));
+
+    assertEquals(
+        res.byProject().stream().mapToLong(MyProjectSearchResponse.ProjectCount::count).sum(),
+        res.total());
+  }
+
+  @Test
+  void rejectsPageThatOverflowsOffset() {
+    try {
+      service.search(
+          new MyProjectSearchRequest(
+              null, null, null, null, null, null, false, Integer.MAX_VALUE, 200));
+      fail("expected 400");
+    } catch (ResourceNotValidException expected) {
+      verifyNoInteractions(ontologyQueryService);
+    }
+  }
 }

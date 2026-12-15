@@ -48,6 +48,13 @@ public class MyProjectSearchService {
         request.size() == null
             ? DEFAULT_SIZE
             : Math.max(1, Math.min(request.size(), OntologyQueryService.MAX_LIMIT));
+    int offset;
+    try {
+      offset = Math.multiplyExact(page, size);
+    } catch (ArithmeticException e) {
+      throw new ResourceNotValidException(
+          "page is too large.", Map.of("page", "page * size must fit in an int"));
+    }
     if (request.createdFrom() != null
         && request.createdTo() != null
         && request.createdFrom().isAfter(request.createdTo())) {
@@ -62,23 +69,8 @@ public class MyProjectSearchService {
     }
 
     TestCaseQuery query = toQuery(request);
-    OntologyQueryResult grouped =
-        ontologyQueryService.search(
-            query.toBuilder().groupBy(TestCaseQuery.GroupBy.PROJECT).build(),
-            scope.keySet(),
-            OntologyQueryService.MAX_LIMIT,
-            0);
-    Map<String, Long> counts = new HashMap<>();
-    grouped
-        .rows()
-        .forEach(
-            row ->
-                counts.put(
-                    String.valueOf(row.get("group_key")),
-                    ((Number) row.get("case_count")).longValue()));
-
-    OntologyQueryResult listed =
-        ontologyQueryService.search(query, scope.keySet(), size, page * size);
+    Map<String, Long> counts = countByProject(query, scope);
+    OntologyQueryResult listed = ontologyQueryService.search(query, scope.keySet(), size, offset);
 
     List<ProjectCount> byProject =
         scope.values().stream()
@@ -88,6 +80,28 @@ public class MyProjectSearchService {
     List<Item> items = listed.rows().stream().map(row -> toItem(row, scope)).toList();
     return new MyProjectSearchResponse(
         listed.total(), byProject, items, page, size, listed.truncated());
+  }
+
+  /** 프로젝트별 건수. 묶음 조회는 한 번에 200행까지라 잘렸으면 이어서 읽는다. */
+  private Map<String, Long> countByProject(TestCaseQuery query, Map<String, MyProjectDto> scope) {
+    TestCaseQuery grouping = query.toBuilder().groupBy(TestCaseQuery.GroupBy.PROJECT).build();
+    Map<String, Long> counts = new HashMap<>();
+    int offset = 0;
+    OntologyQueryResult grouped;
+    do {
+      grouped =
+          ontologyQueryService.search(
+              grouping, scope.keySet(), OntologyQueryService.MAX_LIMIT, offset);
+      grouped
+          .rows()
+          .forEach(
+              row ->
+                  counts.put(
+                      String.valueOf(row.get("group_key")),
+                      ((Number) row.get("case_count")).longValue()));
+      offset += OntologyQueryService.MAX_LIMIT;
+    } while (grouped.truncated() && !grouped.rows().isEmpty());
+    return counts;
   }
 
   /** 검색할 프로젝트. 키는 프로젝트 ID 이고 이름순을 유지한다. */
