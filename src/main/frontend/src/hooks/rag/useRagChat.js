@@ -9,6 +9,7 @@ import { API_CONFIG } from "../../utils/apiConstants.js";
 import { debugLog } from "../../utils/logger.js";
 import { serverErrorMessage } from "../../utils/apiError.js";
 import { buildApiError } from "../../utils/apiError.js";
+import { createSseParser } from "../../utils/sseParser.js";
 
 const IS_RAG_ENABLED =
   import.meta.env.VITE_ENABLE_RAG !== "false" &&
@@ -418,70 +419,53 @@ export function useRagChat(
 
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
-        let buffer = "";
-        let currentEvent = null;
+        let finished = false;
 
-        let reading = true;
-        while (reading) {
-          const { done, value } = await reader.read();
+        const finish = (notify) => {
+          finished = true;
+          dispatch({ type: ActionTypes.SET_LOADING, payload: false });
+          if (notify) notify();
+        };
 
-          if (done) {
-            reading = false;
-            dispatch({ type: ActionTypes.SET_LOADING, payload: false });
-            if (onComplete) onComplete();
-            break;
-          }
+        const pushText = createSseParser(({ event, data }) => {
+          if (finished) return;
 
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\\n");
-          buffer = lines.pop() || "";
-
-          for (const line of lines) {
-            if (line.startsWith("event:")) {
-              currentEvent = line.substring(6).trim();
-            } else if (line.startsWith("data:")) {
-              const data = line.substring(5).trim();
-
-              if (!data || data === "[DONE]") {
-                continue;
-              }
-
-              // 서버는 실패 사유를 error 이벤트에 평문으로 실어 보낸다.
-              // JSON 으로 읽으려 하면 파싱에서 걸려 사유가 통째로 사라진다.
-              if (currentEvent === "error") {
-                // 문구를 여기서 만들지 않는다. 이 훅에는 번역 함수가 없고,
-                // 사유가 비면 화면(ChatMessage)이 번역된 기본 문구로 대신한다.
-                const streamError = new Error(data || "RAG stream failed");
-                streamError.errorMessage = data || null;
-                if (onError) {
-                  onError(streamError);
-                }
-                dispatch({
-                  type: ActionTypes.SET_ERROR,
-                  payload: streamError.message,
-                });
-                continue;
-              }
-
-              try {
-                const parsed = JSON.parse(data);
-
-                if (currentEvent === "context" && onContextCallback) {
-                  onContextCallback(parsed);
-                } else if (
-                  currentEvent === "message" ||
-                  currentEvent === "chunk"
-                ) {
-                  if (onChunk) {
-                    onChunk(parsed.content || parsed.chunk || "");
-                  }
-                }
-              } catch (parseError) {
-                console.error("SSE 파싱 에러:", parseError, data);
-              }
+          if (event === "chunk") {
+            // 답변 조각은 JSON 이 아니라 평문이다.
+            if (onChunk) onChunk(data);
+          } else if (event === "context") {
+            try {
+              if (onContextCallback) onContextCallback(JSON.parse(data));
+            } catch (parseError) {
+              console.error("SSE 파싱 에러:", parseError, data);
             }
+          } else if (event === "done") {
+            finish(onComplete);
+          } else if (event === "error") {
+            // 서버는 실패 사유를 error 이벤트에 평문으로 실어 보낸다.
+            // 문구를 여기서 만들지 않는다. 이 훅에는 번역 함수가 없고,
+            // 사유가 비면 화면(ChatMessage)이 번역된 기본 문구로 대신한다.
+            const streamError = new Error(data || "RAG stream failed");
+            streamError.errorMessage = data || null;
+            finish(() => onError && onError(streamError));
+            dispatch({
+              type: ActionTypes.SET_ERROR,
+              payload: streamError.message,
+            });
+          }
+        });
+
+        // done 이나 error 를 받으면 결과가 정해진 것이므로 연결이 닫히기를 기다리지 않는다.
+        // 그 뒤에 연결이 끊겨도 이미 받은 답변을 실패로 바꾸지 않는다.
+        while (!finished) {
+          const { done, value } = await reader.read();
+          if (done) {
+            finish(onComplete);
+          } else {
+            pushText(decoder.decode(value, { stream: true }));
           }
         }
+        reader.cancel().catch(() => {});
       } catch (error) {
         console.error("스트리밍 채팅 에러:", error);
         dispatch({ type: ActionTypes.SET_LOADING, payload: false });

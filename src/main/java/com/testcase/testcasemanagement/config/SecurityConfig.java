@@ -3,6 +3,7 @@ package com.testcase.testcasemanagement.config;
 
 import com.testcase.testcasemanagement.service.CustomUserDetailsService;
 import com.testcase.testcasemanagement.util.JwtTokenUtil;
+import jakarta.servlet.DispatcherType;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -116,6 +117,10 @@ public class SecurityConfig {
         .authorizeHttpRequests(
             auth ->
                 auth
+                    // 스트리밍(SSE) 응답을 닫을 때 컨테이너가 같은 요청을 다시 디스패치한다. 권한은 처음 요청에서
+                    // 이미 확인했고, 여기서 또 막으면 응답이 나간 뒤라 연결이 비정상 종료된다.
+                    .dispatcherTypeMatchers(DispatcherType.ASYNC)
+                    .permitAll()
                     // 프론트엔드 정적 리소스는 모두 허용
                     .requestMatchers(
                         "/",
