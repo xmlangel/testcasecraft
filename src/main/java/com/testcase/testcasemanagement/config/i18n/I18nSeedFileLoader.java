@@ -14,17 +14,17 @@ import org.springframework.stereotype.Component;
 /**
  * ICT-519: 번역 키·번역값 시드를 {@code classpath:i18n/seed/} 의 JSON 파일에서 읽어 {@link I18nSeedIndex} 로 넣는다.
  *
- * <p>예전에는 같은 내용을 Java 클래스 41개(약 3만 줄)가 메서드 호출로 들고 있었다. 파일 하나가 옛 클래스 하나에 대응하고, 항목 순서도 옛 호출
- * 순서 그대로다. 같은 키가 여러 파일에 있으면 먼저 넣은 쪽이 키를 만들고, 번역값은 {@code updateExisting} 이 참일 때 뒤에 넣은 값으로
- * 바뀐다. 그래서 파일과 항목의 순서가 결과를 정한다.
+ * <p>예전에는 같은 내용을 Java 클래스 41개(약 3만 줄)가 메서드 호출로 들고 있었다. 파일 하나가 옛 클래스 하나에 대응하고, 항목 순서도 옛 호출 순서 그대로다.
+ * 같은 키가 여러 파일에 있으면 먼저 넣은 쪽이 키를 만들고, 번역값은 {@code updateExisting} 이 참일 때 뒤에 넣은 값으로 바뀐다. 그래서 파일과 항목의
+ * 순서가 결과를 정한다.
  *
  * <p>키 파일 형식: {@code {"entries":[{"key","category","description","defaultValue"}]}}
  *
  * <p>번역 파일 형식: {@code {"language","createdBy","updateExisting","entries":[{"key","value"}]}}. 항목에
  * {@code updateExisting} 이 있으면 파일 기본값 대신 그 값을 쓴다.
  *
- * <p>{@link LabelTable} 로 정의된 서버 문구(내보내기·Jira 댓글)는 JSON 에 넣지 않는다. 문구를 쓰는 서비스와 같은 표를 읽어야 하므로
- * {@link #labelTableKeys}·{@link #labelTableTranslations} 로 표에서 바로 넣는다.
+ * <p>{@link LabelTable} 로 정의된 서버 문구(내보내기·Jira 댓글)는 JSON 에 넣지 않는다. 문구를 쓰는 서비스와 같은 표를 읽어야 하므로 {@link
+ * #labelTableKeys}·{@link #labelTableTranslations} 로 표에서 바로 넣는다.
  */
 @Slf4j
 @Component

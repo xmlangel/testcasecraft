@@ -1,9 +1,9 @@
 // src/main/java/com/testcase/testcasemanagement/config/i18n/TranslationKeyDataInitializer.java
 package com.testcase.testcasemanagement.config.i18n;
 
+import com.testcase.testcasemanagement.config.i18n.keys.*;
 import com.testcase.testcasemanagement.util.ExportLabels;
 import com.testcase.testcasemanagement.util.JiraCommentLabels;
-import com.testcase.testcasemanagement.config.i18n.keys.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
@@ -58,7 +58,9 @@ public class TranslationKeyDataInitializer {
     step("testCaseKeysInitializer", () -> seedFiles.keys("test-case"));
     step("testExecutionKeysInitializer", () -> seedFiles.keys("test-execution"));
     step("testPlanKeysInitializer", () -> seedFiles.keys("test-plan"));
-    step("testResultKeysInitializer", () -> {
+    step(
+        "testResultKeysInitializer",
+        () -> {
           seedFiles.keys("test-result");
           seedFiles.labelTableKeys(ExportLabels.TABLE, "testResult");
         });
@@ -70,7 +72,9 @@ public class TranslationKeyDataInitializer {
     step("exploratorySessionKeysInitializer", () -> seedFiles.keys("exploratory-session"));
 
     step("translationManagementKeysInitializer", () -> seedFiles.keys("translation-management"));
-    step("jiraIntegrationKeysInitializer", () -> {
+    step(
+        "jiraIntegrationKeysInitializer",
+        () -> {
           seedFiles.keys("jira-integration");
           seedFiles.labelTableKeys(JiraCommentLabels.TABLE, "jira");
         });

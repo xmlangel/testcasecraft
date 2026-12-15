@@ -325,8 +325,7 @@ public class DashboardService {
                 })
             .collect(Collectors.toList());
 
-    logger.info(
-        "ICT-265 Debug - getTestResultsTrend 기간 필터 후 개수: " + filteredByDateResults.size());
+    logger.info("ICT-265 Debug - getTestResultsTrend 기간 필터 후 개수: " + filteredByDateResults.size());
 
     // ICT-265: ICT-263과 동일한 중복 제거 로직 적용 (통계 계산용)
     Map<String, TestResult> latestResultsMap =

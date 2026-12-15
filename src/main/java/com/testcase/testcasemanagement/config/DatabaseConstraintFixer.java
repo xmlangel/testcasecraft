@@ -1,6 +1,5 @@
 package com.testcase.testcasemanagement.config;
 
-import lombok.extern.slf4j.Slf4j;
 import jakarta.persistence.EntityManager;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import javax.sql.DataSource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -108,8 +108,7 @@ public class DatabaseConstraintFixer {
           log.info("🔧 testcases.version 이 비어 있던 " + filled + "행을 0 으로 채웠습니다");
         }
       } catch (Exception e) {
-        log.error(
-            "testcases.version 을 채우지 못했습니다. 해당 행을 수정할 때 오류가 날 수 있습니다: " + e.getMessage());
+        log.error("testcases.version 을 채우지 못했습니다. 해당 행을 수정할 때 오류가 날 수 있습니다: " + e.getMessage());
       }
     };
   }
@@ -121,8 +120,7 @@ public class DatabaseConstraintFixer {
       try {
         processConstraintFix();
       } catch (Exception e) {
-        log.error(
-            "Failed to fix test_sessions_status_check constraint: " + e.getMessage());
+        log.error("Failed to fix test_sessions_status_check constraint: " + e.getMessage());
         // 제약 조건이 이미 올바르거나 테이블이 없을 수 있음
       }
     };
