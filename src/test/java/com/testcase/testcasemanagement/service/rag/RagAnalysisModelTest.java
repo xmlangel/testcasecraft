@@ -45,7 +45,7 @@ public class RagAnalysisModelTest {
     when(llmClient.chat(any(), any(), anyDouble(), anyInt()))
         .thenReturn(
             new LlmClient.LlmResponse(
-                "{\"kind\":\"statistics\",\"project_ref\":null,\"unsupported\":[]}", 100, "model"));
+                "{\"kind\":\"statistics\",\"project_refs\":[],\"unsupported\":[]}", 100, "model"));
 
     analyzer = new RagQueryAnalyzer(clientFactory, configRepository, new ObjectMapper());
   }

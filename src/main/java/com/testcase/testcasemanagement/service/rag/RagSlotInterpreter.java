@@ -1,6 +1,7 @@
 package com.testcase.testcasemanagement.service.rag;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.testcase.testcasemanagement.service.ontology.TestCaseQuery;
 import com.testcase.testcasemanagement.service.ontology.TestCaseQuery.GroupBy;
 import com.testcase.testcasemanagement.service.ontology.TestCaseQuery.Result;
@@ -9,6 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -33,6 +35,18 @@ final class RagSlotInterpreter {
       Pattern.compile("프로젝트|project", Pattern.CASE_INSENSITIVE);
   private static final Pattern THIS_PROJECT = Pattern.compile("(이|현재|해당|우리)\\s*프로젝트");
   private static final Pattern RATE = Pattern.compile("(통과|성공|실패)\\s*[율률]");
+  private static final Pattern HISTORY = Pattern.compile("이력|기록");
+  private static final Pattern DATE_IN_TEXT =
+      Pattern.compile(
+          "어제|오늘|그제|그저께|(이번|지난|저번)\\s*(주|달)|\\d+\\s*(일|주|개월|달)\\s*(전|동안|간|이내)|\\d+\\s*월|\\d+\\s*일|\\d{4}-\\d{1,2}");
+
+  /** 값이 현재 프로젝트 이름과 같아도 조건으로 받아들이는 말. 「P1 태그 케이스」의 P1 은 태그다. */
+  private static final Map<String, Pattern> CONDITION_WORDS =
+      Map.of(
+          "tag", Pattern.compile("태그|tag", Pattern.CASE_INSENSITIVE),
+          "folder", Pattern.compile("폴더|folder", Pattern.CASE_INSENSITIVE),
+          "keyword", Pattern.compile("단어|글자|낱말|들어간|들어가|포함|검색"));
+
   private static final Pattern UUID_IN_TEXT =
       Pattern.compile("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}");
 
@@ -45,21 +59,22 @@ final class RagSlotInterpreter {
 
   private RagSlotInterpreter() {}
 
-  static QueryIntent interpret(JsonNode slots, String question, RagProjectScope scope) {
-    if (slots == null || !slots.isObject() || !slots.path("kind").isTextual()) {
+  static QueryIntent interpret(JsonNode rawSlots, String question, RagProjectScope scope) {
+    if (rawSlots == null || !rawSlots.isObject() || !rawSlots.path("kind").isTextual()) {
       throw new IllegalArgumentException("슬롯 형식이 아니다");
     }
+    JsonNode slots = withoutProjectNameAsCondition(rawSlots, question, scope);
     String kind = slots.path("kind").asText();
     boolean count = "count".equals(text(slots, "agg")) || text(slots, "group_by") != null;
     boolean asksForNumbers = "statistics".equals(kind) || ("testcases".equals(kind) && count);
 
-    if (refersToOtherProject(text(slots, "project_ref"), question, scope, asksForNumbers)) {
+    if (refersToOtherProject(projectRefs(slots), question, scope, asksForNumbers)) {
       return refuse(otherProjectMessage(scope), "현재 프로젝트가 아닌 범위를 물었다");
     }
 
     return switch (kind) {
       case "statistics" -> statistics(slots, question);
-      case "recent_results" -> recentResults(slots);
+      case "recent_results" -> recentResults(slots, question);
       case "generate" -> intent("테스트케이스 생성").needsTestCaseGeneration(true).build();
       case "other" -> intent("테스트케이스 조회가 아님").build();
       case "testcases" -> testCases(slots, question, count);
@@ -85,12 +100,50 @@ final class RagSlotInterpreter {
   }
 
   /** 최근 실행 이력은 조건을 받지 않는다. latest_execution 은 「최근 실행」이라는 말 자체라 조건으로 보지 않는다. */
-  private static QueryIntent recentResults(JsonNode slots) {
+  private static QueryIntent recentResults(JsonNode slots, String question) {
+    if (asksForCasesByLatestResult(slots, question)) {
+      ObjectNode copy = slots.deepCopy();
+      ((ObjectNode) copy.get("filters")).put("latest_execution", true);
+      return testCases(copy, question, "count".equals(text(slots, "agg")));
+    }
     List<String> unsupported = unsupported(slots);
     conditions(slots).forEach(value -> unsupported.add("최근 실행 이력의 조건(" + value + ")"));
+    if (unsupported.isEmpty() && DATE_IN_TEXT.matcher(question).find()) {
+      // LLM 이 실행일을 빠뜨리면 기간과 무관한 이력을 그 기간의 이력처럼 답하게 된다.
+      unsupported.add("실행일");
+    }
     return unsupported.isEmpty()
         ? intent("최근 실행 이력").needsRecentResults(true).build()
         : refuseUnsupported(unsupported);
+  }
+
+  /** 「최근 실행에서 실패한 TC」는 이력이 아니라 케이스를 묻는다. 결과 말고 다른 조건이 있으면 뜻이 갈리므로 제외한다. */
+  private static boolean asksForCasesByLatestResult(JsonNode slots, String question) {
+    String result = text(slots.path("filters"), "result");
+    return result != null
+        && conditions(slots).equals(List.of(result))
+        && !HISTORY.matcher(question).find()
+        && !DATE_IN_TEXT.matcher(question).find();
+  }
+
+  /** 「P1 케이스 몇 개야」의 P1 을 LLM 이 태그로 넣는 일이 있다. 현재 프로젝트를 가리킨 말이면 조건에서 뺀다. */
+  private static JsonNode withoutProjectNameAsCondition(
+      JsonNode slots, String question, RagProjectScope scope) {
+    if (!slots.path("filters").isObject()) {
+      return slots;
+    }
+    JsonNode copy = slots.deepCopy();
+    ObjectNode filters = (ObjectNode) copy.get("filters");
+    CONDITION_WORDS.forEach(
+        (field, words) -> {
+          String value = text(filters, field);
+          if (value != null
+              && isCurrentProjectName(value, scope)
+              && !words.matcher(question).find()) {
+            filters.putNull(field);
+          }
+        });
+    return copy;
   }
 
   private static List<String> conditions(JsonNode slots) {
@@ -183,26 +236,9 @@ final class RagSlotInterpreter {
   }
 
   private static boolean refersToOtherProject(
-      String projectRef, String question, RagProjectScope scope, boolean asksForNumbers) {
-    if ("ALL".equalsIgnoreCase(projectRef)) {
-      // LLM 은 「전체 통과율」처럼 프로젝트를 말하지 않은 질문에도 ALL 을 붙인다. 질문에 근거가 있을 때만 받아들인다.
-      // 놓치더라도 조회 범위는 현재 프로젝트로 고정되어 있다.
-      if (ALL_PROJECTS.matcher(question).find()
-          || (ANY_PROJECT_WORD.matcher(question).find()
-              && !THIS_PROJECT.matcher(question).find())) {
-        return true;
-      }
-    } else if (projectRef != null) {
-      String ref = normalize(projectRef);
-      boolean current =
-          CURRENT_PROJECT_WORDS.contains(ref)
-              || Stream.of(scope.id(), scope.name(), scope.code())
-                  .filter(value -> value != null)
-                  .map(RagSlotInterpreter::normalize)
-                  .anyMatch(value -> value.equals(ref) || (value + "프로젝트").equals(ref));
-      if (!current) {
-        return true;
-      }
+      List<String> projectRefs, String question, RagProjectScope scope, boolean asksForNumbers) {
+    if (projectRefs.stream().anyMatch(ref -> isOtherProject(ref, question, scope))) {
+      return true;
     }
     // LLM 이 놓쳐도 코드가 잡는다. 목록 질문까지 막으면 「프로젝트별 권한 화면 테스트」 같은 질문이 막힌다.
     if (asksForNumbers && ALL_PROJECTS.matcher(question).find()) {
@@ -217,6 +253,47 @@ final class RagSlotInterpreter {
       }
     }
     return false;
+  }
+
+  /** 하나라도 현재 프로젝트가 아니면 질문 전체를 거절한다. 일부만 답하면 나머지가 없다는 뜻으로 읽힌다. */
+  private static boolean isOtherProject(String projectRef, String question, RagProjectScope scope) {
+    if ("ALL".equalsIgnoreCase(projectRef)) {
+      // LLM 은 「전체 통과율」처럼 프로젝트를 말하지 않은 질문에도 ALL 을 붙인다. 질문에 근거가 있을 때만 받아들인다.
+      // 놓치더라도 조회 범위는 현재 프로젝트로 고정되어 있다.
+      return ALL_PROJECTS.matcher(question).find()
+          || listsWithCurrentProject(question, scope)
+          || (ANY_PROJECT_WORD.matcher(question).find() && !THIS_PROJECT.matcher(question).find());
+    }
+    String ref = normalize(projectRef);
+    return !CURRENT_PROJECT_WORDS.contains(ref) && !isCurrentProjectName(ref, scope);
+  }
+
+  private static boolean isCurrentProjectName(String value, RagProjectScope scope) {
+    String name = normalize(value);
+    return Stream.of(scope.id(), scope.name(), scope.code())
+        .filter(Objects::nonNull)
+        .map(RagSlotInterpreter::normalize)
+        .anyMatch(current -> current.equals(name) || (current + "프로젝트").equals(name));
+  }
+
+  /** 「P1 과 P2 의 케이스」처럼 현재 프로젝트를 다른 이름과 나란히 말했는지. 「P1 전체 통과율」은 해당하지 않는다. */
+  private static boolean listsWithCurrentProject(String question, RagProjectScope scope) {
+    String connector = "\\s*(과|와|이랑|랑|하고|및|,|/|&)\\s*";
+    return Stream.of(scope.name(), scope.code())
+        .filter(value -> value != null && !value.isBlank())
+        .map(value -> "(?<![\\p{L}\\p{N}])" + Pattern.quote(value))
+        .anyMatch(
+            name ->
+                Pattern.compile(name + connector + "|" + connector + name, Pattern.CASE_INSENSITIVE)
+                    .matcher(question)
+                    .find());
+  }
+
+  private static List<String> projectRefs(JsonNode slots) {
+    List<String> refs = new ArrayList<>();
+    slots.path("project_refs").forEach(node -> refs.add(node.asText().trim()));
+    refs.removeIf(String::isBlank);
+    return refs;
   }
 
   private static List<String> unsupported(JsonNode slots) {

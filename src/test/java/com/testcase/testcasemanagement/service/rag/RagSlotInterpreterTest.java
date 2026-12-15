@@ -32,16 +32,23 @@ public class RagSlotInterpreterTest {
   @DataProvider
   public Object[][] otherProjects() {
     return new Object[][] {
-      {"AgensGraph 프로젝트 TC 몇 개야", "{'kind':'testcases','project_ref':'AgensGraph','agg':'count'}"},
-      {"없는이름 프로젝트 TC 몇 개야", "{'kind':'testcases','project_ref':'없는이름','agg':'count'}"},
-      {"모든 프로젝트 TC 보여줘", "{'kind':'testcases','project_ref':'ALL','agg':'list'}"},
+      {
+        "AgensGraph 프로젝트 TC 몇 개야",
+        "{'kind':'testcases','project_refs':['AgensGraph'],'agg':'count'}"
+      },
+      {"없는이름 프로젝트 TC 몇 개야", "{'kind':'testcases','project_refs':['없는이름'],'agg':'count'}"},
+      {"모든 프로젝트 TC 보여줘", "{'kind':'testcases','project_refs':['ALL'],'agg':'list'}"},
+      // 「프로젝트」라는 말 없이 이름만 나열한 경우. 현재 프로젝트가 섞여 있어도 전체를 거절한다.
+      {"ONTS 와 P2 의 케이스를 모두 보여줘", "{'kind':'testcases','project_refs':['ONTS','P2'],'agg':'list'}"},
+      {"ONTS 와 P2 의 케이스를 모두 보여줘", "{'kind':'testcases','project_refs':['ALL'],'agg':'list'}"},
+      {"P2, ONTS 비교", "{'kind':'statistics','project_refs':['ALL']}"},
       // LLM 이 프로젝트를 놓친 경우
-      {"모든 프로젝트에서 어제 작성한 TC 개수", "{'kind':'testcases','project_ref':null,'agg':'count'}"},
-      {"프로젝트별 TC 수", "{'kind':'testcases','project_ref':null,'group_by':'folder'}"},
-      {"전체 프로젝트 통과율", "{'kind':'statistics','project_ref':null}"},
+      {"모든 프로젝트에서 어제 작성한 TC 개수", "{'kind':'testcases','project_refs':[],'agg':'count'}"},
+      {"프로젝트별 TC 수", "{'kind':'testcases','project_refs':[],'group_by':'folder'}"},
+      {"전체 프로젝트 통과율", "{'kind':'statistics','project_refs':[]}"},
       {
         "프로젝트 22222222-2222-2222-2222-222222222222 의 TC",
-        "{'kind':'testcases','project_ref':null,'agg':'list'}"
+        "{'kind':'testcases','project_refs':[],'agg':'list'}"
       },
     };
   }
@@ -59,12 +66,12 @@ public class RagSlotInterpreterTest {
   @DataProvider
   public Object[][] currentProject() {
     return new Object[][] {
-      {"이 프로젝트 TC 몇 개야", "{'kind':'testcases','project_ref':'이 프로젝트','agg':'count'}"},
-      {"ONTOVIA 2.0 프로젝트 TC", "{'kind':'testcases','project_ref':'ontovia 2.0','agg':'list'}"},
-      {"ONTS 프로젝트 TC", "{'kind':'testcases','project_ref':'ONTS 프로젝트','agg':'list'}"},
+      {"이 프로젝트 TC 몇 개야", "{'kind':'testcases','project_refs':['이 프로젝트'],'agg':'count'}"},
+      {"ONTOVIA 2.0 프로젝트 TC", "{'kind':'testcases','project_refs':['ontovia 2.0'],'agg':'list'}"},
+      {"ONTS 프로젝트 TC", "{'kind':'testcases','project_refs':['ONTS 프로젝트'],'agg':'list'}"},
       {
         "프로젝트별 권한 화면 테스트 있어?",
-        "{'kind':'testcases','project_ref':null,'semantic_query':'프로젝트별 권한','agg':'list'}"
+        "{'kind':'testcases','project_refs':[],'semantic_query':'프로젝트별 권한','agg':'list'}"
       },
     };
   }
@@ -80,7 +87,7 @@ public class RagSlotInterpreterTest {
         interpret(
             "어제 작성한 TC 중 스키마분석 들어간 것",
             """
-            {"kind":"testcases","project_ref":null,"unsupported":[],
+            {"kind":"testcases","project_refs":[],"unsupported":[],
              "filters":{"created_from":"2026-12-14","created_to":"2026-12-14","result":"fail",
                         "latest_execution":true,"keyword":"스키마분석"},
              "group_by":null,"agg":"list"}""");
@@ -211,15 +218,54 @@ public class RagSlotInterpreterTest {
     assertNull(intent.getDirectAnswer());
   }
 
+  @Test(description = "최근 실행에서 실패한 케이스를 물으면 이력이 아니라 케이스를 조회한다")
+  public void findsCasesByLatestResult() {
+    String slots = "{'kind':'recent_results','filters':{'result':'FAIL'},'agg':'list'}";
+    QueryIntent intent = interpret("최근 실행에서 실패한 TC", slots.replace('\'', '"'));
+
+    assertNull(intent.getDirectAnswer());
+    assertEquals(intent.getTestCaseQuery().result(), TestCaseQuery.Result.FAIL);
+    assertTrue(intent.getTestCaseQuery().latestExecution());
+    for (String question : List.of("실패한 실행 이력 보여줘", "어제 실행에서 실패한 TC")) {
+      QueryIntent refused = interpret(question, slots.replace('\'', '"'));
+      assertNotNull(refused.getDirectAnswer(), question);
+      assertNull(refused.getTestCaseQuery(), question);
+    }
+  }
+
+  @Test(description = "실행일을 LLM 이 빠뜨려도 기간과 무관한 이력을 주지 않는다")
+  public void refusesRecentResultsWithDateInQuestion() {
+    for (String question :
+        List.of("어제 실행한 이력 보여줘", "지난주 실행 이력", "최근 3일 동안의 실행 이력", "12월 14일 실행 이력")) {
+      QueryIntent intent = interpret(question, "{\"kind\":\"recent_results\",\"filters\":{}}");
+      assertFalse(intent.isNeedsRecentResults(), question);
+      assertTrue(intent.getDirectAnswer().contains("실행일"), question);
+    }
+  }
+
+  @Test(description = "현재 프로젝트 이름을 LLM 이 조건으로 넣으면 빼고, 질문이 조건이라고 말했으면 남긴다")
+  public void dropsCurrentProjectNameFromConditions() {
+    String tag = "{\"kind\":\"testcases\",\"filters\":{\"tag\":\"ONTS\"},\"agg\":\"count\"}";
+    String keyword =
+        "{\"kind\":\"testcases\",\"filters\":{\"keyword\":\"ONTS\"},\"agg\":\"count\"}";
+
+    assertNull(interpret("ONTS 케이스 몇 개야", tag).getTestCaseQuery().tag());
+    assertNull(interpret("ONTS 케이스 몇 개야", keyword).getTestCaseQuery().keyword());
+    assertEquals(interpret("ONTS 태그 케이스 몇 개야", tag).getTestCaseQuery().tag(), "ONTS");
+    assertEquals(
+        interpret("ONTS 라는 단어가 들어간 케이스 몇 개야", keyword).getTestCaseQuery().keyword(), "ONTS");
+  }
+
   @Test(description = "프로젝트를 말하지 않은 질문은 LLM 이 ALL 을 붙여도 거절하지 않는다")
   public void ignoresAllWithoutProjectInQuestion() {
-    for (String question : List.of("테스트 현황 알려줘", "전체 통과율 알려줘", "이 프로젝트 전체 통과율")) {
-      QueryIntent intent = interpret(question, "{\"kind\":\"statistics\",\"project_ref\":\"ALL\"}");
+    for (String question : List.of("테스트 현황 알려줘", "전체 통과율 알려줘", "이 프로젝트 전체 통과율", "ONTS 전체 통과율")) {
+      QueryIntent intent =
+          interpret(question, "{\"kind\":\"statistics\",\"project_refs\":[\"ALL\"]}");
       assertNull(intent.getDirectAnswer(), question);
       assertTrue(intent.isNeedsStatistics(), question);
     }
     assertEquals(
-        interpret("A 프로젝트와 B 프로젝트 비교", "{\"kind\":\"statistics\",\"project_ref\":\"ALL\"}")
+        interpret("A 프로젝트와 B 프로젝트 비교", "{\"kind\":\"statistics\",\"project_refs\":[\"ALL\"]}")
             .getDirectAnswer(),
         RagSlotInterpreter.otherProjectMessage(SCOPE));
   }

@@ -24,7 +24,7 @@ final class RagSlotPrompt {
       슬롯 형식:
       {
         "kind": "testcases" | "statistics" | "recent_results" | "generate" | "other",
-        "project_ref": 질문이 이름이나 ID 로 말한 프로젝트 문자열 | "ALL" | null,
+        "project_refs": 질문이 이름이나 ID 로 말한 프로젝트 문자열의 배열. 없으면 [],
         "unsupported": 아래 슬롯으로 표현할 수 없는 조건의 문자열 배열,
         "filters": {
           "created_from": "YYYY-MM-DD" 또는 null,
@@ -49,11 +49,13 @@ final class RagSlotPrompt {
       - "generate": 테스트 케이스를 새로 만들어 달라는 요청
       - "other": 문서 내용, 지난 대화, 일반 지식처럼 테스트 케이스 조회가 아닌 질문
 
-      project_ref 규칙:
+      project_refs 규칙:
       - "<이름> 프로젝트" 또는 "프로젝트 <ID>" 처럼 조회할 프로젝트를 지목하면 그 이름이나 ID 를 그대로 넣는다. 프로젝트 이름은 folder 에 넣지 않는다
-      - "모든 프로젝트", "전체 프로젝트", "다른 프로젝트", "프로젝트별", 여러 프로젝트를 함께 말하면 "ALL"
-      - 프로젝트를 말하지 않았거나 "이 프로젝트" 이면 null
-      - 케이스 내용을 설명하는 말(예: 프로젝트 생성 화면 테스트)이면 null
+      - "프로젝트" 라는 말이 없어도 "<이름> 의 케이스", "<이름> 과 <이름> 의 케이스", "<이름>, <이름> 비교" 에서 <이름> 이 기능이나 화면이 아니라 프로젝트 이름이나 코드(예: ABC, WEB2)로 보이면 넣는다
+      - 이름이 여럿이면 하나도 빼지 말고 모두 넣는다. "ALL" 로 줄이지 않는다
+      - "모든 프로젝트", "전체 프로젝트", "다른 프로젝트", "프로젝트별" 이면 ["ALL"]
+      - 프로젝트를 말하지 않았거나 "이 프로젝트" 이면 []. "전체 통과율", "테스트 현황" 도 []
+      - 케이스 내용을 설명하는 말(예: 프로젝트 생성 화면 테스트, 로그인과 결제 케이스)이면 []
 
       unsupported 규칙:
       - kind 가 "testcases", "statistics", "recent_results" 일 때만 채운다
@@ -72,16 +74,19 @@ final class RagSlotPrompt {
       - "모두", "전체", "전부" 나열하라고 하면 full_list 는 true
 
       예시) 질문: "2026-11-03 에 만들어진 smoke 태그 케이스 몇 개야?"
-      {"kind":"testcases","project_ref":null,"unsupported":[],"filters":{"created_from":"2026-11-03","created_to":"2026-11-03","author":null,"tag":"smoke","folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":null,"group_by":null,"agg":"count","full_list":false}
+      {"kind":"testcases","project_refs":[],"unsupported":[],"filters":{"created_from":"2026-11-03","created_to":"2026-11-03","author":null,"tag":"smoke","folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":null,"group_by":null,"agg":"count","full_list":false}
 
       예시) 질문: "로그인 실패 라는 단어가 들어간 케이스를 태그별로 세어줘"
-      {"kind":"testcases","project_ref":null,"unsupported":[],"filters":{"created_from":null,"created_to":null,"author":null,"tag":null,"folder":null,"result":null,"latest_execution":false,"keyword":"로그인 실패"},"semantic_query":null,"group_by":"tag","agg":"count","full_list":false}
+      {"kind":"testcases","project_refs":[],"unsupported":[],"filters":{"created_from":null,"created_to":null,"author":null,"tag":null,"folder":null,"result":null,"latest_execution":false,"keyword":"로그인 실패"},"semantic_query":null,"group_by":"tag","agg":"count","full_list":false}
 
       예시) 질문: "smoke 태그 케이스 중 권한 검사와 관련된 것"
-      {"kind":"testcases","project_ref":null,"unsupported":[],"filters":{"created_from":null,"created_to":null,"author":null,"tag":"smoke","folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":"권한 검사","group_by":null,"agg":"list","full_list":false}
+      {"kind":"testcases","project_refs":[],"unsupported":[],"filters":{"created_from":null,"created_to":null,"author":null,"tag":"smoke","folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":"권한 검사","group_by":null,"agg":"list","full_list":false}
 
       예시) 질문: "결제 프로젝트에서 2026-11-03 에 만든 케이스 중 심각도가 높은 것 몇 개야"
-      {"kind":"testcases","project_ref":"결제","unsupported":["심각도가 높은 것"],"filters":{"created_from":"2026-11-03","created_to":"2026-11-03","author":null,"tag":null,"folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":null,"group_by":null,"agg":"count","full_list":false}
+      {"kind":"testcases","project_refs":["결제"],"unsupported":["심각도가 높은 것"],"filters":{"created_from":"2026-11-03","created_to":"2026-11-03","author":null,"tag":null,"folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":null,"group_by":null,"agg":"count","full_list":false}
+
+      예시) 질문: "ABC 와 WEB2 케이스 수 비교해줘"
+      {"kind":"testcases","project_refs":["ABC","WEB2"],"unsupported":[],"filters":{"created_from":null,"created_to":null,"author":null,"tag":null,"folder":null,"result":null,"latest_execution":false,"keyword":null},"semantic_query":null,"group_by":null,"agg":"count","full_list":false}
       """;
 
   private RagSlotPrompt() {}
