@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -28,6 +29,10 @@ final class RagSlotInterpreter {
 
   private static final Pattern ALL_PROJECTS =
       Pattern.compile("(모든|전체|다른|여러)\\s*프로젝트|프로젝트\\s*(별|마다)");
+  private static final Pattern ANY_PROJECT_WORD =
+      Pattern.compile("프로젝트|project", Pattern.CASE_INSENSITIVE);
+  private static final Pattern THIS_PROJECT = Pattern.compile("(이|현재|해당|우리)\\s*프로젝트");
+  private static final Pattern RATE = Pattern.compile("(통과|성공|실패)\\s*[율률]");
   private static final Pattern UUID_IN_TEXT =
       Pattern.compile("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}");
 
@@ -53,13 +58,8 @@ final class RagSlotInterpreter {
     }
 
     return switch (kind) {
-      case "statistics" -> {
-        List<String> unsupported = unsupported(slots);
-        yield unsupported.isEmpty()
-            ? intent("전체 현황").needsStatistics(true).build()
-            : refuseUnsupported(unsupported);
-      }
-      case "recent_results" -> intent("최근 실행 이력").needsRecentResults(true).build();
+      case "statistics" -> statistics(slots, question);
+      case "recent_results" -> recentResults(slots);
       case "generate" -> intent("테스트케이스 생성").needsTestCaseGeneration(true).build();
       case "other" -> intent("테스트케이스 조회가 아님").build();
       case "testcases" -> testCases(slots, question, count);
@@ -70,6 +70,38 @@ final class RagSlotInterpreter {
   static String otherProjectMessage(RagProjectScope scope) {
     return "현재 열려 있는 「%s」 프로젝트의 데이터만 조회할 수 있습니다. 다른 프로젝트는 그 프로젝트를 열고 질문해 주세요."
         .formatted(scope.name());
+  }
+
+  /** 전체 현황은 조건을 반영하지 못한다. 조건이 있으면 조건에 맞는 케이스를 세는 조회로 돌린다. */
+  private static QueryIntent statistics(JsonNode slots, String question) {
+    boolean latestExecution = slots.path("filters").path("latest_execution").asBoolean(false);
+    if (conditions(slots).isEmpty() && !latestExecution && text(slots, "group_by") == null) {
+      List<String> unsupported = unsupported(slots);
+      return unsupported.isEmpty()
+          ? intent("전체 현황").needsStatistics(true).build()
+          : refuseUnsupported(unsupported);
+    }
+    return testCases(slots, question, true);
+  }
+
+  /** 최근 실행 이력은 조건을 받지 않는다. latest_execution 은 「최근 실행」이라는 말 자체라 조건으로 보지 않는다. */
+  private static QueryIntent recentResults(JsonNode slots) {
+    List<String> unsupported = unsupported(slots);
+    conditions(slots).forEach(value -> unsupported.add("최근 실행 이력의 조건(" + value + ")"));
+    return unsupported.isEmpty()
+        ? intent("최근 실행 이력").needsRecentResults(true).build()
+        : refuseUnsupported(unsupported);
+  }
+
+  private static List<String> conditions(JsonNode slots) {
+    JsonNode filters = slots.path("filters");
+    return Stream.concat(
+            Stream.of("created_from", "created_to", "author", "tag", "folder", "result", "keyword")
+                .map(field -> text(filters, field)),
+            Stream.of(text(slots, "semantic_query")))
+        .filter(Objects::nonNull)
+        .distinct()
+        .toList();
   }
 
   private static QueryIntent testCases(JsonNode slots, String question, boolean count) {
@@ -99,6 +131,12 @@ final class RagSlotInterpreter {
     if (from != null && to != null && from.isAfter(to)) {
       throw new IllegalArgumentException("작성일 범위가 거꾸로다");
     }
+    Result result = enumValue(Result.class, text(filters, "result"));
+    GroupBy groupBy = groupBy(text(slots, "group_by"));
+    if (count && groupBy == null && result == null && RATE.matcher(question).find()) {
+      // 건수만 주면 비율을 답할 수 없다. 마지막 결과별 건수를 준다.
+      groupBy = GroupBy.RESULT;
+    }
     TestCaseQuery query =
         TestCaseQuery.builder()
             .createdFrom(from)
@@ -106,10 +144,10 @@ final class RagSlotInterpreter {
             .author(text(filters, "author"))
             .tag(text(filters, "tag"))
             .folder(text(filters, "folder"))
-            .result(enumValue(Result.class, text(filters, "result")))
+            .result(result)
             .latestExecution(filters.path("latest_execution").asBoolean(false))
             .keyword(keyword)
-            .groupBy(groupBy(text(slots, "group_by")))
+            .groupBy(groupBy)
             .countOnly(count)
             .build();
 
@@ -146,7 +184,15 @@ final class RagSlotInterpreter {
 
   private static boolean refersToOtherProject(
       String projectRef, String question, RagProjectScope scope, boolean asksForNumbers) {
-    if (projectRef != null) {
+    if ("ALL".equalsIgnoreCase(projectRef)) {
+      // LLM 은 「전체 통과율」처럼 프로젝트를 말하지 않은 질문에도 ALL 을 붙인다. 질문에 근거가 있을 때만 받아들인다.
+      // 놓치더라도 조회 범위는 현재 프로젝트로 고정되어 있다.
+      if (ALL_PROJECTS.matcher(question).find()
+          || (ANY_PROJECT_WORD.matcher(question).find()
+              && !THIS_PROJECT.matcher(question).find())) {
+        return true;
+      }
+    } else if (projectRef != null) {
       String ref = normalize(projectRef);
       boolean current =
           CURRENT_PROJECT_WORDS.contains(ref)
@@ -162,7 +208,7 @@ final class RagSlotInterpreter {
     if (asksForNumbers && ALL_PROJECTS.matcher(question).find()) {
       return true;
     }
-    if (question.toLowerCase(Locale.ROOT).matches("(?s).*(프로젝트|project).*")) {
+    if (ANY_PROJECT_WORD.matcher(question).find()) {
       Matcher ids = UUID_IN_TEXT.matcher(question);
       while (ids.find()) {
         if (!ids.group().equalsIgnoreCase(scope.id())) {

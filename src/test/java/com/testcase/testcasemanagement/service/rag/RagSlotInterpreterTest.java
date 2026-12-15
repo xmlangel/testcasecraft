@@ -161,4 +161,74 @@ public class RagSlotInterpreterTest {
     assertFalse(intent.isNeedsStatistics());
     assertTrue(intent.getDirectAnswer().contains("요구사항별 커버리지"));
   }
+
+  @Test(description = "현황 질문에 조건이 있으면 전체 숫자 대신 조건에 맞는 건수를 조회한다")
+  public void countsWhenStatisticsHasConditions() {
+    QueryIntent intent =
+        interpret(
+            "kim 이 12월 14일부터 작성한 케이스 현황",
+            "{'kind':'statistics','filters':{'author':'kim','created_from':'2026-12-14'},'agg':'list'}"
+                .replace('\'', '"'));
+
+    assertFalse(intent.isNeedsStatistics());
+    assertEquals(intent.getTestCaseQuery().author(), "kim");
+    assertEquals(intent.getTestCaseQuery().createdFrom(), LocalDate.of(2026, 12, 14));
+    assertTrue(intent.getTestCaseQuery().countOnly());
+  }
+
+  @Test(description = "최근 실행이나 묶음 기준도 현황의 조건으로 본다")
+  public void countsWhenStatisticsHasLatestExecutionOrGroup() {
+    for (String slots :
+        List.of(
+            "{'kind':'statistics','filters':{'latest_execution':true}}",
+            "{'kind':'statistics','group_by':'tag'}")) {
+      QueryIntent intent = interpret("현황", slots.replace('\'', '"'));
+      assertFalse(intent.isNeedsStatistics(), slots);
+      assertNotNull(intent.getTestCaseQuery(), slots);
+    }
+  }
+
+  @Test(description = "최근 실행 이력에 조건이나 지원하지 않는 조건이 있으면 조회하지 않는다")
+  public void refusesConditionedRecentResults() {
+    for (String slots :
+        List.of(
+            "{'kind':'recent_results','filters':{'author':'kim'}}",
+            "{'kind':'recent_results','unsupported':['kim']}")) {
+      QueryIntent intent = interpret("kim 의 최근 실행 이력", slots.replace('\'', '"'));
+      assertFalse(intent.isNeedsRecentResults(), slots);
+      assertTrue(intent.getDirectAnswer().contains("kim"), slots);
+    }
+  }
+
+  @Test(description = "조건 없는 최근 실행 이력은 latest_execution 이 켜져 있어도 조회한다")
+  public void keepsPlainRecentResults() {
+    QueryIntent intent =
+        interpret(
+            "최근 실행 이력 보여줘",
+            "{'kind':'recent_results','filters':{'latest_execution':true}}".replace('\'', '"'));
+
+    assertTrue(intent.isNeedsRecentResults());
+    assertNull(intent.getDirectAnswer());
+  }
+
+  @Test(description = "프로젝트를 말하지 않은 질문은 LLM 이 ALL 을 붙여도 거절하지 않는다")
+  public void ignoresAllWithoutProjectInQuestion() {
+    for (String question : List.of("테스트 현황 알려줘", "전체 통과율 알려줘", "이 프로젝트 전체 통과율")) {
+      QueryIntent intent = interpret(question, "{\"kind\":\"statistics\",\"project_ref\":\"ALL\"}");
+      assertNull(intent.getDirectAnswer(), question);
+      assertTrue(intent.isNeedsStatistics(), question);
+    }
+    assertEquals(
+        interpret("A 프로젝트와 B 프로젝트 비교", "{\"kind\":\"statistics\",\"project_ref\":\"ALL\"}")
+            .getDirectAnswer(),
+        RagSlotInterpreter.otherProjectMessage(SCOPE));
+  }
+
+  @Test(description = "조건이 붙은 통과율은 결과별 건수를 조회한다")
+  public void groupsByResultForConditionedRate() {
+    QueryIntent intent =
+        interpret("smoke 태그 케이스의 통과율", "{\"kind\":\"statistics\",\"filters\":{\"tag\":\"smoke\"}}");
+    assertEquals(intent.getTestCaseQuery().groupBy(), TestCaseQuery.GroupBy.RESULT);
+    assertEquals(intent.getTestCaseQuery().tag(), "smoke");
+  }
 }
