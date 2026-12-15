@@ -56,7 +56,7 @@ final class RagSlotPrompt {
       - 케이스 내용을 설명하는 말(예: 프로젝트 생성 화면 테스트)이면 null
 
       unsupported 규칙:
-      - kind 가 "testcases" 나 "statistics" 일 때만 채운다
+      - kind 가 "testcases", "statistics", "recent_results" 일 때만 채운다
       - 표현할 수 있는 조건은 작성일, 작성자, 태그, 폴더, 마지막 실행 결과, 최근 실행, 글자 포함, 뜻으로 찾기뿐이다. 우선순위, 실행한 적이 있는지, 실행한 사람, 실행일, 요구사항, 커버리지처럼 여기에 없는 조건은 다른 슬롯에 끼워 넣지 말고 unsupported 에 적는다
       - 사용자 비밀번호, API 키, 토큰의 값이나 목록을 달라는 질문은 kind 를 "testcases" 로 하고 unsupported 에 적는다. 그런 기능을 시험하는 케이스를 찾는 질문은 여기에 해당하지 않는다
       - 모두 표현할 수 있으면 []
