@@ -2,7 +2,6 @@
 
 package com.testcase.testcasemanagement.service;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.dto.BulkTestResultDto;
 import com.testcase.testcasemanagement.dto.JiraConfigDto;
 import com.testcase.testcasemanagement.dto.TestExecutionDto;
@@ -16,6 +15,7 @@ import com.testcase.testcasemanagement.util.JiraKeyUtils;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -353,8 +353,7 @@ public class TestExecutionService {
         } catch (IllegalArgumentException e) {
           throw e;
         } catch (Exception e) {
-          log.error(
-              "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
+          log.error("JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
         }
       }
     }
@@ -460,8 +459,7 @@ public class TestExecutionService {
         } catch (IllegalArgumentException e) {
           throw e;
         } catch (Exception e) {
-          log.error(
-              "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
+          log.error("JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
         }
       }
     }
@@ -973,8 +971,7 @@ public class TestExecutionService {
           } catch (IllegalArgumentException e) {
             throw e;
           } catch (Exception e) {
-            log.error(
-                "JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
+            log.error("JIRA 이슈 검증 중 오류 발생: " + e.getMessage() + " (이슈 키: " + jiraIssueKey + ")");
           }
         }
       }

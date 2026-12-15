@@ -6,10 +6,15 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockFilterChain;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.security.web.FilterChainProxy;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.springframework.test.web.servlet.MockMvc;
@@ -31,6 +36,7 @@ import org.testng.annotations.Test;
 public class ControllerP0AuthzRegressionTest extends AbstractTestNGSpringContextTests {
 
   @Autowired private WebApplicationContext context;
+  @Autowired private FilterChainProxy securityFilters;
   private MockMvc mockMvc;
 
   @BeforeClass
@@ -147,5 +153,23 @@ public class ControllerP0AuthzRegressionTest extends AbstractTestNGSpringContext
             .getResponse()
             .getStatus();
     assertRejected(status, "비인증 RAG 채팅 스트리밍");
+  }
+
+  /**
+   * 스트리밍 응답을 닫을 때 컨테이너가 같은 요청을 ASYNC 로 다시 디스패치한다. 이때 인증을 또 요구하면 이미 응답이 나간 뒤라 예외가 되고 연결이 비정상 종료돼,
+   * 화면이 답변을 다 받고도 실패로 처리했다. 처음 요청(REQUEST)은 위 테스트대로 계속 막는다.
+   */
+  @Test
+  public void asyncDispatch_ragChatStream_isNotAuthorizedAgain() throws Exception {
+    MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/rag/chat/stream");
+    request.setServletPath("/api/rag/chat/stream");
+    request.setDispatcherType(DispatcherType.ASYNC);
+    MockHttpServletResponse response = new MockHttpServletResponse();
+    MockFilterChain chain = new MockFilterChain();
+
+    securityFilters.doFilter(request, response, chain);
+
+    org.testng.Assert.assertEquals(response.getStatus(), 200, "ASYNC 디스패치는 막히지 않아야 함");
+    org.testng.Assert.assertNotNull(chain.getRequest(), "보안 필터를 지나 서블릿까지 닿아야 함");
   }
 }

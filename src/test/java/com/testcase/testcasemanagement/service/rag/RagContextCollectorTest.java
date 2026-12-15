@@ -1,6 +1,7 @@
 package com.testcase.testcasemanagement.service.rag;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -18,9 +19,13 @@ import com.testcase.testcasemanagement.repository.TestCaseRepository;
 import com.testcase.testcasemanagement.repository.TestResultRepository;
 import com.testcase.testcasemanagement.service.DashboardService;
 import com.testcase.testcasemanagement.service.RagService;
+import com.testcase.testcasemanagement.service.ontology.OntologyQueryResult;
+import com.testcase.testcasemanagement.service.ontology.OntologyQueryService;
+import com.testcase.testcasemanagement.service.ontology.TestCaseQuery;
 import com.testcase.testcasemanagement.service.rag.RagQueryAnalyzer.QueryIntent;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.mockito.ArgumentCaptor;
 import org.testng.annotations.BeforeMethod;
@@ -34,12 +39,13 @@ import org.testng.annotations.Test;
  */
 public class RagContextCollectorTest {
 
+  private static final RagProjectScope SCOPE = new RagProjectScope("p-1", "결제", "PAY");
+
   private RagService ragService;
   private DashboardService dashboardService;
   private TestCaseRepository testCaseRepository;
   private TestResultRepository testResultRepository;
-  private RagSqlExecutor sqlExecutor;
-  private RagDataSummarizer dataSummarizer;
+  private OntologyQueryService ontologyQueryService;
   private RagContextCollector collector;
 
   @BeforeMethod
@@ -48,16 +54,14 @@ public class RagContextCollectorTest {
     dashboardService = mock(DashboardService.class);
     testCaseRepository = mock(TestCaseRepository.class);
     testResultRepository = mock(TestResultRepository.class);
-    sqlExecutor = mock(RagSqlExecutor.class);
-    dataSummarizer = mock(RagDataSummarizer.class);
+    ontologyQueryService = mock(OntologyQueryService.class);
     collector =
         new RagContextCollector(
             ragService,
             dashboardService,
             testCaseRepository,
             testResultRepository,
-            sqlExecutor,
-            dataSummarizer);
+            ontologyQueryService);
   }
 
   // ---------- 문서 검색 ----------
@@ -134,7 +138,7 @@ public class RagContextCollectorTest {
   public void skipsQueriesNotRequested() {
     QueryIntent intent = QueryIntent.builder().build();
 
-    Map<String, Object> context = collector.fetchDbContext("p-1", intent);
+    Map<String, Object> context = collector.fetchDbContext(SCOPE, intent);
 
     assertTrue(context.isEmpty(), "쓰지 않을 재료를 모으지 않는다");
     verify(dashboardService, never()).getProjectStatistics(anyString());
@@ -146,37 +150,71 @@ public class RagContextCollectorTest {
     QueryIntent intent =
         QueryIntent.builder().needsTestCaseSearch(true).searchKeywords(List.of()).build();
 
-    Map<String, Object> context = collector.fetchDbContext("p-1", intent);
+    Map<String, Object> context = collector.fetchDbContext(SCOPE, intent);
 
     assertFalse(context.containsKey("searchResults"), "키워드 없이 검색하지 않는다");
   }
 
-  @Test(description = "SQL 실행이 실패해도 나머지 재료는 남는다")
-  public void keepsOtherContextWhenSqlFails() {
-    // 이 클래스가 실패를 삼키는 성질을 고정한다. SQL 하나가 실패해도 통계는 살아 있어야 한다.
-    when(dashboardService.getProjectStatistics("p-1")).thenReturn(null);
-    when(sqlExecutor.executeSelect(anyString(), anyString()))
-        .thenThrow(new RuntimeException("문법 오류"));
-    QueryIntent intent =
-        QueryIntent.builder().needsStatistics(true).generatedSql("SELECT 1").build();
+  @Test(description = "조건 조회는 채팅을 연 프로젝트 하나만 넘긴다")
+  public void queriesOnlyTheOpenProject() {
+    when(ontologyQueryService.search(any(), any(), anyInt(), anyInt()))
+        .thenReturn(new OntologyQueryResult(42, List.of(), false));
+    TestCaseQuery query = TestCaseQuery.builder().tag("smoke").countOnly(true).build();
 
-    Map<String, Object> context = collector.fetchDbContext("p-1", intent);
+    Map<String, Object> context =
+        collector.fetchDbContext(SCOPE, QueryIntent.builder().testCaseQuery(query).build());
 
-    assertTrue(context.containsKey("statistics"), "통계는 남는다");
-    assertFalse(context.containsKey("sqlData"), "실패한 SQL 결과는 담지 않는다");
+    verify(ontologyQueryService)
+        .search(query, List.of("p-1"), RagContextCollector.QUERY_ROW_LIMIT, 0);
+    String text = (String) context.get("queryResult");
+    assertTrue(text.contains("42건"), text);
+    assertTrue(text.contains("태그 = smoke"), "적용한 조건을 함께 싣는다: " + text);
   }
 
-  @Test(description = "SQL 결과는 요약해서 담는다")
-  public void summarizesSqlResults() {
-    // 원본 행을 그대로 프롬프트에 실으면 길이가 폭발한다.
-    when(sqlExecutor.executeSelect(anyString(), anyString()))
-        .thenReturn(List.of(Map.of("cnt", 42)));
-    when(dataSummarizer.summarize(any(), any(), any(Boolean.class))).thenReturn("케이스 42건");
-    QueryIntent intent = QueryIntent.builder().generatedSql("SELECT count(*)").build();
+  @Test(description = "조건 조회가 실패하면 실패했다는 사실을 싣는다")
+  public void tellsModelWhenQueryFails() {
+    // 비워 두면 모델이 숫자를 지어낸다.
+    when(ontologyQueryService.search(any(), any(), anyInt(), anyInt()))
+        .thenThrow(new RuntimeException("연결 끊김"));
+    QueryIntent intent =
+        QueryIntent.builder().testCaseQuery(TestCaseQuery.builder().build()).build();
 
-    Map<String, Object> context = collector.fetchDbContext("p-1", intent);
+    Map<String, Object> context = collector.fetchDbContext(SCOPE, intent);
 
-    assertEquals(context.get("sqlData"), "케이스 42건", "요약본을 담는다");
+    assertTrue(((String) context.get("queryResult")).contains("실패"));
+  }
+
+  // ---------- 프로젝트 격리 ----------
+
+  @Test(description = "현재 프로젝트에 없는 케이스의 문서는 뺀다")
+  public void dropsDocumentsOfMovedCases() {
+    when(ragService.searchSimilar(any()))
+        .thenReturn(
+            searchResponse(
+                result("testcase_here.txt", "남은 케이스", null),
+                result("testcase_moved.txt", "옮겨 간 케이스", null),
+                result("절차서.md", "문서", null)));
+    when(testCaseRepository.findIdsInProject(anyString(), any())).thenReturn(Set.of("here"));
+
+    List<RagChatContext> contexts = collector.searchRelevantContext(request("질문"));
+
+    assertEquals(
+        contexts.stream().map(RagChatContext::getFileName).toList(),
+        List.of("testcase_here.txt", "절차서.md"));
+  }
+
+  @Test(description = "다른 프로젝트 문서는 빼고 공통 문서는 출처를 밝혀 남긴다")
+  public void keepsCommonDocumentsAndDropsOtherProjects() {
+    RagSearchResponse.SearchResult other = result("남의 문서.md", "비밀", null);
+    other.setProjectId(UUID.randomUUID());
+    RagSearchResponse.SearchResult common = result("공통 절차.md", "공통", null);
+    common.setProjectId(RagService.GLOBAL_PROJECT_ID);
+    when(ragService.searchSimilar(any())).thenReturn(searchResponse(other, common));
+
+    List<RagChatContext> contexts = collector.searchRelevantContext(request("질문"));
+
+    assertEquals(contexts.size(), 1);
+    assertEquals(contexts.get(0).getTitle(), "[공통 문서] 공통 절차.md");
   }
 
   // ---------- 시험 재료 ----------
