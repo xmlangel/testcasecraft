@@ -3,8 +3,10 @@
 package com.testcase.testcasemanagement.repository;
 
 import com.testcase.testcasemanagement.model.TestCase;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -45,6 +47,18 @@ public interface TestCaseRepository extends JpaRepository<TestCase, String> {
           + " t.displayOrder")
   List<TestCase> findAllByProjectIdWithHierarchy(@Param("projectId") String projectId);
 
+  /** ICT-531: RAG 문서 정리에 쓰는 케이스별 소속 프로젝트. */
+  interface CaseProject {
+    String getId();
+
+    String getProjectId();
+  }
+
+  @Query(
+      "SELECT t.id AS id, p.id AS projectId FROM TestCase t LEFT JOIN t.project p WHERE t.id IN"
+          + " :ids")
+  List<CaseProject> findCaseProjects(@Param("ids") Collection<String> ids);
+
   // 모든 테스트케이스를 steps와 함께 조회 (중복 제거)
   @Query("SELECT DISTINCT t FROM TestCase t LEFT JOIN FETCH t.steps")
   List<TestCase> findAllWithSteps();
@@ -63,6 +77,11 @@ public interface TestCaseRepository extends JpaRepository<TestCase, String> {
   List<TestCase> findAllByProjectIdWithSteps(@Param("projectId") String projectId);
 
   long countByProjectId(String projectId);
+
+  /** 주어진 ID 가운데 이 프로젝트에 지금 있는 것만 돌려준다. */
+  @Query("SELECT t.id FROM TestCase t WHERE t.project.id = :projectId AND t.id IN :ids")
+  Set<String> findIdsInProject(
+      @Param("projectId") String projectId, @Param("ids") Collection<String> ids);
 
   // testcases 테이블에는 폴더 행이 함께 들어 있다(type = testcase | folder | systemFolder).
   // 케이스 수를 셀 때 폴더가 섞이면 총계가 부풀고, 미실행 집계에도 폴더가 잡힌다.

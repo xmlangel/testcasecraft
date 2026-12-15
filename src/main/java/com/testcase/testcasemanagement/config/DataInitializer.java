@@ -2,7 +2,6 @@
 
 package com.testcase.testcasemanagement.config;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.model.*;
 import com.testcase.testcasemanagement.model.ProjectUser.ProjectRole;
 import com.testcase.testcasemanagement.repository.*;
@@ -10,6 +9,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -248,8 +248,7 @@ public class DataInitializer {
       log.info("✅ 테스트 플랜 생성 완료: " + savedTestPlans.size() + "개");
       savedTestPlans.forEach(
           tp ->
-              log.info(
-                  "   - " + tp.getName() + " (테스트케이스 수: " + tp.getTestCaseIds().size() + ")"));
+              log.info("   - " + tp.getName() + " (테스트케이스 수: " + tp.getTestCaseIds().size() + ")"));
 
       // 6. 테스트 실행 생성 - 100개 플랜 3개, 50개 플랜 1개
       log.info("▶️ 테스트 실행 생성 중...");

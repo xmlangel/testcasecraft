@@ -57,9 +57,22 @@ public class JiraApiService {
     this.jiraMonitoringService = jiraMonitoringService;
   }
 
-  /** JIRA 서버 연결 테스트 */
+  /** JIRA 서버 연결 테스트 (모니터링 메트릭에 기록한다) */
   public JiraConfigDto.ConnectionStatusDto testConnection(
       JiraConfigDto.TestConnectionDto testConfig) {
+    return testConnection(testConfig, true);
+  }
+
+  /**
+   * JIRA 서버 연결 테스트.
+   *
+   * @param recordMetrics false 면 결과를 모니터링 메트릭에 남기지 않는다. 사용자가 화면에서 입력한 주소로 하는 연결 시험은 잘못 입력한 주소·도달 불가
+   *     주소가 흔하므로, 이 결과가 운영 Jira 연동 상태(헬스 지표)를 끌어내리지 않게 집계에서 뺀다.
+   */
+  public JiraConfigDto.ConnectionStatusDto testConnection(
+      JiraConfigDto.TestConnectionDto testConfig, boolean recordMetrics) {
+    final Optional<JiraMonitoringService> jiraMonitoringService =
+        recordMetrics ? this.jiraMonitoringService : Optional.empty();
     long startTime = System.currentTimeMillis();
     boolean success = false;
 
@@ -1125,7 +1138,11 @@ public class JiraApiService {
       HttpHeaders headers = createHeaders(authHeader);
       HttpEntity<String> entity = new HttpEntity<>(headers);
 
-      restTemplate.exchange(URI.create(projectUrl), HttpMethod.GET, entity, String.class);
+      RestTemplate client =
+          jiraConnectionManager != null
+              ? jiraConnectionManager.getRestTemplate(serverUrl)
+              : restTemplate;
+      client.exchange(URI.create(projectUrl), HttpMethod.GET, entity, String.class);
 
     } catch (HttpClientErrorException e) {
       if (e.getStatusCode() == HttpStatus.NOT_FOUND) {

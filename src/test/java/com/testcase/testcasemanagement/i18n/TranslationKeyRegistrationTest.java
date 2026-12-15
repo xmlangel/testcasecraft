@@ -70,10 +70,12 @@ public class TranslationKeyRegistrationTest {
   /** 시드 JSON 의 {@code entries[].key} 를 모은다. */
   private Set<String> scanJson(Path dir) throws IOException {
     Set<String> found = new LinkedHashSet<>();
-    com.fasterxml.jackson.databind.ObjectMapper om = new com.fasterxml.jackson.databind.ObjectMapper();
+    com.fasterxml.jackson.databind.ObjectMapper om =
+        new com.fasterxml.jackson.databind.ObjectMapper();
     try (Stream<Path> walk = Files.walk(dir)) {
       for (Path file : walk.filter(p -> p.toString().endsWith(".json")).toList()) {
-        for (com.fasterxml.jackson.databind.JsonNode e : om.readTree(file.toFile()).path("entries")) {
+        for (com.fasterxml.jackson.databind.JsonNode e :
+            om.readTree(file.toFile()).path("entries")) {
           found.add(e.path("key").asText());
         }
       }

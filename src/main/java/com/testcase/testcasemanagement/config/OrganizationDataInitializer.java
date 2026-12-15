@@ -1,10 +1,10 @@
 package com.testcase.testcasemanagement.config;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.model.*;
 import com.testcase.testcasemanagement.repository.*;
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -331,8 +331,7 @@ public class OrganizationDataInitializer implements CommandLineRunner {
     orgUser.setCreatedAt(LocalDateTime.now());
     orgUser.setUpdatedAt(LocalDateTime.now());
     organizationUserRepository.save(orgUser);
-    log.info(
-        "새 멤버십 생성: " + org.getName() + " - " + user.getUsername() + " (역할: " + role + ")");
+    log.info("새 멤버십 생성: " + org.getName() + " - " + user.getUsername() + " (역할: " + role + ")");
   }
 
   /**

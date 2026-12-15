@@ -65,6 +65,7 @@ public class TestCaseCrossProjectService {
   private final TestCaseMoveAuditLogRepository auditLogRepository;
   private final TestCaseDisplayIdService displayIdService;
   private final ProjectSecurityService projectSecurityService;
+  private final TestCaseRagReindexService ragReindexService;
 
   public TestCaseCrossProjectService(
       TestCaseRepository testCaseRepository,
@@ -74,7 +75,8 @@ public class TestCaseCrossProjectService {
       ProjectRepository projectRepository,
       TestCaseMoveAuditLogRepository auditLogRepository,
       TestCaseDisplayIdService displayIdService,
-      ProjectSecurityService projectSecurityService) {
+      ProjectSecurityService projectSecurityService,
+      TestCaseRagReindexService ragReindexService) {
     this.testCaseRepository = testCaseRepository;
     this.testResultRepository = testResultRepository;
     this.testExecutionRepository = testExecutionRepository;
@@ -83,6 +85,7 @@ public class TestCaseCrossProjectService {
     this.auditLogRepository = auditLogRepository;
     this.displayIdService = displayIdService;
     this.projectSecurityService = projectSecurityService;
+    this.ragReindexService = ragReindexService;
   }
 
   // ============================ Public API ============================
@@ -147,6 +150,13 @@ public class TestCaseCrossProjectService {
 
     // 출발 프로젝트 플랜 멤버십 정리
     int removedFromPlan = removeFromSourcePlans(ctx.sourceProjectId, ctx.movedIds);
+
+    // ICT-531: 옛 RAG 문서는 출발 프로젝트 소속이라 남겨 두면 그 프로젝트의 채팅에서 계속 검색된다.
+    ragReindexService.reindexAfterCommit(
+        ctx.orderedNodes.stream()
+            .filter(n -> !TestCaseConstants.TYPE_FOLDER.equals(n.getType()))
+            .map(TestCase::getId)
+            .toList());
 
     // 출발 프로젝트에는 추가 쓰기를 하지 않는다("기존 무영향" 보장). 옮겨간 루트 자리의
     // displayOrder 간격은 기능상 무해하므로 형제 재번호는 의도적으로 생략한다.

@@ -14,6 +14,7 @@ import com.testcase.testcasemanagement.service.llm.LlmModelCatalog;
 import com.testcase.testcasemanagement.service.llm.LlmModelCatalogFactory;
 import com.testcase.testcasemanagement.service.rag.RagChatTurn;
 import com.testcase.testcasemanagement.service.rag.RagContextCollector;
+import com.testcase.testcasemanagement.service.rag.RagProjectScope;
 import com.testcase.testcasemanagement.service.rag.RagPromptBuilder;
 import com.testcase.testcasemanagement.service.rag.RagQueryAnalyzer;
 import com.testcase.testcasemanagement.service.rag.RagQueryAnalyzer.QueryIntent;
@@ -93,9 +94,12 @@ public class RagChatServiceImpl implements RagChatService {
       }
 
       // 4. LLM 클라이언트 선택 및 질의
-      LlmClient llmClient = llmClientFactory.getClient(llmConfig);
       LlmClient.LlmResponse llmResponse =
-          llmClient.chat(llmConfig, messages, request.getTemperature(), request.getMaxTokens());
+          turn.directAnswer() != null
+              ? new LlmClient.LlmResponse(turn.directAnswer(), 0, llmConfig.getModelName())
+              : llmClientFactory
+                  .getClient(llmConfig)
+                  .chat(llmConfig, messages, request.getTemperature(), request.getMaxTokens());
 
       log.info("✅ LLM 응답 생성 완료: tokens={}", llmResponse.getTokensUsed());
 
@@ -174,6 +178,13 @@ public class RagChatServiceImpl implements RagChatService {
 
               // 먼저 컨텍스트 정보 전송. 화면이 답변보다 출처를 먼저 그릴 수 있다.
               emitter.send(SseEmitter.event().name("context").data(turn.contextSources()));
+
+              if (turn.directAnswer() != null) {
+                emitter.send(SseEmitter.event().name("chunk").data(turn.directAnswer()));
+                emitter.send(SseEmitter.event().name("done").data(""));
+                emitter.complete();
+                return;
+              }
 
               LlmClient llmClient = llmClientFactory.getClient(llmConfig);
               boolean[] streamCompleted = {false}; // 스트리밍 완료 플래그
@@ -264,13 +275,27 @@ public class RagChatServiceImpl implements RagChatService {
         llmConfig.getId());
 
     // 2. 질의 의도 분석 및 DB 데이터 가져오기 (지능형 컨텍스트)
-    String projectIdStr = request.getProjectId().toString();
-    QueryIntent intent = queryAnalyzer.analyzeIntent(request.getMessage(), projectIdStr);
-    Map<String, Object> dbContext = contextCollector.fetchDbContext(projectIdStr, intent);
+    // 조회 범위는 요청이 연 프로젝트로 고정한다. 사용자의 다른 프로젝트 권한은 여기서 보지 않는다.
+    Project project =
+        projectRepository
+            .findById(request.getProjectId().toString())
+            .orElseThrow(
+                () -> new IllegalArgumentException("Project not found: " + request.getProjectId()));
+    RagProjectScope scope =
+        new RagProjectScope(project.getId(), project.getName(), project.getCode());
+    QueryIntent intent = queryAnalyzer.analyzeIntent(request.getMessage(), scope);
+    if (intent.getDirectAnswer() != null) {
+      log.info("🚫 조회하지 않고 안내로 답한다{}: {}", mode, intent.getJustification());
+      return new RagChatTurn(
+          llmConfig, Collections.emptyList(), List.of(), false, intent.getDirectAnswer());
+    }
+    Map<String, Object> dbContext = contextCollector.fetchDbContext(scope, intent);
 
     // 3. RAG 문서 검색으로 관련 컨텍스트 가져오기 (useRagSearch 옵션 확인)
     boolean useRagSearch =
-        request.getUseRagSearch() == null || Boolean.TRUE.equals(request.getUseRagSearch());
+        !intent.isSkipDocumentSearch()
+            && (request.getUseRagSearch() == null
+                || Boolean.TRUE.equals(request.getUseRagSearch()));
     List<RagChatContext> contextSources =
         useRagSearch ? contextCollector.searchRelevantContext(request) : Collections.emptyList();
 
@@ -284,7 +309,7 @@ public class RagChatServiceImpl implements RagChatService {
     List<RagChatMessage> messages =
         promptBuilder.buildMessages(request, contextSources, dbContext, intent, llmConfig);
 
-    return new RagChatTurn(llmConfig, contextSources, messages, useRagSearch);
+    return new RagChatTurn(llmConfig, contextSources, messages, useRagSearch, null);
   }
 
   /**

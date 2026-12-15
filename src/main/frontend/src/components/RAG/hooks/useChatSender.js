@@ -1,5 +1,5 @@
 // src/components/RAG/hooks/useChatSender.js
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import {
   isFileListRequest as checkFileListRequest,
   isTestCaseRequest as checkTestCaseRequest,
@@ -40,6 +40,9 @@ export function useChatSender({
   startTransition,
   currentLlmConfig,
 }) {
+  // 스트리밍이 끊긴 말풍선. 다시 물은 답을 새 말풍선이 아니라 여기에 쓴다.
+  const failedStreamingIdRef = useRef(null);
+
   // 파일 리스트 요청 처리
   const handleFileListRequest = useCallback(
     async (trimmedInput) => {
@@ -91,6 +94,7 @@ export function useChatSender({
       abortControllerRef.current = abortController;
 
       const assistantMessageId = createMessageId();
+      failedStreamingIdRef.current = null;
       const assistantMessage = {
         id: assistantMessageId,
         role: "assistant",
@@ -151,6 +155,7 @@ export function useChatSender({
           // 실패했다는 사실과 원인을 그 말풍선에 그대로 싣는다.
           // 사용자가 중지를 누른 경우는 실패가 아니므로 오류로 표시하지 않는다.
           const aborted = streamError?.name === "AbortError";
+          failedStreamingIdRef.current = aborted ? null : assistantMessageId;
           updateStreamingMessage((current) => ({
             ...current,
             isStreaming: false,
@@ -208,6 +213,7 @@ export function useChatSender({
     ) => {
       const abortController = new AbortController();
       abortControllerRef.current = abortController;
+      failedStreamingIdRef.current = null;
 
       const response = await chat(projectId, messageContentForAPI, {
         ...chatOptions,
@@ -256,13 +262,7 @@ export function useChatSender({
 
   // 폴백 처리
   const handleFallback = useCallback(
-    async (
-      error,
-      messageContentForAPI,
-      chatOptions,
-      activeStreamingId,
-      userMessageId,
-    ) => {
+    async (error, messageContentForAPI, chatOptions, activeStreamingId) => {
       const shouldFallback = () => {
         if (!chatStream || !chat) return false;
         if (!error) return false;
@@ -280,6 +280,20 @@ export function useChatSender({
         return false;
       }
 
+      const targetId = activeStreamingId || failedStreamingIdRef.current;
+      failedStreamingIdRef.current = null;
+      const patchTarget = (patch) => {
+        if (!targetId) return;
+        setMessages((prev) =>
+          prev.map((message) =>
+            message.id === targetId ? { ...message, ...patch } : message,
+          ),
+        );
+      };
+
+      // 다시 묻는 동안에는 실패가 아니라 답변을 기다리는 상태로 보인다.
+      patchTarget({ isStreaming: true, isError: false, errorMessage: null });
+
       try {
         const response = await chat(
           projectId,
@@ -295,8 +309,8 @@ export function useChatSender({
         const fallbackIsError = Boolean(response.error);
         const fallbackErrorMessage = response.errorMessage || null;
 
-        if (activeStreamingId) {
-          simulateFallbackStreaming(activeStreamingId, fallbackContent, {
+        if (targetId) {
+          simulateFallbackStreaming(targetId, fallbackContent, {
             documents: fallbackDocuments,
             similarity: fallbackSimilarity,
             isError: fallbackIsError,
@@ -329,15 +343,10 @@ export function useChatSender({
           });
         }
 
-        await handleChatResult(response, {
-          shouldPersist: false,
-          resolvedThreadId: null,
-          userMessageId,
-        });
         setIsLoading(false);
-        setIsStreaming(false);
         return true;
       } catch (fallbackError) {
+        patchTarget({ isStreaming: false, isError: true });
         return false;
       }
     },
@@ -349,10 +358,8 @@ export function useChatSender({
       ensureUniqueMessageIds,
       setMessages,
       setIsLoading,
-      setIsStreaming,
       simulateFallbackStreaming,
       streamingMessageIdRef,
-      handleChatResult,
       startTransition,
     ],
   );

@@ -1,6 +1,5 @@
 package com.testcase.testcasemanagement.service;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.exception.AccessDeniedException;
 import com.testcase.testcasemanagement.exception.ResourceNotFoundException;
 import com.testcase.testcasemanagement.model.Organization;
@@ -21,6 +20,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;

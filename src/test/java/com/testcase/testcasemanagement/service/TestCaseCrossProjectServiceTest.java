@@ -48,6 +48,7 @@ public class TestCaseCrossProjectServiceTest {
   private ProjectRepository projectRepository;
   private TestCaseMoveAuditLogRepository auditLogRepository;
   private ProjectSecurityService projectSecurityService;
+  private TestCaseRagReindexService ragReindexService;
   private TestCaseCrossProjectService service;
 
   // 인메모리 저장소
@@ -69,6 +70,7 @@ public class TestCaseCrossProjectServiceTest {
     projectRepository = Mockito.mock(ProjectRepository.class);
     auditLogRepository = Mockito.mock(TestCaseMoveAuditLogRepository.class);
     projectSecurityService = Mockito.mock(ProjectSecurityService.class);
+    ragReindexService = Mockito.mock(TestCaseRagReindexService.class);
 
     service =
         new TestCaseCrossProjectService(
@@ -79,7 +81,8 @@ public class TestCaseCrossProjectServiceTest {
             projectRepository,
             auditLogRepository,
             new TestCaseDisplayIdService(),
-            projectSecurityService);
+            projectSecurityService,
+            ragReindexService);
 
     store = new HashMap<>();
     resultStore = new HashMap<>();
@@ -328,6 +331,26 @@ public class TestCaseCrossProjectServiceTest {
     Assert.assertEquals(res.getMode(), "move");
     Assert.assertEquals(res.getTestCaseCount(), 1);
     Assert.assertEquals(res.getFolderCount(), 0);
+  }
+
+  @Test
+  public void move_requestsRagReindexForTestCasesOnly_andCopyDoesNot() {
+    buildTrees();
+    service.copyToProject(req(List.of("T1"), "DEST"));
+    Mockito.verifyNoInteractions(ragReindexService);
+
+    CrossProjectTransferResultDto res = service.moveToProject(req(List.of("F1"), "DEST"));
+
+    @SuppressWarnings("unchecked")
+    org.mockito.ArgumentCaptor<List<String>> ids =
+        org.mockito.ArgumentCaptor.forClass((Class<List<String>>) (Class<?>) List.class);
+    Mockito.verify(ragReindexService).reindexAfterCommit(ids.capture());
+    Assert.assertEquals(ids.getValue().size(), res.getTestCaseCount());
+    Assert.assertTrue(res.getFolderCount() > 0);
+    for (String id : ids.getValue()) {
+      Assert.assertNotEquals(store.get(id).getType(), "folder");
+      Assert.assertEquals(store.get(id).getProject().getId(), "proj-B");
+    }
   }
 
   @Test

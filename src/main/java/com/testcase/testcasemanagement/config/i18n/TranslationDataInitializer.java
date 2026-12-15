@@ -1,9 +1,9 @@
 // src/main/java/com/testcase/testcasemanagement/config/i18n/TranslationDataInitializer.java
 package com.testcase.testcasemanagement.config.i18n;
 
+import com.testcase.testcasemanagement.config.i18n.translations.*;
 import com.testcase.testcasemanagement.util.ExportLabels;
 import com.testcase.testcasemanagement.util.JiraCommentLabels;
-import com.testcase.testcasemanagement.config.i18n.translations.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
@@ -58,38 +58,66 @@ public class TranslationDataInitializer {
 
     // Initialize Korean translations
     log.info("한국어 번역 초기화 시작");
-    step("koreanTranslationManagementTranslations", () -> seedFiles.translations("ko", "translation-management"));
-    step("koreanJiraIntegrationTranslations", () -> {
+    step(
+        "koreanTranslationManagementTranslations",
+        () -> seedFiles.translations("ko", "translation-management"));
+    step(
+        "koreanJiraIntegrationTranslations",
+        () -> {
           seedFiles.translations("ko", "jira-integration");
           seedFiles.labelTableTranslations(JiraCommentLabels.TABLE, "ko");
         });
     step("koreanTestExecutionTranslations", () -> seedFiles.translations("ko", "test-execution"));
-    step("koreanTestResultTranslations", () -> {
+    step(
+        "koreanTestResultTranslations",
+        () -> {
           seedFiles.translations("ko", "test-result");
           seedFiles.labelTableTranslations(ExportLabels.TABLE, "ko");
         });
-    step("koreanLoginDashboardAndProjectTranslations", () -> seedFiles.translations("ko", "login-dashboard-and-project"));
-    step("koreanTestCaseAndAutomationTranslations", () -> seedFiles.translations("ko", "test-case-and-automation"));
-    step("koreanOrganizationAndUserManagementTranslations", () -> seedFiles.translations("ko", "organization-and-user-management"));
-    step("koreanAdvancedFeaturesAndCommonUITranslations", () -> seedFiles.translations("ko", "advanced-features-and-common-ui"));
+    step(
+        "koreanLoginDashboardAndProjectTranslations",
+        () -> seedFiles.translations("ko", "login-dashboard-and-project"));
+    step(
+        "koreanTestCaseAndAutomationTranslations",
+        () -> seedFiles.translations("ko", "test-case-and-automation"));
+    step(
+        "koreanOrganizationAndUserManagementTranslations",
+        () -> seedFiles.translations("ko", "organization-and-user-management"));
+    step(
+        "koreanAdvancedFeaturesAndCommonUITranslations",
+        () -> seedFiles.translations("ko", "advanced-features-and-common-ui"));
     log.info("한국어 번역 초기화 완료");
 
     // Initialize English translations
     log.info("영어 번역 초기화 시작");
-    step("englishTranslationManagementTranslations", () -> seedFiles.translations("en", "translation-management"));
-    step("englishJiraIntegrationTranslations", () -> {
+    step(
+        "englishTranslationManagementTranslations",
+        () -> seedFiles.translations("en", "translation-management"));
+    step(
+        "englishJiraIntegrationTranslations",
+        () -> {
           seedFiles.translations("en", "jira-integration");
           seedFiles.labelTableTranslations(JiraCommentLabels.TABLE, "en");
         });
     step("englishTestExecutionTranslations", () -> seedFiles.translations("en", "test-execution"));
-    step("englishTestResultTranslations", () -> {
+    step(
+        "englishTestResultTranslations",
+        () -> {
           seedFiles.translations("en", "test-result");
           seedFiles.labelTableTranslations(ExportLabels.TABLE, "en");
         });
-    step("englishLoginDashboardAndProjectTranslations", () -> seedFiles.translations("en", "login-dashboard-and-project"));
-    step("englishTestCaseAndAutomationTranslations", () -> seedFiles.translations("en", "test-case-and-automation"));
-    step("englishOrganizationAndUserManagementTranslations", () -> seedFiles.translations("en", "organization-and-user-management"));
-    step("englishAdvancedFeaturesAndCommonUITranslations", () -> seedFiles.translations("en", "advanced-features-and-common-ui"));
+    step(
+        "englishLoginDashboardAndProjectTranslations",
+        () -> seedFiles.translations("en", "login-dashboard-and-project"));
+    step(
+        "englishTestCaseAndAutomationTranslations",
+        () -> seedFiles.translations("en", "test-case-and-automation"));
+    step(
+        "englishOrganizationAndUserManagementTranslations",
+        () -> seedFiles.translations("en", "organization-and-user-management"));
+    step(
+        "englishAdvancedFeaturesAndCommonUITranslations",
+        () -> seedFiles.translations("en", "advanced-features-and-common-ui"));
     log.info("영어 번역 초기화 완료");
 
     // 2026-06-06 i18n 전수 감사 누락분 (481건 × ko/en)

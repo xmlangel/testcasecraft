@@ -351,6 +351,11 @@ async def list_documents(
     analysis_status: Optional[str] = Query(
         None, description="Filter by analysis status\n분석 상태로 필터링"
     ),
+    file_name: Optional[str] = Query(
+        None,
+        max_length=512,
+        description="Filter by exact file name\n파일명 완전 일치로 필터링",
+    ),
     skip: Optional[int] = Query(
         None, ge=0, description="Number of records to skip\n건너뛸 레코드 수"
     ),
@@ -399,9 +404,17 @@ async def list_documents(
         query = query.filter(RAGDocument.project_id == project_id)
     if analysis_status:
         query = query.filter(RAGDocument.analysis_status == analysis_status)
+    if file_name:
+        query = query.filter(RAGDocument.file_name == file_name)
 
     total = query.count()
-    documents = query.offset(actual_skip).limit(actual_limit).all()
+    # ICT-531: 정렬이 없으면 페이지를 넘길 때 같은 문서가 겹치거나 빠질 수 있다.
+    documents = (
+        query.order_by(RAGDocument.created_at, RAGDocument.id)
+        .offset(actual_skip)
+        .limit(actual_limit)
+        .all()
+    )
 
     return DocumentListResponse(
         total=total,

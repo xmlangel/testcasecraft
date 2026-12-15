@@ -34,6 +34,14 @@ public class JiraSecurityConfig {
   @Value("${jira.connection.read-timeout:60000}")
   private int readTimeout;
 
+  /** 동시에 나갈 수 있는 Jira 호출 수. 기본 1 = 순차 처리. */
+  @Value("${jira.call.max-concurrent:1}")
+  private int callMaxConcurrent;
+
+  /** Jira 호출 차례를 기다리는 최대 시간(ms). 넘으면 호출하지 않고 실패한다. */
+  @Value("${jira.call.queue-timeout-ms:30000}")
+  private long callQueueTimeoutMs;
+
   private final Environment environment;
   private boolean prodProfileActive;
 
@@ -62,10 +70,15 @@ public class JiraSecurityConfig {
   public RestTemplate jiraRestTemplate() {
     RestTemplate restTemplate = new RestTemplate();
     restTemplate.setRequestFactory(jiraClientHttpRequestFactory());
+    // 이 빈은 싱글턴이고(JiraConnectionManager 도 같은 빈을 받는다) 운영의 Jira 호출이 모두 거치므로,
+    // 여기서 동시 호출 수를 묶으면 연결 시험·동기화·배치가 한꺼번에 몰리지 않는다.
+    restTemplate.getInterceptors().add(new JiraCallThrottle(callMaxConcurrent, callQueueTimeoutMs));
     log.info(
-        "JIRA RestTemplate 초기화 완료 - HTTPS 강제: {}, SSL 검증 스킵(유효): {}",
+        "JIRA RestTemplate 초기화 완료 - HTTPS 강제: {}, SSL 검증 스킵(유효): {}, 동시 호출: {}, 대기 한도: {}ms",
         httpsEnforce,
-        isSslBypassAllowed());
+        isSslBypassAllowed(),
+        callMaxConcurrent,
+        callQueueTimeoutMs);
     return restTemplate;
   }
 

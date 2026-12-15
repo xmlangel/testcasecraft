@@ -679,7 +679,6 @@ function RAGChatInterface({ projectId, onDocumentClick }) {
         messageContentForAPI,
         chatOptions,
         activeStreamingId,
-        userMessage.id,
       );
 
       if (fallbackSuccess) {

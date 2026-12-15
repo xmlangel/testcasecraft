@@ -1,11 +1,11 @@
 // src/main/java/com/testcase/testcasemanagement/service/CustomUserDetailsService.java
 package com.testcase.testcasemanagement.service;
 
-import lombok.extern.slf4j.Slf4j;
 import com.testcase.testcasemanagement.model.User;
 import com.testcase.testcasemanagement.repository.UserRepository;
 import java.util.Collection;
 import java.util.Collections;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

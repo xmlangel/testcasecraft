@@ -85,6 +85,10 @@ jira:
     retry:
       max-attempts: ${JIRA_RETRY_MAX_ATTEMPTS:3}
       delay: ${JIRA_RETRY_DELAY:1000}
+  # 외부 Jira 호출 동시 실행 제한 (JiraCallThrottle). 1 = 순차 처리.
+  call:
+    max-concurrent: ${JIRA_CALL_MAX_CONCURRENT:1}
+    queue-timeout-ms: ${JIRA_CALL_QUEUE_TIMEOUT_MS:30000}
   connection-pool:
     enabled: true
     max-connections: ${JIRA_CONNECTION_POOL_MAX:20}

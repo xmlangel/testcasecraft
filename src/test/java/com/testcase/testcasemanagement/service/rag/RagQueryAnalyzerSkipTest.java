@@ -48,9 +48,7 @@ public class RagQueryAnalyzerSkipTest {
     when(llmClient.chat(any(), any(), anyDouble(), anyInt()))
         .thenReturn(
             new LlmClient.LlmResponse(
-                "{\"needsStatistics\":true,\"searchKeywords\":[],\"justification\":\"분석함\"}",
-                100,
-                "model"));
+                "{\"kind\":\"statistics\",\"project_refs\":[],\"unsupported\":[]}", 100, "model"));
 
     analyzer = new RagQueryAnalyzer(clientFactory, configRepository, new ObjectMapper());
   }
@@ -83,19 +81,17 @@ public class RagQueryAnalyzerSkipTest {
 
   @Test(dataProvider = "조회가 필요 없는 질문", description = "인사·감사에는 LLM 을 부르지 않는다")
   public void skipsLlmForChitChat(String message) {
-    QueryIntent intent = analyzer.analyzeIntent(message, "p-1");
+    QueryIntent intent = analyzer.analyzeIntent(message, new RagProjectScope("p-1", "결제", "PAY"));
 
     verify(llmClient, never()).chat(any(), any(), anyDouble(), anyInt());
     assertFalse(intent.isNeedsStatistics(), message + ": 통계를 요구하지 않는다");
     assertFalse(intent.isNeedsTestCaseSearch(), message + ": 검색을 요구하지 않는다");
-    assertTrue(
-        intent.getGeneratedSql() == null || intent.getGeneratedSql().isBlank(),
-        message + ": SQL 을 만들지 않는다");
+    assertTrue(intent.getTestCaseQuery() == null, message + ": 조건 조회를 만들지 않는다");
   }
 
   @Test(dataProvider = "조회가 필요한 질문", description = "조회가 필요한 질문은 걸러내지 않는다")
   public void analysesRealQuestions(String message) {
-    analyzer.analyzeIntent(message, "p-1");
+    analyzer.analyzeIntent(message, new RagProjectScope("p-1", "결제", "PAY"));
 
     // 걸러냈으면 이 호출이 없다. 걸러서는 안 되는 질문을 걸러낸 것이 이 시험이 막는 것이다.
     verify(llmClient).chat(any(), any(), anyDouble(), anyInt());

@@ -1,6 +1,7 @@
 package com.testcase.testcasemanagement.controller;
 
 import com.testcase.testcasemanagement.service.RagService;
+import com.testcase.testcasemanagement.service.RagTestCaseDocumentCleanupService;
 import com.testcase.testcasemanagement.service.TestCaseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,6 +25,22 @@ public class RagAdminController {
 
   private final RagService ragService;
   private final TestCaseService testCaseService;
+  private final RagTestCaseDocumentCleanupService documentCleanupService;
+
+  /**
+   * ICT-531: 쌓인 테스트케이스 문서 정리. 기본값(dryRun=true)은 지울 건수만 세고 아무것도 지우지 않는다.
+   *
+   * <p>실제 삭제는 배경에서 돌고 응답은 바로 돌아온다. 끝났는지는 dryRun 으로 다시 불러 남은 건수로 확인한다.
+   */
+  @Operation(
+      summary = "테스트케이스 문서 정리",
+      description =
+          "지워진 케이스의 문서, 케이스가 옮겨 간 프로젝트와 다른 문서, 같은 케이스의 옛 문서를 찾습니다. dryRun=false 일 때만 지웁니다.")
+  @PostMapping("/cleanup-testcase-documents")
+  public ResponseEntity<RagTestCaseDocumentCleanupService.Report> cleanupTestCaseDocuments(
+      @RequestParam(defaultValue = "true") boolean dryRun) {
+    return ResponseEntity.ok(documentCleanupService.cleanup(dryRun));
+  }
 
   /**
    * 고아 RAG 문서 찾기 및 삭제
