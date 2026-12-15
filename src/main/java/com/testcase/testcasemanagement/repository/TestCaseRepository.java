@@ -3,8 +3,10 @@
 package com.testcase.testcasemanagement.repository;
 
 import com.testcase.testcasemanagement.model.TestCase;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -63,6 +65,11 @@ public interface TestCaseRepository extends JpaRepository<TestCase, String> {
   List<TestCase> findAllByProjectIdWithSteps(@Param("projectId") String projectId);
 
   long countByProjectId(String projectId);
+
+  /** 주어진 ID 가운데 이 프로젝트에 지금 있는 것만 돌려준다. */
+  @Query("SELECT t.id FROM TestCase t WHERE t.project.id = :projectId AND t.id IN :ids")
+  Set<String> findIdsInProject(
+      @Param("projectId") String projectId, @Param("ids") Collection<String> ids);
 
   // testcases 테이블에는 폴더 행이 함께 들어 있다(type = testcase | folder | systemFolder).
   // 케이스 수를 셀 때 폴더가 섞이면 총계가 부풀고, 미실행 집계에도 폴더가 잡힌다.

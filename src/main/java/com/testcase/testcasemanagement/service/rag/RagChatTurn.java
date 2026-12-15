@@ -15,9 +15,11 @@ import java.util.List;
  * @param contextSources RAG 검색 결과. 검색을 끄면 빈 목록이다
  * @param messages LLM 에게 보낼 메시지 목록
  * @param ragSearchUsed 검색을 실제로 했는지. 응답과 로그에서 구분해야 한다
+ * @param directAnswer LLM 을 부르지 않고 그대로 내보낼 답. 없으면 null 이다
  */
 public record RagChatTurn(
     LlmConfig llmConfig,
     List<RagChatContext> contextSources,
     List<RagChatMessage> messages,
-    boolean ragSearchUsed) {}
+    boolean ragSearchUsed,
+    String directAnswer) {}

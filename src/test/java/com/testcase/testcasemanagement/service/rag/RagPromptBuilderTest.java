@@ -170,11 +170,11 @@ public class RagPromptBuilderTest {
     }
   }
 
-  @Test(description = "SQL 조회 결과가 있으면 프롬프트에 싣는다")
-  public void includesSqlData() {
+  @Test(description = "조건 조회 결과가 있으면 프롬프트에 싣는다")
+  public void includesQueryResult() {
     String prompt =
         builder.buildSystemPrompt(
-            List.of(), Map.of("sqlData", List.of(Map.of("이름", "로그인 케이스"))), null, null);
+            List.of(), Map.of("queryResult", "| ONTS-1 | 로그인 케이스 |"), null, null);
 
     assertTrue(prompt.contains("로그인 케이스"), "조회 결과가 들어간다");
   }

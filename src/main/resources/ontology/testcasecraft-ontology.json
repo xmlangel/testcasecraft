@@ -1,0 +1,6497 @@
+{
+  "classes": [
+    {
+      "graph_label": "TST_RSLT_TAG",
+      "display_name": "테스트 결과 태그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_RSLT_ID",
+          "display_name": "테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TAG_VL",
+          "display_name": "태그 값",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RAG_CHAT_MSG",
+      "display_name": "RAG 채팅 메시지",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "MSG_ID",
+          "display_name": "메시지 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "MSG_CN",
+          "display_name": "메시지 내용",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNTXT_SNPSHT",
+          "display_name": "컨텍스트 스냅샷",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_DT",
+          "display_name": "편집 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_PRSN",
+          "display_name": "편집자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EMBDNG_MSG_ID",
+          "display_name": "임베딩 메시지 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EMBDNG_STTS_CD",
+          "display_name": "임베딩 상태 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "INDX_ERR_MSG",
+          "display_name": "색인 오류 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LLM_MDL",
+          "display_name": "LLM 모델",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LLM_PRVDR",
+          "display_name": "LLM 제공자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "META_DATA",
+          "display_name": "메타데이터",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRNT_MSG_ID",
+          "display_name": "부모 메시지 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MSG_ROLE",
+          "display_name": "메시지 역할",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TP_PRMTR",
+          "display_name": "온도 파라미터",
+          "data_type": "FLOAT",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USE_TKN",
+          "display_name": "사용 토큰",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_PRSN",
+          "display_name": "수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHAT_THRD_ID",
+          "display_name": "채팅 스레드 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_MOVE_ADT_LOG",
+      "display_name": "테스트 케이스 이동 감사 로그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_MOVE_ADT_LOG_ID",
+          "display_name": "테스트 케이스 이동 감사 로그 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "BTCH_GROUP_ID",
+          "display_name": "배치 그룹 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_BFR_SEQ",
+          "display_name": "이동 전 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_BFR_PRNT_ID",
+          "display_name": "이동 전 부모 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_DT",
+          "display_name": "이동 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_PRSN",
+          "display_name": "이동자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RQST_TYPE",
+          "display_name": "요청 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_PST_SEQ",
+          "display_name": "이동 후 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MOVE_PST_PRNT_ID",
+          "display_name": "이동 후 부모 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_EXCN",
+      "display_name": "테스트 실행",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "EXCN_ID",
+          "display_name": "실행 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "END_DT",
+          "display_name": "종료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXCN_NM",
+          "display_name": "실행명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BGNG_DT",
+          "display_name": "시작 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_PLAN_ID",
+          "display_name": "테스트 계획 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "QA_OVRVW",
+          "display_name": "QA 총평",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "QA_OVRVW_MDFCN_DT",
+          "display_name": "QA 총평 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "QA_OVRVW_MDFCN_PRSN",
+          "display_name": "QA 총평 수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "DSPLY_ID_CHG_HSTRY",
+      "display_name": "표시 식별자 변경 이력",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "DSPLY_ID_CHG_HSTRY_ID",
+          "display_name": "표시 식별자 변경 이력 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CHG_DT",
+          "display_name": "변경 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHG_RSN",
+          "display_name": "변경 사유",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NEW_DSPLY_ID",
+          "display_name": "새 표시 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PREV_DSPLY_ID",
+          "display_name": "이전 표시 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "JUNIT_ATOM_TST_CS",
+      "display_name": "JUnit 자동화 테스트 케이스",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "JUNIT_ATOM_TST_CS_ID",
+          "display_name": "JUnit 자동화 테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "ATCH_FILE_LIST",
+          "display_name": "첨부 파일 목록",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CLS_NM",
+          "display_name": "클래스 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FAIL_ERR_MSG",
+          "display_name": "실패오류 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FAIL_ERR_TYPE",
+          "display_name": "실패오류 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_DT",
+          "display_name": "최종 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_MTHD_NM",
+          "display_name": "테스트 메소드 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRTY_CD",
+          "display_name": "우선순위 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SKIP_MSG",
+          "display_name": "스킵 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STCK_TRC",
+          "display_name": "스택 트레이스",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_STTS_CD",
+          "display_name": "테스트 상태 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STD_ERR_LOG",
+          "display_name": "표준 오류 로그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STD_OTPT_LOG",
+          "display_name": "표준 출력 로그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TAG_LIST",
+          "display_name": "태그 목록",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_EXCN_HR",
+          "display_name": "테스트 실행 시간",
+          "data_type": "FLOAT",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_DFN_DESC",
+          "display_name": "사용자 정의 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_DFN_MEMO",
+          "display_name": "사용자 정의 메모",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_DFN_STTS",
+          "display_name": "사용자 정의 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_DFN_TITLE",
+          "display_name": "사용자 정의 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JUNIT_ATOM_TST_ST_ID",
+          "display_name": "JUnit 자동화 테스트 스위트 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_PRSN_ID",
+          "display_name": "최종 수정자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTL_RSLT",
+          "display_name": "실제 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_STP",
+          "display_name": "테스트 단계",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ADD_PROP",
+          "display_name": "추가 속성",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_APRV",
+      "display_name": "테스트 세션 승인",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "APRV_ID",
+          "display_name": "승인 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CMNT",
+          "display_name": "의견",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DCSN_DT",
+          "display_name": "결정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "APRV_DCSN",
+          "display_name": "승인 결정",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_LEAD_USER_NM",
+          "display_name": "테스트 리드 사용자명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_MTL_CNNCT",
+      "display_name": "테스트 케이스 상호 연결",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CNNCT_TST_CS_ID",
+          "display_name": "연결 테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_RSLT",
+      "display_name": "테스트 결과",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_RSLT_ID",
+          "display_name": "테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TST_EXCN_DT",
+          "display_name": "테스트 실행 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_CMNT_ID",
+          "display_name": "Jira 의견 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_ISSUE_KEY",
+          "display_name": "Jira 이슈 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_ISSUE_URL",
+          "display_name": "Jira 이슈 URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_SYNC_ERR",
+          "display_name": "Jira 동기화 오류",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_SYNC_STTS",
+          "display_name": "Jira 동기화 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_JIRA_SYNC_ATMPT_DT",
+          "display_name": "최종 Jira 동기화 시도 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_RSLT_MEMO",
+          "display_name": "테스트 결과 메모",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_RSLT_STTS",
+          "display_name": "테스트 결과 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXCN_PRSN_ID",
+          "display_name": "실행자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_EXCN_ID",
+          "display_name": "테스트 실행 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_ISSUE_STTS",
+          "display_name": "Jira 이슈 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_STTS_FNL_UPDT_DT",
+          "display_name": "Jira 상태 최종 갱신 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TRNSL",
+      "display_name": "번역",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TRNSL_ID",
+          "display_name": "번역 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TRNSL_CNTXT",
+          "display_name": "번역 컨텍스트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_NM",
+          "display_name": "생성자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENBL_YN",
+          "display_name": "활성화 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_PRSN_NM",
+          "display_name": "최종 수정자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRNSL_CN",
+          "display_name": "번역 내용",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LANG_ID",
+          "display_name": "언어 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRNSL_KEY_ID",
+          "display_name": "번역 키 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "PAGE_VST_IDCT",
+      "display_name": "페이지 방문 지표",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "PAGE_VST_IDCT_ID",
+          "display_name": "페이지 방문 지표 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TDY_VST_CNT",
+          "display_name": "당일 방문 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PAGE_PATH",
+          "display_name": "페이지 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CUM_VST_CNT",
+          "display_name": "누적 방문 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VST_YMD",
+          "display_name": "방문 일자",
+          "data_type": "DATE",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "GROUP_MBR",
+      "display_name": "그룹 구성원",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "GROUP_MBR_ID",
+          "display_name": "그룹 구성원 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "GROUP_ROLE_CD",
+          "display_name": "그룹 역할 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "GROUP_ID",
+          "display_name": "그룹 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_RSLT_EDIT",
+      "display_name": "테스트 결과 편집",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "EDIT_ID",
+          "display_name": "편집 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "ADD_TAG",
+          "display_name": "추가 태그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "APLY_DT",
+          "display_name": "적용 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_RSN",
+          "display_name": "편집 사유",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_STTS",
+          "display_name": "편집 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_VER",
+          "display_name": "편집 버전",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_JIRA_ISSUE_KEY",
+          "display_name": "편집 Jira 이슈 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_JIRA_ISSUE_URL",
+          "display_name": "편집 Jira 이슈 URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_MEMO",
+          "display_name": "편집 메모",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_RSLT",
+          "display_name": "편집 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_TST_CS_NM",
+          "display_name": "편집 테스트 케이스명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_SNPSHT",
+          "display_name": "원본 스냅샷",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "APRV_PRSN",
+          "display_name": "승인자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_PRSN",
+          "display_name": "편집자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_TST_RSLT_ID",
+          "display_name": "원본 테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TRNSL_KEY",
+      "display_name": "번역 키",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TRNSL_KEY_ID",
+          "display_name": "번역 키 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CTGR",
+          "display_name": "카테고리",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFLT_VL",
+          "display_name": "기본값",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "KEY_NM",
+          "display_name": "키 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "SRVC_API_KEY",
+      "display_name": "서비스 API 키",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "SRVC_API_KEY_ID",
+          "display_name": "서비스 API 키 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "API_KEY_HASH",
+          "display_name": "API 키 해시",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_NM",
+          "display_name": "생성자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPRY_DT",
+          "display_name": "만료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "KEY_NM",
+          "display_name": "키 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_PLAN_CS",
+      "display_name": "테스트 계획 케이스",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_PLAN_ID",
+          "display_name": "테스트 계획 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "PRJCT",
+      "display_name": "프로젝트",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "PRJCT_CD",
+          "display_name": "프로젝트 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_NM",
+          "display_name": "프로젝트 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORG_ID",
+          "display_name": "조직 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "EMAIL_CERT_TKN",
+      "display_name": "이메일 인증 토큰",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "EMAIL_CERT_TKN_ID",
+          "display_name": "이메일 인증 토큰 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EMAIL_ADDR",
+          "display_name": "이메일 주소",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPRY_DT",
+          "display_name": "만료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USE_YN",
+          "display_name": "사용 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VRFC_TKN",
+          "display_name": "검증 토큰",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USE_DT",
+          "display_name": "사용 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_RSLT_ATCH",
+      "display_name": "테스트 결과 첨부",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_RSLT_ATCH_ID",
+          "display_name": "테스트 결과 첨부 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_PATH",
+          "display_name": "파일 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_SZ",
+          "display_name": "파일 크기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MIME_TYPE",
+          "display_name": "MIME 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_FILE_NM",
+          "display_name": "원본 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STRG_FILE_NM",
+          "display_name": "저장 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_RSLT_ID",
+          "display_name": "테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_PRSN",
+          "display_name": "업로드자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "LLM_ANLS_TMPLT",
+      "display_name": "LLM 분석 템플릿",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TMPLT_ID",
+          "display_name": "템플릿 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "BTCH_CHNK_CNT",
+          "display_name": "배치 청크 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_ID",
+          "display_name": "생성자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_PRSN_ID",
+          "display_name": "최종 수정자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_DT",
+          "display_name": "최종 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MAX_TKN_CNT",
+          "display_name": "최대 토큰 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BTCH_PST_PAUSE_YN",
+          "display_name": "배치 후 일시정지 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRMPT_TMPLT",
+          "display_name": "프롬프트 템플릿",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TP",
+          "display_name": "온도",
+          "data_type": "FLOAT",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS",
+      "display_name": "테스트 케이스",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_NM",
+          "display_name": "생성자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_ID",
+          "display_name": "표시 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXCN_TYPE",
+          "display_name": "실행 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ATOM_YN",
+          "display_name": "자동화 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_NM",
+          "display_name": "테스트 케이스 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UP_FLDR_ID",
+          "display_name": "상위 폴더 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PSTCND",
+          "display_name": "사후조건",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRCNDT",
+          "display_name": "사전조건",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRTY_CD",
+          "display_name": "우선순위 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SQNC_ID",
+          "display_name": "순차 식별자",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_TECHNI",
+          "display_name": "테스트 기법",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TYPE_CD",
+          "display_name": "유형 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_PRSN_NM",
+          "display_name": "수정자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "OPTMS_LOCK_VER",
+          "display_name": "낙관적 잠금 버전",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "PRJCT_MBR",
+      "display_name": "프로젝트 구성원",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "PRJCT_USER_ID",
+          "display_name": "프로젝트 사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ROLE_CD",
+          "display_name": "프로젝트 역할 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_INTRPT",
+      "display_name": "테스트 세션 중단",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_INTRPT_ID",
+          "display_name": "테스트 세션 중단 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "INTRPT_END_DT",
+          "display_name": "중단 종료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "INTRPT_RSN",
+          "display_name": "중단 사유",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "INTRPT_BGNG_DT",
+          "display_name": "중단 시작 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_TST",
+      "display_name": "테스트 세션 테스트",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_RSLT",
+          "display_name": "테스트 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_STP",
+          "display_name": "테스트 단계",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_TITLE",
+          "display_name": "테스트 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_CNNCT_JUNIT_CS",
+      "display_name": "테스트 케이스 연결 JUnit 케이스",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "JUNIT_ATOM_TST_CS_ID",
+          "display_name": "JUnit 자동화 테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_PLAN",
+      "display_name": "테스트 계획",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_PLAN_ID",
+          "display_name": "테스트 계획 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PLAN_DESC",
+          "display_name": "계획 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_PLAN_NM",
+          "display_name": "테스트 계획 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "JUNIT_ATOM_TST_CS_ATCH",
+      "display_name": "JUnit 자동화 테스트 케이스 첨부",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "JUNIT_ATOM_TST_CS_ATCH_ID",
+          "display_name": "JUnit 자동화 테스트 케이스 첨부 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_PATH",
+          "display_name": "파일 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_SZ",
+          "display_name": "파일 크기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MIME_TYPE",
+          "display_name": "MIME 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_FILE_NM",
+          "display_name": "원본 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STRG_FILE_NM",
+          "display_name": "저장 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JUNIT_ATOM_TST_CS_ID",
+          "display_name": "JUnit 자동화 테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_PRSN_ID",
+          "display_name": "업로드자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_TAG",
+      "display_name": "테스트 케이스 태그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TAG_NM",
+          "display_name": "태그 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_ATCH",
+      "display_name": "테스트 세션 첨부",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ATCH_ID",
+          "display_name": "테스트 세션 첨부 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_PATH",
+          "display_name": "파일 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_SZ",
+          "display_name": "파일 크기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BODY_USE_YN",
+          "display_name": "본문 사용 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MIME_TYPE",
+          "display_name": "MIME 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_FILE_NM",
+          "display_name": "원본 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PBLC_ACCS_TKN",
+          "display_name": "공개 접근 토큰",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STRG_FILE_NM",
+          "display_name": "저장 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BODY_INSRT_DT",
+          "display_name": "본문 삽입 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_PRSN_ID",
+          "display_name": "업로드자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_NOTE",
+      "display_name": "테스트 세션 노트",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "MEMO_CN",
+          "display_name": "메모 내용",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MEMO_TITLE",
+          "display_name": "메모 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "LLM_CNFG",
+      "display_name": "LLM 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "CNFG_ID",
+          "display_name": "설정 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "API_URL",
+          "display_name": "API URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNNCT_VRFC_YN",
+          "display_name": "연결 검증 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENCPT_API_KEY",
+          "display_name": "암호화 API 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFLT_CNFG_YN",
+          "display_name": "기본 설정 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_ERR",
+          "display_name": "마지막 연결 오류",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_TST_DT",
+          "display_name": "마지막 연결 테스트 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDL_NM",
+          "display_name": "모델명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNFG_NM",
+          "display_name": "설정명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LLM_PRVDR",
+          "display_name": "LLM 제공자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_TMPLT",
+          "display_name": "테스트 케이스 템플릿",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ANLS_MDL_NM",
+          "display_name": "분석 모델명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "ORG_MBR",
+      "display_name": "조직 구성원",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "ORG_USER_ID",
+          "display_name": "조직 사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORG_ROLE_CD",
+          "display_name": "조직 역할 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORG_ID",
+          "display_name": "조직 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "GOOGLE_CNFG",
+      "display_name": "Google 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "GOOGLE_CNFG_ID",
+          "display_name": "Google 설정 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CLNT_EMAIL",
+          "display_name": "클라이언트 이메일",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENCPT_JSON_KEY",
+          "display_name": "암호화 JSON 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_EXPORT_SHT_NM",
+          "display_name": "마지막 내보내기 시트 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_EXPORT_SPRDST_ID",
+          "display_name": "마지막 내보내기 스프레드시트 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_IMPRT_SHT_NM",
+          "display_name": "마지막 가져오기 시트 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_IMPRT_SPRDST_ID",
+          "display_name": "마지막 가져오기 스프레드시트 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RQRMNT",
+      "display_name": "요구사항",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RQRMNT_ID",
+          "display_name": "요구사항 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_NM",
+          "display_name": "생성자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DOC_ID",
+          "display_name": "문서 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRDCTD_CVRG",
+          "display_name": "예상 커버리지",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SCOPE",
+          "display_name": "범위",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TITLE",
+          "display_name": "제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TYPE",
+          "display_name": "유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RQRMNT_DTLS_ID",
+          "display_name": "요구사항 명세 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "JIRA_LNKG_CNFG",
+      "display_name": "Jira 연동 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "CNFG_ID",
+          "display_name": "설정 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CNNCT_VRFC_YN",
+          "display_name": "연결 검증 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENCPT_API_TKN",
+          "display_name": "암호화 API 토큰",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_ERR",
+          "display_name": "마지막 연결 오류",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_TST_DT",
+          "display_name": "마지막 연결 테스트 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SRVR_URL",
+          "display_name": "서버 URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_PRJCT_KEY",
+          "display_name": "테스트 프로젝트 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_NM",
+          "display_name": "사용자명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "ADT_LOG",
+      "display_name": "감사 로그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "ADT_LOG_ID",
+          "display_name": "감사 로그 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "JOB_CD",
+          "display_name": "작업 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JOB_DTL",
+          "display_name": "작업 상세",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENTT_ID",
+          "display_name": "엔티티 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENTT_TYPE",
+          "display_name": "엔티티 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RCRD_DT",
+          "display_name": "기록 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRFM_PRSN_ID",
+          "display_name": "수행자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_STRTG_TAG",
+      "display_name": "테스트 세션 전략 태그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "STRTG_TAG_NM",
+          "display_name": "전략 태그 명",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "JUNIT_ATOM_TST_RSLT",
+      "display_name": "JUnit 자동화 테스트 결과",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "JUNIT_ATOM_TST_RSLT_ID",
+          "display_name": "JUnit 자동화 테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ERR_MSG",
+          "display_name": "오류 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ERR_TST_CNT",
+          "display_name": "오류 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FAIL_TST_CNT",
+          "display_name": "실패 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_CHKSM",
+          "display_name": "파일 체크섬",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_NM",
+          "display_name": "파일 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_SZ",
+          "display_name": "파일 크기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EDIT_PSBL_YN",
+          "display_name": "편집 가능 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_DT",
+          "display_name": "최종 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_FILE_PATH",
+          "display_name": "원본 파일 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRSNG_DT",
+          "display_name": "파싱 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SKIP_TST_CNT",
+          "display_name": "스킵 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PROC_STTS",
+          "display_name": "처리 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_EXCN_NM",
+          "display_name": "테스트 실행 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "WHL_TST_CNT",
+          "display_name": "전체 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "WHL_EXCN_HR",
+          "display_name": "전체 실행 시간",
+          "data_type": "FLOAT",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_DT",
+          "display_name": "업로드 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_PRSN",
+          "display_name": "최종 수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_PRSN",
+          "display_name": "업로드자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_PLAN_ID",
+          "display_name": "테스트 계획 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_STP",
+      "display_name": "테스트 단계",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "STP_DESC",
+          "display_name": "단계 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STP_NO",
+          "display_name": "단계 번호",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STP_SEQ",
+          "display_name": "단계 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "BKMK_ARTCL",
+      "display_name": "북마크 항목",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "BKMK_ARTCL_ID",
+          "display_name": "북마크 항목 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MEMO",
+          "display_name": "메모",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BKMK_CLCTN_ID",
+          "display_name": "북마크 모음 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN",
+      "display_name": "테스트 세션",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "DFC_INVSTG_RATIO",
+          "display_name": "결함 조사 비율",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHRTR_MSN_SNPSHT",
+          "display_name": "차터 미션 스냅샷",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHRTR_TITLE_SNPSHT",
+          "display_name": "차터 제목 스냅샷",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SN_END_DT",
+          "display_name": "세션 종료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENV_SMRY",
+          "display_name": "환경 요약",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "INTRPT_HR",
+          "display_name": "중단 시간",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_LEAD_ID",
+          "display_name": "테스트 리드 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_LEAD_NM",
+          "display_name": "테스트 리드 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NET_PRGRS_HR",
+          "display_name": "순 진행 시간",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRDCT_VER",
+          "display_name": "제품 버전",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RVW_CMNT",
+          "display_name": "리뷰 의견",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXMN_DT",
+          "display_name": "검토 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNFG_AND_MNG_RATIO",
+          "display_name": "설정 및 관리 비율",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SN_BGNG_DT",
+          "display_name": "세션 시작 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SBMT_DT",
+          "display_name": "제출 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_EXCN_RATIO",
+          "display_name": "테스트 실행 비율",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TSTR_ID",
+          "display_name": "테스터 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TSTR_NM",
+          "display_name": "테스터 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CHRTR_ID",
+          "display_name": "테스트 차터 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACHV",
+          "display_name": "성취도",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTVT_NOTE",
+          "display_name": "활동 노트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BLCKR",
+          "display_name": "장애물",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFC_SMRY",
+          "display_name": "결함 요약",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CVRG_NOTE",
+          "display_name": "커버리지 노트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EVL",
+          "display_name": "평가",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FLOW_NOTE",
+          "display_name": "흐름 노트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NEXT_CHRTR",
+          "display_name": "다음 차터",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORCL_NOTE",
+          "display_name": "오라클 노트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UNRSLV_QSTN",
+          "display_name": "미해결 질문",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_DATA",
+          "display_name": "테스트 데이터",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SN_TITLE",
+          "display_name": "세션 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_ISSUE_KEY",
+          "display_name": "Jira 이슈 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_CNNCT_DOC",
+      "display_name": "테스트 케이스 연결 문서",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "DOC_ID",
+          "display_name": "문서 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "JUNIT_ATOM_TST_ST",
+      "display_name": "JUnit 자동화 테스트 스위트",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "JUNIT_ATOM_TST_ST_ID",
+          "display_name": "JUnit 자동화 테스트 스위트 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "ERR_TST_CNT",
+          "display_name": "오류 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FAIL_TST_CNT",
+          "display_name": "실패 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "HOST_NM",
+          "display_name": "호스트명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FNL_MDFCN_DT",
+          "display_name": "최종 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_ST_NM",
+          "display_name": "테스트 스위트 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PKG_NM",
+          "display_name": "패키지 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SKIP_TST_CNT",
+          "display_name": "스킵 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STD_ERR_LOG",
+          "display_name": "표준 오류 로그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STD_OTPT_LOG",
+          "display_name": "표준 출력 로그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TAG_LIST",
+          "display_name": "태그 목록",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "WHL_TST_CNT",
+          "display_name": "전체 테스트 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_ST_EXCN_HR",
+          "display_name": "테스트 스위트 실행 시간",
+          "data_type": "FLOAT",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_ST_EXCN_DT",
+          "display_name": "테스트 스위트 실행 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_DFN_MEMO",
+          "display_name": "사용자 정의 메모",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JUNIT_ATOM_TST_RSLT_ID",
+          "display_name": "JUnit 자동화 테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "SCHDLR_CNFG",
+      "display_name": "스케줄러 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "SCHDLR_CNFG_ID",
+          "display_name": "스케줄러 설정 식별자",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRON_EXPRSN",
+          "display_name": "Cron 표현식",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ENBL_YN",
+          "display_name": "활성화 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FIX_DELAY",
+          "display_name": "고정 지연",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FIX_CYC",
+          "display_name": "고정 주기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_EXCN_STTS",
+          "display_name": "마지막 실행 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_EXCN_DT",
+          "display_name": "마지막 실행 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_MDFCN_PRSN",
+          "display_name": "마지막 수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_MDFCN_DT",
+          "display_name": "마지막 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SCHD_TYPE",
+          "display_name": "스케줄 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JOB_KEY",
+          "display_name": "작업 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JOB_NM",
+          "display_name": "작업 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_DFC",
+      "display_name": "테스트 세션 결함",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "DFC_DESC",
+          "display_name": "결함 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "JIRA_ISSUE_KEY",
+          "display_name": "Jira 이슈 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SVRTY",
+          "display_name": "심각도",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFC_TITLE",
+          "display_name": "결함 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RAG_CHAT_THRD",
+      "display_name": "RAG 채팅 스레드",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "THRD_ID",
+          "display_name": "스레드 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "ARCHV_YN",
+          "display_name": "보관 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TITLE",
+          "display_name": "제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_PRSN",
+          "display_name": "수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CHRTR",
+      "display_name": "테스트 차터",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CHRTR_ID",
+          "display_name": "테스트 차터 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TST_AREA",
+          "display_name": "테스트 영역",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MSN",
+          "display_name": "미션",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHRTR_STTS",
+          "display_name": "차터 상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TAG_LIST",
+          "display_name": "태그 목록",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHRTR_TITLE",
+          "display_name": "차터 제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_ATCH",
+      "display_name": "테스트 케이스 첨부",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_CS_ATCH_ID",
+          "display_name": "테스트 케이스 첨부 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_PATH",
+          "display_name": "파일 경로",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "FILE_SZ",
+          "display_name": "파일 크기",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BODY_USE_YN",
+          "display_name": "본문 사용 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MIME_TYPE",
+          "display_name": "MIME 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_FILE_NM",
+          "display_name": "원본 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PBLC_ACCS_TKN",
+          "display_name": "공개 접근 토큰",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STRG_FILE_NM",
+          "display_name": "저장 파일명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BODY_INSRT_DT",
+          "display_name": "본문 삽입 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UPLD_PRSN_ID",
+          "display_name": "업로드자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_EXCN_TAG",
+      "display_name": "테스트 실행 태그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_EXCN_ID",
+          "display_name": "테스트 실행 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TAG",
+          "display_name": "태그",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "USER_ACTVT",
+      "display_name": "사용자 활동",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "USER_ACTVT_ID",
+          "display_name": "사용자 활동 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "ACTVT_CLSF",
+          "display_name": "활동 분류",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTVT_TYPE",
+          "display_name": "활동 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ABNM_ACTVT_DTCT",
+          "display_name": "이상 활동 감지",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DTL_INFO",
+          "display_name": "상세 정보",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DRTN_HR",
+          "display_name": "지속 시간",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ERR_MSG",
+          "display_name": "오류 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "IP_ADDR",
+          "display_name": "IP 주소",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SCS_YN",
+          "display_name": "성공 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RSKLVL_SCORE",
+          "display_name": "위험도 점수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SN_ID",
+          "display_name": "세션 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRGT_ENTT_ID",
+          "display_name": "대상 엔티티 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRGT_ENTT_NM",
+          "display_name": "대상 엔티티 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRGT_ENTT_TYPE",
+          "display_name": "대상 엔티티 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RCRD_DT",
+          "display_name": "기록 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_AGNT",
+          "display_name": "사용자 에이전트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RAG_CHAT_CTGR",
+      "display_name": "RAG 채팅 카테고리",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RAG_CHAT_CTGR_ID",
+          "display_name": "RAG 채팅 카테고리 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "COLOR",
+          "display_name": "색상",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CTGR_NM",
+          "display_name": "카테고리 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RQRMNT_REL",
+      "display_name": "요구사항 관계",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RQRMNT_REL_ID",
+          "display_name": "요구사항 관계 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DPRTR_RQRMNT_ID",
+          "display_name": "출발 요구사항 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TRGT_RQRMNT_ID",
+          "display_name": "대상 요구사항 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "REL_TYPE_CD",
+          "display_name": "관계 유형 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RAG_CHAT_THRD_CTGR_CNNCT",
+      "display_name": "RAG 채팅 스레드 카테고리 연결",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RAG_CHAT_THRD_ID",
+          "display_name": "RAG 채팅 스레드 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "RAG_CHAT_CTGR_ID",
+          "display_name": "RAG 채팅 카테고리 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RQRMNT_TST_CS_CNNCT",
+      "display_name": "요구사항 테스트 케이스 연결",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RQRMNT_TST_CS_CNNCT_ID",
+          "display_name": "요구사항 테스트 케이스 연결 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RQRMNT_ID",
+          "display_name": "요구사항 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RQRMNT_DTLS",
+      "display_name": "요구사항 명세",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RQRMNT_DTLS_ID",
+          "display_name": "요구사항 명세 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN",
+          "display_name": "생성자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DOC_ID",
+          "display_name": "문서 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UP_DTLS_ID",
+          "display_name": "상위 명세 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SCOPE",
+          "display_name": "범위",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TITLE",
+          "display_name": "제목",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "DAILY_VST_SMRY",
+      "display_name": "일별 방문 요약",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "DAILY_VST_SMRY_ID",
+          "display_name": "일별 방문 요약 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "TOT_VST_CNT",
+          "display_name": "총 방문 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UNQ_VST_PRSN_CNT",
+          "display_name": "고유 방문자 수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VST_YMD",
+          "display_name": "방문 일자",
+          "data_type": "DATE",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_CS_VER",
+      "display_name": "테스트 케이스 버전",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "VER_ID",
+          "display_name": "버전 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CHG_SMRY",
+          "display_name": "변경 요약",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CHG_TYPE",
+          "display_name": "변경 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_ID",
+          "display_name": "생성자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_PRSN_NM",
+          "display_name": "생성자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_ID",
+          "display_name": "표시 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXCN_TYPE",
+          "display_name": "실행 유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ATOM_YN",
+          "display_name": "자동화 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CUR_VER_YN",
+          "display_name": "현재 버전 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NM",
+          "display_name": "명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORGNL_MDFCN_DT",
+          "display_name": "원본 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRNT_ID",
+          "display_name": "부모 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PSTCND",
+          "display_name": "사후조건",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRCNDT",
+          "display_name": "사전조건",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRTY",
+          "display_name": "우선순위",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SQNC_NO",
+          "display_name": "순차 번호",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_STP",
+          "display_name": "테스트 단계",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_CS_ID",
+          "display_name": "테스트 케이스 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TST_TECHNI",
+          "display_name": "테스트 기법",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TYPE",
+          "display_name": "유형",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USE_TMS",
+          "display_name": "사용 횟수",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VER_DESC",
+          "display_name": "버전 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VER_LBL",
+          "display_name": "버전 라벨",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VER_NO",
+          "display_name": "버전 번호",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "VER_TAG",
+          "display_name": "버전 태그",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "SYS_CNFG",
+      "display_name": "시스템 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "CNFG_KEY",
+          "display_name": "설정 키",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_MDFCN_DT",
+          "display_name": "마지막 수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNFG_VL",
+          "display_name": "설정값",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "OTSD_AGNT_CNNCT",
+      "display_name": "외부 에이전트 연결",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "OTSD_AGNT_CNNCT_ID",
+          "display_name": "외부 에이전트 연결 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "AGNT_VER",
+          "display_name": "에이전트 버전",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "BRWSR_URL",
+          "display_name": "브라우저 URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CNNCT_VRFC_YN",
+          "display_name": "연결 검증 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFLT_PRFL_ID",
+          "display_name": "기본 프로파일 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CERT_TKN",
+          "display_name": "인증 토큰",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_ERR",
+          "display_name": "마지막 연결 오류",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LAST_CNNCT_TST_DT",
+          "display_name": "마지막 연결 테스트 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "AGNT_NM",
+          "display_name": "에이전트 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SRVR_URL",
+          "display_name": "서버 URL",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_PRSN_NM",
+          "display_name": "수정자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RFRSH_TKN",
+      "display_name": "리프레시 토큰",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RFRSH_TKN_ID",
+          "display_name": "리프레시 토큰 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPRY_DT",
+          "display_name": "만료 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RVK_YN",
+          "display_name": "폐기 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TKN_VL",
+          "display_name": "토큰 값",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "RAG_GLBL_DOC_RQST",
+      "display_name": "RAG 전역 문서 요청",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "RAG_GLBL_DOC_RQST_ID",
+          "display_name": "RAG 전역 문서 요청 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DOC_ID",
+          "display_name": "문서 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DOC_NM",
+          "display_name": "문서 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PROC_DT",
+          "display_name": "처리 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PROC_PRSN_NM",
+          "display_name": "처리자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RQST_MSG",
+          "display_name": "요청 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RQST_PRSN_NM",
+          "display_name": "요청자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RSPNS_MSG",
+          "display_name": "응답 메시지",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STTS",
+          "display_name": "상태",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "LANG",
+      "display_name": "언어",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "LANG_ID",
+          "display_name": "언어 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "LANG_CD",
+          "display_name": "언어 코드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFLT_LANG_YN",
+          "display_name": "기본 언어 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "LANG_NM",
+          "display_name": "언어명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NTVLNG_NM",
+          "display_name": "모국어명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DSPLY_SEQ",
+          "display_name": "표시 순서",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "MAIL_CNFG",
+      "display_name": "메일 설정",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "MAIL_CNFG_ID",
+          "display_name": "메일 설정 식별자",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SEND_PRSN_NM",
+          "display_name": "발신자 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MAIL_ENBL_YN",
+          "display_name": "메일 활성화 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PSWRD",
+          "display_name": "패스워드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SMTP_HOST",
+          "display_name": "SMTP 호스트",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "SMTP_PORT",
+          "display_name": "SMTP 포트",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_PRSN",
+          "display_name": "수정자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CERT_USE_YN",
+          "display_name": "인증 사용 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TLS_USE_YN",
+          "display_name": "TLS 사용 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_NM",
+          "display_name": "사용자명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "GROUP",
+      "display_name": "그룹",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "GROUP_ID",
+          "display_name": "그룹 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "GROUP_DESC",
+          "display_name": "그룹 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "GROUP_NM",
+          "display_name": "그룹 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORG_ID",
+          "display_name": "조직 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_SN_AREA_TAG",
+      "display_name": "테스트 세션 영역 태그",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_SN_ID",
+          "display_name": "테스트 세션 식별자",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "AREA_TAG_NM",
+          "display_name": "영역 태그 명",
+          "data_type": "STRING",
+          "key_type": "PRIMARY_KEY",
+          "is_key": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "ORG",
+      "display_name": "조직",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "ORG_ID",
+          "display_name": "조직 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ORG_NM",
+          "display_name": "조직명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "USER",
+      "display_name": "사용자",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EMAIL",
+          "display_name": "이메일",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTV_YN",
+          "display_name": "활성 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "NM",
+          "display_name": "명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PSWRD",
+          "display_name": "패스워드",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRFR_LANG",
+          "display_name": "선호 언어",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ROLE",
+          "display_name": "역할",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "TMZN",
+          "display_name": "시간대",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_NM",
+          "display_name": "사용자명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EMAIL_CERT_YN",
+          "display_name": "이메일 인증 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "UI_ENV_CNFG",
+          "display_name": "UI 환경설정",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "BKMK_CLCTN",
+      "display_name": "북마크 모음",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "BKMK_CLCTN_ID",
+          "display_name": "북마크 모음 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "display_name": "생성 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DESC",
+          "display_name": "설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "DFLT_CLCTN_YN",
+          "display_name": "기본 모음 여부",
+          "data_type": "BOOLEAN",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "CLCTN_NM",
+          "display_name": "모음 명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "MDFCN_DT",
+          "display_name": "수정 일시",
+          "data_type": "DATETIME",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "PRJCT_ID",
+          "display_name": "프로젝트식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "USER_ID",
+          "display_name": "사용자 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "graph_label": "TST_RSLT_STP",
+      "display_name": "테스트 결과 단계",
+      "is_abstract": false,
+      "run_extraction": null,
+      "allow_multiple_instances": null,
+      "extraction_instruction": null,
+      "properties": [
+        {
+          "name": "TST_RSLT_ID",
+          "display_name": "테스트 결과 식별자",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": true,
+          "description": null
+        },
+        {
+          "name": "STP_NO",
+          "display_name": "단계 번호",
+          "data_type": "INTEGER",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "STP_DESC",
+          "display_name": "단계 설명",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "EXPT_RSLT",
+          "display_name": "기대 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "ACTL_RSLT",
+          "display_name": "실제 결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        },
+        {
+          "name": "RSLT",
+          "display_name": "결과",
+          "data_type": "STRING",
+          "key_type": null,
+          "is_key": false,
+          "description": null
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "graph_label": "fkfjgfym8eun9crhntjcevkkjgg",
+      "display_name": "테스트세션에첨부되다",
+      "source_class": "TST_SN_ATCH",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkin918m5wj6f85pefuo4tqp6ob",
+      "display_name": "프로젝트에속하다",
+      "source_class": "TST_SN",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fknr9qg33qt2ovmv29g4vc3gtdx",
+      "display_name": "구성원으로하다",
+      "source_class": "GROUP_MBR",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkrt0lkaurop2uahrle1f74eiv3",
+      "display_name": "연결원본케이스로하다",
+      "source_class": "TST_CS_MTL_CNNCT",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkaw8h3q66ipgxy0ooemkpgd95o",
+      "display_name": "테스트세션에서발견되다",
+      "source_class": "TST_SN_DFC",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkskwsf2ykfwrpytmswshfqpdbn",
+      "display_name": "프로젝트에속하다",
+      "source_class": "TST_PLAN",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkbfspm8ygqo14cjswr2db2560c",
+      "display_name": "원본결과로하다",
+      "source_class": "TST_RSLT_EDIT",
+      "target_class": "TST_RSLT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkbe7yq8t74yxeoarmxlxevoped",
+      "display_name": "활동사용자로하다",
+      "source_class": "USER_ACTVT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkp6r4kpv6a4ecwrcumurrtoetf",
+      "display_name": "편집자로하다",
+      "source_class": "TST_RSLT_EDIT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fks0tisc703gsvktb9lp740s8te",
+      "display_name": "테스트케이스에첨부되다",
+      "source_class": "TST_CS_ATCH",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkqmqh3kwx05h7h413yfyaq0x1p",
+      "display_name": "프로젝트에속하다",
+      "source_class": "RQRMNT",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkoo5w5dlgbpp4a4kiyuo35fr1l",
+      "display_name": "번역키에속하다",
+      "source_class": "TRNSL",
+      "target_class": "TRNSL_KEY",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkhl8b0oik1x8fvvnfmog4tdlro",
+      "display_name": "프로젝트에속하다",
+      "source_class": "RAG_CHAT_THRD",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkc9anxac6kxn059pop5ek4njh4",
+      "display_name": "테스트결과에첨부되다",
+      "source_class": "TST_RSLT_ATCH",
+      "target_class": "TST_RSLT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkc5reallwapj9w8rpy09v8eoqr",
+      "display_name": "프로젝트에속하다",
+      "source_class": "TST_EXCN",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkem3cimphs32yi8fr3hiiv28l3",
+      "display_name": "테스트세션에포함되다",
+      "source_class": "TST_SN_TST",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkbavdouapmvhqi9gv0yjwmfcxr",
+      "display_name": "차터를따르다",
+      "source_class": "TST_SN",
+      "target_class": "TST_CHRTR",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkjrmpcosixp95oap1fmeel6925",
+      "display_name": "승인자로하다",
+      "source_class": "TST_RSLT_EDIT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkgr9vrgn2he31tm4a15fjaqgp4",
+      "display_name": "업로더로하다",
+      "source_class": "TST_CS_ATCH",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkntlh0q13n8sru60w6kwwwptiv",
+      "display_name": "프로젝트에속하다",
+      "source_class": "RQRMNT_DTLS",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkoxbc48e9pu5cvcmettjp01rib",
+      "display_name": "테스트케이스에연결되다",
+      "source_class": "TST_CS_CNNCT_JUNIT_CS",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkorcc7411dr7hdftkdguvs54pr",
+      "display_name": "테스트계획에포함되다",
+      "source_class": "TST_PLAN_CS",
+      "target_class": "TST_PLAN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkjbwnv4rlr5wubvr3canpunsq2",
+      "display_name": "대상케이스로하다",
+      "source_class": "BKMK_ARTCL",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk1njbvl4av0126wd1wqqbvjbyr",
+      "display_name": "최종수정자로하다",
+      "source_class": "JUNIT_ATOM_TST_CS",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk6cyqspnvar6wqw0xsglu2w13v",
+      "display_name": "테스트실행에부여되다",
+      "source_class": "TST_EXCN_TAG",
+      "target_class": "TST_EXCN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk3gwrleyyq6prcnqekmkobbimd",
+      "display_name": "조직에속하다",
+      "source_class": "PRJCT",
+      "target_class": "ORG",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkeu45h9fc2ssru1cjsxu3r7kjj",
+      "display_name": "테스트결과에부여되다",
+      "source_class": "TST_RSLT_TAG",
+      "target_class": "TST_RSLT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk2908y7ts0kv8apnycerk7cnx9",
+      "display_name": "테스트세션을승인하다",
+      "source_class": "TST_SN_APRV",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkfgyolvm45mrf602bvng326u05",
+      "display_name": "테스트케이스에연결되다",
+      "source_class": "TST_CS_CNNCT_DOC",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk4mm8q9r78448h1x4etolp92xi",
+      "display_name": "최종수정자로하다",
+      "source_class": "JUNIT_ATOM_TST_RSLT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkj4yu9xx3eq1ut6t724g47650u",
+      "display_name": "소유자로하다",
+      "source_class": "BKMK_CLCTN",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkha1g0iy6apiqu3fp5qhva56si",
+      "display_name": "소유자로하다",
+      "source_class": "GOOGLE_CNFG",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk8vnmsr3j1o1mc77cblda0y7wr",
+      "display_name": "스레드에속하다",
+      "source_class": "RAG_CHAT_MSG",
+      "target_class": "RAG_CHAT_THRD",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkonjalmr7kf8970g8gu7ymueer",
+      "display_name": "수행자로하다",
+      "source_class": "ADT_LOG",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk95736cmjaur7dheogo12m9hww",
+      "display_name": "스레드를분류하다",
+      "source_class": "RAG_CHAT_THRD_CTGR_CNNCT",
+      "target_class": "RAG_CHAT_THRD",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk67wqclxhns7skxd83l2i2youi",
+      "display_name": "테스트케이스에속하다",
+      "source_class": "TST_STP",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkv2o6v4bwxogwwaimqw28sgo7",
+      "display_name": "소유자로하다",
+      "source_class": "JIRA_LNKG_CNFG",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk1k4rcsqqn1f8ne1obpr7qv9ls",
+      "display_name": "JUnit결과에포함되다",
+      "source_class": "JUNIT_ATOM_TST_ST",
+      "target_class": "JUNIT_ATOM_TST_RSLT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk76ki50y4r6d59124litwnd17p",
+      "display_name": "업로더로하다",
+      "source_class": "JUNIT_ATOM_TST_RSLT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkfi6vnmovyu9affdkrw3qnt4y4",
+      "display_name": "업로더로하다",
+      "source_class": "JUNIT_ATOM_TST_CS_ATCH",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk26q5mj04wig4o2w6ies3vqg02",
+      "display_name": "테스트스위트에포함되다",
+      "source_class": "JUNIT_ATOM_TST_CS",
+      "target_class": "JUNIT_ATOM_TST_ST",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk7yim0vro5cvwg60mb8qqbhb91",
+      "display_name": "조직에속하다",
+      "source_class": "ORG_MBR",
+      "target_class": "ORG",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk336ubcs21dc1yh4ea52f8awir",
+      "display_name": "업로더로하다",
+      "source_class": "TST_RSLT_ATCH",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkspv4h06ktffp9akxny4f4h6x1",
+      "display_name": "프로젝트에속하다",
+      "source_class": "BKMK_CLCTN",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk6ibell46h2e7iou10f8y8m1i6",
+      "display_name": "테스트실행에속하다",
+      "source_class": "TST_RSLT",
+      "target_class": "TST_EXCN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk1lih5y2npsf8u5o3vhdb9y0os",
+      "display_name": "사용자에발급되다",
+      "source_class": "RFRSH_TKN",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkkv9vlrye4rmhqjq4qohy2n5a6",
+      "display_name": "그룹에속하다",
+      "source_class": "GROUP_MBR",
+      "target_class": "GROUP",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fki1c4mmamlb8keqt74k4lrtwhc",
+      "display_name": "사용자에발급되다",
+      "source_class": "EMAIL_CERT_TKN",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkl3rcleeaeh6dqel18gqwvtofr",
+      "display_name": "테스트세션에서발생하다",
+      "source_class": "TST_SN_INTRPT",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk8w55cu3qmg4yo0vy0b8e3ivk4",
+      "display_name": "구성원으로하다",
+      "source_class": "PRJCT_MBR",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkdu66smhy8i0gr9wv11o0awyxr",
+      "display_name": "테스트세션에부여되다",
+      "source_class": "TST_SN_STRTG_TAG",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fku39icg04kxc5ayuyvivdmaec",
+      "display_name": "언어로하다",
+      "source_class": "TRNSL",
+      "target_class": "LANG",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk31649la4w7ommiwsskfrpkm1x",
+      "display_name": "조직에속하다",
+      "source_class": "GROUP",
+      "target_class": "ORG",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkm7spwjigiuqklr3o80cwv2ivx",
+      "display_name": "프로젝트에속하다",
+      "source_class": "TST_CHRTR",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkrioy4vonpjm4939bg3fllofod",
+      "display_name": "테스트케이스에속하다",
+      "source_class": "DSPLY_ID_CHG_HSTRY",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkcibm3gaud79x8cx90uufij8er",
+      "display_name": "업로더로하다",
+      "source_class": "TST_SN_ATCH",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk8mf6vdyl6p8wh3eb6nqjjv28x",
+      "display_name": "프로젝트에속하다",
+      "source_class": "RAG_CHAT_CTGR",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkkwid3s2w4fd8nyloqq2yxbl0f",
+      "display_name": "요구사항명세에속하다",
+      "source_class": "RQRMNT",
+      "target_class": "RQRMNT_DTLS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkivk4xbarqoj1auuc9lh7p8m8h",
+      "display_name": "테스트세션에기록되다",
+      "source_class": "TST_SN_NOTE",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkbavfoy71m27vl6w1w2hcpm2y9",
+      "display_name": "JUnit케이스에첨부되다",
+      "source_class": "JUNIT_ATOM_TST_CS_ATCH",
+      "target_class": "JUNIT_ATOM_TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkn2d9w5xxgord5j4k2963p8o1g",
+      "display_name": "프로젝트에속하다",
+      "source_class": "PRJCT_MBR",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk4q3x5pasfwnxlr2tpc2pwa08o",
+      "display_name": "실행자로하다",
+      "source_class": "TST_RSLT",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fksqwxier89ajonm7i03tqaqku8",
+      "display_name": "테스트세션에부여되다",
+      "source_class": "TST_SN_AREA_TAG",
+      "target_class": "TST_SN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk2xru2oeqn8g1jq3s6olbrx00r",
+      "display_name": "테스트케이스에부여되다",
+      "source_class": "TST_CS_TAG",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fklw37px1u42owhtbry2mda9ujh",
+      "display_name": "구성원으로하다",
+      "source_class": "ORG_MBR",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fketqwk03c0h0f4eltfyq1pw90p",
+      "display_name": "프로젝트에속하다",
+      "source_class": "TST_CS",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fk2ov1wnbmphjofoywfjquf191g",
+      "display_name": "카테고리로하다",
+      "source_class": "RAG_CHAT_THRD_CTGR_CNNCT",
+      "target_class": "RAG_CHAT_CTGR",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fkeyebhhlnkx4kmesoes9kb2kkb",
+      "display_name": "프로젝트에속하다",
+      "source_class": "GROUP",
+      "target_class": "PRJCT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fki7wdsnllr93ye5tov1j9f2e5o",
+      "display_name": "북마크모음에속하다",
+      "source_class": "BKMK_ARTCL",
+      "target_class": "BKMK_CLCTN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "fklr12rsf792ga9afgx70jui60r",
+      "display_name": "테스트결과에속하다",
+      "source_class": "TST_RSLT_STP",
+      "target_class": "TST_RSLT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG01_TST_RSLT_TST_CS",
+      "display_name": "테스트케이스를검증하다",
+      "source_class": "TST_RSLT",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG02_TST_CS_PARENT",
+      "display_name": "상위폴더에속하다",
+      "source_class": "TST_CS",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG03_TST_EXCN_TST_PLAN",
+      "display_name": "테스트계획으로실행되다",
+      "source_class": "TST_EXCN",
+      "target_class": "TST_PLAN",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG04_TST_PLAN_CS_TST_CS",
+      "display_name": "테스트계획에케이스를담다",
+      "source_class": "TST_PLAN_CS",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG05_RQRMNT_LINK_RQRMNT",
+      "display_name": "요구사항을연결하다",
+      "source_class": "RQRMNT_TST_CS_CNNCT",
+      "target_class": "RQRMNT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG06_RQRMNT_LINK_TST_CS",
+      "display_name": "요구사항에테스트케이스를연결하다",
+      "source_class": "RQRMNT_TST_CS_CNNCT",
+      "target_class": "TST_CS",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG07_TST_CS_AUTHOR",
+      "display_name": "작성자로하다",
+      "source_class": "TST_CS",
+      "target_class": "USER",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG08_RQRMNT_REL_SOURCE",
+      "display_name": "출발요구사항으로하다",
+      "source_class": "RQRMNT_REL",
+      "target_class": "RQRMNT",
+      "cardinality": "N:1"
+    },
+    {
+      "graph_label": "AUG09_RQRMNT_REL_TARGET",
+      "display_name": "도착요구사항으로하다",
+      "source_class": "RQRMNT_REL",
+      "target_class": "RQRMNT",
+      "cardinality": "N:1"
+    }
+  ]
+}
