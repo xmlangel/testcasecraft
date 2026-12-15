@@ -2552,6 +2552,122 @@
       "value": "API Token"
     },
     {
+      "key": "profile.tabs.myProjects",
+      "value": "My Projects"
+    },
+    {
+      "key": "profile.myProjects.title",
+      "value": "Projects I can access"
+    },
+    {
+      "key": "profile.myProjects.summary",
+      "value": "{count} projects, {testCases} test cases"
+    },
+    {
+      "key": "profile.myProjects.memberOnly",
+      "value": "Only projects I am a member of"
+    },
+    {
+      "key": "profile.myProjects.loadFailed",
+      "value": "Failed to load projects."
+    },
+    {
+      "key": "profile.myProjects.empty",
+      "value": "No projects available."
+    },
+    {
+      "key": "profile.myProjects.column.name",
+      "value": "Project"
+    },
+    {
+      "key": "profile.myProjects.column.code",
+      "value": "Code"
+    },
+    {
+      "key": "profile.myProjects.column.role",
+      "value": "My role"
+    },
+    {
+      "key": "profile.myProjects.column.testCaseCount",
+      "value": "Test cases"
+    },
+    {
+      "key": "profile.myProjects.role.adminAccess",
+      "value": "Admin access"
+    },
+    {
+      "key": "profile.myProjects.role.organization",
+      "value": "Organization"
+    },
+    {
+      "key": "profile.myProjects.search.title",
+      "value": "Search across projects"
+    },
+    {
+      "key": "profile.myProjects.search.keyword",
+      "value": "Keyword"
+    },
+    {
+      "key": "profile.myProjects.search.author",
+      "value": "Author"
+    },
+    {
+      "key": "profile.myProjects.search.tag",
+      "value": "Tag"
+    },
+    {
+      "key": "profile.myProjects.search.createdFrom",
+      "value": "Created from"
+    },
+    {
+      "key": "profile.myProjects.search.createdTo",
+      "value": "Created to"
+    },
+    {
+      "key": "profile.myProjects.search.projects",
+      "value": "Projects (all if empty)"
+    },
+    {
+      "key": "profile.myProjects.search.submit",
+      "value": "Search"
+    },
+    {
+      "key": "profile.myProjects.search.reset",
+      "value": "Clear"
+    },
+    {
+      "key": "profile.myProjects.search.failed",
+      "value": "Search failed."
+    },
+    {
+      "key": "profile.myProjects.search.total",
+      "value": "{total} in total"
+    },
+    {
+      "key": "profile.myProjects.search.empty",
+      "value": "No test cases match."
+    },
+    {
+      "key": "profile.myProjects.search.column.id",
+      "value": "ID"
+    },
+    {
+      "key": "profile.myProjects.search.column.name",
+      "value": "Title"
+    },
+    {
+      "key": "profile.myProjects.search.column.createdAt",
+      "value": "Created"
+    },
+    {
+      "key": "profile.myProjects.search.prev",
+      "value": "Previous"
+    },
+    {
+      "key": "profile.myProjects.search.next",
+      "value": "Next"
+    },
+    {
       "key": "profile.apiToken.title",
       "value": "Service API Token"
     },

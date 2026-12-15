@@ -24,6 +24,7 @@ import JiraStatusIndicator from "./JiraIntegration/JiraStatusIndicator.jsx";
 import JiraConfigDialog from "./JiraSettings/JiraConfigDialog.jsx";
 import PasswordChangeForm from "./UserProfile/PasswordChangeForm.jsx";
 import ServiceApiKeyTab from "./UserProfile/ServiceApiKeyTab.jsx";
+import MyProjectsTab from "./UserProfile/MyProjectsTab.jsx";
 import GoogleConfigManager from "./Settings/GoogleConfigManager.jsx";
 import { jiraService } from "../services/jiraService.js";
 import { LanguageSelector } from "./common/LanguageSelector.jsx";
@@ -434,6 +435,11 @@ function UserProfileDialog({
                 icon={<PaletteIcon />}
                 iconPosition="start"
               />
+              {/* ICT-530: 기존 탭 번호(initialTab)를 바꾸지 않도록 맨 뒤에 둔다 */}
+              <Tab
+                label={t("profile.tabs.myProjects", "내 프로젝트")}
+                data-testid="profile-tab-my-projects"
+              />
             </Tabs>
           </Box>
 
@@ -798,6 +804,9 @@ function UserProfileDialog({
 
             {/* API 토큰 탭 */}
             {tabValue === 5 && <ServiceApiKeyTab />}
+
+            {/* 내 프로젝트 탭 (ICT-530) */}
+            {tabValue === 7 && <MyProjectsTab onNavigate={onClose} />}
 
             {/* 테마 설정 탭 */}
             {tabValue === 6 && (
