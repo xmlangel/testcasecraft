@@ -159,7 +159,7 @@ function MyProjectsTab({ onNavigate }) {
           >
             {t(
               "profile.myProjects.summary",
-              "프로젝트 {count}개, 테스트 케이스 {testCases}건",
+              "프로젝트 {count}개, 테스트케이스 {testCases}건",
               { count: projects.length, testCases: totalTestCases },
             )}
           </Typography>
@@ -207,7 +207,7 @@ function MyProjectsTab({ onNavigate }) {
                 <TableCell align="right">
                   {t(
                     "profile.myProjects.column.testCaseCount",
-                    "테스트 케이스",
+                    "테스트케이스",
                   )}
                 </TableCell>
               </TableRow>

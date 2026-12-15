@@ -892,7 +892,7 @@
       "key": "profile.myProjects.summary",
       "category": "profile",
       "description": "내 프로젝트 탭 요약",
-      "defaultValue": "프로젝트 {count}개, 테스트 케이스 {testCases}건"
+      "defaultValue": "프로젝트 {count}개, 테스트케이스 {testCases}건"
     },
     {
       "key": "profile.myProjects.memberOnly",
@@ -933,8 +933,8 @@
     {
       "key": "profile.myProjects.column.testCaseCount",
       "category": "profile",
-      "description": "테스트 케이스 수 열",
-      "defaultValue": "테스트 케이스"
+      "description": "테스트케이스 수 열",
+      "defaultValue": "테스트케이스"
     },
     {
       "key": "profile.myProjects.role.adminAccess",

@@ -2225,7 +2225,7 @@
     },
     {
       "key": "profile.myProjects.summary",
-      "value": "프로젝트 {count}개, 테스트 케이스 {testCases}건"
+      "value": "프로젝트 {count}개, 테스트케이스 {testCases}건"
     },
     {
       "key": "profile.myProjects.memberOnly",
@@ -2253,7 +2253,7 @@
     },
     {
       "key": "profile.myProjects.column.testCaseCount",
-      "value": "테스트 케이스"
+      "value": "테스트케이스"
     },
     {
       "key": "profile.myProjects.role.adminAccess",
