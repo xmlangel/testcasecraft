@@ -169,7 +169,9 @@ function MyProjectsTab({ onNavigate }) {
             <Switch
               checked={memberOnly}
               onChange={(e) => setMemberOnly(e.target.checked)}
-              inputProps={{ "data-testid": "my-projects-member-only" }}
+              slotProps={{
+                input: { "data-testid": "my-projects-member-only" },
+              }}
             />
           }
           label={t("profile.myProjects.memberOnly", "내가 구성원인 프로젝트만")}
@@ -205,10 +207,7 @@ function MyProjectsTab({ onNavigate }) {
                   {t("profile.myProjects.column.role", "내 역할")}
                 </TableCell>
                 <TableCell align="right">
-                  {t(
-                    "profile.myProjects.column.testCaseCount",
-                    "테스트케이스",
-                  )}
+                  {t("profile.myProjects.column.testCaseCount", "테스트케이스")}
                 </TableCell>
               </TableRow>
             </TableHead>
