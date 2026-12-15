@@ -41,7 +41,7 @@ public class TestCaseRagIndexService {
    * @param testCase 변환할 TestCase
    * @return 검색 가능한 텍스트 내용
    */
-  private String formatTestCaseForRAG(TestCase testCase) {
+  String formatTestCaseForRAG(TestCase testCase) {
     StringBuilder content = new StringBuilder();
 
     // 테스트케이스명

@@ -259,7 +259,9 @@ public class RagServiceDocumentCharacterizationTest {
             "POST /api/v1/embeddings/generate",
             "GET /api/v1/documents/" + DOC));
     Assert.assertEquals(
-        api.calls().get(0).pathAndQuery(), "/api/v1/documents/?page=1&page_size=1000");
+        api.calls().get(0).pathAndQuery(),
+        "/api/v1/documents/?file_name=testcase_tc-1.txt&page=1&page_size=1000",
+        "ICT-531: 전체 목록이 아니라 파일명으로 찾는다");
     Assert.assertTrue(api.calls().get(2).body().contains("filename=\"testcase_tc-1.txt\""));
   }
 
