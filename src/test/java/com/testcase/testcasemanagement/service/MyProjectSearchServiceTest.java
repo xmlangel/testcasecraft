@@ -99,6 +99,7 @@ public class MyProjectSearchServiceTest {
     MyProjectSearchResponse.Item item = res.items().get(0);
     assertEquals(item.projectCode(), "MOBILE");
     assertEquals(item.displayId(), "MOBILE-1");
+    assertEquals(item.createdDate(), "2026-12-15", "화면이 시간대 변환 없이 쓰는 KST 날짜");
   }
 
   @Test

@@ -1,5 +1,5 @@
 // src/components/UserProfile/MyProjectSearch.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 import {
@@ -25,7 +25,6 @@ import {
 import { Search as SearchIcon } from "@mui/icons-material";
 import { useI18n } from "../../context/I18nContext";
 import apiService from "../../services/apiService.js";
-import { formatDateOnlySafe } from "../../utils/dateUtils";
 
 const PAGE_SIZE = 20;
 
@@ -47,6 +46,8 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(EMPTY_FORM);
   const [result, setResult] = useState(null);
+  // 쪽을 넘길 때는 입력 중인 값이 아니라 마지막으로 검색한 조건을 쓴다.
+  const [lastCriteria, setLastCriteria] = useState(null);
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -54,23 +55,43 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
   const setField = (name) => (e) =>
     setForm((prev) => ({ ...prev, [name]: e.target.value }));
 
-  const runSearch = async (nextPage) => {
+  // 「내가 구성원인 프로젝트만」을 바꾸면 목록에서 빠진 프로젝트 선택과 이전 결과를 지운다.
+  // 그대로 두면 보이지 않는 선택 때문에 0건이 나오거나 다른 범위의 결과가 남는다.
+  useEffect(() => {
+    const visible = new Set(projects.map((p) => p.id));
+    setForm((prev) => {
+      const kept = prev.projectIds.filter((id) => visible.has(id));
+      return kept.length === prev.projectIds.length
+        ? prev
+        : { ...prev, projectIds: kept };
+    });
+    setResult(null);
+    setLastCriteria(null);
+    setPage(0);
+  }, [projects, memberOnly]);
+
+  const toCriteria = () => ({
+    keyword: form.keyword || null,
+    author: form.author || null,
+    tag: form.tag || null,
+    createdFrom: form.createdFrom || null,
+    createdTo: form.createdTo || null,
+    projectIds: form.projectIds.length > 0 ? form.projectIds : null,
+    memberOnly,
+  });
+
+  const runSearch = async (criteria, nextPage) => {
     setLoading(true);
     setError("");
     try {
       const res = await apiService.post("/api/users/me/projects/search", {
-        keyword: form.keyword || null,
-        author: form.author || null,
-        tag: form.tag || null,
-        createdFrom: form.createdFrom || null,
-        createdTo: form.createdTo || null,
-        projectIds: form.projectIds.length > 0 ? form.projectIds : null,
-        memberOnly,
+        ...criteria,
         page: nextPage,
         size: PAGE_SIZE,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setResult(await res.json());
+      setLastCriteria(criteria);
       setPage(nextPage);
     } catch (err) {
       console.error(err);
@@ -82,7 +103,7 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    runSearch(0);
+    runSearch(toCriteria(), 0);
   };
 
   const openTestCase = (item) => {
@@ -183,6 +204,8 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
             onClick={() => {
               setForm(EMPTY_FORM);
               setResult(null);
+              setLastCriteria(null);
+              setPage(0);
             }}
             disabled={loading}
           >
@@ -263,9 +286,7 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
                       <TableCell>{item.name}</TableCell>
                       <TableCell>{item.projectName}</TableCell>
                       <TableCell>{item.createdBy}</TableCell>
-                      <TableCell>
-                        {formatDateOnlySafe(item.createdAt)}
-                      </TableCell>
+                      <TableCell>{item.createdDate}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -277,15 +298,15 @@ function MyProjectSearch({ projects, memberOnly, onNavigate }) {
           >
             <Button
               size="small"
-              disabled={page === 0}
-              onClick={() => runSearch(page - 1)}
+              disabled={page === 0 || !lastCriteria}
+              onClick={() => runSearch(lastCriteria, page - 1)}
             >
               {t("profile.myProjects.search.prev", "이전")}
             </Button>
             <Button
               size="small"
-              disabled={!result.hasMore}
-              onClick={() => runSearch(page + 1)}
+              disabled={!result.hasMore || !lastCriteria}
+              onClick={() => runSearch(lastCriteria, page + 1)}
             >
               {t("profile.myProjects.search.next", "다음")}
             </Button>

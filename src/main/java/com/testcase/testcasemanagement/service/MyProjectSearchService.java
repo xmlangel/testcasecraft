@@ -143,6 +143,7 @@ public class MyProjectSearchService {
 
   private static Item toItem(Map<String, Object> row, Map<String, MyProjectDto> scope) {
     String projectId = String.valueOf(row.get("project_id"));
+    LocalDateTime createdAt = (LocalDateTime) row.get("created_at");
     MyProjectDto project = scope.get(projectId);
     return new Item(
         String.valueOf(row.get("id")),
@@ -151,7 +152,8 @@ public class MyProjectSearchService {
         project != null ? project.name() : null,
         row.get("display_id") != null ? String.valueOf(row.get("display_id")) : null,
         row.get("name") != null ? String.valueOf(row.get("name")) : null,
-        (LocalDateTime) row.get("created_at"),
+        createdAt,
+        createdAt != null ? createdAt.toLocalDate().toString() : null,
         row.get("created_by") != null ? String.valueOf(row.get("created_by")) : null);
   }
 

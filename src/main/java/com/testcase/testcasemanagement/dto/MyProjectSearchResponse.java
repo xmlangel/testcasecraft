@@ -10,6 +10,8 @@ import java.util.List;
  * @param byProject 검색한 프로젝트별 건수. 0 건인 프로젝트도 넣는다
  * @param items 이번 쪽의 케이스
  * @param hasMore 다음 쪽이 있으면 참
+ *     <p>{@code Item.createdAt} 은 시간대 없는 KST 시각이고, {@code Item.createdDate} 는 그 날짜를 {@code
+ *     yyyy-MM-dd} 문자열로 준다. 화면은 시간대 변환 없이 날짜만 보이도록 createdDate 를 쓴다.
  */
 public record MyProjectSearchResponse(
     long total,
@@ -30,5 +32,6 @@ public record MyProjectSearchResponse(
       String displayId,
       String name,
       LocalDateTime createdAt,
+      String createdDate,
       String createdBy) {}
 }
