@@ -120,6 +120,17 @@ public class RagServiceImpl implements RagService {
   }
 
   @Override
+  public void vectorizeTestCaseAndWait(
+      String testCaseId,
+      String testCaseName,
+      String testCaseContent,
+      UUID projectId,
+      String uploadedBy) {
+    ragIndexingClient.vectorizeTestCase(
+        testCaseId, testCaseName, testCaseContent, projectId, uploadedBy);
+  }
+
+  @Override
   public void deleteTestCaseFromRAG(String testCaseId) {
     ragIndexingClient.deleteTestCaseFromRAG(testCaseId);
   }

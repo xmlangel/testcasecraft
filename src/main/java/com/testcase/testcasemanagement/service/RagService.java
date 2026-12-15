@@ -117,6 +117,17 @@ public interface RagService {
       String uploadedBy);
 
   /**
+   * ICT-531: {@link #vectorizeTestCase}와 같은 일을 호출한 스레드에서 끝까지 처리한다. 이미 배경 스레드에서 여러 건을 차례로 등록할 때
+   * 쓴다(건마다 비동기로 넘기면 대기열이 차서 거절된다).
+   */
+  void vectorizeTestCaseAndWait(
+      String testCaseId,
+      String testCaseName,
+      String testCaseContent,
+      UUID projectId,
+      String uploadedBy);
+
+  /**
    * RAG 시스템에서 TestCase 문서 삭제
    *
    * @param testCaseId TestCase ID

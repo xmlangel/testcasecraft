@@ -339,8 +339,9 @@ public class RagIndexingClient {
       // TestCase ID로 문서 검색 (파일명 기반)
       String searchFileName = String.format("testcase_%s.txt", testCaseId);
 
-      // 전체 문서 목록에서 해당 TestCase 찾기
-      RagDocumentListResponse documents = documentClient.listDocuments(null, 1, 1000);
+      // ICT-531: 파일명으로 바로 찾는다. 예전에는 전체 목록의 첫 1,000건에서만 찾아 그 뒤의 옛 문서가 계속 쌓였다.
+      RagDocumentListResponse documents =
+          documentClient.listDocumentsByFileName(searchFileName, 1, 1000);
 
       if (documents != null && documents.getDocuments() != null) {
         // ICT-388: 중복 문서 방지 - 동일한 파일명의 모든 문서를 삭제

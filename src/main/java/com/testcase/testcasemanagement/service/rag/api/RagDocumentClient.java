@@ -223,9 +223,23 @@ public class RagDocumentClient {
   }
 
   public RagDocumentListResponse listDocuments(UUID projectId, Integer page, Integer size) {
+    return listDocuments(projectId, null, page, size);
+  }
+
+  /** ICT-531: 파일명이 정확히 같은 문서만 조회한다. 전체 문서가 몇 건이든 한 번의 호출로 찾는다. */
+  public RagDocumentListResponse listDocumentsByFileName(String fileName, int page, int size) {
+    return listDocuments(null, fileName, page, size);
+  }
+
+  private RagDocumentListResponse listDocuments(
+      UUID projectId, String fileName, Integer page, Integer size) {
     guard.checkRagEnabled();
     log.info(
-        "Listing documents from RAG API: projectId={}, page={}, size={}", projectId, page, size);
+        "Listing documents from RAG API: projectId={}, fileName={}, page={}, size={}",
+        projectId,
+        fileName,
+        page,
+        size);
 
     try {
       // GET /api/v1/documents/?project_id={projectId}&page={page}&page_size={size} 호출
@@ -237,6 +251,9 @@ public class RagDocumentClient {
                     uriBuilder.path("/api/v1/documents/");
                     if (projectId != null) {
                       uriBuilder.queryParam("project_id", projectId.toString());
+                    }
+                    if (fileName != null) {
+                      uriBuilder.queryParam("file_name", fileName);
                     }
                     if (page != null) {
                       uriBuilder.queryParam("page", page);
