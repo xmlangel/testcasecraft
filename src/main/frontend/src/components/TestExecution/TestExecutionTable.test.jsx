@@ -362,3 +362,65 @@ describe("TestExecutionTable 표 가독성 (ICT-513)", () => {
     expect(await screen.findByRole("tooltip")).toHaveTextContent("부모폴더");
   });
 });
+
+describe("TestExecutionTable 비고 칸", () => {
+  const renderWithNotes = (notes) =>
+    renderTable({
+      visibleData: [folder("f1", "로그인"), testcase("tc1", "케이스", "f1")],
+      resultsMap: new Map([["tc1", { id: "r1", result: "FAIL", notes }]]),
+    });
+
+  it("이미지 링크는 원문 대신 이미지 아이콘으로 보인다", () => {
+    renderWithNotes(
+      '앞 ![2026-12-16 09 15](/api/attachments/a.png) 뒤 <img src="/api/b.png">',
+    );
+    const cell = screen.getByTestId("execution-table-notes-tc1");
+    expect(cell).not.toHaveTextContent("/api/");
+    expect(cell).toHaveTextContent("앞");
+    expect(cell).toHaveTextContent("뒤");
+    expect(screen.getAllByTestId("execution-table-notes-image")).toHaveLength(
+      2,
+    );
+  });
+
+  it("긴 비고는 말줄임 대신 칸 안에서 스크롤된다", () => {
+    renderWithNotes("긴 비고 ".repeat(50));
+    const cell = screen.getByTestId("execution-table-notes-tc1");
+    expect(cell).toHaveStyle({ overflowY: "auto", whiteSpace: "pre-wrap" });
+    expect(cell).not.toHaveStyle({ textOverflow: "ellipsis" });
+  });
+});
+
+describe("TestExecutionTable 비고 복사", () => {
+  it("복사 버튼은 이미지를 빼고 글자만 복사한다", async () => {
+    const writeText = vi.fn().mockResolvedValue();
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderTable({
+      visibleData: [folder("f1", "로그인"), testcase("tc1", "케이스", "f1")],
+      resultsMap: new Map([
+        [
+          "tc1",
+          {
+            id: "r1",
+            result: "FAIL",
+            notes: "![2026-12-16 09 27](/api/a.png)\n오류 창이 뜬다",
+          },
+        ],
+      ]),
+    });
+    fireEvent.click(screen.getByLabelText("노트 복사"));
+    await vi.waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith("오류 창이 뜬다"),
+    );
+  });
+
+  it("이미지만 있는 비고에는 복사 버튼을 달지 않는다", () => {
+    renderTable({
+      visibleData: [folder("f1", "로그인"), testcase("tc1", "케이스", "f1")],
+      resultsMap: new Map([
+        ["tc1", { id: "r1", result: "FAIL", notes: "![image](/api/a.png)" }],
+      ]),
+    });
+    expect(screen.queryByLabelText("노트 복사")).toBeNull();
+  });
+});
