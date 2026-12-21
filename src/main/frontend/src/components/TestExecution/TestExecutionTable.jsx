@@ -26,11 +26,13 @@ import {
   KeyboardArrowRight as KeyboardArrowRightIcon,
   UnfoldMore as UnfoldMoreIcon,
   UnfoldLess as UnfoldLessIcon,
+  Image as ImageIcon,
 } from "@mui/icons-material";
 import { useI18n } from "../../context/I18nContext.jsx";
 import { getPriorityLabel } from "../../utils/statusLabels";
 import { TestResult } from "../../models/testExecution.jsx";
 import JiraIssueLink from "./JiraIssueLink.jsx";
+import { splitNoteSegments, notesTextOnly } from "./noteSegments.js";
 import {
   getResultIcon,
   getResultLabel,
@@ -83,6 +85,7 @@ const ExecutionRow = memo(
     const isFolder = node.type === "folder";
     const result = resultObj?.result || TestResult.NOT_RUN;
     const notes = resultObj?.notes;
+    const notesCopyText = notesTextOnly(notes);
     const tags = resultObj?.tags || [];
     const jiraIssueKey = resultObj?.jiraIssueKey;
     const effectiveJiraIssueKey = resultObj?.effectiveJiraIssueKey;
@@ -477,9 +480,10 @@ const ExecutionRow = memo(
               <Typography
                 variant="body2"
                 sx={{
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
+                  whiteSpace: "pre-wrap",
+                  wordBreak: "break-word",
+                  maxHeight: "3.75em",
+                  overflowY: "auto",
                   lineHeight: 1.25,
                   color: notes ? undefined : theme.palette.text.disabled,
                   textAlign: "center",
@@ -500,9 +504,31 @@ const ExecutionRow = memo(
                 }
                 data-testid={`execution-table-notes-${node.id}`}
               >
-                {notes ? notes : getDisplayValue(undefined, "notes")}
+                {notes
+                  ? splitNoteSegments(notes).map((segment, index) =>
+                      segment.type === "image" ? (
+                        <ImageIcon
+                          key={index}
+                          titleAccess={
+                            segment.value || t("testcase.notes.image", "이미지")
+                          }
+                          data-testid="execution-table-notes-image"
+                          sx={{
+                            fontSize: "1.1em",
+                            verticalAlign: "text-bottom",
+                            mx: 0.25,
+                            color: theme.palette.text.secondary,
+                          }}
+                        />
+                      ) : (
+                        <React.Fragment key={index}>
+                          {segment.value}
+                        </React.Fragment>
+                      ),
+                    )
+                  : getDisplayValue(undefined, "notes")}
               </Typography>
-              {notes && (
+              {notesCopyText && (
                 <Tooltip title={t("testcase.notes.copy", "노트 복사")}>
                   <IconButton
                     className="copy-notes-btn"
@@ -510,7 +536,7 @@ const ExecutionRow = memo(
                     aria-label={t("testcase.notes.copy", "노트 복사")}
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleCopyNotes(notes);
+                      handleCopyNotes(notesCopyText);
                     }}
                     sx={{
                       position: "absolute",
